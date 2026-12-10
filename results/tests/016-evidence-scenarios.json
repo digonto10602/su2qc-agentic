@@ -1,0 +1,308 @@
+{
+ "commit": "d43b84c (working tree with uncommitted follow-up changes)",
+ "script": "scratch/tester/pa/scen.py",
+ "seed": "none (deterministic)",
+ "base_ledger": "ledger/runs.jsonl copied to scratch/tester/pa/scen/*.jsonl; real ledger never appended",
+ "scenarios": {
+  "S0_baseline": {
+   "build_all_equal": true,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [],
+   "cli_rc": 0,
+   "cli_not_reproducible": [],
+   "cli_all_equal": true,
+   "stderr": "",
+   "ledger_check_line": "PASS, 10 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: yes. Ledger entries: 10, of which 2 superseded (listed below)."
+  },
+  "S1_DIFFERENT": {
+   "build_all_equal": false,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [
+    [
+     10,
+     "skqd.gate.E2",
+     "DIFFERENT"
+    ]
+   ],
+   "cli_rc": 1,
+   "cli_not_reproducible": [
+    [
+     10,
+     "skqd.gate.E2",
+     "DIFFERENT"
+    ]
+   ],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "PASS, 12 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: NO (`skqd.gate.E2` has a non-EQUAL replay of the same task definition at seq 10 (DIFFERENT)). Ledger entries: 12, of which 4 superseded (listed below)."
+  },
+  "S1_FAILED": {
+   "build_all_equal": false,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [
+    [
+     10,
+     "skqd.gate.E2",
+     "FAILED"
+    ]
+   ],
+   "cli_rc": 1,
+   "cli_not_reproducible": [
+    [
+     10,
+     "skqd.gate.E2",
+     "FAILED"
+    ]
+   ],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "PASS, 12 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: NO (`skqd.gate.E2` has a non-EQUAL replay of the same task definition at seq 10 (FAILED)). Ledger entries: 12, of which 4 superseded (listed below)."
+  },
+  "S1_KILLED_CPU": {
+   "build_all_equal": false,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [
+    [
+     10,
+     "skqd.gate.E2",
+     "KILLED_CPU"
+    ]
+   ],
+   "cli_rc": 1,
+   "cli_not_reproducible": [
+    [
+     10,
+     "skqd.gate.E2",
+     "KILLED_CPU"
+    ]
+   ],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "PASS, 12 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: NO (`skqd.gate.E2` has a non-EQUAL replay of the same task definition at seq 10 (KILLED_CPU)). Ledger entries: 12, of which 4 superseded (listed below)."
+  },
+  "S1_KILLED_MEMORY": {
+   "build_all_equal": false,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [
+    [
+     10,
+     "skqd.gate.E2",
+     "KILLED_MEMORY"
+    ]
+   ],
+   "cli_rc": 1,
+   "cli_not_reproducible": [
+    [
+     10,
+     "skqd.gate.E2",
+     "KILLED_MEMORY"
+    ]
+   ],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "PASS, 12 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: NO (`skqd.gate.E2` has a non-EQUAL replay of the same task definition at seq 10 (KILLED_MEMORY)). Ledger entries: 12, of which 4 superseded (listed below)."
+  },
+  "S1_KILLED_WALL": {
+   "build_all_equal": false,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [
+    [
+     10,
+     "skqd.gate.E2",
+     "KILLED_WALL"
+    ]
+   ],
+   "cli_rc": 1,
+   "cli_not_reproducible": [
+    [
+     10,
+     "skqd.gate.E2",
+     "KILLED_WALL"
+    ]
+   ],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "PASS, 12 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: NO (`skqd.gate.E2` has a non-EQUAL replay of the same task definition at seq 10 (KILLED_WALL)). Ledger entries: 12, of which 4 superseded (listed below)."
+  },
+  "S2_refused": {
+   "build_all_equal": true,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [],
+   "cli_rc": 0,
+   "cli_not_reproducible": [],
+   "cli_all_equal": true,
+   "stderr": "",
+   "ledger_check_line": "PASS, 12 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: yes. Ledger entries: 12, of which 4 superseded (listed below)."
+  },
+  "S3_changed_hash": {
+   "build_all_equal": true,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [],
+   "cli_rc": 0,
+   "cli_not_reproducible": [],
+   "cli_all_equal": true,
+   "stderr": "",
+   "ledger_check_line": "PASS, 12 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: yes. Ledger entries: 12, of which 4 superseded (listed below)."
+  },
+  "S3b_row_changed_hash": {
+   "build_all_equal": true,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [],
+   "cli_rc": 0,
+   "cli_not_reproducible": [],
+   "cli_all_equal": true,
+   "stderr": "",
+   "ledger_check_line": "PASS, 12 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: yes. Ledger entries: 12, of which 4 superseded (listed below)."
+  },
+  "S4_latest_non_equal": {
+   "build_all_equal": false,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [],
+   "cli_rc": 1,
+   "cli_not_reproducible": [],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "PASS, 11 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 7 with status EQUAL; all EQUAL over the latest rows: NO. Ledger entries: 11, of which 3 superseded (listed below)."
+  },
+  "S5_refused_and_different": {
+   "build_all_equal": false,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [
+    [
+     11,
+     "skqd.gate.CS",
+     "DIFFERENT"
+    ]
+   ],
+   "cli_rc": 1,
+   "cli_not_reproducible": [
+    [
+     11,
+     "skqd.gate.CS",
+     "DIFFERENT"
+    ]
+   ],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "PASS, 13 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: NO (`skqd.gate.CS` has a non-EQUAL replay of the same task definition at seq 11 (DIFFERENT)). Ledger entries: 13, of which 5 superseded (listed below)."
+  },
+  "S7_two_tasks": {
+   "build_all_equal": false,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [
+    [
+     10,
+     "skqd.gate.E3",
+     "DIFFERENT"
+    ]
+   ],
+   "cli_rc": 1,
+   "cli_not_reproducible": [
+    [
+     10,
+     "skqd.gate.E3",
+     "DIFFERENT"
+    ]
+   ],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "PASS, 13 entries. The anchor entry is still in its place, so no entry up to it was removed, replaced or re-written; entries after it are covered by the chain only.",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: NO (`skqd.gate.E3` has a non-EQUAL replay of the same task definition at seq 10 (DIFFERENT)). Ledger entries: 13, of which 5 superseded (listed below)."
+  },
+  "F1_anchor_mismatch": {
+   "build_all_equal": false,
+   "verify_ok": false,
+   "n_rows": 0,
+   "not_reproducible": [],
+   "cli_rc": 1,
+   "cli_not_reproducible": [],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "FAIL, entry 7 differs from the anchor (replaced or re-written). The ledger does not match the external anchor or its hash chain is broken: entries may have been removed, replaced or edited. Nothing in this ledger is evidence, so the report has no rows.",
+   "rows_line": "**Rows**: none, because the ledger check failed; all EQUAL over the latest rows: NO."
+  },
+  "F2_cut_tail_vs_seq9": {
+   "build_all_equal": false,
+   "verify_ok": false,
+   "n_rows": 0,
+   "not_reproducible": [],
+   "cli_rc": 1,
+   "cli_not_reproducible": [],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "FAIL, ledger has 9 entries but the anchor is entry 9: the tail was cut. The ledger does not match the external anchor or its hash chain is broken: entries may have been removed, replaced or edited. Nothing in this ledger is evidence, so the report has no rows.",
+   "rows_line": "**Rows**: none, because the ledger check failed; all EQUAL over the latest rows: NO."
+  },
+  "F3_edited_noanchor": {
+   "build_all_equal": false,
+   "verify_ok": false,
+   "n_rows": 0,
+   "not_reproducible": [],
+   "cli_rc": 1,
+   "cli_not_reproducible": [],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "FAIL, ledger line 5: hash does not match the content (entry edited). The hash chain is broken (an entry was edited, inserted, removed or cut in the middle of a line). Nothing in this ledger is evidence, so the report has no rows.",
+   "rows_line": "**Rows**: none, because the ledger check failed; all EQUAL over the latest rows: NO."
+  },
+  "F4_edited_anchor": {
+   "build_all_equal": false,
+   "verify_ok": false,
+   "n_rows": 0,
+   "not_reproducible": [],
+   "cli_rc": 1,
+   "cli_not_reproducible": [],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "FAIL, ledger line 5: hash does not match the content (entry edited). The ledger does not match the external anchor or its hash chain is broken: entries may have been removed, replaced or edited. Nothing in this ledger is evidence, so the report has no rows.",
+   "rows_line": "**Rows**: none, because the ledger check failed; all EQUAL over the latest rows: NO."
+  },
+  "F5_cut_noanchor": {
+   "build_all_equal": true,
+   "verify_ok": true,
+   "n_rows": 8,
+   "not_reproducible": [],
+   "cli_rc": 0,
+   "cli_not_reproducible": [],
+   "cli_all_equal": true,
+   "stderr": "",
+   "ledger_check_line": "PASS, 9 entries. The chain shows that no entry was edited, inserted or removed before the last one. A cut tail (the last entries removed) leaves a valid chain and is detectable only against a head recorded outside this ledger (`conductor.py evidence --anchor-s",
+   "rows_line": "**Rows** (the latest entry of each task): 8 tasks, 8 with status EQUAL; all EQUAL over the latest rows: yes. Ledger entries: 9, of which 1 superseded (listed below)."
+  },
+  "F6_midline_cut_noanchor": {
+   "build_all_equal": false,
+   "verify_ok": false,
+   "n_rows": 0,
+   "not_reproducible": [],
+   "cli_rc": 1,
+   "cli_not_reproducible": [],
+   "cli_all_equal": false,
+   "stderr": "",
+   "ledger_check_line": "FAIL, ledger ends in the middle of a line (a torn write). The hash chain is broken (an entry was edited, inserted, removed or cut in the middle of a line). Nothing in this ledger is evidence, so the report has no rows.",
+   "rows_line": "**Rows**: none, because the ledger check failed; all EQUAL over the latest rows: NO."
+  }
+ }
+}

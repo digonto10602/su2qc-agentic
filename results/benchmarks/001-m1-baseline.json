@@ -1,0 +1,1471 @@
+{
+ "benchmark": "milestone 1 baseline (gate step 3)",
+ "git_commit": "d43b84c",
+ "working_tree": "uncommitted fixer follow-up present (conductor.py, engine/evidence.py, engine/replay.py, tests); Part A PASS in reports/tests/016",
+ "prompt": "prompts/001-v1-build-plan.md section 5 row 1.11",
+ "seed": "none (no stochastic input; replays use the registered task seeds)",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF",
+  "affinity": "cores 7-9 (taskset), nice 10",
+  "kernel": "7.3.6-17-omarchy",
+  "gpu": "not used",
+  "python": "/usr/bin/python3 (system) for conductor; tasks use the coding env"
+ },
+ "commands": {
+  "suite_wrapper": "nice -n 10 taskset -c 7-9 /usr/bin/python3 -I -B conductor.py test2m --start-dir tests/acceptance/m1 --cores 3 <ids of one file>   (7 files, 143 ids; 3 repetitions; scratch/tester/bench/run_suite.py)",
+  "suite_plain": "same ids in one plain unittest process per file, no wrapper (scratch/tester/bench/run_suite.py)",
+  "replay": "conductor.py replay skqd.gate.<T> --runs-dir scratch/tester/bench/runs --ledger scratch/tester/bench/ledger.jsonl --wait-seconds 60 (scratch/tester/bench/run_rest.py)",
+  "coverage": "conductor.py coverage --out scratch/tester/bench/cov<i> (3x)",
+  "evidence": "conductor.py evidence --out scratch/tester/bench/ev<i> --anchor-seq 7 --anchor-hash b7c76627...17dd (3x)"
+ },
+ "excluded_tests": [
+  "test_m1_limits.TestRunLimited.test_memory_limit_kills",
+  "test_m1_limits.TestRunLimited.test_memory_limit_counts_the_whole_process_tree"
+ ],
+ "n_tests": 143,
+ "machine_state": [
+  {
+   "rep": "1",
+   "start": {
+    "time": "2026-12-10T17:24:47",
+    "loadavg": [
+     "7.46",
+     "8.35",
+     "10.11"
+    ],
+    "mem_available_gib": 15.6
+   },
+   "end": {
+    "time": "2026-12-10T17:30:02",
+    "loadavg": [
+     "9.18",
+     "8.22",
+     "9.47"
+    ],
+    "mem_available_gib": 15.39
+   }
+  },
+  {
+   "rep": "2",
+   "start": {
+    "time": "2026-12-10T17:30:02",
+    "loadavg": [
+     "9.18",
+     "8.22",
+     "9.47"
+    ],
+    "mem_available_gib": 15.43
+   },
+   "end": {
+    "time": "2026-12-10T17:35:42",
+    "loadavg": [
+     "15.48",
+     "11.31",
+     "10.33"
+    ],
+    "mem_available_gib": 13.3
+   }
+  },
+  {
+   "rep": "3",
+   "start": {
+    "time": "2026-12-10T17:35:42",
+    "loadavg": [
+     "15.48",
+     "11.31",
+     "10.33"
+    ],
+    "mem_available_gib": 13.29
+   },
+   "end": {
+    "time": "2026-12-10T17:42:04",
+    "loadavg": [
+     "12.79",
+     "12.59",
+     "11.31"
+    ],
+    "mem_available_gib": 11.01
+   }
+  }
+ ],
+ "suite_per_rep": [
+  {
+   "rep": "1",
+   "wrapper_wall": 219.07269930839539,
+   "plain_wall": 96.17783284187317,
+   "wrapper_cpu": 132.98556299999998,
+   "plain_cpu": 92.08933399999998,
+   "wrapper_counts": {
+    "test_m1_compare": {
+     "PASS": 39
+    },
+    "test_m1_coverage": {
+     "PASS": 15
+    },
+    "test_m1_guards": {
+     "PASS": 23
+    },
+    "test_m1_ledger": {
+     "PASS": 14
+    },
+    "test_m1_limits": {
+     "PASS": 24
+    },
+    "test_m1_registry": {
+     "PASS": 15
+    },
+    "test_m1_replay": {
+     "PASS": 13
+    }
+   },
+   "plain_rc": {
+    "test_m1_compare": 0,
+    "test_m1_coverage": 0,
+    "test_m1_guards": 0,
+    "test_m1_ledger": 0,
+    "test_m1_limits": 0,
+    "test_m1_registry": 0,
+    "test_m1_replay": 0
+   }
+  },
+  {
+   "rep": "2",
+   "wrapper_wall": 245.35846066474915,
+   "plain_wall": 94.8394193649292,
+   "wrapper_cpu": 147.969638,
+   "plain_cpu": 90.41961,
+   "wrapper_counts": {
+    "test_m1_compare": {
+     "PASS": 39
+    },
+    "test_m1_coverage": {
+     "PASS": 15
+    },
+    "test_m1_guards": {
+     "PASS": 23
+    },
+    "test_m1_ledger": {
+     "PASS": 14
+    },
+    "test_m1_limits": {
+     "PASS": 24
+    },
+    "test_m1_registry": {
+     "PASS": 15
+    },
+    "test_m1_replay": {
+     "PASS": 13
+    }
+   },
+   "plain_rc": {
+    "test_m1_compare": 0,
+    "test_m1_coverage": 0,
+    "test_m1_guards": 0,
+    "test_m1_ledger": 0,
+    "test_m1_limits": 0,
+    "test_m1_registry": 0,
+    "test_m1_replay": 1
+   }
+  },
+  {
+   "rep": "3",
+   "wrapper_wall": 265.17887711524963,
+   "plain_wall": 116.37576675415039,
+   "wrapper_cpu": 159.09504099999998,
+   "plain_cpu": 116.58760000000001,
+   "wrapper_counts": {
+    "test_m1_compare": {
+     "PASS": 39
+    },
+    "test_m1_coverage": {
+     "PASS": 15
+    },
+    "test_m1_guards": {
+     "PASS": 23
+    },
+    "test_m1_ledger": {
+     "PASS": 14
+    },
+    "test_m1_limits": {
+     "PASS": 24
+    },
+    "test_m1_registry": {
+     "PASS": 15
+    },
+    "test_m1_replay": {
+     "PASS": 12,
+     "FAIL": 1
+    }
+   },
+   "plain_rc": {
+    "test_m1_compare": 0,
+    "test_m1_coverage": 0,
+    "test_m1_guards": 0,
+    "test_m1_ledger": 0,
+    "test_m1_limits": 0,
+    "test_m1_registry": 0,
+    "test_m1_replay": 0
+   }
+  }
+ ],
+ "suite_per_file": {
+  "test_m1_compare": {
+   "n": 39,
+   "wall": [
+    26.69947099685669,
+    25.30426812171936,
+    28.422446966171265
+   ],
+   "cpu": [
+    2.308705,
+    2.441217,
+    2.659429
+   ],
+   "sum_test_wall": [
+    5.558901083004457,
+    5.665994667997438,
+    5.7899595919916464
+   ],
+   "plain_wall": [
+    0.18793749809265137,
+    0.24047160148620605,
+    0.25646209716796875
+   ],
+   "plain_cpu": [
+    0.18706399999999235,
+    0.2391590000000008,
+    0.2550489999999854
+   ],
+   "plain_rc": [
+    0,
+    0,
+    0
+   ]
+  },
+  "test_m1_coverage": {
+   "n": 15,
+   "wall": [
+    52.64682078361511,
+    55.9899206161499,
+    60.32647371292114
+   ],
+   "cpu": [
+    43.652623999999996,
+    45.460533,
+    49.704025
+   ],
+   "sum_test_wall": [
+    45.05992102500022,
+    46.88170768699638,
+    51.22863641800359
+   ],
+   "plain_wall": [
+    12.576076745986938,
+    13.299939155578613,
+    15.411301136016846
+   ],
+   "plain_cpu": [
+    12.524645000000021,
+    13.233897999999982,
+    15.327175000000011
+   ],
+   "plain_rc": [
+    0,
+    0,
+    0
+   ]
+  },
+  "test_m1_guards": {
+   "n": 23,
+   "wall": [
+    14.854697942733765,
+    19.617072343826294,
+    15.000136852264404
+   ],
+   "cpu": [
+    1.6637,
+    2.084346,
+    1.912269
+   ],
+   "sum_test_wall": [
+    3.2396487899859494,
+    3.4678665390165406,
+    3.3888148029982403
+   ],
+   "plain_wall": [
+    0.2697296142578125,
+    0.2628200054168701,
+    0.2720296382904053
+   ],
+   "plain_cpu": [
+    0.2712609999999813,
+    0.26396700000000806,
+    0.273194999999987
+   ],
+   "plain_rc": [
+    0,
+    0,
+    0
+   ]
+  },
+  "test_m1_ledger": {
+   "n": 14,
+   "wall": [
+    9.489927530288696,
+    10.12280535697937,
+    9.675695896148682
+   ],
+   "cpu": [
+    0.913774,
+    1.274338,
+    1.064017
+   ],
+   "sum_test_wall": [
+    2.3827819130019634,
+    3.0094200470011856,
+    2.5719532770053775
+   ],
+   "plain_wall": [
+    0.9054970741271973,
+    0.8880331516265869,
+    0.895322322845459
+   ],
+   "plain_cpu": [
+    0.20661699999999428,
+    0.21123900000000617,
+    0.23138000000000147
+   ],
+   "plain_rc": [
+    0,
+    0,
+    0
+   ]
+  },
+  "test_m1_limits": {
+   "n": 24,
+   "wall": [
+    28.14844274520874,
+    34.922300577163696,
+    45.226659059524536
+   ],
+   "cpu": [
+    13.329313,
+    14.497991,
+    14.172946
+   ],
+   "sum_test_wall": [
+    16.03512291899824,
+    16.7542645609974,
+    16.59792895299688
+   ],
+   "plain_wall": [
+    12.289005994796753,
+    12.364694833755493,
+    12.591915607452393
+   ],
+   "plain_cpu": [
+    8.08226400000001,
+    9.111553000000015,
+    9.451166
+   ],
+   "plain_rc": [
+    0,
+    0,
+    0
+   ]
+  },
+  "test_m1_registry": {
+   "n": 15,
+   "wall": [
+    9.714290142059326,
+    12.876420974731445,
+    11.386610984802246
+   ],
+   "cpu": [
+    0.9193929999999999,
+    1.169296,
+    1.1608209999999999
+   ],
+   "sum_test_wall": [
+    2.1112975219984946,
+    2.254230724993249,
+    2.2674034840056265
+   ],
+   "plain_wall": [
+    0.06693267822265625,
+    0.07012319564819336,
+    0.08488917350769043
+   ],
+   "plain_cpu": [
+    0.06623599999997509,
+    0.06935199999995234,
+    0.08381700000001047
+   ],
+   "plain_rc": [
+    0,
+    0,
+    0
+   ]
+  },
+  "test_m1_replay": {
+   "n": 13,
+   "wall": [
+    77.49029326438904,
+    86.49360060691833,
+    95.1058599948883
+   ],
+   "cpu": [
+    70.198054,
+    81.041917,
+    88.421534
+   ],
+   "sum_test_wall": [
+    70.88487162499587,
+    79.8934330160082,
+    85.5037936459994
+   ],
+   "plain_wall": [
+    69.88065791130066,
+    67.71128964424133,
+    86.86116576194763
+   ],
+   "plain_cpu": [
+    70.751247,
+    67.29044200000004,
+    90.96581800000001
+   ],
+   "plain_rc": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "median_per_test": {
+  "test_m1_compare.TestCommandLine.test_exit_codes_and_json_output": {
+   "wall": 0.2466883160013822,
+   "cpu": 0.156787
+  },
+  "test_m1_compare.TestNumbers.test_absolute_boundary": {
+   "wall": 0.14081555799930356,
+   "cpu": 0.057103
+  },
+  "test_m1_compare.TestNumbers.test_constants": {
+   "wall": 0.14529799800220644,
+   "cpu": 0.064008
+  },
+  "test_m1_compare.TestNumbers.test_either_rule_is_enough": {
+   "wall": 0.1447227919998113,
+   "cpu": 0.060962999999999996
+  },
+  "test_m1_compare.TestNumbers.test_nan_and_infinity": {
+   "wall": 0.14611841100122547,
+   "cpu": 0.059056
+  },
+  "test_m1_compare.TestNumbers.test_relative_boundary": {
+   "wall": 0.1456199980020756,
+   "cpu": 0.060444
+  },
+  "test_m1_compare.TestNumbers.test_symmetric": {
+   "wall": 0.14084767999884207,
+   "cpu": 0.058807
+  },
+  "test_m1_compare.TestStoredResultFiles.test_bytes_kind": {
+   "wall": 0.13989688099900377,
+   "cpu": 0.061202
+  },
+  "test_m1_compare.TestStoredResultFiles.test_cs_is_equal_but_not_exact": {
+   "wall": 0.13994846499917912,
+   "cpu": 0.057562999999999996
+  },
+  "test_m1_compare.TestStoredResultFiles.test_e2_is_exact_but_not_byte_identical": {
+   "wall": 0.14305124300153693,
+   "cpu": 0.062374
+  },
+  "test_m1_compare.TestStoredResultFiles.test_e3_needs_its_nested_timing_key_declared": {
+   "wall": 0.14356184799908078,
+   "cpu": 0.065561
+  },
+  "test_m1_compare.TestStoredResultFiles.test_file_against_itself": {
+   "wall": 0.14087161299903528,
+   "cpu": 0.062071
+  },
+  "test_m1_compare.TestStoredResultFiles.test_float_perturbation_on_a_stored_reference": {
+   "wall": 0.14914494000186096,
+   "cpu": 0.066754
+  },
+  "test_m1_compare.TestStoredResultFiles.test_jsonl_kind": {
+   "wall": 0.14050264799880097,
+   "cpu": 0.055774
+  },
+  "test_m1_compare.TestStoredResultFiles.test_l5_other_engine_is_not_equal": {
+   "wall": 0.13826414899813244,
+   "cpu": 0.054668999999999995
+  },
+  "test_m1_compare.TestStoredResultFiles.test_one_flipped_pass_flag_is_found": {
+   "wall": 0.14303364499937743,
+   "cpu": 0.061517999999999996
+  },
+  "test_m1_compare.TestStoredResultFiles.test_one_integer_off_by_one_is_found": {
+   "wall": 0.1402649260016915,
+   "cpu": 0.058403
+  },
+  "test_m1_compare.TestStoredResultFiles.test_references_file_equal_not_exact": {
+   "wall": 0.1420230010007799,
+   "cpu": 0.058973
+  },
+  "test_m1_compare.TestStoredResultFiles.test_reformatted_copy_is_exact_not_byte_identical": {
+   "wall": 0.14393700599976,
+   "cpu": 0.05851
+  },
+  "test_m1_compare.TestStoredResultFiles.test_status_change_is_found": {
+   "wall": 0.14368326899784734,
+   "cpu": 0.062064
+  },
+  "test_m1_compare.TestStoredResultFiles.test_unreadable_inputs_raise": {
+   "wall": 0.1444692090008175,
+   "cpu": 0.060358999999999996
+  },
+  "test_m1_compare.TestTypes.test_bool_is_not_an_integer": {
+   "wall": 0.14888528200026485,
+   "cpu": 0.069279
+  },
+  "test_m1_compare.TestTypes.test_exact_implies_equal_and_identity": {
+   "wall": 0.14314566300163278,
+   "cpu": 0.06312
+  },
+  "test_m1_compare.TestTypes.test_floats_inside_structures": {
+   "wall": 0.14521018599771196,
+   "cpu": 0.062117
+  },
+  "test_m1_compare.TestTypes.test_identical_integers": {
+   "wall": 0.14317436299825204,
+   "cpu": 0.061598999999999994
+  },
+  "test_m1_compare.TestTypes.test_integer_is_not_a_float": {
+   "wall": 0.14336055400053738,
+   "cpu": 0.06451
+  },
+  "test_m1_compare.TestTypes.test_integers_get_no_tolerance": {
+   "wall": 0.14387111799806007,
+   "cpu": 0.054616
+  },
+  "test_m1_compare.TestTypes.test_key_order_is_not_a_difference": {
+   "wall": 0.14106886700028554,
+   "cpu": 0.06009899999999999
+  },
+  "test_m1_compare.TestTypes.test_list_order_and_length_are_differences": {
+   "wall": 0.14087638899945887,
+   "cpu": 0.056278999999999996
+  },
+  "test_m1_compare.TestTypes.test_missing_and_extra_keys": {
+   "wall": 0.1406209030028549,
+   "cpu": 0.059942999999999996
+  },
+  "test_m1_compare.TestTypes.test_null": {
+   "wall": 0.14125585800138651,
+   "cpu": 0.056204
+  },
+  "test_m1_compare.TestTypes.test_pointer_escaping": {
+   "wall": 0.1435412200007704,
+   "cpu": 0.057481
+  },
+  "test_m1_compare.TestTypes.test_text_identical_only": {
+   "wall": 0.14288985999883153,
+   "cpu": 0.056266
+  },
+  "test_m1_compare.TestTypes.test_text_is_not_a_number": {
+   "wall": 0.1449592749995645,
+   "cpu": 0.058776999999999996
+  },
+  "test_m1_compare.TestVolatile.test_absent_volatile_key_is_harmless": {
+   "wall": 0.1400429070017708,
+   "cpu": 0.053482999999999996
+  },
+  "test_m1_compare.TestVolatile.test_volatile_cannot_rescue_other_keys": {
+   "wall": 0.14129943500302033,
+   "cpu": 0.057891
+  },
+  "test_m1_compare.TestVolatile.test_volatile_keys_are_removed_and_listed": {
+   "wall": 0.14169745400067768,
+   "cpu": 0.060668
+  },
+  "test_m1_compare.TestVolatile.test_volatile_matches_whole_segments_only": {
+   "wall": 0.14252443900113576,
+   "cpu": 0.061045999999999996
+  },
+  "test_m1_compare.TestVolatile.test_wildcard_is_one_segment": {
+   "wall": 0.14077661199917202,
+   "cpu": 0.058073
+  },
+  "test_m1_coverage.TestGeneratedFromFiles.test_evidence_hashes": {
+   "wall": 2.4251801669997803,
+   "cpu": 2.361897
+  },
+  "test_m1_coverage.TestGeneratedFromFiles.test_generation_is_deterministic": {
+   "wall": 5.934045375997812,
+   "cpu": 5.780455
+  },
+  "test_m1_coverage.TestGeneratedFromFiles.test_made_up_clone_gives_a_different_table": {
+   "wall": 2.581092787000671,
+   "cpu": 2.490058
+  },
+  "test_m1_coverage.TestGeneratedFromFiles.test_shape_and_evidence": {
+   "wall": 2.2902202770019358,
+   "cpu": 2.231973
+  },
+  "test_m1_coverage.TestGeneratedFromFiles.test_sources_are_the_clone_commits": {
+   "wall": 2.3198559720003686,
+   "cpu": 2.252992
+  },
+  "test_m1_coverage.TestLadders.test_2x2_reaches_the_analysis_of_hardware_counts": {
+   "wall": 4.9244737989974965,
+   "cpu": 4.873374999999999
+  },
+  "test_m1_coverage.TestLadders.test_compressed_circuit_evidence_matches_the_family_files": {
+   "wall": 4.556755811001494,
+   "cpu": 4.488494
+  },
+  "test_m1_coverage.TestLadders.test_ladder_sizes_come_from_the_reference_files": {
+   "wall": 2.396083723000629,
+   "cpu": 2.279002
+  },
+  "test_m1_coverage.TestLadders.test_long_ladder_has_no_stored_or_quick_exact_reference": {
+   "wall": 2.4249647689975973,
+   "cpu": 2.300492
+  },
+  "test_m1_coverage.TestLadders.test_other_coupling_has_no_stored_circuits": {
+   "wall": 4.791306508999696,
+   "cpu": 4.687997
+  },
+  "test_m1_coverage.TestLadders.test_static_charges_stop_before_the_circuits": {
+   "wall": 2.4070145379992027,
+   "cpu": 2.292988
+  },
+  "test_m1_coverage.TestNotCovered.test_malformed_request_is_an_error_not_a_guess": {
+   "wall": 2.3896931799972663,
+   "cpu": 2.2516079999999996
+  },
+  "test_m1_coverage.TestNotCovered.test_not_covered_requests_say_so_and_name_what_is_missing": {
+   "wall": 2.697192540999822,
+   "cpu": 2.618016
+  },
+  "test_m1_coverage.TestPlaquette.test_encodings_come_from_the_gate_tables": {
+   "wall": 2.542233122003381,
+   "cpu": 2.488701
+  },
+  "test_m1_coverage.TestPlaquette.test_plaquette_has_gate_counts_but_no_vendor_circuits": {
+   "wall": 3.156264724999346,
+   "cpu": 3.000211
+  },
+  "test_m1_guards.TestPaidAndLongTasks.test_error_classes": {
+   "wall": 0.15314233400204103,
+   "cpu": 0.089727
+  },
+  "test_m1_guards.TestPaidAndLongTasks.test_free_short_task_passes": {
+   "wall": 0.14161167400015984,
+   "cpu": 0.073681
+  },
+  "test_m1_guards.TestPaidAndLongTasks.test_paid_task_is_refused": {
+   "wall": 0.1490860560006695,
+   "cpu": 0.078684
+  },
+  "test_m1_guards.TestPaidAndLongTasks.test_paid_task_with_owner_signature_passes": {
+   "wall": 0.14634855500116828,
+   "cpu": 0.09750899999999998
+  },
+  "test_m1_guards.TestPaidAndLongTasks.test_run_over_two_minutes_needs_a_signature": {
+   "wall": 0.14875995100010186,
+   "cpu": 0.095756
+  },
+  "test_m1_guards.TestPaidAndLongTasks.test_task_without_a_cost_statement_is_refused": {
+   "wall": 0.14693930399880628,
+   "cpu": 0.086897
+  },
+  "test_m1_guards.TestProtectedPaths.test_changeset_check_names_the_offender": {
+   "wall": 0.1469405440002447,
+   "cpu": 0.075361
+  },
+  "test_m1_guards.TestProtectedPaths.test_ordinary_project_paths_are_allowed": {
+   "wall": 0.1452632900000026,
+   "cpu": 0.071726
+  },
+  "test_m1_guards.TestProtectedPaths.test_outside_the_project_is_refused": {
+   "wall": 0.15093465600148193,
+   "cpu": 0.07457699999999999
+  },
+  "test_m1_guards.TestProtectedPaths.test_protected_places_inside_the_project_are_refused": {
+   "wall": 0.14529117699930794,
+   "cpu": 0.074045
+  },
+  "test_m1_guards.TestProtectedPaths.test_real_project_spot_check": {
+   "wall": 0.15107352899940452,
+   "cpu": 0.086615
+  },
+  "test_m1_guards.TestProtectedPaths.test_symlink_out_of_the_project_is_refused": {
+   "wall": 0.14768434500001604,
+   "cpu": 0.07783999999999999
+  },
+  "test_m1_guards.TestSignature.test_missing_tool_fails_closed": {
+   "wall": 0.14986635700188344,
+   "cpu": 0.074047
+  },
+  "test_m1_guards.TestSignature.test_verify": {
+   "wall": 0.1489210430008825,
+   "cpu": 0.09179000000000001
+  },
+  "test_m1_guards.TestSignature.test_wrong_namespace_and_empty_signers": {
+   "wall": 0.14854842799832113,
+   "cpu": 0.08216499999999999
+  },
+  "test_m1_guards.TestThresholds.test_changed_threshold_is_refused": {
+   "wall": 0.14533352500075125,
+   "cpu": 0.070491
+  },
+  "test_m1_guards.TestThresholds.test_owner_signature_for_other_content_is_not_enough": {
+   "wall": 0.146296724997228,
+   "cpu": 0.08743999999999999
+  },
+  "test_m1_guards.TestThresholds.test_owner_signature_for_this_content_passes": {
+   "wall": 0.14519351000126335,
+   "cpu": 0.08484
+  },
+  "test_m1_guards.TestThresholds.test_removed_file_is_refused": {
+   "wall": 0.1466305009998905,
+   "cpu": 0.081159
+  },
+  "test_m1_guards.TestThresholds.test_second_change_needs_a_second_signature": {
+   "wall": 0.14591169400227955,
+   "cpu": 0.07882099999999999
+  },
+  "test_m1_guards.TestThresholds.test_strangers_signature_is_not_enough": {
+   "wall": 0.14216292399942176,
+   "cpu": 0.07797899999999999
+  },
+  "test_m1_guards.TestThresholds.test_unchanged_files_pass": {
+   "wall": 0.1486115069965308,
+   "cpu": 0.08166
+  },
+  "test_m1_guards.TestThresholds.test_unsigned_approval_is_not_enough": {
+   "wall": 0.13940143700165208,
+   "cpu": 0.08107500000000001
+  },
+  "test_m1_ledger.TestLedger.test_append_and_read_back": {
+   "wall": 0.1449465349978709,
+   "cpu": 0.066042
+  },
+  "test_m1_ledger.TestLedger.test_cut_tail_is_detected_with_an_anchor": {
+   "wall": 0.14552706599715748,
+   "cpu": 0.06631
+  },
+  "test_m1_ledger.TestLedger.test_earlier_bytes_never_change": {
+   "wall": 0.14181058200119878,
+   "cpu": 0.064397
+  },
+  "test_m1_ledger.TestLedger.test_edited_entry_is_detected": {
+   "wall": 0.14323484300257405,
+   "cpu": 0.060221
+  },
+  "test_m1_ledger.TestLedger.test_forged_line_is_detected": {
+   "wall": 0.14610314599849517,
+   "cpu": 0.064675
+  },
+  "test_m1_ledger.TestLedger.test_no_append_onto_a_broken_ledger": {
+   "wall": 0.14274040500094998,
+   "cpu": 0.062005
+  },
+  "test_m1_ledger.TestLedger.test_no_method_changes_an_entry": {
+   "wall": 0.14600727899960475,
+   "cpu": 0.069301
+  },
+  "test_m1_ledger.TestLedger.test_removed_first_entry_is_detected": {
+   "wall": 0.13945597500060103,
+   "cpu": 0.068689
+  },
+  "test_m1_ledger.TestLedger.test_removed_middle_entry_is_detected": {
+   "wall": 0.14422868700057734,
+   "cpu": 0.068306
+  },
+  "test_m1_ledger.TestLedger.test_replaced_entry_with_a_valid_hash_is_detected": {
+   "wall": 0.2609814600000391,
+   "cpu": 0.093199
+  },
+  "test_m1_ledger.TestLedger.test_required_fields": {
+   "wall": 0.1432054800025071,
+   "cpu": 0.06016199999999999
+  },
+  "test_m1_ledger.TestLedger.test_secret_values_are_refused": {
+   "wall": 0.1475518200022634,
+   "cpu": 0.070975
+  },
+  "test_m1_ledger.TestLedger.test_swapped_entries_are_detected": {
+   "wall": 0.14917867999974987,
+   "cpu": 0.073938
+  },
+  "test_m1_ledger.TestLedger.test_two_writers_at_once": {
+   "wall": 0.5792538969981251,
+   "cpu": 0.181122
+  },
+  "test_m1_limits.TestMachineShare.test_admission_rule": {
+   "wall": 0.1502696149982512,
+   "cpu": 0.07974899999999999
+  },
+  "test_m1_limits.TestMachineShare.test_core_outside_the_configured_set_is_refused": {
+   "wall": 0.35931675100073335,
+   "cpu": 0.129206
+  },
+  "test_m1_limits.TestMachineShare.test_cores_18_and_19_are_refused_even_if_the_file_lists_them": {
+   "wall": 0.14415872899917304,
+   "cpu": 0.073475
+  },
+  "test_m1_limits.TestMachineShare.test_idle_cores_are_chosen_inside_the_configured_set_only": {
+   "wall": 0.15136191399869858,
+   "cpu": 0.082087
+  },
+  "test_m1_limits.TestMachineShare.test_kickoff_ceilings_are_constants": {
+   "wall": 0.1459887199998775,
+   "cpu": 0.077718
+  },
+  "test_m1_limits.TestMachineShare.test_measured_core_load": {
+   "wall": 0.36347318600019207,
+   "cpu": 0.078108
+  },
+  "test_m1_limits.TestMachineShare.test_memory_cap_comes_from_the_file_and_can_only_tighten": {
+   "wall": 0.14757150600053137,
+   "cpu": 0.074837
+  },
+  "test_m1_limits.TestMachineShare.test_more_than_four_cores_is_refused_whatever_the_file_says": {
+   "wall": 0.1461861179996049,
+   "cpu": 0.083132
+  },
+  "test_m1_limits.TestMachineShare.test_niceness_comes_from_the_file": {
+   "wall": 0.36735799699818017,
+   "cpu": 0.165106
+  },
+  "test_m1_limits.TestMachineShare.test_project_file_is_the_default": {
+   "wall": 0.14538941399951,
+   "cpu": 0.079952
+  },
+  "test_m1_limits.TestMachineShare.test_unreadable_share_refuses_everything": {
+   "wall": 0.14539016900016577,
+   "cpu": 0.07801899999999999
+  },
+  "test_m1_limits.TestRunLimited.test_child_environment": {
+   "wall": 0.4820741010007623,
+   "cpu": 0.225356
+  },
+  "test_m1_limits.TestRunLimited.test_child_runs_on_the_given_cores_at_the_configured_niceness": {
+   "wall": 0.37036029799855896,
+   "cpu": 0.141566
+  },
+  "test_m1_limits.TestRunLimited.test_cpu_limit_counts_children_that_already_exited": {
+   "wall": 3.3690288340003463,
+   "cpu": 3.457753
+  },
+  "test_m1_limits.TestRunLimited.test_cpu_limit_counts_the_whole_process_tree": {
+   "wall": 1.3332516919981572,
+   "cpu": 3.14
+  },
+  "test_m1_limits.TestRunLimited.test_cpu_limit_kills": {
+   "wall": 2.3245282569987467,
+   "cpu": 2.382548
+  },
+  "test_m1_limits.TestRunLimited.test_memory_under_the_limit_is_untouched": {
+   "wall": 0.3655892520000634,
+   "cpu": 0.16435899999999998
+  },
+  "test_m1_limits.TestRunLimited.test_nonzero_exit_is_failed": {
+   "wall": 0.37029009900288656,
+   "cpu": 0.139862
+  },
+  "test_m1_limits.TestRunLimited.test_normal_completion": {
+   "wall": 0.36793392700201366,
+   "cpu": 0.14451799999999998
+  },
+  "test_m1_limits.TestRunLimited.test_refused_requests": {
+   "wall": 0.1534469549987989,
+   "cpu": 0.084521
+  },
+  "test_m1_limits.TestRunLimited.test_wall_limit_kills_a_sleeper": {
+   "wall": 1.2493219359967043,
+   "cpu": 0.20072299999999998
+  },
+  "test_m1_limits.TestTwoMinuteWrapper.test_default_cores_come_from_the_machine_share": {
+   "wall": 0.7964337359990168,
+   "cpu": 0.170257
+  },
+  "test_m1_limits.TestTwoMinuteWrapper.test_default_limit_is_two_minutes_and_cannot_be_raised": {
+   "wall": 0.3685091890001786,
+   "cpu": 0.184327
+  },
+  "test_m1_limits.TestTwoMinuteWrapper.test_each_test_is_limited_and_reported": {
+   "wall": 2.7206190650031203,
+   "cpu": 2.619212
+  },
+  "test_m1_registry.TestLoading.test_load_directory_and_duplicates": {
+   "wall": 0.15207886099960888,
+   "cpu": 0.084371
+  },
+  "test_m1_registry.TestLoading.test_one_bad_task_refuses_the_whole_registry": {
+   "wall": 0.15103651600293233,
+   "cpu": 0.079437
+  },
+  "test_m1_registry.TestProjectRegistry.test_m1_replay_tasks_exist_and_point_at_real_files": {
+   "wall": 0.15213105399743654,
+   "cpu": 0.07417
+  },
+  "test_m1_registry.TestValidation.test_command_is_an_argument_list": {
+   "wall": 0.14806478699756553,
+   "cpu": 0.084602
+  },
+  "test_m1_registry.TestValidation.test_complete_task_is_accepted": {
+   "wall": 0.1463634239989915,
+   "cpu": 0.074076
+  },
+  "test_m1_registry.TestValidation.test_cost_statement": {
+   "wall": 0.1473815379977168,
+   "cpu": 0.073864
+  },
+  "test_m1_registry.TestValidation.test_environment_must_be_known": {
+   "wall": 0.14414156800194178,
+   "cpu": 0.069668
+  },
+  "test_m1_registry.TestValidation.test_every_required_field": {
+   "wall": 0.14582109000184573,
+   "cpu": 0.07182999999999999
+  },
+  "test_m1_registry.TestValidation.test_inputs": {
+   "wall": 0.14925696499994956,
+   "cpu": 0.071037
+  },
+  "test_m1_registry.TestValidation.test_outputs_and_check": {
+   "wall": 0.15295744800096145,
+   "cpu": 0.076771
+  },
+  "test_m1_registry.TestValidation.test_seeds": {
+   "wall": 0.14746205500341603,
+   "cpu": 0.08152899999999999
+  },
+  "test_m1_registry.TestValidation.test_stage_is_one_of_the_fourteen": {
+   "wall": 0.14906081899971468,
+   "cpu": 0.069558
+  },
+  "test_m1_registry.TestValidation.test_task_hash": {
+   "wall": 0.14470089299720712,
+   "cpu": 0.065926
+  },
+  "test_m1_registry.TestValidation.test_unknown_field_is_refused": {
+   "wall": 0.14557646700268378,
+   "cpu": 0.068826
+  },
+  "test_m1_registry.TestValidation.test_volatile_keys_cannot_hide_a_verdict": {
+   "wall": 0.14124318000176572,
+   "cpu": 0.064217
+  },
+  "test_m1_replay.TestReplayCommandLine.test_one_command_replays_a_gate": {
+   "wall": 4.090521328998875,
+   "cpu": 3.591794
+  },
+  "test_m1_replay.TestReplayEqual.test_cs": {
+   "wall": 4.087848881001264,
+   "cpu": 3.762666
+  },
+  "test_m1_replay.TestReplayEqual.test_e2": {
+   "wall": 5.646061698000267,
+   "cpu": 5.421216
+  },
+  "test_m1_replay.TestReplayEqual.test_e3_and_its_side_output": {
+   "wall": 17.124995745998604,
+   "cpu": 17.881186
+  },
+  "test_m1_replay.TestReplayEqual.test_l3_expected_fail_is_still_equal": {
+   "wall": 9.800868537000497,
+   "cpu": 11.518718
+  },
+  "test_m1_replay.TestReplayEqual.test_unexpected_exit_code_is_failed_not_equal": {
+   "wall": 8.834677513001225,
+   "cpu": 10.393625
+  },
+  "test_m1_replay.TestReplayNegative.test_cpu_limit_is_enforced_on_the_gate": {
+   "wall": 2.8775268089993915,
+   "cpu": 2.460661
+  },
+  "test_m1_replay.TestReplayNegative.test_flipped_pass_flag_in_the_reference_is_reported": {
+   "wall": 5.671457582000585,
+   "cpu": 5.325841
+  },
+  "test_m1_replay.TestReplayNegative.test_long_run_is_refused_without_signature": {
+   "wall": 0.2535880969990103,
+   "cpu": 0.129543
+  },
+  "test_m1_replay.TestReplayNegative.test_missing_reference_is_not_equal": {
+   "wall": 5.3384021450001455,
+   "cpu": 5.111546000000001
+  },
+  "test_m1_replay.TestReplayNegative.test_undeclared_volatile_key_is_reported": {
+   "wall": 5.67331812699922,
+   "cpu": 5.421879000000001
+  },
+  "test_m1_replay.TestReplayRecord.test_harness_and_model_are_recorded": {
+   "wall": 3.97330065999995,
+   "cpu": 3.6142769999999995
+  },
+  "test_m1_replay.TestReplayRecord.test_ledger_entry": {
+   "wall": 5.672499078002147,
+   "cpu": 5.472759
+  }
+ },
+ "replay_per_gate": [
+  {
+   "task": "skqd.gate.E2",
+   "status": "EQUAL",
+   "rc": 0,
+   "outer_wall": 5.623538017272949,
+   "run": {
+    "cores": [
+     9
+    ],
+    "cpu_seconds": 4.809055,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 150769664,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 4.927331282000523
+   },
+   "ref_run": {
+    "cores": [
+     7
+    ],
+    "cpu_seconds": 4.415344,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 150958080,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 4.551539820000471
+   },
+   "ref_seq": 0,
+   "ref_commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "task_sha_same": true
+  },
+  {
+   "task": "skqd.gate.CS",
+   "status": "EQUAL",
+   "rc": 0,
+   "outer_wall": 4.7796311378479,
+   "run": {
+    "cores": [
+     9
+    ],
+    "cpu_seconds": 3.999276,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 610902016,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 4.111700270001165
+   },
+   "ref_run": {
+    "cores": [
+     7
+    ],
+    "cpu_seconds": 2.935586,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 611917824,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 3.057703926002432
+   },
+   "ref_seq": 1,
+   "ref_commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "task_sha_same": true
+  },
+  {
+   "task": "skqd.gate.E3",
+   "status": "EQUAL",
+   "rc": 0,
+   "outer_wall": 22.142979621887207,
+   "run": {
+    "cores": [
+     7
+    ],
+    "cpu_seconds": 21.262085,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 226365440,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 21.461645208000846
+   },
+   "ref_run": {
+    "cores": [
+     8
+    ],
+    "cpu_seconds": 17.422797,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 226979840,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 17.57167193100031
+   },
+   "ref_seq": 2,
+   "ref_commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "task_sha_same": true
+  },
+  {
+   "task": "skqd.gate.L3",
+   "status": "EQUAL",
+   "rc": 0,
+   "outer_wall": 11.11219573020935,
+   "run": {
+    "cores": [
+     7,
+     9
+    ],
+    "cpu_seconds": 12.183689,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 544772096,
+    "returncode": 1,
+    "status": "FAILED",
+    "wall_seconds": 10.444177905999823
+   },
+   "ref_run": {
+    "cores": [
+     9,
+     8
+    ],
+    "cpu_seconds": 10.242065,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 563003392,
+    "returncode": 1,
+    "status": "FAILED",
+    "wall_seconds": 7.987037418999535
+   },
+   "ref_seq": 8,
+   "ref_commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "task_sha_same": true
+  },
+  {
+   "task": "skqd.gate.L2",
+   "status": "EQUAL",
+   "rc": 0,
+   "outer_wall": 3.8399744033813477,
+   "run": {
+    "cores": [
+     9
+    ],
+    "cpu_seconds": 3.118996,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 203198464,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 3.179543657999602
+   },
+   "ref_run": {
+    "cores": [
+     7
+    ],
+    "cpu_seconds": 2.901455,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 203235328,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 3.0310227099980693
+   },
+   "ref_seq": 4,
+   "ref_commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "task_sha_same": true
+  },
+  {
+   "task": "skqd.gate.CV_2x2_info",
+   "status": "EQUAL",
+   "rc": 0,
+   "outer_wall": 5.294675827026367,
+   "run": {
+    "cores": [
+     7
+    ],
+    "cpu_seconds": 4.414253,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 130580480,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 4.5426807799995
+   },
+   "ref_run": {
+    "cores": [
+     9
+    ],
+    "cpu_seconds": 3.922646,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 130301952,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 4.022065011999075
+   },
+   "ref_seq": 9,
+   "ref_commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "task_sha_same": true
+  },
+  {
+   "task": "skqd.gate.H0_dryrun",
+   "status": "EQUAL",
+   "rc": 0,
+   "outer_wall": 3.6869680881500244,
+   "run": {
+    "cores": [
+     9
+    ],
+    "cpu_seconds": 2.832655,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 114143232,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 2.955124080999667
+   },
+   "ref_run": {
+    "cores": [
+     7
+    ],
+    "cpu_seconds": 2.418379,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 114384896,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 2.489690774000337
+   },
+   "ref_seq": 6,
+   "ref_commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "task_sha_same": true
+  },
+  {
+   "task": "skqd.gate.H0_model",
+   "status": "EQUAL",
+   "rc": 0,
+   "outer_wall": 1.9442548751831055,
+   "run": {
+    "cores": [
+     9
+    ],
+    "cpu_seconds": 1.177506,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 110919680,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 1.2474532619999081
+   },
+   "ref_run": {
+    "cores": [
+     9
+    ],
+    "cpu_seconds": 0.9564900000000001,
+    "memory_enforcement": "systemd-scope",
+    "peak_rss_bytes": 111415296,
+    "returncode": 0,
+    "status": "OK",
+    "wall_seconds": 1.1022192789969267
+   },
+   "ref_seq": 7,
+   "ref_commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "task_sha_same": true
+  }
+ ],
+ "coverage": [
+  {
+   "rc": 0,
+   "wall": 3.535372018814087,
+   "cpu": 3.5168100000000138
+  },
+  {
+   "rc": 0,
+   "wall": 3.291948080062866,
+   "cpu": 3.2725849999999923
+  },
+  {
+   "rc": 0,
+   "wall": 3.551997661590576,
+   "cpu": 3.531573999999992
+  }
+ ],
+ "evidence": [
+  {
+   "rc": 0,
+   "wall": 0.09397768974304199,
+   "cpu": 0.0919889999999981
+  },
+  {
+   "rc": 0,
+   "wall": 0.09900236129760742,
+   "cpu": 0.09748900000001015
+  },
+  {
+   "rc": 0,
+   "wall": 0.09203219413757324,
+   "cpu": 0.09068299999999851
+  }
+ ],
+ "micro": {
+  "core_busy_fractions_0.5_wall": [
+   0.5009472370147705,
+   0.5006749629974365,
+   0.5007233619689941,
+   0.50077223777771,
+   0.5006110668182373
+  ],
+  "run_limited_trivial_(outer,reported,cpu,enforcement)": [
+   [
+    0.07308244705200195,
+    0.05591977000221959,
+    0.016631999999999997,
+    "systemd-scope"
+   ],
+   [
+    0.1539146900177002,
+    0.1531802629979211,
+    0.01549,
+    "systemd-scope"
+   ],
+   [
+    0.16121506690979004,
+    0.16040539000096032,
+    0.018032,
+    "systemd-scope"
+   ],
+   [
+    0.15939116477966309,
+    0.1585950150001736,
+    0.016103,
+    "systemd-scope"
+   ],
+   [
+    0.16133475303649902,
+    0.16046882899900083,
+    0.016558,
+    "systemd-scope"
+   ],
+   [
+    0.15900659561157227,
+    0.15790128899971023,
+    0.015150999999999998,
+    "systemd-scope"
+   ],
+   [
+    0.15698552131652832,
+    0.15606657299940707,
+    0.014105,
+    "systemd-scope"
+   ],
+   [
+    0.15706634521484375,
+    0.15629602600165526,
+    0.016756,
+    "systemd-scope"
+   ],
+   [
+    0.14918208122253418,
+    0.14821461999963503,
+    0.012442,
+    "systemd-scope"
+   ],
+   [
+    0.1482400894165039,
+    0.14762872800201876,
+    0.014346,
+    "systemd-scope"
+   ],
+   [
+    0.14901185035705566,
+    0.14833019000070635,
+    0.013670999999999999,
+    "systemd-scope"
+   ],
+   [
+    0.14818096160888672,
+    0.1474743889993988,
+    0.014890999999999998,
+    "systemd-scope"
+   ]
+  ],
+  "bare_interpreter_wall": [
+   0.008710861206054688,
+   0.008391857147216797,
+   0.008571147918701172,
+   0.009065866470336914,
+   0.009121417999267578,
+   0.009274482727050781,
+   0.009494781494140625,
+   0.008949995040893555,
+   0.009355783462524414,
+   0.008837223052978516,
+   0.008666276931762695,
+   0.010521888732910156
+  ],
+  "interpreter_plus_unittest_import_wall": [
+   0.03438830375671387,
+   0.036128997802734375,
+   0.03533649444580078,
+   0.036968231201171875,
+   0.03821420669555664,
+   0.0348052978515625,
+   0.03790402412414551,
+   0.03644990921020508,
+   0.03491568565368652,
+   0.03443098068237305,
+   0.03536248207092285,
+   0.03458547592163086
+  ],
+  "systemd_run_scope_true_wall": [
+   0.016475915908813477,
+   0.006075382232666016,
+   0.005815267562866211,
+   0.004819154739379883,
+   0.004967689514160156,
+   0.004867076873779297,
+   0.005629301071166992,
+   0.0048749446868896484,
+   0.004328727722167969,
+   0.004324674606323242,
+   0.004300832748413086,
+   0.004624843597412109
+  ],
+  "pick3_total_wall": 0.5007901191711426
+ },
+ "state_replay_coverage_evidence": {
+  "start": {
+   "time": "2026-12-10T17:42:08",
+   "loadavg": [
+    "12.89",
+    "12.61",
+    "11.32"
+   ],
+   "mem_available_gib": 10.77
+  },
+  "mid": {
+   "time": "2026-12-10T17:43:06",
+   "loadavg": [
+    "13.23",
+    "12.78",
+    "11.45"
+   ],
+   "mem_available_gib": 10.42
+  },
+  "end": {
+   "time": "2026-12-10T17:43:23",
+   "loadavg": [
+    "13.58",
+    "12.87",
+    "11.51"
+   ],
+   "mem_available_gib": 10.92
+  }
+ },
+ "notes": [
+  "rep 3: test_m1_replay.TestReplayNegative.test_cpu_limit_is_enforced_on_the_gate FAILED after 0.26 s CPU (normal 2.5 s); output not captured; 4 reruns PASS; guess: MACHINE BUSY refusal at load average 15 (rep 2 plain run showed that message for another test in the same file)",
+  "rep 2 plain unittest of test_m1_replay failed with MACHINE BUSY (0 of 2 idle cores)"
+ ]
+}

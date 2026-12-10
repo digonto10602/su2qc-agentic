@@ -132,6 +132,7 @@ class TestSupersededAndAnchor(LedgerFixture):
                                                  "superseded_by": 2}])
         self.assertEqual((report["n_entries"], report["n_tasks"], report["n_equal"]), (3, 2, 2))
         self.assertTrue(report["all_equal"])                   # over the latest rows only
+        self.assertEqual(report["not_reproducible"], [])       # seq 0 had another task definition
         text = E.to_markdown(report)
         self.assertIn("2 tasks, 2 with status EQUAL; all EQUAL over the latest rows: yes", text)
         self.assertIn("Ledger entries: 3, of which 1 superseded", text)
@@ -191,6 +192,97 @@ class TestSupersededAndAnchor(LedgerFixture):
         self.assertIn("EQUAL means that the replay reproduced the stored result, **not** that the gate passed", text)
 
 
+class TestOutcomeTexts(LedgerFixture):
+    """Fix 001 follow-up N-a: the explanation of the ledger check follows its outcome."""
+
+    def edit_first_entry(self):
+        text = self.path.read_text()
+        self.path.write_text(text.replace("t.a", "t.z", 1))
+
+    def test_anchor_mismatch_is_not_explained_as_a_pass(self):
+        self.fill()
+        text = E.to_markdown(E.build(self.path, anchor={"seq": 1, "hash": "f" * 64}, anchor_source="report X"))
+        self.assertIn("recorded outside this ledger in report X): FAIL, entry 1 differs from the anchor", text)
+        self.assertIn("does not match the external anchor or its hash chain is broken", text)
+        self.assertNotIn("still in its place", text)
+        self.assertIn("**Rows**: none, because the ledger check failed; all EQUAL over the latest rows: NO.", text)
+        self.assertNotIn("Ledger entries: 0", text)
+
+    def test_a_cut_tail_against_the_anchor_is_not_explained_as_a_pass(self):
+        self.fill()
+        anchor = self.led.head()
+        lines = self.path.read_text().split("\n")[:-2]
+        self.path.write_text("\n".join(lines) + "\n")
+        text = E.to_markdown(E.build(self.path, anchor=anchor, anchor_source="report X"))
+        self.assertIn("FAIL", text)
+        self.assertIn("tail was cut", text)
+        self.assertNotIn("still in its place", text)
+
+    def test_an_edited_chain_without_anchor_is_not_explained_as_a_pass(self):
+        self.fill()
+        self.edit_first_entry()
+        text = E.to_markdown(E.build(self.path))
+        self.assertIn("no external anchor): FAIL, ledger line 1", text)
+        self.assertIn("The hash chain is broken", text)
+        self.assertNotIn("The chain shows that no entry was edited", text)
+        self.assertNotIn("the head below is quoted", text)
+
+    def test_an_edited_chain_with_anchor_is_not_explained_as_a_pass(self):
+        self.fill()
+        anchor = self.led.head()
+        self.edit_first_entry()
+        text = E.to_markdown(E.build(self.path, anchor=anchor, anchor_source="report X"))
+        self.assertIn("FAIL", text)
+        self.assertNotIn("still in its place", text)
+
+    def test_an_anchor_without_source_says_so(self):
+        self.fill()
+        report = E.build(self.path, anchor=self.led.head())
+        self.assertIsNone(report["anchor"]["source"])
+        text = E.to_markdown(report)
+        self.assertIn("recorded outside this ledger (where it was recorded is not stated)): PASS", text)
+        self.assertNotIn("given by the caller", text)
+        self.assertNotIn(" in None", text)
+
+
+class TestSameDefinitionNotEqual(LedgerFixture):
+    """Re-audit 002 note 2: a non-EQUAL replay of the same task definition is not hidden by a later EQUAL."""
+
+    def test_an_earlier_different_with_the_same_task_hash_breaks_all_equal(self):
+        self.led.append(record("t.a", status="DIFFERENT"))         # seq 0, same task_sha256 ("d" * 64)
+        self.led.append(record("t.b"))
+        self.led.append(record("t.a"))                             # seq 2: EQUAL, same definition
+        report = E.build(self.path)
+        self.assertEqual((report["n_tasks"], report["n_equal"]), (2, 2))
+        self.assertFalse(report["all_equal"])
+        self.assertEqual([(c["seq"], c["task"], c["status"]) for c in report["not_reproducible"]],
+                         [(0, "t.a", "DIFFERENT")])
+        text = E.to_markdown(report)
+        self.assertIn("all EQUAL over the latest rows: NO (`t.a` has a non-EQUAL replay of the same task "
+                      "definition at seq 0 (DIFFERENT))", text)
+        self.assertIn("## Tasks not reproduced: non-EQUAL replays of the same task definition", text)
+        self.assertIn(f"| 0 | `t.a` | `{'d' * 16}` | DIFFERENT |", text)
+
+    def test_failed_counts_and_refused_does_not(self):
+        self.led.append(record("t.a", status="FAILED"))
+        self.led.append(record("t.b", status="REFUSED", run=False, comparisons=[]))
+        self.led.append(record("t.a"))
+        self.led.append(record("t.b"))
+        report = E.build(self.path)
+        self.assertEqual([(c["seq"], c["status"]) for c in report["not_reproducible"]], [(0, "FAILED")])
+        self.assertFalse(report["all_equal"])
+
+    def test_a_changed_definition_does_not_count_against_the_task(self):
+        self.led.append(record("t.a", status="DIFFERENT", task_sha="1" * 64))
+        self.led.append(record("t.a", status="FAILED", task_sha="1" * 64))
+        self.led.append(record("t.a", task_sha="2" * 64))
+        report = E.build(self.path)
+        self.assertEqual(report["not_reproducible"], [])
+        self.assertTrue(report["all_equal"])
+        self.assertEqual(len(report["superseded"]), 2)
+        self.assertNotIn("## Tasks not reproduced", E.to_markdown(report))
+
+
 class TestEvidenceCommandLine(LedgerFixture):
     def run_conductor(self, *args):
         import subprocess
@@ -216,6 +308,15 @@ class TestEvidenceCommandLine(LedgerFixture):
         plain = self.run_conductor()
         self.assertEqual(plain.returncode, 0, plain.stderr)
         self.assertIsNone(json.loads(plain.stdout)["anchor"])
+
+    def test_a_same_definition_non_equal_replay_is_exit_1(self):
+        self.led.append(record("t.a", status="DIFFERENT"))
+        self.led.append(record("t.a"))
+        p = self.run_conductor()
+        self.assertEqual(p.returncode, 1, p.stderr)
+        out = json.loads(p.stdout)
+        self.assertFalse(out["all_equal"])
+        self.assertEqual(out["not_reproducible"], [[0, "t.a", "DIFFERENT"]])
 
     def test_missing_and_empty_ledger(self):
         with self.assertRaises(E.EvidenceError):

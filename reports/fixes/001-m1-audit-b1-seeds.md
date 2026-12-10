@@ -160,3 +160,46 @@ Checks:
 ## Verdict
 
 FIXED. Audit B1 and N1 are resolved in the registry, re-replayed EQUAL, and guarded by a regression test that fails on the old registry. N6 and the N8 column are implemented in `engine/evidence.py` and `conductor.py evidence`, with unit tests.
+
+## Follow-up (after commit `46e5e28`, tester `reports/tests/015-m1-audit-fix-recheck.md`, re-audit `reports/audits/002-m1-milestone-reaudit.md` note 2)
+
+The coordinator set two constraints for this follow-up: no ledger append, and no change to the registry. `ledger/runs.jsonl` still has 10 lines, and `git diff HEAD -- ledger projects` is empty.
+
+- **N-a (the explanation in a FAIL report contradicted the verdict).**
+  - The paragraph after the ledger check is now built by `_ledger_check_text(verify, anchor, result)` in `engine/evidence.py`, and depends on the outcome.
+    - On a PASS, the text is unchanged.
+    - On an anchor mismatch or a cut tail: "The ledger does not match the external anchor or its hash chain is broken … Nothing in this ledger is evidence, so the report has no rows."
+    - On a broken chain without an anchor: "The hash chain is broken …".
+  - The "Rows" line of a failed check now reads "**Rows**: none, because the ledger check failed; all EQUAL over the latest rows: NO." It used to say "Ledger entries: 0".
+  - An anchor without `--anchor-source` gets `source: null` and the text "recorded outside this ledger (where it was recorded is not stated)". It no longer prints "in given by the caller".
+- **N-b (relative `--runs-dir`).**
+  - Reproduced: `conductor.py replay skqd.gate.H0_model --runs-dir rel_runs --ledger scratch_ledger.jsonl` (in `scratch/fixer/nb/`) exited 2 with "git archive … could not open 'rel_runs/…/_conductor/inputs.tar' for writing". The cause is that `git -C <clone> archive -o <path>` resolves a relative `-o` path from the clone's folder.
+  - Fix: one line at the start of `engine.replay.replay`, `runs_dir = os.path.abspath(runs_dir)`. This covers both the command line and direct callers.
+  - After the fix the same command returned EQUAL: 0.97 s CPU, written to a scratch ledger, not the real one.
+- **Re-audit note 2 (a non-EQUAL replay of the same task definition).**
+  - `build` now returns `not_reproducible`: every superseded entry whose `task_sha256` equals that of its task's row and whose status is neither EQUAL nor REFUSED (a refused task never ran).
+  - If the list is not empty:
+    - `all_equal` is false;
+    - the headline reads "all EQUAL over the latest rows: NO (`X` has a non-EQUAL replay of the same task definition at seq N (STATUS))";
+    - a section "Tasks not reproduced: non-EQUAL replays of the same task definition" lists the entries;
+    - `conductor.py evidence` exits 1 and prints `not_reproducible`.
+  - Entries superseded by a changed definition do not count. Today seq 3 and seq 5 are both EQUAL and have different task hashes, so the verdict is unchanged.
+- **Tests.**
+  - New in `tests/unit/test_evidence.py`:
+    - `TestOutcomeTexts`, 5 tests: anchor mismatch, cut tail against the anchor, edited chain without anchor, edited chain with anchor, anchor without source;
+    - `TestSameDefinitionNotEqual`, 3 tests: same-hash DIFFERENT; FAILED counts and REFUSED does not; a changed definition does not count;
+    - `TestEvidenceCommandLine.test_a_same_definition_non_equal_replay_is_exit_1`.
+  - One more assertion in `test_the_latest_entry_of_a_task_is_its_row_and_earlier_ones_are_superseded`.
+  - New in `tests/unit/test_replay.py`: `TestRunAndRecord.test_a_relative_runs_dir_is_taken_from_the_current_directory`.
+  - Before the fix: the changed `test_evidence.py` and `test_replay.py`, run against `HEAD`'s `engine/` and `conductor.py` (unpacked to `scratch/fixer/old_head/`), give 7 failures and 3 errors in `test_evidence.py` (all 10 new or changed tests) and 1 error in the replay test. After the fix all pass.
+- **Checks.**
+
+  | check | result |
+  |---|---|
+  | unit folder (`run_filtered.py`) | 269 PASS (259 + 10 new) |
+  | `test_m1_replay.TestReplayCommandLine` through `conductor.py test2m` | PASS, 3.2 s CPU |
+  | `acceptance-check` | PASS |
+
+- **`results/replay/`**, regenerated with the committed anchor arguments (`--anchor-seq 7 --anchor-hash b7c7…17dd --anchor-source "reports/tests/012-m1-step-1-10-replay-evidence.md (head of 2026-12-10)"`), exit 0:
+  - `m1-replay.md` is byte-identical to the committed file; no passing-case text changed.
+  - `m1-replay.json` gains one line, `"not_reproducible": []`. All other values are unchanged.

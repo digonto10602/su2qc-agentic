@@ -112,6 +112,21 @@ class TestRunAndRecord(FakeProject):
         self.assertFalse(os.path.exists(self.clone / "validation" / "side.txt"))      # written in the copy only
         self.assertIsNone(out["refused_by"])
 
+    def test_a_relative_runs_dir_is_taken_from_the_current_directory(self):
+        """Fix 001 follow-up N-b: git archive runs in the clone's folder, so a relative run folder must be resolved
+        against the caller's current directory first (it used to fail with 'could not open ... for writing')."""
+        here = os.getcwd()
+        self.addCleanup(os.chdir, here)
+        os.chdir(self.root)
+        out = replay.replay(make_task(), project_root=str(self.root), environments=ENVS, runs_dir="runs",
+                            ledger_path="ledger.jsonl", cores=self.cores)
+        self.assertEqual(out["status"], "EQUAL", out)
+        self.assertTrue(os.path.isabs(out["run_dir"]))
+        self.assertEqual(os.path.dirname(out["run_dir"]), str(self.runs.resolve()))
+        self.assertEqual(porcelain(self.clone), "")
+        self.assertFalse((self.clone / "runs").exists())
+        self.assertEqual(self.last()["status"], "EQUAL")
+
     def test_only_committed_content_is_used(self):
         (self.clone / "scripts" / "gate.py").write_text("raise SystemExit(7)\n")       # uncommitted edit
         (self.clone / "src" / "untracked.py").write_text("X = 1\n")

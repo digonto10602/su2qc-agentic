@@ -150,6 +150,7 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
     only for a bad task or path (a refused task is returned as ``REFUSED``), ``limits.LimitError`` for a bad
     request, ``ReplayError`` when the clone or an input cannot be used."""
     registry.validate_task(task, environments)
+    runs_dir = os.path.abspath(runs_dir)        # git archive runs in the clone's folder: no relative paths past here
     if task["check"]["type"] == "verifier":
         raise ReplayError(f"{task['name']}: check type 'verifier' is not supported by replay in milestone 1")
     clone = os.path.join(project_root, "work", task["repo"])

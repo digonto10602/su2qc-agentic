@@ -18,8 +18,9 @@ Implemented: ``test2m`` (step 1.2), ``compare`` (1.3), ``replay`` (1.8), ``cover
 ``lookup`` exits 0 when the request is covered, 1 for "not covered yet" (the answer is printed either way).
 ``evidence`` (1.10) writes ``results/replay/m1-replay.{md,json}`` from the ledger; exit 0 only if the ledger chain
 verifies (against the external anchor ``--anchor-seq/--anchor-hash`` if given: a head recorded outside the ledger,
-the only way a cut tail is detected) and the latest entry of every task is EQUAL, 1 otherwise, 2 on error (for
-example no ledger file, or only one of the two anchor options).
+the only way a cut tail is detected), the latest entry of every task is EQUAL and no earlier entry with the same
+task definition (``task_sha256``) ran without being EQUAL; 1 otherwise, 2 on error (for example no ledger file, or
+only one of the two anchor options).
 """
 import argparse
 import json
@@ -135,7 +136,7 @@ def command_lookup(args):
 
 def command_evidence(args):
     """Write the replay evidence report; exit 0 only if the ledger verifies (against the external anchor, if one is
-    given) and the latest row of every task is EQUAL."""
+    given), the latest row of every task is EQUAL and no same-definition replay was non-EQUAL."""
     from engine import evidence
     if (args.anchor_seq is None) != (args.anchor_hash is None):
         raise ValueError("--anchor-seq and --anchor-hash go together")
@@ -152,6 +153,7 @@ def command_evidence(args):
                       "head": report["head"], "n_entries": report["n_entries"], "n_tasks": report["n_tasks"],
                       "n_equal": report["n_equal"], "all_equal": report["all_equal"],
                       "superseded": [[s["seq"], s["task"]] for s in report["superseded"]],
+                      "not_reproducible": [[s["seq"], s["task"], s["status"]] for s in report["not_reproducible"]],
                       "written": written}, indent=1))
     return 0 if report["verify"]["ok"] and report["all_equal"] else 1
 
