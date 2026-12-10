@@ -13,7 +13,7 @@ message on standard error):
     lookup REQUEST.json
     test2m [--start-dir DIR] [--cores N] ID...
 
-Implemented: ``test2m`` (step 1.2).  ``compare`` (1.3), ``replay`` (1.8), ``coverage`` and ``lookup`` (1.9)
+Implemented: ``test2m`` (step 1.2), ``compare`` (1.3).  ``replay`` (1.8), ``coverage`` and ``lookup`` (1.9)
 still raise NotImplementedError.
 """
 import argparse
@@ -56,6 +56,14 @@ def build_parser():
     return parser
 
 
+def command_compare(args):
+    """Compare two result files; exit 0 if Equal, 1 if not (the full result is printed either way)."""
+    from engine import compare
+    result = compare.compare_files(args.a, args.b, volatile=args.volatile, kind=args.kind)
+    print(json.dumps(result, indent=1))
+    return 0 if result["equal"] else 1
+
+
 def command_test2m(args):
     """Run test ids through the 2-minute wrapper; exit 0 if every test passed, 1 otherwise."""
     from engine import testwrap
@@ -64,7 +72,7 @@ def command_test2m(args):
     return 0 if result["ok"] else 1
 
 
-COMMANDS = {"test2m": command_test2m}
+COMMANDS = {"compare": command_compare, "test2m": command_test2m}
 
 
 def main(argv=None):

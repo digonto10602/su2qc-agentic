@@ -1,0 +1,565 @@
+{
+ "abs: 0 vs 1e-12": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "abs: 0 vs nextafter(1e-12)": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "abs: 4e-16 vs 4e-16+3.1e-18": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "abs: 1e-12 vs 2e-12 (rel 0.5, abs 1e-12 edge)": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "abs: 1e-12 vs 2.0000000000000004e-12": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "rel: 1 vs 1+0.999e-9": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "rel: 1 vs 1+1.001e-9": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "rel: 1e6 vs 1e6*(1+0.9999e-9)": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "rel: 1e6 vs 1e6*(1+1.0001e-9)": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "symmetric": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "fuzz": {
+  "pairs": 200000,
+  "mismatches": 0
+ },
+ "int 2^53 vs 2^53+1": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "int 10**30 vs 10**30+1": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "int huge identical": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "float 9007199254740993.0 vs ...992.0 (same float)": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "int vs float 1 vs 1.0": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "int 10**22 vs float 1e22": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "bool True vs 1": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "bool False vs 0": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "bool True vs 1.0": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "bool vs bool": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "null vs 0/false/\"\"/[]/{}": {
+  "got": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "expected": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "pass": true
+ },
+ "null vs null": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "text \"1\" vs 1": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "text case": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "text trailing space": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "text NFC vs NFD": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "list order significant": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "object key order insignificant": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "list vs tuple-like length": {
+  "got": [
+   "length"
+  ],
+  "expected": [
+   "length"
+  ],
+  "pass": true
+ },
+ "-0.0 vs 0.0 Equal": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "-0.0 vs 0.0 Exact": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "int -0 vs 0 (json \"-0\")": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "nan vs nan": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "nan vs nan exact": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "nan vs 0.0": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "nan vs None": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "inf vs inf": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "inf vs -inf": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "inf vs 1e308": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "1e308 vs 1.0000000001e308 (rel 1e-10)": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "max float vs inf": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "subnormal 5e-324 vs 0": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "numbers_equal(bool)": {
+  "got": null,
+  "expected": null,
+  "pass": true
+ },
+ "numbers_equal(True,1.0) raises": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "no volatile -> not equal": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "E3-like volatile -> equal": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "volatile_removed listed": {
+  "got": [
+   "/data/build_time_s",
+   "/data/runtimes",
+   "/data/timing/x/1",
+   "/data/timing/y/1",
+   "/environment",
+   "/runtime_s"
+  ],
+  "expected": [
+   "/data/build_time_s",
+   "/data/runtimes",
+   "/data/timing/x/1",
+   "/data/timing/y/1",
+   "/environment",
+   "/runtime_s"
+  ],
+  "pass": true
+ },
+ "whole-segment: /data/build does not remove build_time_s or build": {
+  "got": [
+   "/data/build"
+  ],
+  "expected": [
+   "/data/build"
+  ],
+  "pass": true
+ },
+ "prefix segment /data/build_time_s does not hit /data/build_time_s/2x2 twice": {
+  "got": [
+   "/data/build_time_s"
+  ],
+  "expected": [
+   "/data/build_time_s"
+  ],
+  "pass": true
+ },
+ "wildcard /1 only: other index change still caught": {
+  "got": [
+   "/data/timing/x/0"
+  ],
+  "expected": [
+   "/data/timing/x/0"
+  ],
+  "pass": true
+ },
+ "verdict change not hidden by volatile": {
+  "got": [
+   "/status"
+  ],
+  "expected": [
+   "/status"
+  ],
+  "pass": true
+ },
+ "wildcard does not span 2 segments": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "wildcard /*/c depth exact": {
+  "got": false,
+  "expected": false,
+  "pass": true
+ },
+ "escaped key ~1": {
+  "got": [
+   "/a~1b"
+  ],
+  "expected": [
+   "/a~1b"
+  ],
+  "pass": true
+ },
+ "escaped key ~0": {
+  "got": [
+   "/a~0b"
+  ],
+  "expected": [
+   "/a~0b"
+  ],
+  "pass": true
+ },
+ "volatile in A only": {
+  "got": [
+   true,
+   [
+    "/t"
+   ]
+  ],
+  "expected": [
+   true,
+   [
+    "/t"
+   ]
+  ],
+  "pass": true
+ },
+ "volatile pointer matching nothing": {
+  "got": [
+   true,
+   []
+  ],
+  "expected": [
+   true,
+   []
+  ],
+  "pass": true
+ },
+ "malformed pointer 'data' refused": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "malformed pointer '' refused": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "malformed pointer '/a~2' refused": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "malformed pointer '/a~' refused": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "volatile as str refused": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "list index volatile /l/1": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "empty-key pointer \"/\" removes key \"\"": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "duplicate keys refused": {
+  "got": "ValueError",
+  "expected": "ValueError",
+  "pass": true
+ },
+ "BOM refused": {
+  "got": "ValueError",
+  "expected": "ValueError",
+  "pass": true
+ },
+ "UTF-16 refused": {
+  "got": "ValueError",
+  "expected": "ValueError",
+  "pass": true
+ },
+ "invalid UTF-8 refused": {
+  "got": "ValueError",
+  "expected": "ValueError",
+  "pass": true
+ },
+ "empty file refused": {
+  "got": "ValueError",
+  "expected": "ValueError",
+  "pass": true
+ },
+ "trailing garbage refused": {
+  "got": "ValueError",
+  "expected": "ValueError",
+  "pass": true
+ },
+ "missing file -> OSError": {
+  "got": "FileNotFoundError",
+  "expected": "FileNotFoundError",
+  "pass": true
+ },
+ "same content, whitespace differs: Equal, Exact, not byte-identical": {
+  "got": [
+   "ok",
+   true,
+   true,
+   false
+  ],
+  "expected": [
+   "ok",
+   true,
+   true,
+   false
+  ],
+  "pass": true
+ },
+ "same file byte-identical": {
+  "got": [
+   "ok",
+   true,
+   true,
+   true
+  ],
+  "expected": [
+   "ok",
+   true,
+   true,
+   true
+  ],
+  "pass": true
+ },
+ "NaN token accepted, equal": {
+  "got": [
+   "ok",
+   true,
+   true,
+   true
+  ],
+  "expected": [
+   "ok",
+   true,
+   true,
+   true
+  ],
+  "pass": true
+ },
+ "deep nesting refused not crash": {
+  "got": "ValueError",
+  "expected": "ValueError",
+  "pass": true
+ },
+ "1e999 token vs inf token": {
+  "got": [
+   "ok",
+   true
+  ],
+  "expected": [
+   "ok",
+   true
+  ],
+  "pass": true
+ },
+ "kind bytes diff": {
+  "got": [
+   "ok",
+   false,
+   false,
+   false
+  ],
+  "expected": [
+   "ok",
+   false,
+   false,
+   false
+  ],
+  "pass": true
+ },
+ "kind bytes with volatile refused": {
+  "got": "ValueError",
+  "expected": "ValueError",
+  "pass": true
+ },
+ "bad kind refused": {
+  "got": "ValueError",
+  "expected": "ValueError",
+  "pass": true
+ },
+ "jsonl volatile per line": {
+  "got": [
+   "ok",
+   true,
+   true,
+   false
+  ],
+  "expected": [
+   "ok",
+   true,
+   true,
+   false
+  ],
+  "pass": true
+ },
+ "jsonl without volatile": {
+  "got": [
+   "ok",
+   false
+  ],
+  "expected": [
+   "ok",
+   false
+  ],
+  "pass": true
+ },
+ "jsonl line order significant": {
+  "got": [
+   "ok",
+   false
+  ],
+  "expected": [
+   "ok",
+   false
+  ],
+  "pass": true
+ },
+ "jsonl CRLF": {
+  "got": [
+   "ok",
+   true
+  ],
+  "expected": [
+   "ok",
+   true
+  ],
+  "pass": true
+ }
+}

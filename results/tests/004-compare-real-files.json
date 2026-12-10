@@ -1,0 +1,210 @@
+{
+ "E3_reformatted": {
+  "equal": true,
+  "exact": true,
+  "byte_identical": true,
+  "n_values": 598,
+  "ndiff": 0,
+  "desc": "identity re-dump"
+ },
+ "E3_timing_only": {
+  "equal": true,
+  "exact": true,
+  "byte_identical": false,
+  "n_values": 598,
+  "ndiff": 0,
+  "desc": "volatile fields changed"
+ },
+ "E3_timing_only_NOvolatile": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 604,
+  "ndiff": 7,
+  "desc": "volatile fields changed"
+ },
+ "E3_rel_1e-13_all": {
+  "equal": true,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 598,
+  "ndiff": 0,
+  "desc": "239 floats x(1+1e-13)"
+ },
+ "E3_rel_1e-10_all": {
+  "equal": true,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 598,
+  "ndiff": 0,
+  "desc": "239 floats x(1+1e-10)"
+ },
+ "E3_rel_1e-7_one": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 598,
+  "ndiff": 1,
+  "desc": "one float /data/references/2x3|g2=4.0|2B=4/PR x(1+1e-7)"
+ },
+ "E3_status_flip": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 598,
+  "ndiff": 1,
+  "desc": "status flipped"
+ },
+ "E3_criterion_flip": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 598,
+  "ndiff": 1,
+  "desc": "criteria/0/passed flipped"
+ },
+ "E3_title_space": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 598,
+  "ndiff": 1,
+  "desc": "title + trailing space"
+ },
+ "E3_int_plus1": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 598,
+  "ndiff": 1,
+  "desc": "int /data/references/2x2|g2=4.0|2B=0/twoB +1"
+ },
+ "E3_remove_key": {
+  "equal": true,
+  "exact": true,
+  "byte_identical": false,
+  "n_values": 598,
+  "ndiff": 0,
+  "desc": "removed /data/build_time_s"
+ },
+ "E3_list_swap": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 598,
+  "ndiff": 2,
+  "desc": "swapped first two items of /data/references/2x2|g2=4.0|2B=0/energies"
+ },
+ "E3_int_to_float": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 597,
+  "ndiff": 1,
+  "desc": "int /data/references/2x2|g2=4.0|2B=0/twoB -> float"
+ },
+ "L2_reformatted": {
+  "equal": true,
+  "exact": true,
+  "byte_identical": true,
+  "n_values": 28,
+  "ndiff": 0,
+  "desc": "identity re-dump"
+ },
+ "L2_timing_only": {
+  "equal": true,
+  "exact": true,
+  "byte_identical": false,
+  "n_values": 28,
+  "ndiff": 0,
+  "desc": "volatile fields changed"
+ },
+ "L2_timing_only_NOvolatile": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 31,
+  "ndiff": 4,
+  "desc": "volatile fields changed"
+ },
+ "L2_rel_1e-13_all": {
+  "equal": true,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 28,
+  "ndiff": 0,
+  "desc": "2 floats x(1+1e-13)"
+ },
+ "L2_rel_1e-10_all": {
+  "equal": true,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 28,
+  "ndiff": 0,
+  "desc": "2 floats x(1+1e-10)"
+ },
+ "L2_rel_1e-7_one": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 28,
+  "ndiff": 1,
+  "desc": "one float /criteria/3/value x(1+1e-7)"
+ },
+ "L2_status_flip": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 28,
+  "ndiff": 1,
+  "desc": "status flipped"
+ },
+ "L2_criterion_flip": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 28,
+  "ndiff": 1,
+  "desc": "criteria/0/passed flipped"
+ },
+ "L2_title_space": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 28,
+  "ndiff": 1,
+  "desc": "title + trailing space"
+ },
+ "L2_int_plus1": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 28,
+  "ndiff": 1,
+  "desc": "int /data/gate_counts_coarse_k2/x +1"
+ },
+ "L2_remove_key": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 21,
+  "ndiff": 1,
+  "desc": "removed /data/gate_counts_coarse_k2"
+ },
+ "L2_list_swap": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 28,
+  "ndiff": 2,
+  "desc": "swapped first two items of /data/timing"
+ },
+ "L2_int_to_float": {
+  "equal": false,
+  "exact": false,
+  "byte_identical": false,
+  "n_values": 27,
+  "ndiff": 1,
+  "desc": "int /data/gate_counts_coarse_k2/x -> float"
+ }
+}
