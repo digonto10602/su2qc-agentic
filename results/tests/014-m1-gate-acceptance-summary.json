@@ -1,0 +1,73 @@
+{
+ "test_m1_compare": {
+  "n_ids": 39,
+  "n_run": 39,
+  "counts": {
+   "PASS": 39
+  },
+  "rc": 0,
+  "wall": 29.8,
+  "cpu": 2.5
+ },
+ "test_m1_coverage": {
+  "n_ids": 15,
+  "n_run": 15,
+  "counts": {
+   "PASS": 15
+  },
+  "rc": 0,
+  "wall": 55.9,
+  "cpu": 46.8
+ },
+ "test_m1_guards": {
+  "n_ids": 23,
+  "n_run": 23,
+  "counts": {
+   "PASS": 23
+  },
+  "rc": 0,
+  "wall": 14.8,
+  "cpu": 1.7
+ },
+ "test_m1_ledger": {
+  "n_ids": 14,
+  "n_run": 14,
+  "counts": {
+   "PASS": 14
+  },
+  "rc": 0,
+  "wall": 9.4,
+  "cpu": 1.0
+ },
+ "test_m1_limits": {
+  "n_ids": 26,
+  "n_run": 26,
+  "counts": {
+   "PASS": 26
+  },
+  "rc": 0,
+  "wall": 29.9,
+  "cpu": 13.4
+ },
+ "test_m1_registry": {
+  "n_ids": 15,
+  "n_run": 15,
+  "counts": {
+   "PASS": 15
+  },
+  "rc": 0,
+  "wall": 18.7,
+  "cpu": 1.0
+ },
+ "test_m1_replay": {
+  "n_ids": 13,
+  "n_run": 13,
+  "counts": {
+   "PASS": 13
+  },
+  "rc": 0,
+  "wall": 78.6,
+  "cpu": 72.4
+ },
+ "_total_wall": 237.3
+}

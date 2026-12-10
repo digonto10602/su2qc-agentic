@@ -43,11 +43,13 @@ A stage is ``{"title", "coupling"?, "fixed"?, "evidence"?, "fallbacks"?}``:
   files that record none (they were built from those files); at another ``g2`` the stage becomes ``missing``.
 * ``kind: "json-items"``: glob of one index file, ``object`` = JSON Pointer of a list of items; each item names a
   result file (``file_pointer``) and the case (``item_case``: ``pointer`` and ``regex`` with group ``Lx``);
-  ``where_positive`` lists pointers whose value must be > 0 (an item with ``n_rows = 0`` is an empty result);
-  evidence = the named files that exist.
+  ``result_nonempty`` lists JSON Pointers into the *named result file* (``""`` = the whole document) that must be
+  a non-empty object, list or text; evidence = the named files that exist, parse, and pass.  A file that does not
+  parse is an error (``ValueError``), never skipped silently.
 * ``ladder.static.placements``: ``[{"Lx", "sites", "key_contains", "source": {"file", "contains"}}]`` - the static
   charge placements for which a reference is stored.  A placement counts only if ``source.file`` (in the clone)
-  contains the text ``source.contains``; its evidence is the stage-7 records whose key contains ``key_contains``.
+  contains every text in ``source.contains`` and matches every regular expression in ``source.matches`` (these tie
+  the site pair to the reference key); its evidence is the stage-7 records whose key contains ``key_contains``.
 * ``plaquette.archive_folders_field``: row field (a mapping) whose keys are the archive folders of an encoding
   (default: the encoding's own name); rules with ``for_each: "encoding"`` glob once per folder (``{folder}``).
 """
@@ -154,15 +156,21 @@ class _Reader:
         self.root, self.clones, self.never = root, clones, never
         self.docs, self.hashes = {}, {}
 
-    def doc(self, path, gzipped):
+    def doc(self, path, gzipped, keep=True):
+        if not keep:
+            return self._read(path, gzipped)
         if path not in self.docs:
-            opener = gzip.open if gzipped else open
-            try:
-                with opener(path, "rt", encoding="utf-8") as fh:
-                    self.docs[path] = json.load(fh)
-            except (ValueError, OSError, EOFError) as exc:
-                raise ValueError(f"coverage: cannot read JSON from {path}: {exc}") from exc
+            self.docs[path] = self._read(path, gzipped)
         return self.docs[path]
+
+    @staticmethod
+    def _read(path, gzipped):
+        opener = gzip.open if gzipped else open
+        try:
+            with opener(path, "rt", encoding="utf-8") as fh:
+                return json.load(fh)
+        except (ValueError, OSError, EOFError) as exc:
+            raise ValueError(f"coverage: cannot read JSON from {path}: {exc}") from exc
 
     def evidence(self, path, **extra):
         if path not in self.hashes:
@@ -193,6 +201,10 @@ class _Reader:
                     found[name] = float(value)
                     break
         return found
+
+
+def _nonempty(value):
+    return isinstance(value, (dict, list, str)) and len(value) > 0
 
 
 def _collect(reader, clone, rule, subst):
@@ -247,13 +259,16 @@ def _collect(reader, clone, rule, subst):
                 if not isinstance(label, str) or not isinstance(target, str):
                     continue
                 match = re.search(rule["item_case"]["regex"], label)
-                if not match or any(not (_is_number(_pointer(item, q)) and _pointer(item, q) > 0)
-                                    for q in rule.get("where_positive", [])):
+                if not match:
                     continue
                 result = os.path.join(clone, target)
                 rel = os.path.relpath(result, clone)
                 if result in seen or not os.path.isfile(result) or any(fnmatch.fnmatch(rel, b) for b in reader.never):
                     continue
+                if rule.get("result_nonempty") is not None:
+                    content = reader.doc(result, rule.get("gzip", False), keep=False)
+                    if not all(_nonempty(_pointer(content, q)) for q in rule["result_nonempty"]):
+                        continue
                 seen.add(result)
                 hits.append((int(match.group("Lx")), False, reader.evidence(result, rule=rule["id"], note=rule.get("note"))))
     else:
@@ -376,8 +391,11 @@ def _valid_placements(clone, placements):
         path = os.path.join(clone, p["source"]["file"])
         if os.path.isfile(path):
             with open(path, encoding="utf-8") as fh:
-                if p["source"]["contains"] in fh.read():
-                    valid.append(p)
+                text = fh.read()
+            quotes = p["source"].get("contains", [])
+            quotes = [quotes] if isinstance(quotes, str) else quotes
+            if all(q in text for q in quotes) and all(re.search(m, text) for m in p["source"].get("matches", [])):
+                valid.append(p)
     return valid
 
 

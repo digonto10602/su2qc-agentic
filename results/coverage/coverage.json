@@ -564,12 +564,49 @@
      "state": "stored",
      "evidence": [
       {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/noise/data/results/2x2/compressed_circuit_llm_2x2_classA/quantinuum_h2_2/noisy_skqd.json",
+       "sha256": "46debe9451571b3d94dfa1f7523a2d51bb94f034deab5d806810ab392d52ea64",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/noise/data/results/2x2/compressed_circuit_llm_2x2_classA/quantinuum_helios_1/noisy_skqd.json",
+       "sha256": "89c4af8b0f8d69ba0b9fdf3c54b6a6e9e66fdb58657e936b45ab552de685f5aa",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/noise/data/results/2x2/compressed_circuit_llm_2x2_classB/quantinuum_h2_2/noisy_skqd.json",
+       "sha256": "68a96ccc64cd1c409bd18d509d420cade79a9496e45cb71b86b097ff4d5952e5",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/noise/data/results/2x2/compressed_circuit_llm_2x2_classB/quantinuum_helios_1/noisy_skqd.json",
+       "sha256": "e14cb128e8bdd5349b0998b9ac27b369edcb5b4427015f4a683d26960b16e5c5",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/noise/data/results/2x2/frozen/quantinuum_h2_2/noisy_skqd.json",
+       "sha256": "fb82938533b315fbfbc1ffc283bad5abd406449104c09bd9ba50c00674ccd5cd",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/noise/data/results/2x2/frozen/quantinuum_helios_1/noisy_skqd.json",
+       "sha256": "63409e6fc8973dbc5d5aec30c78df2d4dcd4c54fc796110e18796c193fbd6130",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
        "path": "work/su2qc-skqd/validation/QN_2x2.json",
        "sha256": "db3341c9f33737f1b954eaac4a4bc781485a811be90e213aefd8237298ee512c",
        "rule": "noise-gate-qn"
       }
      ],
-     "n_files": 1
+     "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4",
+     "n_files": 7
     },
     "11": {
      "coupling": true,
@@ -754,6 +791,7 @@
     },
     "13": {
      "coupling": true,
+     "inherit_coupling_from": "3",
      "state": "missing",
      "evidence": [],
      "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
@@ -1105,467 +1143,497 @@
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ibm_heron_r2_fez/analytic_f.json",
        "sha256": "537e21b2e994836baa777a83afd8a7628fb7443578c3e6ca45ac4be0c87d16a3",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ibm_heron_r3_boston/analytic_f.json",
        "sha256": "43b4c1416607d7da9ec90fadef51fbfb635a154e153bce7f80fe2923bc4c052f",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_forte/analytic_f.json",
        "sha256": "a50783f394991a41772c4f2add894f5f2e085bc63e1f32363bd0fc479da3e18b",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_forte/noise_behaviour.json",
        "sha256": "daedb9b8707e384b711c789988ee1d43466eb0b65fb548dbb0b374a763127d7d",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_forte/skqd_energy.json",
        "sha256": "b89bc4fb499321932c20494fcca1675806589098381fdde8c6560dcc5cd82bbe",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_forte_noidle/analytic_f.json",
        "sha256": "a47f1d519707778e386012f8de004191a6ac8a6670e5ef41433a9f4534b51e2c",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_forte_noidle/noise_behaviour.json",
        "sha256": "1cb3a73e49aa17e343e5fd14aa1f33894d608b7fd47f78a739071dd922be94e7",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_forte_noidle/skqd_energy.json",
        "sha256": "4f52480b592736e07a1d4ff8f64a7c4d2aeb386db9356f1eb43039c33c84ce17",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_tempo/analytic_f.json",
        "sha256": "faa2be472112bc842f0e8aa861da10cc41dea3b0979872943b974f44ec63276a",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_tempo/noise_behaviour.json",
        "sha256": "400b05831b14c016c7911c0868f0873b5936a1df675d0d19ebff45875dc64096",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_tempo/skqd_energy.json",
        "sha256": "7e4cd1b2bb539a81549d5bfb1cd097247447a4ead5f6423234406cf421473861",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_tempo_noidle/analytic_f.json",
        "sha256": "7163ae1995557c0ab13e0dfd1ca074d0b3fc3c2407b33556f5a57c3f3fd8fcd0",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_tempo_noidle/noise_behaviour.json",
        "sha256": "aed4ce2739f869bf6879a301c267e34463b19cc4099bf0c10411a742b3f40127",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/ionq_tempo_noidle/skqd_energy.json",
        "sha256": "ca5204f30289edba37351e14d2194d4f93299c53fce5ebdddf4db40d0e604ed0",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/noiseless/accuracy.json",
        "sha256": "37ef90e35d0826d5324dd32e82f88d1eb7abb27e10fe8c06f844a0c37750e426",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_h2_2/analytic_f.json",
        "sha256": "7f3457fb2d2f8fa9397c84484eeb129ed590efd5ed4bff6a382d682127d69ed5",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_h2_2/noise_behaviour.json",
        "sha256": "5623e046596ce56f2a66055e7c5474509bdd3014ad7e76236d7300c7220323f1",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_h2_2/noisy_skqd.json",
+       "sha256": "d8f09c1bf815afd6e1d8618e5a09fbfbf20a665659830edcc8ac91ee4de182d5",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_h2_2/skqd_energy.json",
        "sha256": "a191288772d6b94595ad9a9e41b934b4342c6d5498fab0d9796d7bc4b58df35c",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_h2_2_nomem/analytic_f.json",
        "sha256": "9e5d22dd32f4a5aa7b2ecf3f93b232d2a1f420c568fffb0600dd3e177b40aaa3",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_h2_2_nomem/noise_behaviour.json",
        "sha256": "9c4561aff617d2487ceac0c27bf9baa789f6d55e6ed9fc7db278437aaab4e036",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_h2_2_nomem/skqd_energy.json",
        "sha256": "cf04906d7fd036939a22549fb53d918331a941c8f410f71884f3c87c246c25a5",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_helios_1/analytic_f.json",
        "sha256": "9b69a4279ebd6ac50b86dff572a52a2de022576006d658d83b101ecf9d31d02a",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_helios_1/noise_behaviour.json",
        "sha256": "4c89ffa249827fd9011ee8e3d6d79ec5d802c0bfbfd09579ae70ac33fe93ad07",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_helios_1/noisy_skqd.json",
+       "sha256": "8292a6eac0bc6d85256996b2fb007dfec033c894e1a47d498062103b2f7ba104",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_helios_1/skqd_energy.json",
        "sha256": "3c7ad8885d77e45f8b06a097694ce0096df5f772157595be90383ad2016b853c",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classA/quantinuum_helios_1_nomem/analytic_f.json",
        "sha256": "2520adff535d02ac846f2f5c27102548537de112961122f9e016012eaf9a46d5",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ibm_heron_r2_fez/analytic_f.json",
        "sha256": "1035b3ffe71efd52c3f2169d3968cd97c8a6e5c9cb341fba93f911ad4ec2ce5e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ibm_heron_r3_boston/analytic_f.json",
        "sha256": "b2968c986b36443af9fc10dcb3ef2b443a958472b64f8ab23b1fc1791d5e0ba5",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_forte/analytic_f.json",
        "sha256": "9a1912d9531c734a32c328809437388f0dbbfa231d76943fbcb4c6f922d7d22d",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_forte/noise_behaviour.json",
        "sha256": "9facf9be982045a64ce5ae02b4dbb3dd11b3163c7602dc1da0580760c92f77c9",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_forte/skqd_energy.json",
        "sha256": "15b9a6a91998d3f746013faa798640a66e3ec9aaa801706ef3f1a576c101e8ef",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_forte_noidle/analytic_f.json",
        "sha256": "8a99c4cd92cd3bdc8bbe7e77df5940dff98339e5de1bcb770544e3f3917a44a1",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_forte_noidle/noise_behaviour.json",
        "sha256": "728ad2530328f95459ae6bfe7756f0f5826333e539b0aecfafee61b46be80f7d",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_forte_noidle/skqd_energy.json",
        "sha256": "72a6569577db7fc0daba64aa76fa2573fadfc5a0961787a7b09a5bb5d8772075",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_tempo/analytic_f.json",
        "sha256": "5785119614f64d9fd662f11da2d4e5dbb5607ba85ad3a58b8e629575ae35593b",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_tempo/noise_behaviour.json",
        "sha256": "3cf29a367ba2bbafc06bbbf8d0e1d77f6d5942a32fb8d04c29d0162c494cfda5",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_tempo/skqd_energy.json",
        "sha256": "064788c0a8200f70b16f60061c79df78277f7ef645d9aa059787b165859f95fc",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_tempo_noidle/analytic_f.json",
        "sha256": "b30f27b0140b3670b51b2cd7d3171f711c34ab9d03ea6ca023eb0dbda73589b1",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_tempo_noidle/noise_behaviour.json",
        "sha256": "01ae51743854371093c176bc2ad4c1de6b84d9a77d5b0d9f4c6f605835a0e658",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/ionq_tempo_noidle/skqd_energy.json",
        "sha256": "dfd6444fb90bfd06747865b837900e45249ed4b8733e3872124c0d5c3111d9d8",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/noiseless/accuracy.json",
        "sha256": "e606429da41c1d1ec72f2ca20a6d278685052da38a15e3ad59d94f8017836d23",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_h2_2/analytic_f.json",
        "sha256": "cc1a22b1a9ccc8d4038704afbc25e826aca5caf62c5d180327cb314048006339",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_h2_2/noise_behaviour.json",
        "sha256": "2d96a4e1e7b6d6ac5aaf2c15f4ea2d293e9d8ba924197834e65f03531a1de623",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_h2_2/noisy_skqd.json",
+       "sha256": "9cf931fbd71ced86e202e68dd65a5610391e3022b39b14536492719f2402d441",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_h2_2/skqd_energy.json",
        "sha256": "965bb3035d39cd3abe4bb908f27c00746967f2ea1465c75af20ae81e01abb8f6",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_h2_2_nomem/analytic_f.json",
        "sha256": "30698fc3ccc4fd61876bc26d2d21fce0c8d0c6817682fb4b3c28ff223cd9b963",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_h2_2_nomem/noise_behaviour.json",
        "sha256": "7371c2b4080109799bb4d23a9d034cfce8e038d8fbac864ed97eba94b4ebae2c",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_h2_2_nomem/skqd_energy.json",
        "sha256": "7496a0c229fa249b594ed90e2fc80a6524a24b4dcf51cd2903c003c01d3c03a7",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_helios_1/analytic_f.json",
        "sha256": "9050528034a3f8501735cb6be464fb9c390d954cb269534d20a17d7154d622aa",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_helios_1/noise_behaviour.json",
        "sha256": "36e4df42849a435d22c641a2fb2c0f0e746e764aac5e85bdf7d0a390d5bc35ce",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_helios_1/noisy_skqd.json",
+       "sha256": "84c38347081e9e1fb83e17d845f11d4701441dc2c5ab0caf92ddfa3a47a8ce29",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_helios_1/skqd_energy.json",
        "sha256": "299f034796c7d8f4815c1ac6a5e4420e661f148aef2256ca660b9f178f537159",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/compressed_circuit_llm_2x3_classB/quantinuum_helios_1_nomem/analytic_f.json",
        "sha256": "7dbf99d06e5598a2397a826c0e97f9b59375154f6bbf5307292bf5dd109c34e5",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ibm_heron_r2_fez/analytic_f.json",
        "sha256": "d23d15a5b5adb200c70f6497f207d1e0a1483d864e5defbe77cefac80e940cb4",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ibm_heron_r3_boston/analytic_f.json",
        "sha256": "36ad0a07a624fb1b305e1c5aa20bc60b7d79188dcecaebdf39b3707e825c8efe",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_forte/analytic_f.json",
        "sha256": "28c15bb4aca3df832f3a9386f5f453d49680ca0b6e1b1489e8829715a54401be",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_forte/noise_behaviour.json",
        "sha256": "bc9d5ee266c3c356a328a2b12326f47d9f8748a3a55b311ae18779e73ab58aea",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_forte/skqd_energy.json",
        "sha256": "b16d9b41d4554fe887537149d9cd14e2fcac01481ba256e2621c81e1bbc0f2b4",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_forte_noidle/analytic_f.json",
        "sha256": "aaf51e0767f2d0153e6eff6649a39494c91655e14b1ada847da26928bac0c55f",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_forte_noidle/noise_behaviour.json",
        "sha256": "f49e409607877f9bea93ee9be9a97d9515239816c3902e48db3727f4676cc17e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_forte_noidle/skqd_energy.json",
        "sha256": "ccd662118699bfe2ac8281ee8bad1f36ca33390538bd8fb3c84a4e349d5a07f2",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_tempo/analytic_f.json",
        "sha256": "780eeed4016549e3f65074a6dceabc4e2957fde512edc3168fd06a0016bb8765",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_tempo/engine_validation.json",
        "sha256": "653cb977b8ad7030ef63e947441cd0c9b6222365cb6a2ec0f3aabf92fec0d009",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_tempo/noise_behaviour.json",
        "sha256": "0e035d30ea931f8011b5a357a0b0b5eb08491b81f4dac2dae2e8cb5be86b3bc4",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_tempo/skqd_energy.json",
        "sha256": "bba1d8faae932d96320838920b118b210a36ef746cb59b39deb08de4a1898bc0",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_tempo_noidle/analytic_f.json",
        "sha256": "f841008e339ff4612a45dce5ae573be40875e2e504d6c117c224d509ddfb01a1",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_tempo_noidle/noise_behaviour.json",
        "sha256": "085c7844e3bd2bf56b83008629a3fe15af8adceb88888c73771828076aaad41b",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/ionq_tempo_noidle/skqd_energy.json",
        "sha256": "e408c6a834c396c43bf2003413bdce4a6c7bb3993279ebf162b4c77e08b7f5e1",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/noiseless/accuracy.json",
        "sha256": "e5caabad4e75d98bacb7b087b86dfca5c6903afd211cb70bad4db42e8ac8752d",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_h2_2/analytic_f.json",
        "sha256": "ecf52c0271de130affd3229829da7f9ebd7f836009cc46b77da369af3ce8cf18",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_h2_2/engine_validation.json",
        "sha256": "604b2d52883c9d3d4a394d20dc0a00a4286ea90e165c9b85a4e6e53d14fb78ff",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_h2_2/noise_behaviour.json",
        "sha256": "bc9ceace63f0cb47ec72255b541bc3ae07ae2c53282c6177ff4fc4a45f37d5e2",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_h2_2/noisy_skqd.json",
+       "sha256": "c904d0615baebf3c9820f0928761abc36f8a52692c14de57f980daebf15a7c04",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_h2_2/skqd_energy.json",
        "sha256": "2b76e4a22d9da53514deb6f0e91c2f71994afc9168e298efbe09cc4e3ca12fcc",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_h2_2_nomem/analytic_f.json",
        "sha256": "5255fd643406dfffde74db33c505b8478d7f55370d56699567a142eaf0dfa698",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_h2_2_nomem/noise_behaviour.json",
        "sha256": "2e4cb50df3a0622dd01a768e6ea9cb65586098dd54360e3b82c1c211106498af",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_h2_2_nomem/skqd_energy.json",
        "sha256": "ae0947190336ca563787c67d72e77b94f84b10fc3378cc213b8b9944a981b719",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_helios_1/analytic_f.json",
        "sha256": "d3be8dc79cd795a90b1bcd6b1bb1f457f4b967cd924cf466fef90669ca4f7928",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_helios_1/noise_behaviour.json",
        "sha256": "8d7c28c42c1e8f3eca651f0cb1e2fe5ea4d6112d87177f0e7310b4cb39c864dd",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_helios_1/skqd_energy.json",
        "sha256": "517696ad8438d07456c8ce67f48ace6410e16e605bc90318382d88fb540bee88",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/noise/data/results/2x3/frozen/quantinuum_helios_1_nomem/analytic_f.json",
        "sha256": "534879e75db2d10a43c0bdfad65f265b884c5c54d7a093223838eb48df7d87fa",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       }
      ],
-     "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)",
-     "n_files": 77
+     "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4",
+     "n_files": 82
     },
     "11": {
      "coupling": true,
@@ -1615,6 +1683,7 @@
     },
     "13": {
      "coupling": true,
+     "inherit_coupling_from": "3",
      "state": "stored",
      "evidence": [
       {
@@ -1835,6 +1904,7 @@
     },
     "13": {
      "coupling": true,
+     "inherit_coupling_from": "3",
      "state": "missing",
      "evidence": [],
      "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
@@ -2132,673 +2202,697 @@
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ibm_heron_r2_fez/analytic_f.json",
        "sha256": "c60fc509d39dc53c9b67b24c25d0de36a818d1e3b88dd98bc706d71f46c3f2a9",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ibm_heron_r3_boston/analytic_f.json",
        "sha256": "d88442393a62df652603f1f5fdce38b3e7792c6f5444d3d5f6f4d80de9b14df9",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_forte/analytic_f.json",
        "sha256": "3492317cd4cb64bb5dbd634e184c9a1701c38696a836b0f07620ca112a69f5e2",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_forte/noise_behaviour.json",
        "sha256": "797db575efcf7be231385271720356f342720bef9c7f7689233a06b2f622ffcf",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_forte/skqd_energy.json",
        "sha256": "ffccf818d8f97dd10a623d4ba23de149b715a58e49124b10fab912c52563a213",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_forte_noidle/analytic_f.json",
        "sha256": "283325b54e36addcd5a09fc8ff94af44188f21781b4e0c86df95a9654b823ff5",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_forte_noidle/noise_behaviour.json",
        "sha256": "4a33bbe2df9b06743858033296a6873bcc2a0455a69dee104798def9a972cbff",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_forte_noidle/skqd_energy.json",
        "sha256": "49b17bee639dc786b669cb828f9e49242f99da1b8aedeab6dccb0eaa4dc7f55e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_tempo/analytic_f.json",
        "sha256": "96aeea3501366db21240fd90c1b864b79874dab4123332ea680181423bbef6eb",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_tempo/noise_behaviour.json",
        "sha256": "9007a72b54b30b076c8845eaa75683c3923c3988d0a3ed7b9a9fcb5c0f80f7f7",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_tempo/skqd_energy.json",
        "sha256": "659b7cc5331346779581820585a8199ab42c8afec43c38ac6a7297d9befdd00c",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_tempo_noidle/analytic_f.json",
        "sha256": "15ed9adf1a09ad646712bd4fefadf05804bee2fc382a0287a19a02d33e1eeb1f",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_tempo_noidle/noise_behaviour.json",
        "sha256": "451382bdd15a2bb5faec26b8d6ec3ad1ead973b6146ad630be7440a275876f13",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/ionq_tempo_noidle/skqd_energy.json",
        "sha256": "5a8970bd7b4171c49f76ad7f723be680b4199cd3daddc5f9ece0a2fdf276b86e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/noiseless/accuracy.json",
        "sha256": "86a39ac9776c81d4696617d4302648d67b0d625152641d2dde8f491997d454c2",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_h2_2/analytic_f.json",
        "sha256": "ce771c57f2912d0acac2168c91d480737f5d9b5af5b0a4c3b4ad98f97d29649b",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_h2_2/noise_behaviour.json",
        "sha256": "df663185228c148d34d5e6e00f6c00770a1c21b3fee06b3145883b1ee0e5ad1d",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_h2_2/skqd_energy.json",
        "sha256": "f54e755516903aa8d9f725f965a5efada940f07d84977b6c99cc0c959615c9fd",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_h2_2_nomem/analytic_f.json",
        "sha256": "d6e4bd239705a5efafb90fa31695cafdfe4aeef8ab8624712f4dc2fa698a41d0",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_h2_2_nomem/noise_behaviour.json",
        "sha256": "c4c67a6e54b0193625336d657f8fe08d54fa4d31f4d740020c4020483bc62c3e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_h2_2_nomem/skqd_energy.json",
        "sha256": "16759351bcf5d3b6406b41efa2577ef07c5a98ad936ef54e81efcb59e19b0d36",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_helios_1/analytic_f.json",
        "sha256": "d48282670d1a8af3a1916c03069464d825653acc869bdeb5281c90959ddad94b",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_helios_1/engine_validation.json",
        "sha256": "1736a3be4404fd74dbbcfd48d893d9310b146cc23fede74d11c290e5a99321c0",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_helios_1/noise_behaviour.json",
        "sha256": "9c605f62780e63fbc3f73ef40543de2af450d3e0092633a3e985b95eab2e0a97",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_helios_1/skqd_energy.json",
        "sha256": "c6e6ffb7a407fb13efc14aadbedf3b60d284ff36fa0cb982d9f351a73ccfeb79",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA/quantinuum_helios_1_nomem/analytic_f.json",
        "sha256": "bcd04a59e59a5c615fed8ac33376db28ada4b33d9e4d8e1ee4176e2d115ba8c4",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ibm_heron_r2_fez/analytic_f.json",
        "sha256": "68145da2f94850000c5fc2d0a0f5d256be34af9781619ac9f72db7b269664de7",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ibm_heron_r3_boston/analytic_f.json",
        "sha256": "7c7498cb97937fd1327456adf2c3a69a340be7e8cae25e0d0f3fa70f620d872d",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_forte/analytic_f.json",
        "sha256": "7d42d858e613b30964894ae58b2a16fd1baa30e3bbeab0b4c5d0abd94655ba42",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_forte/noise_behaviour.json",
        "sha256": "54be2da469f8091ddd076224dec8c101ca54100897bcfb7aa630ff19ac0d3498",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_forte/skqd_energy.json",
        "sha256": "2bbc1db64ce7343aedd1d954dffef0d3b8650c55e93c0f832333b522288e6059",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_forte_noidle/analytic_f.json",
        "sha256": "d8f22b051b465a2b978f203d3e1bb718f0e83746cb90aa88e3bfda2886efb02e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_forte_noidle/noise_behaviour.json",
        "sha256": "ce006077d54a7da6d675ad17cac07a7fd16788043d14a4807c9bb8df409f4991",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_forte_noidle/skqd_energy.json",
        "sha256": "cca86a4bb9b7b92ff7aab07b4616bcf8b29234d2c3c20498c339131efe63092d",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_tempo/analytic_f.json",
        "sha256": "7e1dbd28dcc5d33ad9b48e806f8da6faa6b2edf718cf557c75816fb467919ae0",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_tempo/noise_behaviour.json",
        "sha256": "d99ca5ec83d3daebc1f61f6d19a69666a4597acba26d83dc80e87ba79cda10ac",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_tempo/skqd_energy.json",
        "sha256": "1b9891a7e0fcba479bf9d519fdd6ab56fd0214c206a41a429d19d4fa2080b94e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_tempo_noidle/analytic_f.json",
        "sha256": "18edf32699dd4ef91bece03572b7eeae9bd0341a82643196369b6cee04b2ad58",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_tempo_noidle/noise_behaviour.json",
        "sha256": "30cc59c6b99717d6bf8d79a20c77847d5801fdd20d92b9f46bba1826aa3bdd10",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/ionq_tempo_noidle/skqd_energy.json",
        "sha256": "b2f0fe3c0f2df2049e4245c8294f62164c9a309a1a16dc46593fa7eac16ba441",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/noiseless/accuracy.json",
        "sha256": "fd841322bc8ee659f8c004df0be15bb95219e988c4036426ce32b21e605b7546",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_h2_2/analytic_f.json",
        "sha256": "0d3232295dfbfb7bf1803b6d470161222290e0d860da9f35091b7bb4141a84d2",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_h2_2/noise_behaviour.json",
        "sha256": "36403b173c259e3477977c2f4d18ea777ae14f2354a933d184c3def59790af52",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_h2_2/noisy_skqd.json",
+       "sha256": "3497d7abc11a216efd4fd72da793487f12c2646d198de472d01ef2b507b68f2b",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_h2_2/skqd_energy.json",
        "sha256": "fab431748d15b4928a4915f17db7589f3bcda01480260680a451b07cf2434b84",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_h2_2_nomem/analytic_f.json",
        "sha256": "d9450d199a8ed63367d3b3d95530ec60f6943ed18c5c258ceaf9dcd433baf547",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_h2_2_nomem/noise_behaviour.json",
        "sha256": "bb2d3c7dea92803df571892c0cb72144f5b3867b65c61e2006b3196a1b1b52e8",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_h2_2_nomem/skqd_energy.json",
        "sha256": "823f63f30740ab8d49e13e7462cf4377cfbdc0f23945f1df022becd9a39ae535",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_helios_1/analytic_f.json",
        "sha256": "083e4fc79d949307ce23721ec114f75e6946195b8a11a337a83a52e53a87fd49",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_helios_1/noise_behaviour.json",
        "sha256": "bcaa7926d5ca280c2b5361ad41221839adb6ea606386e9f47ce0afd82ca94042",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_helios_1/skqd_energy.json",
        "sha256": "5bb313fccc5380a1ea8672911a27a63de3162244052b7c1f0c9412c00bd984ad",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classA_v2/quantinuum_helios_1_nomem/analytic_f.json",
        "sha256": "8dd609c709340e94bc7bb22f374a4e43edb78f55897ad4f400a11cf9372f2b43",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ibm_heron_r2_fez/analytic_f.json",
        "sha256": "fcfce9aa11d6ec609d0c59378891593fa2971b2ed4a478a6515419b6a1111e2b",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ibm_heron_r3_boston/analytic_f.json",
        "sha256": "9bd707631e00fb73745ef3a724b2dfecb081342da849284c7f85edd333597fa6",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_forte/analytic_f.json",
        "sha256": "82b60e7daa9b84ce38fca1a04876244ebff8a63b6acd676ef1ecaa3f808af6ae",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_forte/noise_behaviour.json",
        "sha256": "13a3c31050ddb34e492d0bd20f22449229b84f7fbbf78d26337711aaff712708",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_forte/skqd_energy.json",
        "sha256": "4f5e09ab182c08c32665dd174e65c0c8e2e35116df4738eb9f632c1822006953",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_forte_noidle/analytic_f.json",
        "sha256": "00b1e426b170e346863748ad19a1274f3edf9ce5f9aecd823de3f7412d4ca8a9",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_forte_noidle/noise_behaviour.json",
        "sha256": "95e6f239666c6b7c0036ffe228b4a1a4b0a0d510851febb5ce0cc15d91c7d62c",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_forte_noidle/skqd_energy.json",
        "sha256": "b69495ad59b57385788c0a057c6511bbdcd42c6345af88b3f9b0d274d821c4b2",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_tempo/analytic_f.json",
        "sha256": "bbf0fd8fad0040a7a4076219957b05bf5964b0243eed67b6cbc044aeaa830750",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_tempo/noise_behaviour.json",
        "sha256": "a55b757cedccfd105a5ef8bfb287729b0ac1cadd2c043912f254a8d741ae34df",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_tempo/skqd_energy.json",
        "sha256": "0dced617c965b58af30ca5a0c11952ff965017e744ef9c699903d81a3e987fee",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_tempo_noidle/analytic_f.json",
        "sha256": "dca631771fd9dd01817e176de777e2b9573ed5750151f776d74329cb92ac6bfa",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_tempo_noidle/noise_behaviour.json",
        "sha256": "e617109b78420ff8c76f6ef8e3d2125d114aa356f18a79e639bfb87ebfbb96bb",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/ionq_tempo_noidle/skqd_energy.json",
        "sha256": "c748c9ef169b5dc9f43bb1bf7ad449e7327e1e9ccab39ea22194a89b79bdddf8",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/noiseless/accuracy.json",
        "sha256": "d4d3a557280ba3cea6353dd4216836d8c8fbdd28439d103e01eb073b46826a0c",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_h2_2/analytic_f.json",
        "sha256": "6203082e6c61d2fd2a4311bce2e54e815fe9872ae8e104bc4d937d080288ab8c",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_h2_2/engine_validation.json",
        "sha256": "090634b3eb3f9000e4692f611a412a1e3ad8032b9518eb72706073f293427d69",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_h2_2/noise_behaviour.json",
        "sha256": "ba360142d52af139eeeac89e91789f497d609bfe74ac295f43b68a91ef90dba7",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_h2_2/skqd_energy.json",
        "sha256": "94fbbb69005ce11a530a7ac5819c55be2bad4defb76adbb93ee7c7d9eb5f57c1",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_h2_2_nomem/analytic_f.json",
        "sha256": "33c4cecc90fea4a4bc243cd2e37e6665cbee77da3dcce4273498191dcc63994e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_h2_2_nomem/noise_behaviour.json",
        "sha256": "83f1f40ba4a671d2230ef4b7486a406523254c512073abc61ea0140e9c9d8e7e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_h2_2_nomem/skqd_energy.json",
        "sha256": "f41f39e939e505f1cdbf8c6e39ebea98e94632e7bdb3ed1fc4fc4f1155ba4d89",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_helios_1/analytic_f.json",
        "sha256": "b27e71f3d7cd0eb1f19af8736e3fdc54f8942b773afeec6c8317d9a8f8d19525",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_helios_1/noise_behaviour.json",
        "sha256": "2aed8bb4f1cada395119dfa9e5d6316ba7bfdb956a973ab6ca15092b0d79a179",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_helios_1/skqd_energy.json",
        "sha256": "caeca8d14ba1ef9b182d5004273bb6d322278e946085cb9d799b08dfeaee8195",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB/quantinuum_helios_1_nomem/analytic_f.json",
        "sha256": "8ab9d87c45010338b7bc8a54488118aafa7a73ad9f4b08c807feb8c3dbea5819",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v1/quantinuum_h2_2/noisy_skqd.json",
+       "sha256": "b3eb982fbb7ee05278b608b7f010d1efde8bedac827a9d8079aab77231f52443",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ibm_heron_r2_fez/analytic_f.json",
        "sha256": "82b93aa367661f0510c89b8ae4e5411b613a35d8371ca5234337f31f88473fcc",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ibm_heron_r3_boston/analytic_f.json",
        "sha256": "774f17c4a63f3c1ebc2faf2cb527d43a7557c0c9e5f2b868f96679792ea97f36",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_forte/analytic_f.json",
        "sha256": "9998745bf59f5730ca940c8cceaf697431fdb309f91108b80c8ebae4bf55ab28",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_forte/noise_behaviour.json",
        "sha256": "c5ec2799fc3e31d76e26d83048d1f7792249c7231a128ea0601841b0c896c29b",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_forte/skqd_energy.json",
        "sha256": "eb071f832b95bfbe4d4ccf74096605fa599783fddc20f62dece77cc1dc3f2145",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_forte_noidle/analytic_f.json",
        "sha256": "40a9e276cd7d68c832e1d33ead1549f0a52c6d2559868c6fad6cd2c74e541ff1",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_forte_noidle/noise_behaviour.json",
        "sha256": "9361ca8a852a94e685b40dbe187b6eff54e07ff991bebb0e74219bfc44e1c797",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_forte_noidle/skqd_energy.json",
        "sha256": "d2ed5648aa27f3626e202fdb96e8ce3ed066824dd880ee7a4d47ff3369ea809c",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_tempo/analytic_f.json",
        "sha256": "6844eea6c7ef6bf309a7b83063a3989b68ed40f4c5f15ff1d8092c3f4946e24b",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_tempo/noise_behaviour.json",
        "sha256": "80fcb0875f2b87bed493fe02cea280e758e169f24ef7bee8a067332660f4b76e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_tempo/skqd_energy.json",
        "sha256": "6ae1786959e640a4957af99c45ef1f82f1c85dbfc98f71e8faaede734b76eacd",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_tempo_noidle/analytic_f.json",
        "sha256": "14c1230248d076dcea61fe3adaec0362533f7ac98b046895801a936e7ddea113",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_tempo_noidle/noise_behaviour.json",
        "sha256": "ab410933fc563d41c3646d444b6a6d637602d2fb588969d19e09814478856751",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/ionq_tempo_noidle/skqd_energy.json",
        "sha256": "48ce9f38f142a2c5c9f06f3cde2fad3c84d4e89f4e21a877c286a236cd194332",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/noiseless/accuracy.json",
        "sha256": "182fc675422e49356050e70d210efe8e119f05e9de5e23f4d4ae8c92a4d0113b",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_h2_2/analytic_f.json",
        "sha256": "986f6b6ab31d8268a2ac520f1ea6911600eab00a2be345b5a4e7433dacc6cc4d",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_h2_2/noise_behaviour.json",
        "sha256": "ba6a48e5b530e2fc4484aa23be83c653cc7316866500913a20218fb7463f24a6",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_h2_2/noisy_skqd.json",
+       "sha256": "9bf57fafd127006d4a1c537f4d8d940bf909cc8808ba97884082a9a445655b05",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_h2_2/skqd_energy.json",
        "sha256": "310040f22eb6f0b757f180b2e3184726e291610f5e9b8fc9d6cfb543db6c578d",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_h2_2_nomem/analytic_f.json",
        "sha256": "43c2fa8c36d95f7f4e3ecff216d4cb1d7a7f065d72c6c03f62a0043f521ed373",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_h2_2_nomem/noise_behaviour.json",
        "sha256": "e899f4869cfc4edd9e4a35d29bda62db5d27693926981e482ca1369f369f8dc9",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_h2_2_nomem/skqd_energy.json",
        "sha256": "e7cae7e3f7e34d7f5df6751ea9f5aaef58bf3353d25417bb5cfd81e17001680c",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_helios_1/analytic_f.json",
        "sha256": "e64fa892f534548bafd1e48d2cce871b1e486f8cedfd4c6f69727cf78c4a7b93",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_helios_1/noise_behaviour.json",
        "sha256": "be8000623db6718c7ab92806a09c806e8d6fe6ec55e1081d306d2d3ac9964db7",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_helios_1/noisy_skqd.json",
+       "sha256": "c5f969efa98d7a2a3df10c5e17540998ec7fcfaf6d26a492cff9192afe889d65",
+       "rule": "noise-campaign-items",
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_helios_1/skqd_energy.json",
        "sha256": "046396dfe14f56c89b2f85fd69c6fb999e74648c9c3c4b02af082165633202c7",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/compressed_circuit_llm_2x4_classB_v2/quantinuum_helios_1_nomem/analytic_f.json",
        "sha256": "ad32304a2a0ad9bb6c507d3aa4690c67312c6fa81d9ae4daeb64122410ebcb45",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/frozen/ibm_heron_r2_fez/analytic_f.json",
        "sha256": "2840ba03926bf254def55bb1474c590196f4adb3b2cd1494f3badeb101fb8de8",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/frozen/ibm_heron_r3_boston/analytic_f.json",
        "sha256": "2c684d2fc20007e8fd4aa82fd8f453fdd972d2e4d283e1b5fc46f672aaa2a575",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/frozen/ionq_forte/analytic_f.json",
        "sha256": "4a7a64df25fa58890264bdf20e2cabaa075d87ed4717155c006f248ff13eda64",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/frozen/ionq_forte_noidle/analytic_f.json",
        "sha256": "a083baf84ebefee1f1f2ad4cbaac1ffb59ef1129824f7ef3d785f4f80131e55e",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/frozen/ionq_tempo/analytic_f.json",
        "sha256": "6ada861dcae9feb611c198f47a18ac7fd9b9b2b443c55d2b686028b922d0d177",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/frozen/ionq_tempo_noidle/analytic_f.json",
        "sha256": "ea0fd493bb0d63412a469d55873c723193f0170989da2a1e646928fdb126c54a",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/frozen/quantinuum_h2_2/analytic_f.json",
        "sha256": "76d7ed95ca912216ae9259ef60831085dfab2ada8b5a4a1f9b78313289cc5050",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/frozen/quantinuum_h2_2_nomem/analytic_f.json",
        "sha256": "6c6fcb5d9204442051e8cd4b466e204d4ad3108602aceb8b1f726f60279159b1",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/frozen/quantinuum_helios_1/analytic_f.json",
        "sha256": "238749ff142899b3176f418828c60bb8ca45057f7bf521a243992c66588b2956",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/2x4/frozen/quantinuum_helios_1_nomem/analytic_f.json",
        "sha256": "c8f48f5d94ce36a60ff981ad5405968f471450b82276b405d357c746e5ebd97b",
        "rule": "noise-campaign-items",
-       "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)"
+       "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4"
       },
       {
        "path": "work/su2qc-skqd/validation/QN_2x4.json",
@@ -2806,8 +2900,8 @@
        "rule": "noise-gate-qn"
       }
      ],
-     "note": "each listed result file counts only if it exists and has n_rows > 0 (the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4)",
-     "n_files": 113
+     "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4",
+     "n_files": 117
     },
     "11": {
      "coupling": true,
@@ -2827,6 +2921,7 @@
     },
     "13": {
      "coupling": true,
+     "inherit_coupling_from": "3",
      "state": "missing",
      "evidence": [],
      "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
@@ -3027,6 +3122,7 @@
     },
     "13": {
      "coupling": true,
+     "inherit_coupling_from": "3",
      "state": "missing",
      "evidence": [],
      "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
@@ -3234,6 +3330,7 @@
     },
     "13": {
      "coupling": true,
+     "inherit_coupling_from": "3",
      "state": "missing",
      "evidence": [],
      "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
@@ -5678,6 +5775,7 @@
     },
     "13": {
      "coupling": true,
+     "inherit_coupling_from": "3",
      "state": "missing",
      "evidence": [],
      "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
@@ -5837,6 +5935,7 @@
     },
     "13": {
      "coupling": true,
+     "inherit_coupling_from": "3",
      "state": "missing",
      "evidence": [],
      "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",

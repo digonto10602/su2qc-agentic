@@ -34,15 +34,17 @@ def ladder_rules():
         {"id": "families", "kind": "files", "glob": "fam/*.json.gz", "gzip": True, "discovers": True,
          "case": {"from": "header", "pointer": "/lattice", "regex": "^2x(?P<Lx>\\d+)$"},
          "params": {"g2": ["/g2", {"file": "exact_2x{Lx}.json", "pointer": "/g2"}], "m": ["/m"]}}])
-    for n in ("6", "8", "10", "11"):
+    for n in ("6", "8", "10", "11", "13"):
         stages[n]["coupling"] = True
         stages[n]["inherit_coupling_from"] = "3"
     stages["8"]["evidence"] = [{"id": "circuits", "kind": "files", "glob": "circ/*_2x*/index.json",
                                 "case": {"from": "path", "regex": "_2x(?P<Lx>\\d+)/index"}}]
+    stages["13"]["evidence"] = [{"id": "pages", "kind": "files", "glob": "ex/*_2x*.html",
+                                 "case": {"from": "path", "regex": "_2x(?P<Lx>\\d+)\\.html$"}}]
     stages["10"]["evidence"] = [
         {"id": "noise-items", "kind": "json-items", "glob": "noise/index.json", "object": "/items",
          "item_case": {"pointer": "/lattice", "regex": "^2x(?P<Lx>\\d+)$"}, "file_pointer": "/path",
-         "where_positive": ["/n_rows"]}]
+         "result_nonempty": [""]}]
     stages["6"]["fallbacks"] = [
         {"when": {"max_Lx": 3, "task_registered": "t.small"}, "state": "runnable", "why": "small gate"},
         {"when": {"min_Lx": 5}, "state": "needs-owner", "why": "hours of CPU"},
@@ -63,7 +65,9 @@ def ladder_rules():
                    "why": {"3": "no charged circuits"},
                    "placements": [
                        {"Lx": 3, "sites": [0, 2], "key_contains": "static r=1|",
-                        "source": {"file": "scripts/g.py", "contains": "(3, (0, 2))"}},
+                        "source": {"file": "scripts/g.py", "contains": ["(3, (0, 2))"], "matches": [
+                            'r1 = models\\["2x3\\+static\\(0, 2\\)"\\]\\.reference',
+                            'refs\\[f"2x3\\+static r=1\\|[^\\n]*\\n[^\\n]*energies=r1\\.']}},
                        {"Lx": 3, "sites": [0, 4], "key_contains": "static r=2|",
                         "source": {"file": "scripts/g.py", "contains": "(3, (0, 4))"}}]},
         "stages": stages}, "not_covered_other": {"lattice": "only ladders and plaquettes"}}
@@ -110,17 +114,23 @@ def make_project(test, with_task=True):
         "2x2|g2=4.0|2B=0": {"g2": 4.0, "m": 0.75}, "2x3|g2=4.0|2B=0": {"g2": 4.0, "m": 0.75},
         "2x3|g2=2.0|2B=0": {"g2": 2.0, "m": 0.375}, "2x3+static r=1|g2=4.0|2B=0": {"g2": 4.0, "m": 0.75},
         "weird key": {"g2": 1.0}}})
-    write(skqd / "scripts" / "g.py", "for Lx, st in ((3, (0, 2)),):")  # only the first placement is quoted here
+    write(skqd / "scripts" / "g.py", G_PY)                           # only the first placement is quoted here
+    for page in ("ex/p_2x2.html", "ex/p_2x3.html"):
+        write(skqd / page, "<html></html>")
     write(skqd / "circ" / "x_2x2" / "index.json", {})
     write(skqd / "circ" / "x_2x4" / "index.json", {})
-    write(skqd / "noise" / "r" / "2x3" / "a.json", {})
+    write(skqd / "noise" / "r" / "2x3" / "a.json", {"noise": {"k": 1}})
+    write(skqd / "noise" / "r" / "2x3" / "b.json", {"noise": {"k": 2}})       # n_rows = 0 but a real result
+    write(skqd / "noise" / "r" / "2x3" / "c.json", [])                         # parses, but empty
     write(skqd / "noise" / "r" / "2x2" / "e.json", {})
     write(skqd / "noise" / "index.json", {"items": [
         {"lattice": "2x3", "path": "noise/r/2x3/a.json", "n_rows": 7},
         {"lattice": "2x3", "path": "noise/r/2x3/a.json", "n_rows": 7},          # listed twice: one evidence file
         {"lattice": "2x3", "path": "noise/r/2x3/gone.json", "n_rows": 7},       # file does not exist
-        {"lattice": "2x2", "path": "noise/r/2x2/e.json", "n_rows": 0},          # empty result
-        {"lattice": "2x4", "path": "noise/index.json", "n_rows": 1}, {"lattice": 5}]})
+        {"lattice": "2x3", "path": "noise/r/2x3/b.json", "n_rows": 0},          # no row table by design
+        {"lattice": "2x3", "path": "noise/r/2x3/c.json", "n_rows": 9},          # empty content: not stored
+        {"lattice": "2x2", "path": "noise/r/2x2/e.json", "n_rows": 4},          # empty content, rows claimed
+        {"lattice": "2x4", "path": "noise/index.json", "n_rows": 0}, {"lattice": 5}]})
     write(skqd / "hw" / "H0_2x2_ibm_x" / "counts" / "c1.json", {})
     write(skqd / "hw" / "H0_2x2_ibm_x" / "account_check_after.json", {})
     write(skqd / "hw" / "H0_2x2_ibm_x" / "counts" / "account_check_counts.json", {})   # must never be evidence
@@ -139,6 +149,12 @@ def case(table, Lx, static=False):
     return next(c for c in table["cases"] if c["lattice"] == "ladder" and c["Lx"] == Lx and c["static"] == static)
 
 
+G_PY = ('for Lx, st in ((3, (0, 2)),):\n'
+        '    r1 = models["2x3+static(0, 2)"].reference(g2, 0, k=3)\n'
+        '    refs[f"2x3+static r=1|g2={g2}|2B=0"] = dict(lattice="2x3+static r=1", g2=g2,\n'
+        '                                               energies=r1.energies.tolist())\n')
+
+
 class TestGenerate(unittest.TestCase):
     def setUp(self):
         self.root, self.clones = make_project(self)
@@ -148,16 +164,35 @@ class TestGenerate(unittest.TestCase):
         # one index file lists items of several sizes; only existing, non-empty result files count, each once
         e3 = case(self.table, 3)["stages"]["10"]
         self.assertEqual(e3["state"], "stored")
-        self.assertEqual([e["path"] for e in e3["evidence"]], ["work/toy/noise/r/2x3/a.json"])
-        self.assertEqual(case(self.table, 2)["stages"]["10"]["state"], "missing")      # n_rows = 0
+        # b.json has n_rows = 0 and counts (the criterion is the content); c.json is empty and does not
+        self.assertEqual([e["path"] for e in e3["evidence"]], ["work/toy/noise/r/2x3/a.json", "work/toy/noise/r/2x3/b.json"])
+        self.assertEqual(case(self.table, 2)["stages"]["10"]["state"], "missing")      # e.json is {}
         self.assertEqual(case(self.table, 4)["stages"]["10"]["evidence"][0]["path"], "work/toy/noise/index.json")
+
+    def test_a_result_file_that_does_not_parse_is_an_error(self):
+        write(Path(self.clones["toy"]) / "noise" / "r" / "2x3" / "a.json", "{broken")
+        with self.assertRaises(ValueError) as cm:
+            C.generate(self.root, clones=self.clones)
+        self.assertIn("a.json", str(cm.exception))
+
+    def test_a_placement_needs_the_quotes_that_tie_the_pair_to_its_label(self):
+        script = Path(self.clones["toy"]) / "scripts" / "g.py"
+        for broken in (G_PY.replace("energies=r1.", "energies=r2."),                      # key r=1 filled from r2
+                       G_PY.replace('r1 = models["2x3+static(0, 2)"]', 'r1 = models["2x3+static(0, 4)"]'),
+                       G_PY.replace("(3, (0, 2))", "(3, (0, 3))")):
+            write(script, broken)
+            table = C.generate(self.root, clones=self.clones)
+            self.assertEqual(case(table, 3, static=True)["static_placements"], [], broken)
+            self.assertEqual(table["generic"]["ladder-static"]["placements"], [])
+        write(script, G_PY)
+        self.assertEqual(len(case(C.generate(self.root, clones=self.clones), 3, static=True)["static_placements"]), 1)
 
     def test_only_placements_quoted_by_their_source_file_are_kept(self):
         c = case(self.table, 3, static=True)
         self.assertEqual([p["sites"] for p in c["static_placements"]], [[0, 2]])
         self.assertEqual(self.table["generic"]["ladder-static"]["placements"], [{"Lx": 3, "sites": [0, 2]}])
         self.assertEqual(c["stored_beyond_gap"], [2, 7])
-        self.assertEqual(case(self.table, 2)["stored_beyond_gap"], [7, 8, 11])
+        self.assertEqual(case(self.table, 2)["stored_beyond_gap"], [7, 8, 11, 13])
 
     def test_cases_are_discovered_from_the_files(self):
         ids = [c["id"] for c in self.table["cases"]]
@@ -209,7 +244,7 @@ class TestGenerate(unittest.TestCase):
         c = case(self.table, 2)                                         # 0 runnable, 1-3 stored, 4 optional, 5 missing
         self.assertEqual(c["furthest_stage"], 4)
         self.assertEqual(c["stopped_because"], "stage 5: missing - nothing for stage 5")
-        self.assertEqual(c["highest_stored_stage"], 11)
+        self.assertEqual(c["highest_stored_stage"], 13)
         self.assertEqual(case(self.table, 3, static=True)["furthest_stage"], 0)    # stage 1 missing for static charges
         self.assertEqual(case(self.table, 3, static=True)["highest_stored_stage"], 7)
 
@@ -293,7 +328,7 @@ class TestLookup(unittest.TestCase):
         self.assertIn("inherited", r["stages"]["11"]["coupling_note"])
         self.assertEqual(r["stages"]["8"]["state"], "stored")
         away = self.ask(lattice="ladder", Lx=2, g2=3.0)
-        for n in ("6", "8", "11"):
+        for n in ("6", "8", "11", "13"):
             self.assertEqual(away["stages"][n]["state"], "missing", n)
             self.assertIn("stage 3", away["stages"][n]["why"])
             self.assertIn("4.0", away["stages"][n]["why"])
@@ -308,7 +343,8 @@ class TestLookup(unittest.TestCase):
         self.assertEqual(r["stored_beyond_gap"], [2])
         self.assertEqual(r["stored_beyond_gap_text"], "stored beyond the gap: stages 2")
         full = self.ask(lattice="ladder", Lx=2, g2=4.0)
-        self.assertEqual(full["stored_beyond_gap"], [7, 8, 11])
+        self.assertEqual(full["stored_beyond_gap"], [7, 8, 11, 13])
+        self.assertEqual(self.ask(lattice="ladder", Lx=2, g2=3.0)["stored_beyond_gap"], [2])      # 13 no longer counted
         self.assertEqual(self.ask(lattice="plaquette")["stored_beyond_gap_text"], "stored beyond the gap: none")
 
     def test_sizes_beyond_the_stored_ones_say_so_plainly(self):
