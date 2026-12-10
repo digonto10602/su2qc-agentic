@@ -1,0 +1,487 @@
+[
+ {
+  "group": "hash",
+  "label": "independent recomputation",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "key order reversed at every level",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with list order inputs",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with command arg order",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with stage",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with nested volatile change",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with nested check",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with seed value",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with int 30 -> float 30.0 (representation)",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with bool vs int",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with env added",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with non-ascii note",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "changes with expected_returncode added",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "unicode note differs from escaped-ascii lookalike",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "unhashable NaN",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "unhashable non-JSON object",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "hash",
+  "label": "unhashable set",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "missing directory",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "path is a file",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "empty directory -> {}",
+  "expect": [
+   "ok",
+   []
+  ],
+  "got": [
+   "ok",
+   []
+  ],
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "tasks: [] -> {}",
+  "expect": [
+   "ok",
+   []
+  ],
+  "got": [
+   "ok",
+   []
+  ],
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "duplicate name same file",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "duplicate name two files",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "duplicate name differing only by changing content",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "repeated JSON key in task",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "repeated top-level key",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "malformed JSON",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "empty file",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "BOM",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "invalid UTF-8",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "NaN literal in task",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "tasks not list",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "top-level is a list",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "missing tasks key",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "extra top-level key",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "task is a string",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "task is null",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "unknown environment",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "one bad task among good, 2nd file",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "deeply nested JSON (RecursionError path)",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "huge int literal digits",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "non-*.json ignored; dotfile .hidden.json refused (informational)",
+  "expect": [
+   "RegistryError",
+   "~/Projects/su2qc-agentic/scratch/tester/regdirs/skip/.hidden.json: cannot be read as JS"
+  ],
+  "got": [
+   "RegistryError",
+   "~/Projects/su2qc-agentic/scratch/tester/regdirs/skip/.hidden.json: cannot be read as JS"
+  ],
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "sub-directory ignored (informational)",
+  "expect": [
+   "ok",
+   [
+    "skqd.demo"
+   ]
+  ],
+  "got": [
+   "ok",
+   [
+    "skqd.demo"
+   ]
+  ],
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "a directory named b.json",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "unreadable file (running as uid 1000)",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "dangling symlink *.json",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "load",
+  "label": "good load returns equal tasks",
+  "expect": true,
+  "got": true,
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "missing key",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "empty",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "entry without python",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "python not text",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "bad name",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "extra key",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "list",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "entry not object",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "empty python",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "BOM",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "repeated",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "missing file",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "group": "env",
+  "label": "good file",
+  "expect": [
+   "coding",
+   "system"
+  ],
+  "got": [
+   "coding",
+   "system"
+  ],
+  "ok": true
+ },
+ {
+  "group": "plan1.7",
+  "label": "8 real gate tasks load",
+  "expect": [
+   "ok",
+   [
+    "skqd.gate.CS",
+    "skqd.gate.CV_2x2_info",
+    "skqd.gate.E2",
+    "skqd.gate.E3",
+    "skqd.gate.H0_dryrun",
+    "skqd.gate.H0_model",
+    "skqd.gate.L2",
+    "skqd.gate.L3"
+   ]
+  ],
+  "got": [
+   "ok",
+   [
+    "skqd.gate.CS",
+    "skqd.gate.CV_2x2_info",
+    "skqd.gate.E2",
+    "skqd.gate.E3",
+    "skqd.gate.H0_dryrun",
+    "skqd.gate.H0_model",
+    "skqd.gate.L2",
+    "skqd.gate.L3"
+   ]
+  ],
+  "ok": true
+ }
+]

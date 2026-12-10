@@ -1,0 +1,1178 @@
+[
+ {
+  "group": "schema",
+  "label": "unknown top-level tolerance",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "unknown top-level skip_check",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "unknown top-level timeout",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "unknown top-level approved",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "unknown top-level Name",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "unknown top-level check_command",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "unknown key in cost",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "unknown key in check",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "unknown key in output",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "unknown key in seed",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "max_spend ok",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "schema",
+  "label": "max_spend negative",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "stage True",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "cores True",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "mem_bytes True",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "seed value True",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "cpu_seconds True",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "expected_returncode True",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "stage False",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "cores False",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "mem_bytes False",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "seed value False",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "cpu_seconds False",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "expected_returncode False",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "cpu_seconds nan",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "cpu_seconds inf",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "cpu_seconds float ok",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "cores 4 ok",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "cores 0",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "mem 6GiB ok",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "name int",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "name empty",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "name with space",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "name with newline",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "name slash",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "repo path",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "env bool value",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "env bad name",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "env secret name",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "task is list",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "seed dup",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "seed negative int ok",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "types",
+  "label": "seed huge int ok",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input '/abs'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input '~/x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input '~'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input 'a/../b'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input '..'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input '../x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input 'a//b'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input 'a/'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input ''",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input 'a\\\\b'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input 'a\\x00b'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input '-rf'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input './x'",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "paths",
+  "label": "input 'a/./b'",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "paths",
+  "label": "input 'C:\\\\x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input 'src/skqd/'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output path '/abs'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output reference '/abs'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output path '~/x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output reference '~/x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output path '../x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output reference '../x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output path 'a\\\\b'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output reference 'a\\\\b'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output path 'a\\x00b'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output reference 'a\\x00b'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input dup",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "output dup path",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input list contains int",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "paths",
+  "label": "input a symlinked-looking ok",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "env bash -c",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "busybox sh",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "/bin/bash",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "/usr/bin/env sh",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "env -S",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "nice bash",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "xargs",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "script.sh arg",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "bash upper",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "dash trailing",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "zsh",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "python -c",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "python3 -c",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "/usr/bin/python3 -c",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "python3.12 -c",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "python -Ic",
+  "expect": "refused",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "python -Bc",
+  "expect": "refused",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "python -c- combined -Sc",
+  "expect": "refused",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "python -ccode attached",
+  "expect": "refused",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "python -I -c",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "python -m",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "python -",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "python script -c cfg (script option)",
+  "expect": "accepted?",
+  "got": "refused",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "env python -c",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "perl -e",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "node -e",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "{python} --command",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "python -m with -c as arg to module",
+  "expect": "accepted?",
+  "got": "refused",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "pythonw -c",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "uv run python -c",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "sh in later arg basename",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "arg a path ending /sh",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "plain real E2",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "real CV",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "shell metachar in arg",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "NUL",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "empty element ok?",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "command",
+  "label": "empty program",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "tuple",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "command",
+  "label": "string",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "good /runtime_s",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "good /environment",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "good /data/build_time_s",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "good /data/timing/*/1",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "good /data/runtimes",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "good /data/runtimes/analysis_s",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "good /environment/timestamp",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "good /data/timing",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "good /data/record_stamp",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "good /data/x/y/z",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad ''",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '//'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/status'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/gate'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/criteria'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/criteria/*'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/criteria/0/passed'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/passed'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data/'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data/*'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data/*/*'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/*'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/*/status'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/*/x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data/status'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data/gate'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data/criteria/x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data/a/passed'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/a/status/b'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad 'status'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad 'runtime_s'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad 'data/x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/runtime_s/'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data//x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data/~'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data/~2'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/data/a~'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/environment~x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/ data'",
+  "expect": "refused",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "volatile",
+  "label": "bad '\\x00/x'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bad '/status\\x00'",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "not a string",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "None",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "dup",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bytes compare + volatile",
+  "expect": "refused",
+  "got": "refused",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "bytes compare no volatile",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "jsonl with volatile",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "tilde escapes ok",
+  "expect": "accepted",
+  "got": "accepted",
+  "ok": true
+ },
+ {
+  "group": "volatile",
+  "label": "case variant Status",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "volatile",
+  "label": "'*' in middle matching verdicts: /data/*/value",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "volatile",
+  "label": "/**",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "volatile",
+  "label": "partial wildcard /sta*",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ },
+ {
+  "group": "volatile",
+  "label": "trailing-space status",
+  "expect": "accepted?",
+  "got": "accepted",
+  "ok": false
+ }
+]

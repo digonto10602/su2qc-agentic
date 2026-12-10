@@ -1,0 +1,164 @@
+{
+ "E2": {
+  "verdict_keys_under_data": [],
+  "timing_like": [
+   "/runtime_s",
+   "/environment/timestamp"
+  ],
+  "refused": []
+ },
+ "CS": {
+  "verdict_keys_under_data": [],
+  "timing_like": [
+   "/runtime_s",
+   "/environment/timestamp"
+  ],
+  "refused": []
+ },
+ "E3": {
+  "verdict_keys_under_data": [],
+  "timing_like": [
+   "/data/build_time_s",
+   "/runtime_s",
+   "/environment/timestamp"
+  ],
+  "refused": []
+ },
+ "L3": {
+  "verdict_keys_under_data": [],
+  "timing_like": [
+   "/runtime_s",
+   "/environment/timestamp"
+  ],
+  "refused": []
+ },
+ "L2": {
+  "verdict_keys_under_data": [],
+  "timing_like": [
+   "/data/timing",
+   "/runtime_s",
+   "/environment/timestamp"
+  ],
+  "refused": []
+ },
+ "CV_2x2_info": {
+  "verdict_keys_under_data": [],
+  "timing_like": [
+   "/data/information/B=0/full_point/mu_s",
+   "/data/information/B=1/full_point/mu_s",
+   "/data/curves/B=0/draws/0/points/0/mu_s",
+   "/data/curves/B=0/draws/0/points/1/mu_s",
+   "/data/curves/B=0/draws/0/points/2/mu_s",
+   "/data/curves/B=0/draws/0/points/3/mu_s",
+   "/data/curves/B=0/draws/0/points/4/mu_s",
+   "/data/curves/B=0/draws/1/points/0/mu_s",
+   "/data/curves/B=0/draws/1/points/1/mu_s",
+   "/data/curves/B=0/draws/1/points/2/mu_s",
+   "/data/curves/B=0/draws/1/points/3/mu_s",
+   "/data/curves/B=0/draws/1/points/4/mu_s",
+   "/data/curves/B=0/draws/2/points/0/mu_s",
+   "/data/curves/B=0/draws/2/points/1/mu_s",
+   "/data/curves/B=0/draws/2/points/2/mu_s",
+   "/data/curves/B=0/draws/2/points/3/mu_s",
+   "/data/curves/B=0/draws/2/points/4/mu_s",
+   "/data/curves/B=0/draws/3/points/0/mu_s",
+   "/data/curves/B=0/draws/3/points/1/mu_s",
+   "/data/curves/B=0/draws/3/points/2/mu_s",
+   "/data/curves/B=0/draws/3/points/3/mu_s",
+   "/data/curves/B=0/draws/3/points/4/mu_s",
+   "/data/curves/B=0/draws/4/points/0/mu_s",
+   "/data/curves/B=0/draws/4/points/1/mu_s",
+   "/data/curves/B=0/draws/4/points/2/mu_s",
+   "/data/curves/B=0/draws/4/points/3/mu_s",
+   "/data/curves/B=0/draws/4/points/4/mu_s",
+   "/data/curves/B=0/draws/5/points/0/mu_s",
+   "/data/curves/B=0/draws/5/points/1/mu_s",
+   "/data/curves/B=0/draws/5/points/2/mu_s",
+   "/data/curves/B=0/draws/5/points/3/mu_s",
+   "/data/curves/B=0/draws/5/points/4/mu_s",
+   "/data/curves/B=0/draws/6/points/0/mu_s",
+   "/data/curves/B=0/draws/6/points/1/mu_s",
+   "/data/curves/B=0/draws/6/points/2/mu_s",
+   "/data/curves/B=0/draws/6/points/3/mu_s",
+   "/data/curves/B=0/draws/6/points/4/mu_s",
+   "/data/curves/B=0/draws/7/points/0/mu_s",
+   "/data/curves/B=0/draws/7/points/1/mu_s",
+   "/data/curves/B=0/draws/7/points/2/mu_s",
+   "/data/curves/B=0/draws/7/points/3/mu_s",
+   "/data/curves/B=0/draws/7/points/4/mu_s",
+   "/data/curves/B=0/draws/8/points/0/mu_s",
+   "/data/curves/B=0/draws/8/points/1/mu_s",
+   "/data/curves/B=0/draws/8/points/2/mu_s",
+   "/data/curves/B=0/draws/8/points/3/mu_s",
+   "/data/curves/B=0/draws/8/points/4/mu_s",
+   "/data/curves/B=0/draws/9/points/0/mu_s",
+   "/data/curves/B=0/draws/9/points/1/mu_s",
+   "/data/curves/B=0/draws/9/points/2/mu_s"
+  ],
+  "refused": []
+ },
+ "H0_dryrun": {
+  "verdict_keys_under_data": [],
+  "timing_like": [
+   "/runtime_s",
+   "/environment/timestamp"
+  ],
+  "refused": []
+ },
+ "H0_model": {
+  "verdict_keys_under_data": [],
+  "timing_like": [
+   "/data/record_stamp",
+   "/data/record_last_update_date",
+   "/data/t2_override_table/0/T2star_measured_s",
+   "/data/t2_override_table/0/T2star_upper_bound_s",
+   "/data/t2_override_table/0/T2_record_echo_s",
+   "/data/t2_override_table/0/T2_used_s",
+   "/data/t2_override_table/1/T2star_measured_s",
+   "/data/t2_override_table/1/T2star_upper_bound_s",
+   "/data/t2_override_table/1/T2_record_echo_s",
+   "/data/t2_override_table/1/T2_used_s",
+   "/data/t2_override_table/2/T2star_measured_s",
+   "/data/t2_override_table/2/T2star_upper_bound_s",
+   "/data/t2_override_table/2/T2_record_echo_s",
+   "/data/t2_override_table/2/T2_used_s",
+   "/data/t2_override_table/3/T2star_measured_s",
+   "/data/t2_override_table/3/T2star_upper_bound_s",
+   "/data/t2_override_table/3/T2_record_echo_s",
+   "/data/t2_override_table/3/T2_used_s",
+   "/data/t2_override_table/4/T2star_measured_s",
+   "/data/t2_override_table/4/T2star_upper_bound_s",
+   "/data/t2_override_table/4/T2_record_echo_s",
+   "/data/t2_override_table/4/T2_used_s",
+   "/data/t2_override_table/5/T2star_measured_s",
+   "/data/t2_override_table/5/T2star_upper_bound_s",
+   "/data/t2_override_table/5/T2_record_echo_s",
+   "/data/t2_override_table/5/T2_used_s",
+   "/data/t2_override_table/6/T2star_measured_s",
+   "/data/t2_override_table/6/T2star_upper_bound_s",
+   "/data/t2_override_table/6/T2_record_echo_s",
+   "/data/t2_override_table/6/T2_used_s",
+   "/data/t2_override_table/7/T2star_measured_s",
+   "/data/t2_override_table/7/T2star_upper_bound_s",
+   "/data/t2_override_table/7/T2_record_echo_s",
+   "/data/t2_override_table/7/T2_used_s",
+   "/data/t2_override_table/8/T2star_measured_s",
+   "/data/t2_override_table/8/T2star_upper_bound_s",
+   "/data/t2_override_table/8/T2_record_echo_s",
+   "/data/t2_override_table/8/T2_used_s",
+   "/data/t2_override_table/9/T2star_measured_s",
+   "/data/t2_override_table/9/T2star_upper_bound_s",
+   "/data/t2_override_table/9/T2_record_echo_s",
+   "/data/t2_override_table/9/T2_used_s",
+   "/data/t2_override_table/10/T2star_measured_s",
+   "/data/t2_override_table/10/T2star_upper_bound_s",
+   "/data/t2_override_table/10/T2_record_echo_s",
+   "/data/t2_override_table/10/T2_used_s",
+   "/data/t2_override_table/11/T2star_measured_s",
+   "/data/t2_override_table/11/T2star_upper_bound_s",
+   "/data/t2_override_table/11/T2_record_echo_s",
+   "/data/t2_override_table/11/T2_used_s"
+  ],
+  "refused": []
+ }
+}
