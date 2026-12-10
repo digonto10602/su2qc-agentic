@@ -11,7 +11,7 @@ message on standard error):
     replay TASK [--runs-dir DIR] [--ledger FILE] [--wait-seconds S]
     coverage [--out DIR]
     lookup REQUEST.json
-    test2m [--start-dir DIR] ID...
+    test2m [--start-dir DIR] [--cores N] ID...
 
 Implemented: ``test2m`` (step 1.2).  ``compare`` (1.3), ``replay`` (1.8), ``coverage`` and ``lookup`` (1.9)
 still raise NotImplementedError.
@@ -50,6 +50,8 @@ def build_parser():
 
     p = sub.add_parser("test2m", help="run test ids through the 2-minute wrapper")
     p.add_argument("--start-dir", default=os.path.join(ROOT, "tests", "acceptance", "m1"))
+    p.add_argument("--cores", type=int, default=1, metavar="N",
+                   help="idle cores of the machine share granted to each test (default 1)")
     p.add_argument("ids", nargs="+", metavar="ID")
     return parser
 
@@ -57,7 +59,7 @@ def build_parser():
 def command_test2m(args):
     """Run test ids through the 2-minute wrapper; exit 0 if every test passed, 1 otherwise."""
     from engine import testwrap
-    result = testwrap.run_tests(args.ids, start_dir=args.start_dir)
+    result = testwrap.run_tests(args.ids, start_dir=args.start_dir, n_cores=args.cores)
     print(json.dumps(result, indent=1))
     return 0 if result["ok"] else 1
 

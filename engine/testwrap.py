@@ -44,8 +44,9 @@ def _pause(seconds):
     time.sleep(seconds)
 
 
-def _wait_for_start(mem_bytes, cores, resources, wait_seconds):
-    """Wait until memory admission allows ``mem_bytes`` and a core is idle; returns the cores to use."""
+def _wait_for_start(mem_bytes, cores, resources, wait_seconds, n_cores=1):
+    """Wait until memory admission allows ``mem_bytes`` and ``n_cores`` cores of the share are idle (all of them at
+    the same time); returns the cores to use."""
     deadline = time.monotonic() + wait_seconds
     reason = ""
     while True:
@@ -53,10 +54,10 @@ def _wait_for_start(mem_bytes, cores, resources, wait_seconds):
         if verdict["admit"]:
             if cores is not None:
                 return list(cores)
-            idle = limits.pick_idle_cores(limits.core_busy_fractions(0.5), n=1, resources=resources)
-            if idle:
+            idle = limits.pick_idle_cores(limits.core_busy_fractions(0.5), n=n_cores, resources=resources)
+            if len(idle) == n_cores:
                 return idle
-            reason = "no core of the machine share is idle"
+            reason = f"fewer than {n_cores} core(s) of the machine share are idle"
         else:
             reason = verdict["reason"]
         if time.monotonic() >= deadline:
@@ -73,10 +74,13 @@ def _tail(path):
 
 
 def run_tests(test_ids, *, start_dir, cpu_seconds=TEST_CPU_SECONDS, mem_bytes=2 ** 30, cores=None, resources=None,
-              wait_seconds=WAIT_SECONDS):
+              wait_seconds=WAIT_SECONDS, n_cores=1):
     """Run each test id (``module.Class.method``, the module found in ``start_dir``) in its own limited process.
 
-    ``cores=None`` takes one idle core of the machine share for every test (waiting up to ``wait_seconds``).
+    ``cores=None`` takes ``n_cores`` (default 1) idle cores of the machine share for every test (waiting up to
+    ``wait_seconds`` until that many are idle together).  ``n_cores`` must be between 1 and ``MAX_CORES`` and at
+    most the number of usable cores of the share, else ``LimitError``; it cannot be combined with an explicit
+    ``cores`` list.  A test that needs several cores (for example a test of a process tree) is granted them here.
     Returns ``{"ok", "cpu_limit_seconds", "tests": [{"id", "status", "cpu_seconds", "peak_rss_bytes",
     "wall_seconds", "returncode", "cores", ...}]}`` with status ``PASS``, ``FAIL`` or ``KILLED_CPU`` /
     ``KILLED_MEMORY`` / ``KILLED_WALL``.  Failing tests carry ``output_tail`` (the end of the test's output) and a
@@ -94,6 +98,12 @@ def run_tests(test_ids, *, start_dir, cpu_seconds=TEST_CPU_SECONDS, mem_bytes=2 
     if not start_dir.is_dir():
         raise LimitError(f"start_dir {str(start_dir)!r} is not a directory")
     share = limits.load_resources(resources)
+    if not isinstance(n_cores, int) or isinstance(n_cores, bool) or not 1 <= n_cores <= limits.MAX_CORES:
+        raise LimitError(f"n_cores must be an integer between 1 and {limits.MAX_CORES}, got {n_cores!r}")
+    if n_cores > len(share["cores"]):
+        raise LimitError(f"n_cores={n_cores} but {share['path']} gives only {len(share['cores'])} usable core(s)")
+    if cores is not None and n_cores != 1:
+        raise LimitError("give either an explicit cores list or n_cores, not both")
     if not isinstance(mem_bytes, int) or isinstance(mem_bytes, bool) or not 0 < mem_bytes <= share["max_total_mem_bytes"]:
         raise LimitError(f"mem_bytes must be in (0, {share['max_total_mem_bytes']}] by the machine share, got {mem_bytes!r}")
 
@@ -102,7 +112,7 @@ def run_tests(test_ids, *, start_dir, cpu_seconds=TEST_CPU_SECONDS, mem_bytes=2 
     results = []
     with tempfile.TemporaryDirectory(dir=scratch_root) as scratch:
         for index, test_id in enumerate(test_ids):
-            granted = _wait_for_start(mem_bytes, cores, resources, wait_seconds)
+            granted = _wait_for_start(mem_bytes, cores, resources, wait_seconds, n_cores)
             out_path = os.path.join(scratch, f"{index}.out")
             err_path = os.path.join(scratch, f"{index}.err")
             report = limits.run_limited(

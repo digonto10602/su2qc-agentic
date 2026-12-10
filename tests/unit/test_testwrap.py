@@ -5,7 +5,7 @@ import sys
 import unittest
 from unittest import mock
 
-from _util import CHILD_GUARD, GIB, PY, ROOT, mark_children, project_share, tmpdir
+from _util import CHILD_GUARD, GIB, PY, ROOT, mark_children, project_share, tmpdir, write_share
 from engine import limits as L
 from engine import testwrap as W
 
@@ -155,7 +155,41 @@ class TestAdmissionBeforeStart(WrapCase):
                 mock.patch.object(L, "pick_idle_cores", return_value=[]):
             with self.assertRaises(L.LimitError) as caught:
                 W.run_tests(self.ids("pass"), start_dir=self.start, cpu_seconds=5, wait_seconds=0)
-        self.assertIn("no core", str(caught.exception))
+        self.assertIn("idle", str(caught.exception))
+
+    def test_n_cores_default_is_one_and_n_cores_idle_cores_are_waited_for(self):
+        share = L.load_resources()["cores"]
+        seen = []
+
+        def pick(busy, n=4, resources=None):
+            seen.append(n)
+            return share[:n] if len(seen) > 1 else share[:n - 1]          # the first look finds one core too few
+
+        with mock.patch.object(L, "core_busy_fractions", return_value={}), \
+                mock.patch.object(L, "pick_idle_cores", side_effect=pick), mock.patch.object(W, "_pause"):
+            one = W.run_tests(self.ids("pass"), start_dir=self.start, cpu_seconds=5)
+            self.assertEqual(seen, [1, 1])                                    # default: one core, as before
+            self.assertEqual(one["tests"][0]["cores"], share[:1])
+            seen.clear()
+            r = W.run_tests(self.ids("pass"), start_dir=self.start, cpu_seconds=5, n_cores=len(share))
+        self.assertEqual(seen, [len(share)] * 2)                              # asked again until all were idle
+        self.assertEqual(r["tests"][0]["cores"], share)
+
+    def test_three_cores_on_a_three_core_share_and_more_is_refused(self):
+        mine = L.load_resources()["cores"][:3]                  # a share of three cores: those of this project
+        three = write_share(self.dir / "three.json", cores=",".join(str(c) for c in mine))
+        with mock.patch.object(L, "core_busy_fractions", return_value={c: 0.0 for c in mine}):
+            r = W.run_tests(self.ids("pass"), start_dir=self.start, cpu_seconds=5, n_cores=3, resources=three,
+                            wait_seconds=0)
+        self.assertTrue(r["ok"])
+        self.assertEqual(sorted(r["tests"][0]["cores"]), sorted(mine))
+        marker = self.dir / "started"
+        (self.dir / "unitwrap_cases.py").write_text(CASES + f"\nopen({str(marker)!r}, 'w').close()\n")
+        for kw in (dict(n_cores=len(mine) + 1, resources=three), dict(n_cores=0), dict(n_cores=5), dict(n_cores=True),
+                   dict(n_cores=2.0), dict(n_cores=2, cores=project_share()[:1])):
+            with self.assertRaises(L.LimitError, msg=str(kw)):
+                W.run_tests(self.ids("pass"), start_dir=self.start, cpu_seconds=5, **kw)
+        self.assertFalse(marker.exists())
 
     def test_tests_run_one_at_a_time(self):
         d = self.dir
@@ -197,6 +231,14 @@ class TestConductorCommand(unittest.TestCase):
         self.assertEqual(p.returncode, 2)
         self.assertIn("LimitError", p.stderr)
         self.assertEqual(p.stdout, "")
+
+    def test_cores_option(self):
+        p = self.run_conductor("--start-dir", str(self.FIX), "--cores", "2", "wrapfix_cases.Cases.test_quick_pass")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(len(json.loads(p.stdout)["tests"][0]["cores"]), 2)
+        p = self.run_conductor("--start-dir", str(self.FIX), "--cores", "99", "wrapfix_cases.Cases.test_quick_pass")
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("LimitError", p.stderr)
 
 
 if __name__ == "__main__":
