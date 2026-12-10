@@ -1,0 +1,10 @@
+# conductor clones of the source repositories (kickoff rule 3)
+work/
+# virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+# secrets never enter this folder (kickoff rule 7)
+.env
+*.key

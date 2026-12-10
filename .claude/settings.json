@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(~/Projects/su2qc-skqd/**)",
+      "Edit(~/Projects/su2qc-encoding/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/confine.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
