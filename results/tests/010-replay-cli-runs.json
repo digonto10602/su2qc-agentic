@@ -1,0 +1,121 @@
+{
+ "E2": {
+  "rc": 0,
+  "status": "EQUAL",
+  "wall": 5.1,
+  "child_cpu_incl_conductor": 4.8,
+  "run": {
+   "status": "OK",
+   "returncode": 0,
+   "cpu_seconds": 4.368008,
+   "peak_rss_bytes": 151257088,
+   "wall_seconds": 4.49706603300001,
+   "cores": [
+    9
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "seq": 0,
+  "n_cmp": 1,
+  "cmp": [
+   [
+    "validation/E2.json",
+    true,
+    true,
+    false
+   ]
+  ],
+  "stderr": ""
+ },
+ "CS": {
+  "rc": 0,
+  "status": "EQUAL",
+  "wall": 3.5,
+  "child_cpu_incl_conductor": 3.1,
+  "run": {
+   "status": "OK",
+   "returncode": 0,
+   "cpu_seconds": 2.749612,
+   "peak_rss_bytes": 611909632,
+   "wall_seconds": 2.830157173000771,
+   "cores": [
+    7
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "seq": 1,
+  "n_cmp": 1,
+  "cmp": [
+   [
+    "validation/CS.json",
+    true,
+    false,
+    false
+   ]
+  ],
+  "stderr": ""
+ },
+ "E3": {
+  "rc": 0,
+  "status": "EQUAL",
+  "wall": 19.6,
+  "child_cpu_incl_conductor": 20.3,
+  "run": {
+   "status": "OK",
+   "returncode": 0,
+   "cpu_seconds": 18.756038999999998,
+   "peak_rss_bytes": 226144256,
+   "wall_seconds": 18.90204798099876,
+   "cores": [
+    9
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "seq": 2,
+  "n_cmp": 2,
+  "cmp": [
+   [
+    "validation/E3.json",
+    true,
+    false,
+    false
+   ],
+   [
+    "data/references.json",
+    true,
+    false,
+    false
+   ]
+  ],
+  "stderr": ""
+ },
+ "L3": {
+  "rc": 0,
+  "status": "EQUAL",
+  "wall": 9.1,
+  "child_cpu_incl_conductor": 10.8,
+  "run": {
+   "status": "FAILED",
+   "returncode": 1,
+   "cpu_seconds": 9.912479,
+   "peak_rss_bytes": 568446976,
+   "wall_seconds": 8.439187192001555,
+   "cores": [
+    7,
+    8
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "seq": 3,
+  "n_cmp": 1,
+  "cmp": [
+   [
+    "validation/L3.json",
+    true,
+    true,
+    false
+   ]
+  ],
+  "stderr": ""
+ }
+}

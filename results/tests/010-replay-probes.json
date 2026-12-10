@@ -1,0 +1,212 @@
+[
+ {
+  "label": "CS with expected_returncode 1 -> FAILED",
+  "expect": "FAILED",
+  "got": "FAILED",
+  "ok": true
+ },
+ {
+  "label": "  comparisons empty",
+  "expect": "[]",
+  "got": "[]",
+  "ok": true
+ },
+ {
+  "label": "  ledger status",
+  "expect": "FAILED",
+  "got": "FAILED",
+  "ok": true
+ },
+ {
+  "label": "  outputs recorded as hashes (file exists)",
+  "expect": "True",
+  "got": "True",
+  "ok": true
+ },
+ {
+  "label": "changed reference value -> DIFFERENT",
+  "expect": "DIFFERENT",
+  "got": "DIFFERENT",
+  "ok": true
+ },
+ {
+  "label": "  exit code of CLI semantic: not EQUAL",
+  "expect": "False",
+  "got": "False",
+  "ok": true
+ },
+ {
+  "label": "  difference names the criteria value",
+  "expect": "True",
+  "got": "True",
+  "ok": true
+ },
+ {
+  "label": "reference changed by 1e-12 relative -> EQUAL",
+  "expect": "EQUAL",
+  "got": "DIFFERENT",
+  "ok": false
+ },
+ {
+  "label": "flipped pass flag in reference -> DIFFERENT",
+  "expect": "DIFFERENT",
+  "got": "DIFFERENT",
+  "ok": true
+ },
+ {
+  "label": "flipped status in reference -> DIFFERENT",
+  "expect": "DIFFERENT",
+  "got": "DIFFERENT",
+  "ok": true
+ },
+ {
+  "label": "only the two volatile keys differ -> EQUAL",
+  "expect": "EQUAL",
+  "got": "EQUAL",
+  "ok": true
+ },
+ {
+  "label": "missing reference -> DIFFERENT",
+  "expect": "DIFFERENT",
+  "got": "DIFFERENT",
+  "ok": true
+ },
+ {
+  "label": "  references recorded null",
+  "expect": "None",
+  "got": "None",
+  "ok": true
+ },
+ {
+  "label": "missing output -> DIFFERENT",
+  "expect": "DIFFERENT",
+  "got": "DIFFERENT",
+  "ok": true
+ },
+ {
+  "label": "  outputs recorded null",
+  "expect": "None",
+  "got": "None",
+  "ok": true
+ },
+ {
+  "label": "  comparison says why (error key)",
+  "expect": "True",
+  "got": "True",
+  "ok": true
+ },
+ {
+  "label": "unsigned long task (121 s) -> REFUSED by guard",
+  "expect": "('REFUSED', 'guard')",
+  "got": "('REFUSED', 'guard')",
+  "ok": true
+ },
+ {
+  "label": "  no run folder created",
+  "expect": "8",
+  "got": "8",
+  "ok": true
+ },
+ {
+  "label": "  ledger record refused, outputs/inputs empty",
+  "expect": "({}, {})",
+  "got": "({}, {})",
+  "ok": true
+ },
+ {
+  "label": "paid task unsigned -> REFUSED",
+  "expect": "REFUSED",
+  "got": "REFUSED",
+  "ok": true
+ },
+ {
+  "label": "long task with default (real) approvals dir, no approval -> REFUSED",
+  "expect": "REFUSED",
+  "got": "REFUSED",
+  "ok": true
+ },
+ {
+  "label": "check type verifier -> ReplayError",
+  "expect": "ReplayError",
+  "got": "ReplayError",
+  "ok": true
+ },
+ {
+  "label": "  nothing appended to the ledger for it",
+  "expect": "True",
+  "got": "True",
+  "ok": true
+ },
+ {
+  "label": "exact-to-reference on CS (round-off 3e-18) -> DIFFERENT",
+  "expect": "DIFFERENT",
+  "got": "DIFFERENT",
+  "ok": true
+ },
+ {
+  "label": "input missing at commit",
+  "expect": "ReplayError",
+  "got": "ReplayError",
+  "ok": true
+ },
+ {
+  "label": "untracked folder as input",
+  "expect": "ReplayError",
+  "got": "ReplayError",
+  "ok": true
+ },
+ {
+  "label": "gate with src missing from inputs (insufficient inputs) is FAILED, not EQUAL",
+  "expect": "FAILED",
+  "got": "FAILED",
+  "ok": true
+ },
+ {
+  "label": "runs_dir inside tests/acceptance",
+  "expect": "ProtectedPathError",
+  "got": "ProtectedPathError",
+  "ok": true
+ },
+ {
+  "label": "runs_dir outside project",
+  "expect": "ProtectedPathError",
+  "got": "ProtectedPathError",
+  "ok": true
+ },
+ {
+  "label": "runs_dir with ..",
+  "expect": "ProtectedPathError",
+  "got": "ProtectedPathError",
+  "ok": true
+ },
+ {
+  "label": "task with unknown field -> RegistryError",
+  "expect": "RegistryError",
+  "got": "RegistryError",
+  "ok": true
+ },
+ {
+  "label": "explicit cores [8] -> run on [8]",
+  "expect": "[8]",
+  "got": "[8]",
+  "ok": true
+ },
+ {
+  "label": "ledger verify",
+  "expect": "14",
+  "got": "14",
+  "ok": true
+ },
+ {
+  "label": "every hash map value sha256 or null in all 14 records",
+  "expect": "[]",
+  "got": "[]",
+  "ok": true
+ },
+ {
+  "label": "ledger statuses",
+  "expect": "None",
+  "got": "None",
+  "ok": true
+ }
+]
