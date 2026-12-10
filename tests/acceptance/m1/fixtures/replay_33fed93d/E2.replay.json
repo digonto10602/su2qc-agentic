@@ -1,0 +1,324 @@
+{
+ "gate": "E2",
+ "title": "State counts (Table 2), vertex tables, codewords and decoder",
+ "status": "PASS",
+ "criteria": [
+  {
+   "name": "vertex table: corner (combinations, states)",
+   "value": "(6, 6)",
+   "threshold": "= (6, 6)",
+   "passed": true
+  },
+  {
+   "name": "vertex table: interior (combinations, states)",
+   "value": "(12, 13)",
+   "threshold": "= (12, 13)",
+   "passed": true
+  },
+  {
+   "name": "vertex table: corner + static 1/2 (combinations, states)",
+   "value": "(6, 7)",
+   "threshold": "= (6, 7)",
+   "passed": true
+  },
+  {
+   "name": "vertex table: interior + static 1/2 (combinations, states)",
+   "value": "(12, 17)",
+   "threshold": "= (12, 17)",
+   "passed": true
+  },
+  {
+   "name": "interior vertex, three flux ends, n=1: singlet multiplicity (13th state)",
+   "value": 2,
+   "threshold": "= 2",
+   "passed": true
+  },
+  {
+   "name": "charged corner, two flux ends, n=1: multiplicity",
+   "value": 2,
+   "threshold": "= 2",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[]: states",
+   "value": 82,
+   "threshold": "= 82",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[]: distinct ({j},{n}) labels",
+   "value": 82,
+   "threshold": "= 82",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[]: sector dims",
+   "value": "{-4: 2, -2: 20, 0: 38, 2: 20, 4: 2}",
+   "threshold": "= {-4: 2, -2: 20, 0: 38, 2: 20, 4: 2}",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[]: qubits",
+   "value": 12,
+   "threshold": "= 12",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[]: encode-decode round trip",
+   "value": "82/82",
+   "threshold": "all states",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[]: codewords distinct",
+   "value": 82,
+   "threshold": "= 82",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[]: exhaustive acceptance",
+   "value": "82 of 4096",
+   "threshold": "= 82",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[]: states",
+   "value": 1727,
+   "threshold": "= 1727",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[]: distinct ({j},{n}) labels",
+   "value": 1460,
+   "threshold": "= 1460",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[]: sector dims",
+   "value": "{-6: 4, -4: 95, -2: 426, 0: 677, 2: 426, 4: 95, 6: 4}",
+   "threshold": "= {-6: 4, -4: 95, -2: 426, 0: 677, 2: 426, 4: 95, 6: 4}",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[]: qubits",
+   "value": 20,
+   "threshold": "= 20",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[]: encode-decode round trip",
+   "value": "1727/1727",
+   "threshold": "all states",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[]: codewords distinct",
+   "value": 1727,
+   "threshold": "= 1727",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[]: random-string acceptance",
+   "value": "0.146%",
+   "threshold": "= dim/2^n = 0.165% within 4 sigma (0.036%)",
+   "passed": true
+  },
+  {
+   "name": "2x4 static=[]: states",
+   "value": 37165,
+   "threshold": "= 37165",
+   "passed": true
+  },
+  {
+   "name": "2x4 static=[]: distinct ({j},{n}) labels",
+   "value": 26248,
+   "threshold": "= 26248",
+   "passed": true
+  },
+  {
+   "name": "2x4 static=[]: sector dims",
+   "value": "{-8: 8, -6: 350, -4: 2869, -2: 8934, 0: 12843, 2: 8934, 4: 2869, 6: 350, 8: 8}",
+   "threshold": "= {-8: 8, -6: 350, -4: 2869, -2: 8934, 0: 12843, 2: 8934, 4: 2869, 6: 350, 8: 8}",
+   "passed": true
+  },
+  {
+   "name": "2x4 static=[]: qubits",
+   "value": 28,
+   "threshold": "= 28",
+   "passed": true
+  },
+  {
+   "name": "2x4 static=[]: encode-decode round trip",
+   "value": "37165/37165",
+   "threshold": "all states",
+   "passed": true
+  },
+  {
+   "name": "2x4 static=[]: codewords distinct",
+   "value": 37165,
+   "threshold": "= 37165",
+   "passed": true
+  },
+  {
+   "name": "2x4 static=[]: random-string acceptance",
+   "value": "0.012%",
+   "threshold": "= dim/2^n = 0.014% within 4 sigma (0.011%)",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 2]: states",
+   "value": 113,
+   "threshold": "= 113",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 2]: distinct ({j},{n}) labels",
+   "value": 82,
+   "threshold": "= 82",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 2]: qubits",
+   "value": 12,
+   "threshold": "= 12",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 2]: encode-decode round trip",
+   "value": "113/113",
+   "threshold": "all states",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 2]: codewords distinct",
+   "value": 113,
+   "threshold": "= 113",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 2]: exhaustive acceptance",
+   "value": "113 of 4096",
+   "threshold": "= 113",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 3]: states",
+   "value": 112,
+   "threshold": "= 112",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 3]: distinct ({j},{n}) labels",
+   "value": 82,
+   "threshold": "= 82",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 3]: qubits",
+   "value": 12,
+   "threshold": "= 12",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 3]: encode-decode round trip",
+   "value": "112/112",
+   "threshold": "all states",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 3]: codewords distinct",
+   "value": 112,
+   "threshold": "= 112",
+   "passed": true
+  },
+  {
+   "name": "2x2 static=[0, 3]: exhaustive acceptance",
+   "value": "112 of 4096",
+   "threshold": "= 112",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 2]: states",
+   "value": 2729,
+   "threshold": "= 2729",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 2]: sector dims",
+   "value": "{0: 1089}",
+   "threshold": "= {0: 1089}",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 2]: qubits",
+   "value": 21,
+   "threshold": "= 21",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 2]: encode-decode round trip",
+   "value": "2729/2729",
+   "threshold": "all states",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 2]: codewords distinct",
+   "value": 2729,
+   "threshold": "= 2729",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 2]: random-string acceptance",
+   "value": "0.130%",
+   "threshold": "= dim/2^n = 0.130% within 4 sigma (0.032%)",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 4]: states",
+   "value": 2418,
+   "threshold": "= 2418",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 4]: sector dims",
+   "value": "{0: 978}",
+   "threshold": "= {0: 978}",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 4]: qubits",
+   "value": 20,
+   "threshold": "= 20",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 4]: encode-decode round trip",
+   "value": "2418/2418",
+   "threshold": "all states",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 4]: codewords distinct",
+   "value": 2418,
+   "threshold": "= 2418",
+   "passed": true
+  },
+  {
+   "name": "2x3 static=[0, 4]: random-string acceptance",
+   "value": "0.242%",
+   "threshold": "= dim/2^n = 0.231% within 4 sigma (0.043%)",
+   "passed": true
+  }
+ ],
+ "data": {},
+ "runtime_s": 4.172155857086182,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "git_commit": "b570d37",
+  "timestamp": "2026-12-10 10:51:42 EST"
+ }
+}

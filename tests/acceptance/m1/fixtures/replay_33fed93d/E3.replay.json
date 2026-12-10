@@ -1,0 +1,867 @@
+{
+ "gate": "E3",
+ "title": "Exact references (Table 1), static sectors, derived quantities, dt per sector",
+ "status": "PASS",
+ "criteria": [
+  {
+   "name": "2x2|g2=4.0|2B=0: dim",
+   "value": 38,
+   "threshold": "= 38",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=0: E0",
+   "value": -3.6408,
+   "threshold": "manual -3.6408 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=0: level 1",
+   "value": -0.9622,
+   "threshold": "manual -0.9622 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=0: pi/W",
+   "value": 0.245,
+   "threshold": "manual 0.245 (|diff| <= 5e-4)",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=0: support 99%/99.9%",
+   "value": "9/16",
+   "threshold": "manual 9/16 (each within 3)",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=0: participation ratio",
+   "value": 1.5,
+   "threshold": "manual 1.5 (|diff| <= 0.1)",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=2: dim",
+   "value": 20,
+   "threshold": "= 20",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=2: E0",
+   "value": -1.8616,
+   "threshold": "manual -1.8616 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=2: level 1",
+   "value": -1.8197,
+   "threshold": "manual -1.8197 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=2: level 2",
+   "value": 0.2082,
+   "threshold": "manual 0.2082 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=2: pi/W",
+   "value": 0.332,
+   "threshold": "manual 0.332 (|diff| <= 5e-4)",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=2: support 99%/99.9%",
+   "value": "8/13",
+   "threshold": "manual 8/13 (each within 3)",
+   "passed": true
+  },
+  {
+   "name": "2x2|g2=4.0|2B=2: participation ratio",
+   "value": 2.6,
+   "threshold": "manual 2.6 (|diff| <= 0.1)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=0: dim",
+   "value": 677,
+   "threshold": "= 677",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=0: E0",
+   "value": -5.6026,
+   "threshold": "manual -5.6026 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=0: level 1",
+   "value": -2.8886,
+   "threshold": "manual -2.8886 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=0: level 2",
+   "value": -2.8652,
+   "threshold": "manual -2.8652 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=0: pi/W",
+   "value": 0.156,
+   "threshold": "manual 0.156 (|diff| <= 5e-4)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=0: support 99%/99.9%",
+   "value": "31/86",
+   "threshold": "manual 31/86 (each within 3)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=0: participation ratio",
+   "value": 1.9,
+   "threshold": "manual 1.9 (|diff| <= 0.1)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=2: dim",
+   "value": 426,
+   "threshold": "= 426",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=2: E0",
+   "value": -3.8261,
+   "threshold": "manual -3.8261 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=2: level 1",
+   "value": -3.8017,
+   "threshold": "manual -3.8017 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=2: level 2",
+   "value": -3.6687,
+   "threshold": "manual -3.6687 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=2: level 3",
+   "value": -1.6529,
+   "threshold": "manual -1.6529 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=2: pi/W",
+   "value": 0.187,
+   "threshold": "manual 0.187 (|diff| <= 5e-4)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=2: support 99%/99.9%",
+   "value": "42/95",
+   "threshold": "manual 42/95 (each within 3)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=2: participation ratio",
+   "value": 3.6,
+   "threshold": "manual 3.6 (|diff| <= 0.1)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=4: dim",
+   "value": 95,
+   "threshold": "= 95",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=4: E0",
+   "value": -2.0118,
+   "threshold": "manual -2.0118 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=4: level 1",
+   "value": -1.8622,
+   "threshold": "manual -1.8622 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=4: level 2",
+   "value": -1.8439,
+   "threshold": "manual -1.8439 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=4: pi/W",
+   "value": 0.234,
+   "threshold": "manual 0.234 (|diff| <= 5e-4)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=4: support 99%/99.9%",
+   "value": "15/22",
+   "threshold": "manual 15/22 (each within 3)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=4.0|2B=4: participation ratio",
+   "value": 1.5,
+   "threshold": "manual 1.5 (|diff| <= 0.1)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=0: dim",
+   "value": 677,
+   "threshold": "= 677",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=0: E0",
+   "value": -4.2216,
+   "threshold": "manual -4.2216 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=0: level 1",
+   "value": -2.7236,
+   "threshold": "manual -2.7236 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=0: level 2",
+   "value": -2.7032,
+   "threshold": "manual -2.7032 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=0: pi/W",
+   "value": 0.257,
+   "threshold": "manual 0.257 (|diff| <= 5e-4)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=0: support 99%/99.9%",
+   "value": "137/326",
+   "threshold": "manual 137/326 (each within 3)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=0: participation ratio",
+   "value": 5.9,
+   "threshold": "manual 5.9 (|diff| <= 0.1)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=2: dim",
+   "value": 426,
+   "threshold": "= 426",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=2: E0",
+   "value": -3.0866,
+   "threshold": "manual -3.0866 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=2: level 1",
+   "value": -2.973,
+   "threshold": "manual -2.973 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=2: level 2",
+   "value": -2.794,
+   "threshold": "manual -2.794 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=2: pi/W",
+   "value": 0.305,
+   "threshold": "manual 0.305 (|diff| <= 5e-4)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=2: support 99%/99.9%",
+   "value": "135/240",
+   "threshold": "manual 136/243 (each within 3)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=2.0|2B=2: participation ratio",
+   "value": 11.9,
+   "threshold": "manual 11.9 (|diff| <= 0.1)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=1.0|2B=0: dim",
+   "value": 677,
+   "threshold": "= 677",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=1.0|2B=0: E0",
+   "value": -4.3918,
+   "threshold": "manual -4.3918 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=1.0|2B=0: level 1",
+   "value": -3.4201,
+   "threshold": "manual -3.4201 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=1.0|2B=0: pi/W",
+   "value": 0.303,
+   "threshold": "manual 0.303 (|diff| <= 5e-4)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=1.0|2B=0: support 99%/99.9%",
+   "value": "396/549",
+   "threshold": "manual 396/549 (each within 3)",
+   "passed": true
+  },
+  {
+   "name": "2x3|g2=1.0|2B=0: participation ratio",
+   "value": 33.8,
+   "threshold": "manual 33.8 (|diff| <= 0.1)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=0: dim",
+   "value": 12843,
+   "threshold": "= 12843",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=0: E0",
+   "value": -7.5652,
+   "threshold": "manual -7.5652 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=0: level 1",
+   "value": -4.8436,
+   "threshold": "manual -4.8436 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=0: level 2",
+   "value": -4.8375,
+   "threshold": "manual -4.8375 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=0: pi/W",
+   "value": 0.115,
+   "threshold": "manual 0.115 (|diff| <= 5e-4)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=0: support 99%/99.9%",
+   "value": "76/305",
+   "threshold": "manual 76/305 (each within 3)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=0: participation ratio",
+   "value": 2.5,
+   "threshold": "manual 2.5 (|diff| <= 0.1)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=2: dim",
+   "value": 8934,
+   "threshold": "= 8934",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=2: E0",
+   "value": -5.7802,
+   "threshold": "manual -5.7802 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=2: level 1",
+   "value": -5.7741,
+   "threshold": "manual -5.7741 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=2: level 2",
+   "value": -5.6541,
+   "threshold": "manual -5.6541 (|diff| <= 5e-5)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=2: support 99%/99.9%",
+   "value": "127/470",
+   "threshold": "manual 127/470 (each within 3)",
+   "passed": true
+  },
+  {
+   "name": "2x4|g2=4.0|2B=2: participation ratio",
+   "value": 4.8,
+   "threshold": "manual 4.8 (|diff| <= 0.1)",
+   "passed": true
+  },
+  {
+   "name": "2x3 g2=4.0: D0",
+   "value": 2.714,
+   "threshold": "manual 2.714 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x3 g2=4.0: MB",
+   "value": 1.7765,
+   "threshold": "manual 1.7765 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x3 g2=4.0: binding",
+   "value": 0.0377,
+   "threshold": "manual 0.038 (|diff| <= 0.002)",
+   "passed": true
+  },
+  {
+   "name": "2x3 g2=4.0: V1",
+   "value": 1.3872,
+   "threshold": "manual 1.3872 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x3 g2=4.0: V2",
+   "value": 2.5898,
+   "threshold": "manual 2.5898 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x3 g2=2.0: D0",
+   "value": 1.498,
+   "threshold": "manual 1.498 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x3 g2=2.0: MB",
+   "value": 1.135,
+   "threshold": "manual 1.135 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x3 g2=2.0: V1",
+   "value": 0.782,
+   "threshold": "manual 0.782 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x3 g2=2.0: V2",
+   "value": 1.374,
+   "threshold": "manual 1.374 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x4 g2=4.0: D0",
+   "value": 2.7216,
+   "threshold": "manual 2.7216 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x4 g2=4.0: MB",
+   "value": 1.7851,
+   "threshold": "manual 1.7851 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x4 g2=2.0: MB",
+   "value": 1.156,
+   "threshold": "manual 1.156 (|diff| <= 0.0002)",
+   "passed": true
+  },
+  {
+   "name": "2x3 static sectors: states (r=1, r=1 B=0, r=2, r=2 B=0)",
+   "value": "{'r1': 2729, 'r1_B0': 1089, 'r2': 2418, 'r2_B0': 978}",
+   "threshold": "= 2729, 1089, 2418, 978",
+   "passed": true
+  },
+  {
+   "name": "2x2 B=1 cluster splittings (g2=4)",
+   "value": "0.042",
+   "threshold": "manual [0.042] (within 0.006)",
+   "passed": true
+  },
+  {
+   "name": "2x3 B=1 cluster splittings (g2=4)",
+   "value": "0.024, 0.133",
+   "threshold": "manual [0.024, 0.13] (within 0.006)",
+   "passed": true
+  },
+  {
+   "name": "2x4 B=1 cluster splittings (g2=4)",
+   "value": "0.006, 0.120",
+   "threshold": "manual [0.006, 0.12] (within 0.006)",
+   "passed": true
+  },
+  {
+   "name": "2x2 with j_max = 1: states",
+   "value": 152,
+   "threshold": "= 152",
+   "passed": true
+  }
+ ],
+ "data": {
+  "references": {
+   "2x2|g2=4.0|2B=0": {
+    "lattice": "2x2",
+    "g2": 4.0,
+    "m": 0.75,
+    "twoB": 0,
+    "dim": 38,
+    "energies": [
+     -3.6407665507263425,
+     -0.9622447993441413,
+     -0.8505666900629255,
+     -0.8505666900629236,
+     -0.7882817122254003,
+     0.48641740591323185
+    ],
+    "emax": 9.18143534258739,
+    "W": 12.822201893313732,
+    "dt": 0.24501194722475933,
+    "support99": 9,
+    "support999": 16,
+    "PR": 1.4743799337776664
+   },
+   "2x2|g2=4.0|2B=2": {
+    "lattice": "2x2",
+    "g2": 4.0,
+    "m": 0.75,
+    "twoB": 2,
+    "dim": 20,
+    "energies": [
+     -1.8615880345350209,
+     -1.8197452519625035,
+     0.2082290791433256,
+     0.45055848542194293,
+     1.3182113941870668,
+     1.4546596152472229
+    ],
+    "emax": 7.602662252007243,
+    "W": 9.464250286542264,
+    "dt": 0.33194310785049674,
+    "support99": 8,
+    "support999": 13,
+    "PR": 2.592384686322823
+   },
+   "2x3|g2=4.0|2B=0": {
+    "lattice": "2x3",
+    "g2": 4.0,
+    "m": 0.75,
+    "twoB": 0,
+    "dim": 677,
+    "energies": [
+     -5.602600457881766,
+     -2.8886026799822844,
+     -2.865178449657358,
+     -2.7770161516283527,
+     -2.7411237726892344,
+     -2.7159682398714566
+    ],
+    "emax": 14.478747245546794,
+    "W": 20.08134770342856,
+    "dt": 0.15644331744992485,
+    "support99": 31,
+    "support999": 86,
+    "PR": 1.9138368575445532
+   },
+   "2x3|g2=4.0|2B=2": {
+    "lattice": "2x3",
+    "g2": 4.0,
+    "m": 0.75,
+    "twoB": 2,
+    "dim": 426,
+    "energies": [
+     -3.826084443124147,
+     -3.801728005455581,
+     -3.6686560598695155,
+     -1.652883882481778,
+     -1.6312637028899521,
+     -1.5663641902828471
+    ],
+    "emax": 12.976264407485807,
+    "W": 16.802348850609953,
+    "dt": 0.18697342148539833,
+    "support99": 42,
+    "support999": 95,
+    "PR": 3.560915009077514
+   },
+   "2x3|g2=4.0|2B=4": {
+    "lattice": "2x3",
+    "g2": 4.0,
+    "m": 0.75,
+    "twoB": 4,
+    "dim": 95,
+    "energies": [
+     -2.011824786860864,
+     -1.862242708622071,
+     -1.8438852520495788,
+     -0.08366134042193435,
+     0.23278494726260598,
+     0.3675272468507432
+    ],
+    "emax": 11.436760425664911,
+    "W": 13.448585212525774,
+    "dt": 0.23360023407248587,
+    "support99": 15,
+    "support999": 22,
+    "PR": 1.5042705554260372
+   },
+   "2x3|g2=2.0|2B=0": {
+    "lattice": "2x3",
+    "g2": 2.0,
+    "m": 0.375,
+    "twoB": 0,
+    "dim": 677,
+    "energies": [
+     -4.221610207480118,
+     -2.723590705002933,
+     -2.703206535979254,
+     -2.5785001364593287,
+     -2.548210677306052,
+     -2.455863191975615
+    ],
+    "emax": 8.012037499137795,
+    "W": 12.233647706617912,
+    "dt": 0.25679933973334196,
+    "support99": 137,
+    "support999": 326,
+    "PR": 5.9358156738963705
+   },
+   "2x3|g2=2.0|2B=2": {
+    "lattice": "2x3",
+    "g2": 2.0,
+    "m": 0.375,
+    "twoB": 2,
+    "dim": 426,
+    "energies": [
+     -3.0866086497111205,
+     -2.972971787974679,
+     -2.793958642974524,
+     -2.1456387036235647,
+     -1.9942648042856823,
+     -1.9249361273246783
+    ],
+    "emax": 7.206068748833884,
+    "W": 10.292677398545004,
+    "dt": 0.30522599047298377,
+    "support99": 135,
+    "support999": 240,
+    "PR": 11.921904207522967
+   },
+   "2x3|g2=1.0|2B=0": {
+    "lattice": "2x3",
+    "g2": 1.0,
+    "m": 0.1875,
+    "twoB": 0,
+    "dim": 677,
+    "energies": [
+     -4.391786637045932,
+     -3.4201432984734224,
+     -3.2504941819362796,
+     -3.2010120484262568,
+     -3.0956993346451935,
+     -3.0122867738706445
+    ],
+    "emax": 5.989979088444999,
+    "W": 10.381765725490931,
+    "dt": 0.30260677582774426,
+    "support99": 396,
+    "support999": 549,
+    "PR": 33.831215911179086
+   },
+   "2x4|g2=4.0|2B=0": {
+    "lattice": "2x4",
+    "g2": 4.0,
+    "m": 0.75,
+    "twoB": 0,
+    "dim": 12843,
+    "energies": [
+     -7.565214073937259,
+     -4.843598554092774,
+     -4.837465362490574,
+     -4.736601737218329,
+     -4.7113443971092135,
+     -4.6945264235637945
+    ],
+    "emax": 19.82486318877725,
+    "W": 27.39007726271451,
+    "dt": 0.11469820342078305,
+    "support99": 76,
+    "support999": 305,
+    "PR": 2.488299408022598
+   },
+   "2x4|g2=4.0|2B=2": {
+    "lattice": "2x4",
+    "g2": 4.0,
+    "m": 0.75,
+    "twoB": 2,
+    "dim": 8934,
+    "energies": [
+     -5.780162900895554,
+     -5.774128360740524,
+     -5.654087558910622,
+     -5.628064521510822,
+     -3.608279379953333,
+     -3.601856454936963
+    ],
+    "emax": 18.3279330631306,
+    "W": 24.108095964026155,
+    "dt": 0.1303127653995423,
+    "support99": 127,
+    "support999": 470,
+    "PR": 4.784851503947007
+   },
+   "2x3+static r=1|g2=4.0|2B=0": {
+    "lattice": "2x3+static r=1",
+    "g2": 4.0,
+    "m": 0.75,
+    "twoB": 0,
+    "dim": 1089,
+    "energies": [
+     -4.215423509966033,
+     -3.5124674011337187,
+     -1.8771184812652597
+    ],
+    "emax": 13.495430054489361,
+    "W": 17.710853564455395,
+    "dt": 0.17738234027832392,
+    "support99": 48,
+    "support999": 133,
+    "PR": 3.1928844643489844
+   },
+   "2x3+static r=2|g2=4.0|2B=0": {
+    "lattice": "2x3+static r=2",
+    "g2": 4.0,
+    "m": 0.75,
+    "twoB": 0,
+    "dim": 978,
+    "energies": [
+     -3.012754737554495,
+     -2.652816288189747,
+     -2.6519847701113837
+    ],
+    "emax": 12.687911351336645,
+    "W": 15.70066608889114,
+    "dt": 0.2000929537513442,
+    "support99": 69,
+    "support999": 174,
+    "PR": 6.148295399280679
+   },
+   "2x3+static r=1|g2=2.0|2B=0": {
+    "lattice": "2x3+static r=1",
+    "g2": 2.0,
+    "m": 0.375,
+    "twoB": 0,
+    "dim": 1089,
+    "energies": [
+     -3.439627337930315,
+     -2.7438365612905353,
+     -2.2669857373214164
+    ],
+    "emax": 7.792256466009346,
+    "W": 11.231883803939661,
+    "dt": 0.27970309419403516,
+    "support99": 226,
+    "support999": 512,
+    "PR": 8.373762047656344
+   },
+   "2x3+static r=2|g2=2.0|2B=0": {
+    "lattice": "2x3+static r=2",
+    "g2": 2.0,
+    "m": 0.375,
+    "twoB": 0,
+    "dim": 978,
+    "energies": [
+     -2.8475851803659924,
+     -2.502889526753783,
+     -2.491833392179818
+    ],
+    "emax": 7.657789247753106,
+    "W": 10.505374428119099,
+    "dt": 0.2990462334384658,
+    "support99": 268,
+    "support999": 530,
+    "PR": 14.87820580539164
+   }
+  },
+  "derived": {
+   "2x3|g2=4.0": {
+    "D0": 2.7139977778994817,
+    "MB": 1.776516014757619,
+    "binding": 0.037743641505664005,
+    "V1": 1.3871769479157328,
+    "V2": 2.589845720327271
+   },
+   "2x3|g2=2.0": {
+    "D0": 1.4980195024771845,
+    "MB": 1.1350015577689971,
+    "binding": 0.1747954102625755,
+    "V1": 0.7819828695498026,
+    "V2": 1.3740250271141252
+   },
+   "2x4|g2=4.0": {
+    "D0": 2.721615519844484,
+    "MB": 1.7850511730417118
+   },
+   "2x4|g2=2.0": {
+    "D0": 1.5028199856570463,
+    "MB": 1.1559761447530041
+   }
+  },
+  "build_time_s": {
+   "2x2": 0.04774284362792969,
+   "2x3": 0.42756080627441406,
+   "2x4": 2.950911521911621,
+   "2x3+static(0, 2)": 0.8347361087799072,
+   "2x3+static(0, 4)": 0.540879487991333
+  },
+  "truncation_2x2": {
+   "4.0": {
+    "E0_half": -3.6407665507263425,
+    "E0_one": -3.6426870046003397,
+    "shift": -0.0019204538739971966,
+    "dim_half": 38,
+    "dim_one": 74
+   },
+   "2.0": {
+    "E0_half": -2.671209476440164,
+    "E0_one": -2.70966865389717,
+    "shift": -0.038459177457006,
+    "dim_half": 38,
+    "dim_one": 74
+   },
+   "1.0": {
+    "E0_half": -2.717519976952488,
+    "E0_one": -3.058570719009944,
+    "shift": -0.341050742057456,
+    "dim_half": 38,
+    "dim_one": 74
+   }
+  }
+ },
+ "runtime_s": 10.22040867805481,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "git_commit": "b570d37",
+  "timestamp": "2026-12-10 10:53:32 EST"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "gate": "L5",
+ "title": "CUDA-Q circuits versus the numpy reference at 2x2",
+ "status": "PASS",
+ "criteria": [
+  {
+   "name": "cudaq importable",
+   "value": "CUDA-Q Version 0.15.1 (https://github.com/NVIDIA/cuda-quantum aca5853a76d499ecc3d5f97c2e06163ae99d9c75)",
+   "threshold": "installed",
+   "passed": true
+  },
+  {
+   "name": "result-string order test (X on qubit 0 of 3)",
+   "value": "100",
+   "threshold": "'100' (qubit 0 first) or '001' (qubit 0 last)",
+   "passed": true
+  },
+  {
+   "name": "register_operation convention determined (custom CNOT = x.ctrl)",
+   "value": "BIG_ENDIAN=True, 11 vs 11",
+   "threshold": "custom CNOT acts like x.ctrl under the chosen flag",
+   "passed": true
+  },
+  {
+   "name": "IR gate coverage (h, x, ry, rx, rz, p, cp, cx, gphase, unitary, mcu) vs numpy",
+   "value": 0.015,
+   "threshold": "total-variation distance < 0.120",
+   "passed": true
+  },
+  {
+   "name": "noiseless sampling: accepted shots",
+   "value": "10000/10000",
+   "threshold": "= all shots",
+   "passed": true
+  },
+  {
+   "name": "total-variation distance to the exact distribution",
+   "value": 0.0132,
+   "threshold": "< 0.272",
+   "passed": true
+  }
+ ],
+ "data": {
+  "target": "nvidia",
+  "sampling_time_s": 0.45169782638549805,
+  "shots": 10000,
+  "BIG_ENDIAN": true,
+  "qubit0_first": true,
+  "rejections": {
+   "flag": 0,
+   "link": 0,
+   "sector": 0,
+   "unknown": 0
+  },
+  "coverage_tvd": 0.01501455712419236,
+  "ir_gate_counts_2x2_coarse_step": {
+   "x": 2,
+   "cx": 294,
+   "p": 16,
+   "unitary1q": 40,
+   "ry": 148,
+   "h": 8,
+   "rz": 16
+  }
+ },
+ "runtime_s": 1.5756611824035645,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "git_commit": "b570d37",
+  "timestamp": "2026-12-10 10:53:42 EST"
+ }
+}
