@@ -1,0 +1,352 @@
+{
+ "st02_g4": {
+  "rc": 0,
+  "far": 0,
+  "hs": 9,
+  "beyond": [
+   2,
+   7,
+   9
+  ],
+  "text": "stored beyond the gap: stages 2, 7, 9",
+  "stages": "R-S-p--S-S----",
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "stored",
+   [
+    "2x3+static r=1|g2=4.0|2B=0"
+   ],
+   "",
+   ""
+  ]
+ },
+ "st20_g4": {
+  "rc": 0,
+  "far": 0,
+  "hs": 9,
+  "beyond": [
+   2,
+   7,
+   9
+  ],
+  "text": "stored beyond the gap: stages 2, 7, 9",
+  "stages": "R-S-p--S-S----",
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "stored",
+   [
+    "2x3+static r=1|g2=4.0|2B=0"
+   ],
+   "",
+   ""
+  ]
+ },
+ "st04_g2": {
+  "rc": 0,
+  "far": 0,
+  "hs": 9,
+  "beyond": [
+   2,
+   7,
+   9
+  ],
+  "text": "stored beyond the gap: stages 2, 7, 9",
+  "stages": "R-S-p--S-S----",
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "stored",
+   [
+    "2x3+static r=2|g2=2.0|2B=0"
+   ],
+   "",
+   ""
+  ]
+ },
+ "st04_g3": {
+  "rc": 0,
+  "far": 0,
+  "hs": 9,
+  "beyond": [
+   2,
+   9
+  ],
+  "text": "stored beyond the gap: stages 2, 9",
+  "stages": "R-S-p----S----",
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "missing",
+   [],
+   "stored files exist only at g2 = [2.0, 4.0]; another coupling needs a rebuild and a new exact check (stored static-charge references are for the placem",
+   ""
+  ]
+ },
+ "st03": {
+  "rc": 0,
+  "far": 0,
+  "hs": 9,
+  "beyond": [
+   2,
+   9
+  ],
+  "text": "stored beyond the gap: stages 2, 9",
+  "stages": "R-S-p----S----",
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "missing",
+   [],
+   "stored static-charge references are for the placements: 2x3 sites [0, 2]; 2x3 sites [0, 4]; static_sites [0, 3] are not among them",
+   ""
+  ]
+ },
+ "L22_g3": {
+  "rc": 0,
+  "far": 0,
+  "hs": 9,
+  "beyond": [
+   2,
+   9
+  ],
+  "text": "stored beyond the gap: stages 2, 9",
+  "stages": "R-S-p----S----",
+  "stop": "stage 1: missing - stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "missing",
+   [],
+   "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+   ""
+  ]
+ },
+ "L23_g3": {
+  "rc": 0,
+  "far": 0,
+  "hs": 13,
+  "beyond": [
+   2,
+   9,
+   13
+  ],
+  "text": "stored beyond the gap: stages 2, 9, 13",
+  "stages": "R-S-p----S---S",
+  "stop": "stage 1: missing - stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "missing",
+   [],
+   "stored files exist only at g2 = [1.0, 2.0, 4.0]; another coupling needs a rebuild and a new exact check",
+   ""
+  ]
+ },
+ "L24_g4_m1": {
+  "rc": 0,
+  "far": 0,
+  "hs": 9,
+  "beyond": [
+   2,
+   9
+  ],
+  "text": "stored beyond the gap: stages 2, 9",
+  "stages": "R-S-p----S-O--",
+  "stop": "stage 1: missing - stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "missing",
+   [],
+   "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+   ""
+  ]
+ },
+ "L25_g4": {
+  "rc": 0,
+  "far": 0,
+  "hs": 9,
+  "beyond": [
+   2,
+   3,
+   5,
+   6,
+   7,
+   9
+  ],
+  "text": "stored beyond the gap: stages 2, 3, 5, 6, 7, 9",
+  "stages": "R-SSpSSS-S-O--",
+  "stop": "stage 1: missing - no gate-count file of the five-encodings study matches this ladder size",
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "stored",
+   [
+    null,
+    null
+   ],
+   "",
+   ""
+  ]
+ },
+ "L2x7": {
+  "rc": 0,
+  "far": 0,
+  "hs": 9,
+  "beyond": [
+   2,
+   9
+  ],
+  "text": "stored beyond the gap: stages 2, 9",
+  "stages": "R-S-p-OO-S-O--",
+  "stop": "ladders beyond the stored sizes are built from the 2x4 pieces in milestone 2 - not built yet. stage 1: missing - no gate-count file of the five-encodings study matches this ladder size",
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "needs-owner",
+   [],
+   "an exact reference at this size needs more than 2 minutes of CPU time (the sector dimension grows about 20 times per column) or more memory than the l",
+   ""
+  ]
+ },
+ "plq": {
+  "rc": 0,
+  "far": 5,
+  "hs": 5,
+  "beyond": [],
+  "text": "stored beyond the gap: none",
+  "stages": "RSSSpS--------",
+  "stop": "stage 6: missing - no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)",
+  "keys": [
+   "answer",
+   "covered",
+   "encodings",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "other_rows",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ],
+  "s7": [
+   "missing",
+   [],
+   "the exact verification of the adopted circuits is not stored as a result file nor registered as a task in milestone 1",
+   ""
+  ]
+ },
+ "depkey_nested": {
+  "rc": 2,
+  "err": "error: RequestError: repeated key 'static_sites' in the request"
+ }
+}

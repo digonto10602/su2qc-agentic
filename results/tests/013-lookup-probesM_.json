@@ -1,0 +1,261 @@
+{
+ "M_jmax_str": {
+  "rc": 2,
+  "wall": 2.91,
+  "err": "error: RequestError: field 'jmax' (number) is required"
+ },
+ "M_jmax_nan": {
+  "rc": 2,
+  "wall": 2.66,
+  "err": "error: RequestError: field 'jmax' must be a finite number, got nan"
+ },
+ "M_plq_g2": {
+  "rc": 0,
+  "wall": 2.45,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 5,
+  "stop": "stage 6: missing - no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)",
+  "missing": [
+   [
+    6,
+    "no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 re"
+   ],
+   [
+    7,
+    "the exact verification of the adopted circuits is not stored as a result file nor registered as a task in mile"
+   ],
+   [
+    8,
+    "no vendor circuits for the single plaquette exist in the encoding repository: it stops before stage 8"
+   ],
+   [
+    9,
+    "no device-noise file is stored for the plaquette in the encoding repository"
+   ],
+   [
+    10,
+    "no noisy-simulation result for the plaquette exists in the encoding repository"
+   ],
+   [
+    11,
+    "no hardware files for the plaquette exist in the encoding repository"
+   ],
+   [
+    12,
+    "no counts exist for the plaquette, so nothing to analyse"
+   ],
+   [
+    13,
+    "no explanation page for the plaquette exists in the encoding repository"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "missing",
+   "7": "missing",
+   "8": "missing",
+   "9": "missing",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": 5,
+  "sbg": [],
+  "keys": [
+   "answer",
+   "covered",
+   "encodings",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "other_rows",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ]
+ },
+ "M_plq_Lx": {
+  "rc": 0,
+  "wall": 2.47,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 5,
+  "stop": "stage 6: missing - no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)",
+  "missing": [
+   [
+    6,
+    "no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 re"
+   ],
+   [
+    7,
+    "the exact verification of the adopted circuits is not stored as a result file nor registered as a task in mile"
+   ],
+   [
+    8,
+    "no vendor circuits for the single plaquette exist in the encoding repository: it stops before stage 8"
+   ],
+   [
+    9,
+    "no device-noise file is stored for the plaquette in the encoding repository"
+   ],
+   [
+    10,
+    "no noisy-simulation result for the plaquette exists in the encoding repository"
+   ],
+   [
+    11,
+    "no hardware files for the plaquette exist in the encoding repository"
+   ],
+   [
+    12,
+    "no counts exist for the plaquette, so nothing to analyse"
+   ],
+   [
+    13,
+    "no explanation page for the plaquette exists in the encoding repository"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "missing",
+   "7": "missing",
+   "8": "missing",
+   "9": "missing",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": 5,
+  "sbg": [],
+  "keys": [
+   "answer",
+   "covered",
+   "encodings",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "other_rows",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ]
+ },
+ "M_ladder_Ly2": {
+  "rc": 0,
+  "wall": 2.44,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 13,
+  "stop": "every stage 0..13 has a stored result, a registered task or is optional",
+  "missing": [],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "runnable",
+   "7": "stored",
+   "8": "stored",
+   "9": "stored",
+   "10": "stored",
+   "11": "stored",
+   "12": "stored",
+   "13": "stored"
+  },
+  "hs": 13,
+  "sbg": [],
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "highest_stored_stage",
+   "missing",
+   "stages",
+   "stopped_because",
+   "stored_beyond_gap",
+   "stored_beyond_gap_text"
+  ]
+ },
+ "M_lattice_case": {
+  "rc": 1,
+  "wall": 2.65,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "lattice 'Ladder': only open two-leg ladders and the single plaquette are covered; other lattices (square regions with more than two legs, cubes, periodic lattices) have no Hamiltonian, circuits or references in the repositories",
+  "missing": [
+   [
+    null,
+    "lattice 'Ladder': only open two-leg ladders and the single plaquette are covered; other lattices (square regio"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "sbg": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "M_g2_str": {
+  "rc": 2,
+  "wall": 2.57,
+  "err": "error: RequestError: field 'g2' must be a number, got '4.0'"
+ },
+ "M_boundary_obc": {
+  "rc": 1,
+  "wall": 2.47,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "periodic boundary conditions: only open ladders exist in the code (no Hamiltonian terms, circuits or references with wrap-around links)",
+  "missing": [
+   [
+    null,
+    "periodic boundary conditions: only open ladders exist in the code (no Hamiltonian terms, circuits or reference"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "sbg": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ }
+}

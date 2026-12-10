@@ -39,13 +39,24 @@ A stage is ``{"title", "coupling"?, "fixed"?, "evidence"?, "fallbacks"?}``:
 * ``fallbacks``: list of ``{"when"?, "state", "why"}``; ``when`` may hold ``min_Lx``, ``max_Lx``,
   ``task_registered`` (a task name found in ``projects/*/registry/*.json``).  The first applicable one is used.
 * ``coupling``: the stage's stored results depend on the coupling ``(g2, m)``; ``lookup`` then keeps only evidence
-  made at the requested ``g2``.
+  made at the requested ``g2``.  ``inherit_coupling_from``: stage number whose evidence carries the coupling for
+  files that record none (they were built from those files); at another ``g2`` the stage becomes ``missing``.
+* ``kind: "json-items"``: glob of one index file, ``object`` = JSON Pointer of a list of items; each item names a
+  result file (``file_pointer``) and the case (``item_case``: ``pointer`` and ``regex`` with group ``Lx``);
+  ``where_positive`` lists pointers whose value must be > 0 (an item with ``n_rows = 0`` is an empty result);
+  evidence = the named files that exist.
+* ``ladder.static.placements``: ``[{"Lx", "sites", "key_contains", "source": {"file", "contains"}}]`` - the static
+  charge placements for which a reference is stored.  A placement counts only if ``source.file`` (in the clone)
+  contains the text ``source.contains``; its evidence is the stage-7 records whose key contains ``key_contains``.
+* ``plaquette.archive_folders_field``: row field (a mapping) whose keys are the archive folders of an encoding
+  (default: the encoding's own name); rules with ``for_each: "encoding"`` glob once per folder (``{folder}``).
 """
 import fnmatch
 import glob
 import gzip
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -56,6 +67,7 @@ STAGES = [str(i) for i in range(14)]
 STATES = ("stored", "runnable", "needs-owner", "missing", "optional", "not-applicable")
 PASSING = ("stored", "runnable", "optional", "not-applicable")
 REQUEST_FIELDS = ("lattice", "jmax", "Lx", "g2", "m", "static_sites", "boundary", "Ly", "quarks")
+MAX_SIZE = 1000                         # a request with Lx or Ly above this is malformed, not out of scope
 MD_EVIDENCE_SHOWN = 3                   # evidence paths printed per stage in coverage.md (coverage.json lists all)
 _MISSING = object()
 
@@ -223,6 +235,27 @@ def _collect(reader, clone, rule, subst):
                 params = reader.params(clone, record, rule.get("params"), Lx)
                 note = rule.get("static_note") if static else None
                 hits.append((Lx, static, reader.evidence(path, key=key, params=params, rule=rule["id"], note=note)))
+    elif rule["kind"] == "json-items":
+        seen = set()
+        for path in reader.files(clone, pattern):
+            items = _pointer(reader.doc(path, rule.get("gzip", False)), rule["object"])
+            if not isinstance(items, list):
+                continue
+            for item in items:
+                label = _pointer(item, rule["item_case"]["pointer"])
+                target = _pointer(item, rule["file_pointer"])
+                if not isinstance(label, str) or not isinstance(target, str):
+                    continue
+                match = re.search(rule["item_case"]["regex"], label)
+                if not match or any(not (_is_number(_pointer(item, q)) and _pointer(item, q) > 0)
+                                    for q in rule.get("where_positive", [])):
+                    continue
+                result = os.path.join(clone, target)
+                rel = os.path.relpath(result, clone)
+                if result in seen or not os.path.isfile(result) or any(fnmatch.fnmatch(rel, b) for b in reader.never):
+                    continue
+                seen.add(result)
+                hits.append((int(match.group("Lx")), False, reader.evidence(result, rule=rule["id"], note=rule.get("note"))))
     else:
         raise RulesError(f"rule {rule.get('id')!r}: unknown kind {rule['kind']!r}")
     return hits
@@ -231,6 +264,8 @@ def _collect(reader, clone, rule, subst):
 def _stage_entry(spec, hits, Lx, registered, blocked=None, keep_fallbacks=False):
     """The entry of one stage of one case from its evidence ``hits`` (a list of evidence entries)."""
     entry = {"coupling": bool(spec.get("coupling", False))}
+    if spec.get("inherit_coupling_from"):
+        entry["inherit_coupling_from"] = spec["inherit_coupling_from"]
     fallbacks = spec.get("fallbacks", [])
     if "fixed" in spec:
         entry.update(state=spec["fixed"]["state"], evidence=[], why=spec["fixed"]["why"])
@@ -261,10 +296,17 @@ def _couplings(stages):
     return [{"g2": g, "m": m} for g, m in sorted(pairs, key=lambda p: (p[0] is None, p[0] or 0, p[1] is None, p[1] or 0))]
 
 
+def _gap_info(stages, furthest):
+    """(highest stored stage, stored stages beyond the first gap, one plain sentence)."""
+    stored = [int(n) for n in STAGES if stages[n]["state"] == "stored"]
+    beyond = [n for n in stored if furthest is None or n > furthest]
+    text = ("stored beyond the gap: stages " + ", ".join(map(str, beyond))) if beyond else "stored beyond the gap: none"
+    return (max(stored) if stored else None), beyond, text
+
+
 def _finish_case(case):
     case["furthest_stage"], case["stopped_because"] = _furthest(case["stages"])
-    case["highest_stored_stage"] = max((int(n) for n, e in case["stages"].items() if e["state"] == "stored"),
-                                       default=None)
+    case["highest_stored_stage"], case["stored_beyond_gap"], _ = _gap_info(case["stages"], case["furthest_stage"])
     case["couplings"] = _couplings(case["stages"])
     return case
 
@@ -296,22 +338,47 @@ def _ladder_cases(reader, clone, section, registered):
         return stages
 
     base = {"jmax": section["jmax"][0]}
+    placements = _valid_placements(clone, static_rule.get("placements", []))
     cases = []
     for Lx, static in sorted(discovered):
         case = {"id": f"ladder-2x{Lx}" + ("-static" if static else ""), "lattice": "ladder", "Lx": Lx,
                 "static": static, **base, "stages": stages_for(Lx, static)}
+        if static:
+            case["static_placements"] = [
+                {"sites": p["sites"], "key_contains": p["key_contains"], "source": p["source"]["file"]}
+                for p in placements if p["Lx"] == Lx
+                and any(p["key_contains"] in e.get("key", "") for e in case["stages"]["7"]["evidence"])]
         cases.append(_finish_case(case))
     generic = {}
     for name, static in (("ladder", False), ("ladder-static", True)):
         row = {"stages": stages_for(None, static, generic=True), "scope": _ladder_scope(section)}
+        if static:
+            row["placements_required"] = "placements" in static_rule
+            row["placements"] = [{"Lx": c["Lx"], "sites": p["sites"]} for c in cases if c["static"]
+                                 for p in c["static_placements"]]
         row["furthest_stage"], row["stopped_because"] = _furthest(row["stages"])
         generic[name] = row
     return cases, generic
 
 
 def _ladder_scope(section):
-    return {"jmax": section["jmax"], "legs": section["legs"], "min_Lx": section["min_Lx"],
-            "boundary": section["boundary"], "not_covered": section["not_covered"]}
+    scope = {"jmax": section["jmax"], "legs": section["legs"], "min_Lx": section["min_Lx"],
+             "boundary": section["boundary"], "not_covered": section["not_covered"]}
+    if "beyond_stored_note" in section:
+        scope["beyond_stored_note"] = section["beyond_stored_note"]
+    return scope
+
+
+def _valid_placements(clone, placements):
+    """The rule's static placements whose source file in the clone really contains the quoted text."""
+    valid = []
+    for p in placements:
+        path = os.path.join(clone, p["source"]["file"])
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as fh:
+                if p["source"]["contains"] in fh.read():
+                    valid.append(p)
+    return valid
 
 
 def _plaquette_cases(reader, clone, section):
@@ -324,8 +391,11 @@ def _plaquette_cases(reader, clone, section):
         if not isinstance(rows, list):
             raise RulesError(f"{table_path}: {section['rows']} is not a list")
         final, other = [], []
+        folders_field = section.get("archive_folders_field")
         for row in rows:
             item = {"name": row[section["name_field"]], "model": row.get(section["model_field"])}
+            mapping = row.get(folders_field) if folders_field else None
+            item["archive_folders"] = sorted(mapping) if isinstance(mapping, dict) and mapping else [item["name"]]
             if row.get(section["status_field"]) == section["final_status"]:
                 final.append(item)
             else:
@@ -338,9 +408,12 @@ def _plaquette_cases(reader, clone, section):
             for rule in spec.get("evidence", []):
                 if rule.get("for_each") == "encoding":
                     for item in final:
-                        found = _collect(reader, clone, rule, {**subst, "encoding": item["name"]})
-                        hits += [ev for _, _, ev in found]
-                        item.setdefault("evidence_counts", {})[f"stage{number}:{rule['id']}"] = len(found)
+                        count = 0
+                        for folder in item["archive_folders"]:
+                            found = _collect(reader, clone, rule, {**subst, "encoding": item["name"], "folder": folder})
+                            hits += [ev for _, _, ev in found]
+                            count += len(found)
+                        item.setdefault("evidence_counts", {})[f"stage{number}:{rule['id']}"] = count
                 else:
                     hits += [ev for _, _, ev in _collect(reader, clone, rule, subst)]
             stages[number] = _stage_entry(spec, hits, None, ())
@@ -410,9 +483,15 @@ def _validate(request):
     for name in ("Lx", "Ly"):
         if name in request and not _is_int(request[name]):
             raise RequestError(f"field {name!r} must be an integer, got {request[name]!r}")
-    for name in ("g2", "m"):
+        if name in request and request[name] > MAX_SIZE:
+            raise RequestError(f"field {name!r} = {request[name]} is absurd (more than {MAX_SIZE})")
+    for name in ("g2", "m", "jmax"):
         if name in request and not _is_number(request[name]):
             raise RequestError(f"field {name!r} must be a number, got {request[name]!r}")
+        if name in request and not math.isfinite(request[name]):
+            raise RequestError(f"field {name!r} must be a finite number, got {request[name]!r}")
+    if "g2" in request and request["g2"] <= 0:
+        raise RequestError(f"field 'g2' must be positive, got {request['g2']!r}")
     if "boundary" in request and not isinstance(request["boundary"], str):
         raise RequestError("field 'boundary' must be text")
     if "quarks" in request and not isinstance(request["quarks"], bool):
@@ -437,9 +516,18 @@ def _same(a, b):
     return compare.numbers_equal(a, b)
 
 
-def _filter_coupling(stages, request, couplings):
-    """Keep only evidence made at the requested g2 (and m, when both are known); see METHODS section 7."""
-    g2 = float(request["g2"])
+def _matches(params, request):
+    """Do evidence parameters ``params`` agree with the requested g2 (and m, when both sides know it)?"""
+    return (_same(params["g2"], float(request["g2"]))
+            and ("m" not in request or "m" not in params or _same(params["m"], request["m"])))
+
+
+def _filter_coupling(stages, request):
+    """Keep only evidence made at the requested coupling (METHODS section 7).
+
+    Evidence with a coupling read from its file is kept or dropped by that value.  Stages whose files record no
+    coupling but name ``inherit_coupling_from`` take the coupling of that stage's evidence: at another ``g2`` they
+    become ``missing``; otherwise a note says the coupling is inherited and not read from the file."""
     out = {}
     for number, entry in stages.items():
         entry = json.loads(json.dumps(entry))
@@ -447,11 +535,11 @@ def _filter_coupling(stages, request, couplings):
         if not entry.get("coupling"):
             continue
         tagged = [e for e in entry["evidence"] if "g2" in e.get("params", {})]
-        known = sorted({e["params"]["g2"] for e in tagged})
+        source = entry.get("inherit_coupling_from")
         if entry["state"] == "stored" and tagged:
-            keep = [e for e in tagged if _same(e["params"]["g2"], g2)
-                    and ("m" not in request or "m" not in e["params"] or _same(e["params"]["m"], request["m"]))]
+            keep = [e for e in tagged if _matches(e["params"], request)]
             if not keep:
+                known = sorted({e["params"]["g2"] for e in tagged})
                 entry.update(state="missing", evidence=[], n_files=0,
                              why=f"stored files exist only at g2 = {known}; another coupling needs a rebuild "
                                  f"and a new exact check")
@@ -459,13 +547,46 @@ def _filter_coupling(stages, request, couplings):
             else:
                 entry["evidence"] = keep + [e for e in entry["evidence"] if e not in tagged]
                 entry["n_files"] = len(entry["evidence"])
+        elif entry["state"] in ("stored", "runnable") and source:
+            carriers = [e["params"] for e in stages[source]["evidence"] if "g2" in e.get("params", {})]
+            known = sorted({c["g2"] for c in carriers})
+            if carriers and not any(_matches(c, request) for c in carriers):
+                entry.update(state="missing", evidence=[], n_files=0,
+                             why=f"the files of this stage record no coupling; they were built from the stage {source} "
+                                 f"circuits, which exist only at g2 = {known}")
+                entry.pop("note", None)
+            elif carriers:
+                entry["coupling_note"] = (f"these files record no (g2, m); the coupling g2 = {known} is inherited "
+                                          f"from the stage {source} circuits they were built from")
+            elif entry["state"] == "stored":
+                entry["coupling_note"] = "these files do not record (g2, m); that they match the requested coupling is not checked"
         elif entry["state"] == "stored":
             entry["coupling_note"] = "these files do not record (g2, m); that they match the requested coupling is not checked"
-        elif entry["state"] == "runnable" and couplings and not any(c["g2"] is not None and _same(c["g2"], g2)
-                                                                    for c in couplings):
-            entry.update(state="missing", why=f"the registered small gates run at the stored coupling only "
-                                              f"(g2 = {sorted({c['g2'] for c in couplings})}), not at g2 = {g2}")
     return out
+
+
+def _describe_placements(placements):
+    return "; ".join(f"2x{p['Lx']} sites {p['sites']}" for p in placements) or "none"
+
+
+def _filter_placement(stages, sites, case, row):
+    """Static charges: stage 7 stays stored only for a placement whose reference is stored (rules ``placements``)."""
+    entry = stages["7"]
+    if not row.get("placements_required"):
+        return
+    if case is not None and entry["state"] == "stored":
+        match = next((p for p in case["static_placements"] if sorted(p["sites"]) == sorted(sites)), None)
+        if match is not None:
+            entry["evidence"] = [e for e in entry["evidence"] if match["key_contains"] in e.get("key", "")]
+            entry["n_files"] = len(entry["evidence"])
+            entry.pop("note", None)
+            return
+    shown = f"stored static-charge references are for the placements: {_describe_placements(row['placements'])}"
+    if entry["state"] == "stored":
+        entry.update(state="missing", evidence=[], n_files=0, why=f"{shown}; static_sites {sorted(sites)} are not among them")
+        entry.pop("note", None)
+    else:
+        entry["why"] = f"{entry.get('why', '')} ({shown})"
 
 
 def _generic_stages(row, Lx, registered):
@@ -509,13 +630,13 @@ def lookup(table, request):
         static = bool(sites)
         case = next((c for c in table["cases"] if c["lattice"] == "ladder" and c["Lx"] == Lx
                      and c["static"] == static), None)
-        if case is not None:
-            stages, couplings = case["stages"], case["couplings"]
-        else:
-            stages = _generic_stages(generic["ladder-static" if static else "ladder"], Lx, generic["registered_tasks"])
-            couplings = []
-        stages = _filter_coupling(stages, request, couplings)
+        row = generic["ladder-static" if static else "ladder"]
+        stages = case["stages"] if case is not None else _generic_stages(row, Lx, generic["registered_tasks"])
+        stages = _filter_coupling(stages, request)
+        if static:
+            _filter_placement(stages, sites, case, row)
         extra = {}
+        prefix = "" if (case is not None or static) else scope.get("beyond_stored_note", "") + " "
     elif lattice == "plaquette":
         scope = generic["plaquette"]["scope"]["not_covered"]
         if request.get("quarks") or request.get("static_sites"):
@@ -528,11 +649,27 @@ def lookup(table, request):
         extra = {"encodings": case["encodings"], "other_rows": case["other_rows"]}
     else:
         return _not_covered(f"lattice {lattice!r}: {generic['scope']['lattice']}")
+    if lattice == "plaquette":
+        prefix = ""
     far, why = _furthest(stages)
+    highest, beyond, beyond_text = _gap_info(stages, far)
     missing = [{"stage": int(n), "what": stages[n]["why"]} for n in STAGES if stages[n]["state"] in ("missing", "needs-owner")]
     evidence = [e for n in STAGES for e in stages[n]["evidence"]]
-    return {"covered": True, "answer": "covered", "furthest_stage": far, "stopped_because": why, "missing": missing,
-            "stages": stages, "evidence": evidence, **extra}
+    return {"covered": True, "answer": "covered", "furthest_stage": far, "stopped_because": prefix + why,
+            "highest_stored_stage": highest, "stored_beyond_gap": beyond, "stored_beyond_gap_text": beyond_text,
+            "missing": missing, "stages": stages, "evidence": evidence, **extra}
+
+
+def load_request(path):
+    """Read a request file; a repeated key (at any depth) is refused with ``RequestError`` naming the key."""
+    def no_repeats(pairs):
+        keys = [k for k, _ in pairs]
+        for k in keys:
+            if keys.count(k) > 1:
+                raise RequestError(f"repeated key {k!r} in the request")
+        return dict(pairs)
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh, object_pairs_hook=no_repeats)
 
 
 # ------------------------------------------------------------------------------------------------- output files
@@ -579,9 +716,13 @@ def render_markdown(table):
                 "Highest stored = the largest stage with a stored result, even if an earlier stage is missing "
                 "(static charges: only the exact reference, stage 7).", ""]
     for c in table["cases"]:
-        out += [f"## {c['id']}", "", f"- furthest stage: {c['furthest_stage']}", f"- stopped because: {c['stopped_because']}"]
+        out += [f"## {c['id']}", "", f"- furthest stage: {c['furthest_stage']}", f"- stopped because: {c['stopped_because']}",
+                "- " + _gap_info(c["stages"], c["furthest_stage"])[2]]
+        if c.get("static_placements"):
+            out.append("- stored static-charge placements: " + "; ".join(str(p["sites"]) for p in c["static_placements"]))
         if c["lattice"] == "plaquette":
-            out.append("- encodings (status final): " + ", ".join(f"`{e['name']}` ({e['model']})" for e in c["encodings"]))
+            out.append("- encodings (status final): " + ", ".join(
+                f"`{e['name']}` ({e['model']}; archive folders {', '.join(e['archive_folders'])})" for e in c["encodings"]))
             if c["other_rows"]:
                 out.append("- other rows of the gate table: " + ", ".join(f"`{e['name']}` ({e['status']})" for e in c["other_rows"]))
         out += ["", "| stage | state | evidence (path, SHA-256 prefix) or reason |", "|---|---|---|"]

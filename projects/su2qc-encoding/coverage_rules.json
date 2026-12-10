@@ -2,11 +2,19 @@
  "schema": 1,
  "repo": "su2qc-encoding",
  "description": "Coverage rules for the single plaquette with eight outer links, pure gauge (plan prompts/001-v1-build-plan.md section 6, kickoff part C). Paths are relative to the clone. One case per gate table; the encodings of a case are the rows of its gate table with status 'final', each with the model it encodes. In milestone 1 stages 6 to 13 are missing for the plaquette.",
- "never_evidence": ["*account_check*"],
+ "never_evidence": [
+  "*account_check*"
+ ],
  "plaquette": {
   "cases": [
-   {"jmax": 0.5, "gate_table": "results/crosscheck/gate-table.json"},
-   {"jmax": 1.0, "gate_table": "results/j1/crosscheck/gate-table.json"}
+   {
+    "jmax": 0.5,
+    "gate_table": "results/crosscheck/gate-table.json"
+   },
+   {
+    "jmax": 1.0,
+    "gate_table": "results/j1/crosscheck/gate-table.json"
+   }
   ],
   "rows": "/rows",
   "name_field": "encoding",
@@ -18,24 +26,163 @@
    "quarks": "the single plaquette is pure gauge: no quarks and no static charges are built for it"
   },
   "stages": {
-   "0": {"title": "survey the machine, plan jobs", "fixed": {"state": "runnable", "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)"}},
-   "1": {"title": "encoding recommendation", "evidence": [{"id": "gate-table", "kind": "files", "glob": "{gate_table}", "case": "any"}],
-         "fallbacks": [{"state": "missing", "why": "the gate table of this case is not in the clone"}]},
-   "2": {"title": "compression rules and adopted circuits", "evidence": [{"id": "compression-archive", "kind": "files", "glob": "compress/archive/{encoding}/entries/*.json", "for_each": "encoding", "case": "any"}],
-         "fallbacks": [{"state": "missing", "why": "no adopted-circuit archive entries are stored for any encoding of this case"}]},
-   "3": {"title": "apply to requested circuits (adopted circuits per encoding)", "evidence": [{"id": "compression-archive", "kind": "files", "glob": "compress/archive/{encoding}/entries/*.json", "for_each": "encoding", "case": "any"}],
-         "fallbacks": [{"state": "missing", "why": "no adopted-circuit archive entries are stored for any encoding of this case"}]},
-   "4": {"title": "model search for more compression", "fixed": {"state": "optional", "why": "the model search for more compression is optional; the encoding repository's compression loop runs outside the frozen pipeline"}},
-   "5": {"title": "gate counts against best known", "evidence": [{"id": "gate-table", "kind": "files", "glob": "{gate_table}", "case": "any"}],
-         "fallbacks": [{"state": "missing", "why": "the gate table of this case is not in the clone"}]},
-   "6": {"title": "local tests, job preparation", "fallbacks": [{"state": "missing", "why": "no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)"}]},
-   "7": {"title": "correctness by existing physics tests", "fallbacks": [{"state": "missing", "why": "the exact verification of the adopted circuits is not stored as a result file nor registered as a task in milestone 1"}]},
-   "8": {"title": "vendor circuits with fixed compiler seeds", "fallbacks": [{"state": "missing", "why": "no vendor circuits for the single plaquette exist in the encoding repository: it stops before stage 8"}]},
-   "9": {"title": "device-noise lookup", "fallbacks": [{"state": "missing", "why": "no device-noise file is stored for the plaquette in the encoding repository"}]},
-   "10": {"title": "noisy simulation with fixed seeds", "fallbacks": [{"state": "missing", "why": "no noisy-simulation result for the plaquette exists in the encoding repository"}]},
-   "11": {"title": "hardware submission and stored counts", "fallbacks": [{"state": "missing", "why": "no hardware files for the plaquette exist in the encoding repository"}]},
-   "12": {"title": "analysis of counts", "fallbacks": [{"state": "missing", "why": "no counts exist for the plaquette, so nothing to analyse"}]},
-   "13": {"title": "interactive HTML", "fallbacks": [{"state": "missing", "why": "no explanation page for the plaquette exists in the encoding repository"}]}
-  }
+   "0": {
+    "title": "survey the machine, plan jobs",
+    "fixed": {
+     "state": "runnable",
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)"
+    }
+   },
+   "1": {
+    "title": "encoding recommendation",
+    "evidence": [
+     {
+      "id": "gate-table",
+      "kind": "files",
+      "glob": "{gate_table}",
+      "case": "any"
+     }
+    ],
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "the gate table of this case is not in the clone"
+     }
+    ]
+   },
+   "2": {
+    "title": "compression rules and adopted circuits",
+    "evidence": [
+     {
+      "id": "compression-archive",
+      "kind": "files",
+      "glob": "compress/archive/{folder}/entries/*.json",
+      "for_each": "encoding",
+      "case": "any"
+     }
+    ],
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "no adopted-circuit archive entries are stored for any encoding of this case"
+     }
+    ]
+   },
+   "3": {
+    "title": "apply to requested circuits (adopted circuits per encoding)",
+    "evidence": [
+     {
+      "id": "compression-archive",
+      "kind": "files",
+      "glob": "compress/archive/{folder}/entries/*.json",
+      "for_each": "encoding",
+      "case": "any"
+     }
+    ],
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "no adopted-circuit archive entries are stored for any encoding of this case"
+     }
+    ]
+   },
+   "4": {
+    "title": "model search for more compression",
+    "fixed": {
+     "state": "optional",
+     "why": "the model search for more compression is optional; the encoding repository's compression loop runs outside the frozen pipeline"
+    }
+   },
+   "5": {
+    "title": "gate counts against best known",
+    "evidence": [
+     {
+      "id": "gate-table",
+      "kind": "files",
+      "glob": "{gate_table}",
+      "case": "any"
+     }
+    ],
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "the gate table of this case is not in the clone"
+     }
+    ]
+   },
+   "6": {
+    "title": "local tests, job preparation",
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)"
+     }
+    ]
+   },
+   "7": {
+    "title": "correctness by existing physics tests",
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "the exact verification of the adopted circuits is not stored as a result file nor registered as a task in milestone 1"
+     }
+    ]
+   },
+   "8": {
+    "title": "vendor circuits with fixed compiler seeds",
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "no vendor circuits for the single plaquette exist in the encoding repository: it stops before stage 8"
+     }
+    ]
+   },
+   "9": {
+    "title": "device-noise lookup",
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "no device-noise file is stored for the plaquette in the encoding repository"
+     }
+    ]
+   },
+   "10": {
+    "title": "noisy simulation with fixed seeds",
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "no noisy-simulation result for the plaquette exists in the encoding repository"
+     }
+    ]
+   },
+   "11": {
+    "title": "hardware submission and stored counts",
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "no hardware files for the plaquette exist in the encoding repository"
+     }
+    ]
+   },
+   "12": {
+    "title": "analysis of counts",
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "no counts exist for the plaquette, so nothing to analyse"
+     }
+    ]
+   },
+   "13": {
+    "title": "interactive HTML",
+    "fallbacks": [
+     {
+      "state": "missing",
+      "why": "no explanation page for the plaquette exists in the encoding repository"
+     }
+    ]
+   }
+  },
+  "archive_folders_field": "units"
  }
 }

@@ -11,10 +11,13 @@ message on standard error):
     replay TASK [--runs-dir DIR] [--ledger FILE] [--wait-seconds S]
     coverage [--out DIR]
     lookup REQUEST.json
+    evidence [--ledger FILE] [--out DIR]
     test2m [--start-dir DIR] [--cores N] ID...
 
 Implemented: ``test2m`` (step 1.2), ``compare`` (1.3), ``replay`` (1.8), ``coverage`` and ``lookup`` (1.9).
 ``lookup`` exits 0 when the request is covered, 1 for "not covered yet" (the answer is printed either way).
+``evidence`` (1.10) writes ``results/replay/m1-replay.{md,json}`` from the ledger; exit 0 only if the ledger chain
+verifies and every row is EQUAL, 1 otherwise, 2 on error (for example no ledger file).
 """
 import argparse
 import json
@@ -47,6 +50,10 @@ def build_parser():
 
     p = sub.add_parser("lookup", help="answer one request from the coverage table")
     p.add_argument("request")
+
+    p = sub.add_parser("evidence", help="write the replay evidence report from the ledger")
+    p.add_argument("--ledger", default=os.path.join(ROOT, "ledger", "runs.jsonl"))
+    p.add_argument("--out", default=os.path.join(ROOT, "results", "replay"))
 
     p = sub.add_parser("test2m", help="run test ids through the 2-minute wrapper")
     p.add_argument("--start-dir", default=os.path.join(ROOT, "tests", "acceptance", "m1"))
@@ -113,15 +120,29 @@ def command_coverage(args):
 def command_lookup(args):
     """Answer one request file from a freshly generated table; exit 0 if covered, 1 for "not covered yet"."""
     from engine import coverage
-    with open(args.request, encoding="utf-8") as fh:
-        request = json.load(fh)
+    request = coverage.load_request(args.request)      # refuses a repeated key, naming it
     answer = coverage.lookup(coverage.generate(ROOT), request)
     print(json.dumps(answer, indent=1))
     return 0 if answer["covered"] else 1
 
 
+def command_evidence(args):
+    """Write the replay evidence report; exit 0 only if the ledger verifies and every row is EQUAL."""
+    from engine import evidence
+    ledger_path, out_dir = os.path.abspath(args.ledger), os.path.abspath(args.out)
+    inside = os.path.commonpath([ledger_path, ROOT]) == ROOT
+    if inside:                          # the report quotes the ledger path: keep it relative to the project
+        ledger_path = os.path.relpath(ledger_path, ROOT)
+        os.chdir(ROOT)
+    report, written = evidence.generate(ledger_path, out_dir)
+    print(json.dumps({"ledger": report["ledger"], "verify": report["verify"], "head": report["head"],
+                      "n_entries": report["n_entries"], "n_equal": report["n_equal"],
+                      "all_equal": report["all_equal"], "written": written}, indent=1))
+    return 0 if report["verify"]["ok"] and report["all_equal"] else 1
+
+
 COMMANDS = {"compare": command_compare, "test2m": command_test2m, "replay": command_replay,
-            "coverage": command_coverage, "lookup": command_lookup}
+            "coverage": command_coverage, "lookup": command_lookup, "evidence": command_evidence}
 
 
 def main(argv=None):

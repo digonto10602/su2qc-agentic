@@ -34,8 +34,15 @@ def ladder_rules():
         {"id": "families", "kind": "files", "glob": "fam/*.json.gz", "gzip": True, "discovers": True,
          "case": {"from": "header", "pointer": "/lattice", "regex": "^2x(?P<Lx>\\d+)$"},
          "params": {"g2": ["/g2", {"file": "exact_2x{Lx}.json", "pointer": "/g2"}], "m": ["/m"]}}])
-    stages["6"]["coupling"] = True
-    stages["11"]["coupling"] = True
+    for n in ("6", "8", "10", "11"):
+        stages[n]["coupling"] = True
+        stages[n]["inherit_coupling_from"] = "3"
+    stages["8"]["evidence"] = [{"id": "circuits", "kind": "files", "glob": "circ/*_2x*/index.json",
+                                "case": {"from": "path", "regex": "_2x(?P<Lx>\\d+)/index"}}]
+    stages["10"]["evidence"] = [
+        {"id": "noise-items", "kind": "json-items", "glob": "noise/index.json", "object": "/items",
+         "item_case": {"pointer": "/lattice", "regex": "^2x(?P<Lx>\\d+)$"}, "file_pointer": "/path",
+         "where_positive": ["/n_rows"]}]
     stages["6"]["fallbacks"] = [
         {"when": {"max_Lx": 3, "task_registered": "t.small"}, "state": "runnable", "why": "small gate"},
         {"when": {"min_Lx": 5}, "state": "needs-owner", "why": "hours of CPU"},
@@ -51,19 +58,25 @@ def ladder_rules():
     return {"schema": 1, "repo": "toy", "never_evidence": ["*account_check*"], "ladder": {
         "jmax": [0.5], "legs": 2, "min_Lx": 2, "boundary": "open",
         "not_covered": {"boundary": "B", "legs": "L", "Lx": "X", "jmax": "J", "quarks": "Q"},
+        "beyond_stored_note": "BEYOND-NOTE",
         "static": {"allowed_stages": ["2", "7"], "default": {"state": "missing", "why": "no static result"},
-                   "why": {"3": "no charged circuits"}},
+                   "why": {"3": "no charged circuits"},
+                   "placements": [
+                       {"Lx": 3, "sites": [0, 2], "key_contains": "static r=1|",
+                        "source": {"file": "scripts/g.py", "contains": "(3, (0, 2))"}},
+                       {"Lx": 3, "sites": [0, 4], "key_contains": "static r=2|",
+                        "source": {"file": "scripts/g.py", "contains": "(3, (0, 4))"}}]},
         "stages": stages}, "not_covered_other": {"lattice": "only ladders and plaquettes"}}
 
 
 def plaquette_rules():
     stages = stage_defaults()
     stages["1"]["evidence"] = [{"id": "table", "kind": "files", "glob": "{gate_table}", "case": "any"}]
-    stages["2"]["evidence"] = [{"id": "archive", "kind": "files", "glob": "archive/{encoding}/*.json",
+    stages["2"]["evidence"] = [{"id": "archive", "kind": "files", "glob": "archive/{folder}/*.json",
                                 "for_each": "encoding", "case": "any"}]
     return {"schema": 1, "repo": "toyenc", "plaquette": {
         "cases": [{"jmax": 0.5, "gate_table": "gt/half.json"}, {"jmax": 1.0, "gate_table": "gt/missing.json"}],
-        "rows": "/rows", "name_field": "encoding", "model_field": "model", "status_field": "status",
+        "rows": "/rows", "archive_folders_field": "units", "name_field": "encoding", "model_field": "model", "status_field": "status",
         "final_status": "final", "not_covered": {"jmax": "no such j_max", "quarks": "pure gauge only"},
         "stages": stages}}
 
@@ -97,14 +110,28 @@ def make_project(test, with_task=True):
         "2x2|g2=4.0|2B=0": {"g2": 4.0, "m": 0.75}, "2x3|g2=4.0|2B=0": {"g2": 4.0, "m": 0.75},
         "2x3|g2=2.0|2B=0": {"g2": 2.0, "m": 0.375}, "2x3+static r=1|g2=4.0|2B=0": {"g2": 4.0, "m": 0.75},
         "weird key": {"g2": 1.0}}})
+    write(skqd / "scripts" / "g.py", "for Lx, st in ((3, (0, 2)),):")  # only the first placement is quoted here
+    write(skqd / "circ" / "x_2x2" / "index.json", {})
+    write(skqd / "circ" / "x_2x4" / "index.json", {})
+    write(skqd / "noise" / "r" / "2x3" / "a.json", {})
+    write(skqd / "noise" / "r" / "2x2" / "e.json", {})
+    write(skqd / "noise" / "index.json", {"items": [
+        {"lattice": "2x3", "path": "noise/r/2x3/a.json", "n_rows": 7},
+        {"lattice": "2x3", "path": "noise/r/2x3/a.json", "n_rows": 7},          # listed twice: one evidence file
+        {"lattice": "2x3", "path": "noise/r/2x3/gone.json", "n_rows": 7},       # file does not exist
+        {"lattice": "2x2", "path": "noise/r/2x2/e.json", "n_rows": 0},          # empty result
+        {"lattice": "2x4", "path": "noise/index.json", "n_rows": 1}, {"lattice": 5}]})
     write(skqd / "hw" / "H0_2x2_ibm_x" / "counts" / "c1.json", {})
     write(skqd / "hw" / "H0_2x2_ibm_x" / "account_check_after.json", {})
     write(skqd / "hw" / "H0_2x2_ibm_x" / "counts" / "account_check_counts.json", {})   # must never be evidence
     write(enc / "gt" / "half.json", {"rows": [
-        {"encoding": "a", "model": "KS", "status": "final"}, {"encoding": "b", "model": "QLM", "status": "final"},
+        {"encoding": "a", "model": "KS", "status": "final"},
+        {"encoding": "b", "model": "QLM", "status": "final", "units": {"x": {}, "y": {}}},
         {"encoding": "c", "model": "other", "status": "not applicable"}]})
     write(enc / "archive" / "a" / "e1.json", {})
     write(enc / "archive" / "a" / "e2.json", {})
+    for name in ("x/f1", "x/f2", "y/f3", "b/not-used"):             # encoding b lives in folders x and y
+        write(enc / "archive" / f"{name}.json", {})
     return root, {"toy": str(skqd), "toyenc": str(enc)}
 
 
@@ -116,6 +143,21 @@ class TestGenerate(unittest.TestCase):
     def setUp(self):
         self.root, self.clones = make_project(self)
         self.table = C.generate(self.root, clones=self.clones)
+
+    def test_json_items_rule_reads_sizes_from_the_items(self):
+        # one index file lists items of several sizes; only existing, non-empty result files count, each once
+        e3 = case(self.table, 3)["stages"]["10"]
+        self.assertEqual(e3["state"], "stored")
+        self.assertEqual([e["path"] for e in e3["evidence"]], ["work/toy/noise/r/2x3/a.json"])
+        self.assertEqual(case(self.table, 2)["stages"]["10"]["state"], "missing")      # n_rows = 0
+        self.assertEqual(case(self.table, 4)["stages"]["10"]["evidence"][0]["path"], "work/toy/noise/index.json")
+
+    def test_only_placements_quoted_by_their_source_file_are_kept(self):
+        c = case(self.table, 3, static=True)
+        self.assertEqual([p["sites"] for p in c["static_placements"]], [[0, 2]])
+        self.assertEqual(self.table["generic"]["ladder-static"]["placements"], [{"Lx": 3, "sites": [0, 2]}])
+        self.assertEqual(c["stored_beyond_gap"], [2, 7])
+        self.assertEqual(case(self.table, 2)["stored_beyond_gap"], [7, 8, 11])
 
     def test_cases_are_discovered_from_the_files(self):
         ids = [c["id"] for c in self.table["cases"]]
@@ -184,9 +226,11 @@ class TestGenerate(unittest.TestCase):
         self.assertEqual([(e["name"], e["model"]) for e in p["encodings"]], [("a", "KS"), ("b", "QLM")])
         self.assertEqual([(e["name"], e["status"]) for e in p["other_rows"]], [("c", "not applicable")])
         self.assertEqual(p["stages"]["1"]["evidence"][0]["path"], "work/toyenc/gt/half.json")
-        self.assertEqual(p["stages"]["2"]["n_files"], 2)                 # the two archive entries of encoding a
+        self.assertEqual(p["stages"]["2"]["n_files"], 5)                 # 2 entries of a, 3 in the folders x, y of b
+        self.assertEqual(p["encodings"][0]["archive_folders"], ["a"])
+        self.assertEqual(p["encodings"][1]["archive_folders"], ["x", "y"])   # taken from the gate-table row
         self.assertEqual(p["encodings"][0]["evidence_counts"], {"stage2:archive": 2})
-        self.assertEqual(p["encodings"][1]["evidence_counts"], {"stage2:archive": 0})
+        self.assertEqual(p["encodings"][1]["evidence_counts"], {"stage2:archive": 3})
 
     def test_sources_and_determinism(self):
         self.assertEqual(set(self.table["sources"]), {"toy", "toyenc"})
@@ -243,9 +287,36 @@ class TestLookup(unittest.TestCase):
         self.assertEqual(self.ask(lattice="ladder", Lx=2, g2=4.0, m=0.75)["stages"]["1"]["state"], "stored")
         self.assertEqual(self.ask(lattice="ladder", Lx=2, g2=4.0, m=0.5)["stages"]["1"]["state"], "missing")
 
-    def test_untagged_evidence_gets_a_coupling_note(self):
+    def test_untagged_evidence_inherits_the_coupling_of_the_stage_3_circuits(self):
         r = self.ask(lattice="ladder", Lx=2, g2=4.0)
-        self.assertIn("coupling_note", r["stages"]["11"])
+        self.assertEqual(r["stages"]["11"]["state"], "stored")
+        self.assertIn("inherited", r["stages"]["11"]["coupling_note"])
+        self.assertEqual(r["stages"]["8"]["state"], "stored")
+        away = self.ask(lattice="ladder", Lx=2, g2=3.0)
+        for n in ("6", "8", "11"):
+            self.assertEqual(away["stages"][n]["state"], "missing", n)
+            self.assertIn("stage 3", away["stages"][n]["why"])
+            self.assertIn("4.0", away["stages"][n]["why"])
+        self.assertEqual(away["stages"]["2"]["state"], "stored")                      # not coupling-dependent
+        # a size whose stage 3 has no circuits at all is not filtered (nothing to inherit from)
+        self.assertEqual(self.ask(lattice="ladder", Lx=3, g2=3.0)["stages"]["10"]["state"], "stored")
+
+    def test_stored_beyond_the_gap_is_in_every_answer(self):
+        r = self.ask(lattice="ladder", Lx=5, g2=4.0)
+        self.assertEqual(r["furthest_stage"], 0)
+        self.assertEqual(r["highest_stored_stage"], 2)
+        self.assertEqual(r["stored_beyond_gap"], [2])
+        self.assertEqual(r["stored_beyond_gap_text"], "stored beyond the gap: stages 2")
+        full = self.ask(lattice="ladder", Lx=2, g2=4.0)
+        self.assertEqual(full["stored_beyond_gap"], [7, 8, 11])
+        self.assertEqual(self.ask(lattice="plaquette")["stored_beyond_gap_text"], "stored beyond the gap: none")
+
+    def test_sizes_beyond_the_stored_ones_say_so_plainly(self):
+        r = self.ask(lattice="ladder", Lx=7, g2=4.0)
+        self.assertTrue(r["covered"])
+        self.assertTrue(r["stopped_because"].startswith("BEYOND-NOTE stage 5") or "BEYOND-NOTE" in r["stopped_because"])
+        self.assertNotIn("BEYOND-NOTE", self.ask(lattice="ladder", Lx=2, g2=4.0)["stopped_because"])    # a stored size
+        self.assertNotIn("BEYOND-NOTE", self.ask(lattice="ladder", Lx=7, g2=4.0, static_sites=[0])["stopped_because"])
 
     def test_size_without_a_case_uses_the_generic_row_with_the_real_size(self):
         r7 = self.ask(lattice="ladder", Lx=7, g2=4.0)
@@ -257,12 +328,24 @@ class TestLookup(unittest.TestCase):
         self.assertEqual(case(self.table, 3)["stages"]["6"]["state"], "runnable")
         self.assertEqual(self.ask(lattice="ladder", Lx=6, g2=4.0)["stages"]["2"]["state"], "stored")
 
+    def test_static_sites_are_matched_against_the_stored_placements(self):
+        r = self.ask(lattice="ladder", Lx=3, g2=4.0, static_sites=[2, 0])           # order does not matter
+        self.assertEqual(r["stages"]["7"]["state"], "stored")
+        self.assertEqual([e["key"] for e in r["stages"]["7"]["evidence"]], ["2x3+static r=1|g2=4.0|2B=0"])
+        other = self.ask(lattice="ladder", Lx=3, g2=4.0, static_sites=[0, 5])
+        self.assertEqual(other["stages"]["7"]["state"], "missing")
+        self.assertIn("[0, 2]", other["stages"]["7"]["why"])                          # names the stored placement
+        self.assertIn("[0, 5]", other["stages"]["7"]["why"])
+        none = self.ask(lattice="ladder", Lx=6, g2=4.0, static_sites=[0, 2])         # no static case at this size
+        self.assertEqual(none["stages"]["7"]["state"], "needs-owner")
+        self.assertIn("2x3 sites [0, 2]", none["stages"]["7"]["why"])
+
     def test_static_sites_select_the_static_case(self):
-        r = self.ask(lattice="ladder", Lx=3, g2=4.0, static_sites=[0, 5])
+        r = self.ask(lattice="ladder", Lx=3, g2=4.0, static_sites=[0, 2])
         self.assertEqual(r["stages"]["7"]["state"], "stored")
         self.assertEqual(r["stages"]["3"]["state"], "missing")
         self.assertIn(3, [m["stage"] for m in r["missing"]])
-        self.assertEqual(self.ask(lattice="ladder", Lx=3, g2=2.0, static_sites=[0])["stages"]["7"]["state"], "missing")
+        self.assertEqual(self.ask(lattice="ladder", Lx=3, g2=2.0, static_sites=[0, 2])["stages"]["7"]["state"], "missing")
 
     def test_plaquette(self):
         r = self.ask(lattice="plaquette")
@@ -297,10 +380,26 @@ class TestLookup(unittest.TestCase):
                {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": 4, "static_sites": ["0"]},
                {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": 4, "static_sites": [6]},       # only 0..5 exist
                {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": 4, "quarks": "yes"},
-               {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": 4, "colour": 1}, [1, 2], "ladder"]
+               {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": 4, "colour": 1}, [1, 2], "ladder",
+               {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": 0}, {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": -4.0},
+               {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": float("nan")},
+               {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": float("inf")},
+               {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": 4, "m": float("nan")},
+               {"lattice": "ladder", "jmax": float("nan"), "Lx": 3, "g2": 4},
+               {"lattice": "ladder", "jmax": 0.5, "Lx": 10 ** 30, "g2": 4},
+               {"lattice": "ladder", "jmax": 0.5, "Lx": 1001, "g2": 4},
+               {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "Ly": 5000, "g2": 4}]
         for req in bad:
             with self.assertRaises(C.RequestError, msg=repr(req)):
                 C.lookup(self.table, req)
+
+    def test_the_field_is_named_in_the_error(self):
+        for field, req in (("g2", {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": -1}),
+                           ("Lx", {"lattice": "ladder", "jmax": 0.5, "Lx": 5000, "g2": 4}),
+                           ("m", {"lattice": "ladder", "jmax": 0.5, "Lx": 3, "g2": 4, "m": float("inf")})):
+            with self.assertRaises(C.RequestError) as cm:
+                C.lookup(self.table, req)
+            self.assertIn(field, str(cm.exception))
 
     def test_lookup_does_not_change_the_table(self):
         before = json.dumps(self.table, sort_keys=True)
@@ -320,7 +419,27 @@ class TestOutputs(unittest.TestCase):
         self.assertIn("| ladder-2x3-static |", md)
         self.assertIn("work/toy/counts/", md)
         self.assertIn("## Not covered yet", md)
+        self.assertIn("- stored beyond the gap: stages 2, 7", md)                       # ladder-2x3-static
+        self.assertIn("archive folders x, y", md)
+        self.assertIn("- stored static-charge placements: [0, 2]", md)
         self.assertEqual(md, C.render_markdown(table))
+
+
+class TestLoadRequest(unittest.TestCase):
+    def test_repeated_keys_are_refused_with_the_key_named(self):
+        folder = tmpdir(self)
+        write(folder / "a.json", '{"lattice": "ladder", "lattice": "plaquette", "jmax": 0.5}')
+        with self.assertRaises(C.RequestError) as cm:
+            C.load_request(folder / "a.json")
+        self.assertIn("'lattice'", str(cm.exception))
+        write(folder / "b.json", '{"lattice": "ladder", "static_sites": [1], "jmax": 0.5, "Lx": 2, "g2": 4}')
+        self.assertEqual(C.load_request(folder / "b.json")["static_sites"], [1])
+        write(folder / "c.json", '{"lattice": "ladder", "x": {"k": 1, "k": 2}}')                # nested repeats too
+        with self.assertRaises(C.RequestError):
+            C.load_request(folder / "c.json")
+        write(folder / "d.json", "{broken")
+        with self.assertRaises(ValueError):
+            C.load_request(folder / "d.json")
 
 
 class TestShippedRules(unittest.TestCase):
@@ -360,6 +479,66 @@ class TestCommandLine(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertTrue((folder / "out" / "coverage.json").is_file())
         self.assertTrue((folder / "out" / "coverage.md").is_file())
+
+
+def ledger_record(task, status="EQUAL"):
+    return {"task": task, "task_sha256": "d" * 64, "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+            "environment": {"name": "coding", "python": "~/py", "python_version": "3.12.16"},
+            "inputs": {"a.py": "a" * 64}, "outputs": {"v.json": "c" * 64}, "references": {"v.json": "e" * 64},
+            "seeds": [], "harness": "none", "model": "none", "status": status, "refused_by": None, "reason": "",
+            "limits": {"cpu_seconds": 30, "mem_bytes": 1 << 30, "cores": 1},
+            "run": {"status": "OK", "returncode": 0, "cpu_seconds": 1.5, "peak_rss_bytes": 1 << 20,
+                    "wall_seconds": 2.0, "cores": [8]},
+            "comparisons": [{"output": "v.json", "equal": status == "EQUAL", "exact": False, "byte_identical": False}]}
+
+
+class TestEvidenceCommand(unittest.TestCase):
+    """Exit codes of ``conductor.py evidence`` on a tiny scratch ledger (the report itself: test_evidence.py)."""
+
+    def run_evidence(self, ledger, out):
+        return subprocess.run([PY, "-I", "-B", str(ROOT / "conductor.py"), "evidence", "--ledger", str(ledger),
+                               "--out", str(out)], capture_output=True, text=True, timeout=60, cwd=str(tmpdir(self)))
+
+    def make(self, *statuses):
+        from engine import ledger as L
+        folder = tmpdir(self)
+        led = L.Ledger(folder / "ledger" / "runs.jsonl")
+        for i, status in enumerate(statuses):
+            led.append(ledger_record(f"t.{i}", status))
+        return folder, folder / "ledger" / "runs.jsonl"
+
+    def test_all_equal_is_exit_0_and_writes_the_report(self):
+        folder, path = self.make("EQUAL", "EQUAL")
+        r = self.run_evidence(path, folder / "out")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        answer = json.loads(r.stdout)
+        self.assertTrue(answer["verify"]["ok"] and answer["all_equal"])
+        self.assertEqual((answer["n_entries"], answer["n_equal"]), (2, 2))
+        self.assertEqual(answer["head"]["seq"], 1)
+        self.assertTrue((folder / "out" / "m1-replay.md").is_file())
+        self.assertTrue((folder / "out" / "m1-replay.json").is_file())
+        report = json.loads((folder / "out" / "m1-replay.json").read_text())
+        self.assertFalse(report["ledger"].startswith("/"))                  # the path in the report is project-relative
+
+    def test_a_row_that_is_not_equal_is_exit_1(self):
+        folder, path = self.make("EQUAL", "DIFFERENT")
+        r = self.run_evidence(path, folder / "out")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertFalse(json.loads(r.stdout)["all_equal"])
+        self.assertTrue((folder / "out" / "m1-replay.md").is_file())       # the report is still written
+
+    def test_a_damaged_chain_is_exit_1(self):
+        folder, path = self.make("EQUAL", "EQUAL")
+        path.write_text(path.read_text().replace("t.0", "t.9", 1))
+        r = self.run_evidence(path, folder / "out")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertFalse(json.loads(r.stdout)["verify"]["ok"])
+
+    def test_missing_ledger_is_exit_2_with_the_message_on_standard_error(self):
+        folder = tmpdir(self)
+        r = self.run_evidence(folder / "nope.jsonl", folder / "out")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("EvidenceError", r.stderr)
 
 
 if __name__ == "__main__":
