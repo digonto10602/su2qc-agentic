@@ -5,8 +5,22 @@
       "Edit(~/Projects/su2qc-encoding/**)"
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/statusline.py\""
+  },
   "hooks": {
     "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/usage_guard.py\"",
+            "timeout": 60
+          }
+        ]
+      },
       {
         "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
         "hooks": [

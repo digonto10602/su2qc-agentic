@@ -16,6 +16,15 @@
 
 | 2026-12-10 | Owner (after an OOM kill at 11:34 — it was in su2qc-encoding's `su2qc.slice`, pids 76622/76625, not ours): leave 2 GiB for the owner, keep only our own chunk (3 GiB) for finishing our jobs, the rest is for the other sessions. `config/resources.json` → `owner_reserve_gib: 2`; admission floor stays 4 GiB free (kickoff rule 5, contains the owner's 2 GiB). Desktop memory now: owner 2 + desktop ≈6 + skqd 10 + encoding 9 + agentic 3 = 30 of 31.2 GiB. |
 
+| 2026-12-10 | Owner: save work before the five-hour ("daily") or seven-day usage limit reaches 95 %, so work can resume when it comes back. Implemented: `.claude/hooks/statusline.py` records `rate_limits` to `runs/usage/usage.json`; `.claude/hooks/usage_guard.py` (PreToolUse, all tools) at ≥ 90 % snapshots the whole working tree to `refs/checkpoints/<UTC stamp>` (branch, index and files untouched) and tells coordinator + agents to write resume notes and wrap up; at ≥ 95 % refuses new agents/workflows. Tests: `tests/guard/test_usage_guard.py`. |
+
+## How to resume after a usage-limit stop
+
+1. Start Claude Code in `~/Projects/su2qc-agentic` (resume the session or start fresh); read this file first.
+2. `git log --oneline -5`; `git for-each-ref refs/checkpoints/` — the newest checkpoint holds uncommitted work at the moment of the stop. Compare with `git diff <checkpoint> --stat`; restore single files with `git checkout <checkpoint> -- <path>` only if they are missing from the working tree.
+3. Re-pin the new session: `taskset -a -cp 7-9 <claude pid>` (cores from `config/resources.json`).
+4. Continue from "Current step" below; an agent that was running when the limit hit is re-briefed from its step (its files on disk are kept, but its report may be missing — the tester decides what is done).
+
 ## Done
 
 - Day 1 step 0: confine hook `.claude/hooks/confine.py` + `tests/guard/test_confine.py` (7 tests PASS, live-blocked in session). Commit `2bb5077`.
