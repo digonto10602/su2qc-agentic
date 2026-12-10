@@ -34,11 +34,11 @@
 
 Steps 1.0–1.1 DONE (`reports/tests/001`, commit `41507d8`). Step 1.2 DONE: 2-minute wrapper + runner fixes F1–F4 + scope names (`reports/tests/002-m1-step-1-2-wrapper.md`, commit `cde6fdf`).
 
-**RESUMED 15:37 EST** (paused 12:21–15:37 for the five-hour usage window). Running now: tester on F6; builder on step 1.3 in parallel (compare.py first, conductor.py last).
+**RESUMED 15:37 EST** (paused 12:21–15:37 for the five-hour usage window).
 
 **NEXT ACTION (resume here):**
-1. F6 is BUILT but UNCOMMITTED (`conductor.py`, `engine/testwrap.py`, `tests/unit/test_testwrap.py`; snapshot `refs/checkpoints/20261210T172137Z`): `test2m --cores N` / `run_tests(n_cores=N)`. Builder reports: locked process-tree test passes via `test2m --cores 3` (2.98 s CPU); 24/24 limits tests (memory-kill tests deliberately not run, memory code untouched); 53/53 unit. → Tester `step` on F6 (no memory-kill tests needed), then commit.
-2. Then step 1.3: `engine/compare.py` + `conductor.py compare`; done-check `test_m1_compare.*` (39).
+1. F6 DONE: `test2m --cores N` (tester PASS `reports/tests/003-m1-step-1-2b-cores.md`, commit `0e8e9d0`).
+2. Step 1.3 RUNNING (builder): `engine/compare.py` + `conductor.py compare`; done-check `test_m1_compare.*` (39). Then tester `step`.
 3. Then 1.4 ledger, 1.5 registry, 1.6 signing/guards, 1.7 project registry, 1.8 replay, 1.9 coverage, 1.10 replay evidence, 1.11 gate (plan 001 §5).
 Builder agent to continue: the one that did 1.0–1.2 (if the harness offers it); else a fresh builder briefed from plan 001 §4–§5, METHODS, reports/tests/001–002 and this file. Attempts: builder 0, tester 0. OOM-noise rule (owner worried by ~84 kernel OOM messages 11:50–12:05, all our deliberate memory-cap tests; no real work killed): memory-kill tests run once per step, only when `engine/limits.py` changes and at milestone gates; next builder task (with step 1.2): name every runner scope `su2qc-agentic-<job id>.scope` via `systemd-run --unit` so the kernel log shows the owner; no adversarial probes that trigger the kernel OOM killer. Builder flags for later: over-budget-but-exited jobs reported KILLED_*; nested runners double-count memory; discovery must run without `-t .`.
 
