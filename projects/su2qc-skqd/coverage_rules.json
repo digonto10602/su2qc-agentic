@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "repo": "su2qc-skqd",
+ "description": "Coverage rules for open 2 x Lx ladders (plan prompts/001-v1-build-plan.md section 6, kickoff part C). Every path and pattern is relative to the clone of the repository. Nothing here says which ladder sizes exist: sizes, couplings and counts are read from the files that match. A stage is 'stored' when a file matches; otherwise the first applicable 'fallback' decides.",
+ "never_evidence": ["*account_check*"],
+ "ladder": {
+  "jmax": [0.5],
+  "legs": 2,
+  "min_Lx": 2,
+  "boundary": "open",
+  "not_covered": {
+   "boundary": "periodic boundary conditions: only open ladders exist in the code (no Hamiltonian terms, circuits or references with wrap-around links)",
+   "legs": "only two-leg ladders (Ly = 2) exist; more than two legs needs sites with four links, which the circuits do not support yet",
+   "Lx": "a ladder needs at least two columns (one plaquette); Lx < 2 has no gauge-invariant plaquette term",
+   "jmax": "ladders exist at j_max = 1/2 only; no Hamiltonian, circuits or references exist for the ladder at another j_max (only the 2x2 truncation check inside gate E3 is exact numbers, no circuits)",
+   "quarks": "the ladder code always carries staggered quarks; a pure-gauge ladder (quarks = false) is not built"
+  },
+  "static": {
+   "allowed_stages": ["2", "7", "9"],
+   "default": {"state": "missing", "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges"},
+   "why": {
+    "1": "no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+    "3": "src/skqd/circuits_ir.py raises NotImplementedError for charged vertices (diag_gates): no circuits with static charges exist, so no compressed families either",
+    "5": "no circuits with static charges exist (stage 3), so there are no gate counts to compare"
+   }
+  },
+  "stages": {
+   "0": {"title": "survey the machine, plan jobs", "fixed": {"state": "runnable", "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)"}},
+   "1": {
+    "title": "encoding recommendation",
+    "coupling": true,
+    "evidence": [
+     {"id": "five-encodings-counts", "kind": "files", "glob": "five_encodings_skqd_v1/results/counts/*_2x*.json",
+      "case": {"from": "path", "regex": "_2x(?P<Lx>\\d+)\\.json$"},
+      "params": {"g2": ["/provenance/parameters/g2"], "m": ["/provenance/parameters/m"]}}
+    ],
+    "fallbacks": [{"state": "missing", "why": "no gate-count file of the five-encodings study matches this ladder size"}]
+   },
+   "2": {
+    "title": "compression rules and adopted circuits",
+    "evidence": [
+     {"id": "compression-manual", "kind": "files", "glob": "2x4_compression_using_ai_v1/MANUAL_lgt_circuit_compression.md", "case": "any"},
+     {"id": "family-api-note", "kind": "files", "glob": "2x4_compression_using_ai_v1/notes/009-family-api.md", "case": "any"}
+    ],
+    "fallbacks": [{"state": "missing", "why": "the compression manual and the family-API note are not in the clone"}]
+   },
+   "3": {
+    "title": "apply to requested circuits (frozen compressed families)",
+    "coupling": true,
+    "evidence": [
+     {"id": "frozen-families-study-folders", "kind": "files", "glob": "*_compression_using_ai_v1/data/families/*.json.gz", "gzip": true, "discovers": true,
+      "case": {"from": "header", "pointer": "/lattice", "regex": "^2x(?P<Lx>\\d+)$"},
+      "params": {"g2": ["/g2"], "m": ["/m"]}},
+     {"id": "frozen-families-ladder-study", "kind": "files", "glob": "ladder_2x5_2x6_v1/families/*_class[AB].json.gz", "gzip": true, "discovers": true,
+      "case": {"from": "header", "pointer": "/lattice", "regex": "^2x(?P<Lx>\\d+)$"},
+      "params": {"g2": ["/g2", {"file": "ladder_2x5_2x6_v1/results/m1/exact_2x{Lx}_2B=0.json", "pointer": "/g2"}],
+                 "m": ["/m", {"file": "ladder_2x5_2x6_v1/results/m1/exact_2x{Lx}_2B=0.json", "pointer": "/m"}]}}
+    ],
+    "fallbacks": [{"state": "missing", "why": "no frozen compressed family for this ladder size; building one by placing the existing 2x4 pieces is later work (milestone 2) and not part of the stored files"}]
+   },
+   "4": {"title": "model search for more compression", "fixed": {"state": "optional", "why": "the model search for more compression is optional; the frozen pipeline runs without it"}},
+   "5": {
+    "title": "gate counts against best known",
+    "coupling": true,
+    "evidence": [
+     {"id": "compressed-twelve-counts", "kind": "files", "glob": "five_encodings_skqd_v1/results/counts/compressed_twelve_2x*.json",
+      "case": {"from": "path", "regex": "_2x(?P<Lx>\\d+)\\.json$"},
+      "params": {"g2": ["/provenance/parameters/g2"], "m": ["/provenance/parameters/m"]}},
+     {"id": "ladder-study-class-a-counts", "kind": "files", "glob": "ladder_2x5_2x6_v1/results/m2/classA_2x*.json",
+      "case": {"from": "path", "regex": "classA_2x(?P<Lx>\\d+)\\.json$"},
+      "params": {"g2": [{"file": "ladder_2x5_2x6_v1/results/m1/exact_2x{Lx}_2B=0.json", "pointer": "/g2"}],
+                 "m": [{"file": "ladder_2x5_2x6_v1/results/m1/exact_2x{Lx}_2B=0.json", "pointer": "/m"}]}}
+    ],
+    "fallbacks": [{"state": "missing", "why": "no stored two-qubit-gate count of a compressed circuit for this ladder size"}]
+   },
+   "6": {
+    "title": "local tests, job preparation (full check of the circuits)",
+    "coupling": true,
+    "evidence": [
+     {"id": "ladder-study-fullcheck", "kind": "files", "glob": "ladder_2x5_2x6_v1/results/m2/fullcheck_2x*_class[AB].json",
+      "case": {"from": "path", "regex": "fullcheck_2x(?P<Lx>\\d+)_class[AB]\\.json$"},
+      "params": {"g2": [{"file": "ladder_2x5_2x6_v1/results/m1/exact_2x{Lx}_2B=0.json", "pointer": "/g2"}],
+                 "m": [{"file": "ladder_2x5_2x6_v1/results/m1/exact_2x{Lx}_2B=0.json", "pointer": "/m"}]}}
+    ],
+    "fallbacks": [
+     {"when": {"max_Lx": 4, "task_registered": "skqd.gate.E3"}, "state": "runnable", "why": "the registered small gates (skqd.gate.E2, skqd.gate.CS, skqd.gate.E3) cover 2x2 to 2x4 within the 2-minute limit"},
+     {"when": {"min_Lx": 5}, "state": "needs-owner", "why": "the full check of the circuits at this size takes hours of CPU time (see the longer-runs list); it needs the owner's approval"},
+     {"state": "missing", "why": "no stored full check and no registered task covers this ladder size"}
+    ]
+   },
+   "7": {
+    "title": "correctness by existing physics tests (exact reference)",
+    "coupling": true,
+    "evidence": [
+     {"id": "references-json", "kind": "json-keys", "glob": "data/references.json", "object": "/references", "discovers": true,
+      "key_regex": "^2x(?P<Lx>\\d+)(?P<static>\\+static[^|]*)?\\|",
+      "params": {"g2": ["/g2"], "m": ["/m"]},
+      "static_note": "the stored static-charge references are for the placements named in the key (for example 'r=1'); the static_sites of a request are not matched against them"},
+     {"id": "ladder-study-exact", "kind": "files", "glob": "ladder_2x5_2x6_v1/results/m1/exact_2x*_2B=*.json", "discovers": true,
+      "case": {"from": "path", "regex": "exact_2x(?P<Lx>\\d+)_2B=\\d+\\.json$"},
+      "params": {"g2": ["/g2"], "m": ["/m"]}}
+    ],
+    "fallbacks": [
+     {"when": {"min_Lx": 5}, "state": "needs-owner", "why": "an exact reference at this size needs more than 2 minutes of CPU time (the sector dimension grows about 20 times per column) or more memory than the limit; it is a request for the owner"},
+     {"state": "missing", "why": "no stored exact reference for this ladder size and no registered task at another coupling"}
+    ]
+   },
+   "8": {
+    "title": "vendor circuits with fixed compiler seeds",
+    "coupling": true,
+    "evidence": [
+     {"id": "quantinuum-circuit-index", "kind": "files", "glob": "data/quantinuum/circuits_2x*/index.json",
+      "case": {"from": "path", "regex": "circuits_2x(?P<Lx>\\d+)/index\\.json$"}},
+     {"id": "hardware-prep-circuits", "kind": "files", "glob": "data/hardware/*_2x*_prep/circuits/*",
+      "case": {"from": "path", "regex": "_2x(?P<Lx>\\d+)_prep/circuits/"}}
+    ],
+    "fallbacks": [{"state": "missing", "why": "no vendor-compiled circuits are stored for this ladder size"}]
+   },
+   "9": {
+    "title": "device-noise lookup (dated file with sources)",
+    "evidence": [
+     {"id": "quantinuum-device-specs", "kind": "files", "glob": "data/quantinuum/devices_*.json", "case": "any"}
+    ],
+    "fallbacks": [{"state": "missing", "why": "no dated device-specification file is stored"}]
+   },
+   "10": {
+    "title": "noisy simulation with fixed seeds",
+    "coupling": true,
+    "evidence": [
+     {"id": "noise-gate-qn", "kind": "files", "glob": "validation/QN_2x*.json",
+      "case": {"from": "path", "regex": "QN_2x(?P<Lx>\\d+)\\.json$"}},
+     {"id": "noise-campaign-index", "kind": "files", "glob": "*_compression_using_ai_v1/noise/data/results/index.json",
+      "case": {"from": "path", "regex": "(?:^|/)2x(?P<Lx>\\d+)_compression_using_ai_v1/"}}
+    ],
+    "fallbacks": [{"state": "missing", "why": "no stored noisy-simulation result for this ladder size"}]
+   },
+   "11": {
+    "title": "hardware submission (signed dry run) and stored counts",
+    "coupling": true,
+    "evidence": [
+     {"id": "hardware-counts", "kind": "files", "glob": "data/hardware/*_2x*_ibm_*/counts/*.json",
+      "case": {"from": "path", "regex": "_2x(?P<Lx>\\d+)_ibm_[^/]*/counts/"}},
+     {"id": "hardware-session", "kind": "files", "glob": "data/hardware/*_2x*_ibm_*/session.json",
+      "case": {"from": "path", "regex": "_2x(?P<Lx>\\d+)_ibm_[^/]*/session\\.json$"}}
+    ],
+    "fallbacks": [{"state": "needs-owner", "why": "a hardware run needs the owner's signature and money; agents never submit to a provider"}]
+   },
+   "12": {
+    "title": "analysis of counts",
+    "coupling": true,
+    "evidence": [
+     {"id": "gate-h0", "kind": "files", "glob": "validation/H0_2x*.json",
+      "case": {"from": "path", "regex": "H0_2x(?P<Lx>\\d+)\\.json$"}},
+     {"id": "gate-cv-info", "kind": "files", "glob": "validation/CV_2x*_info.json",
+      "case": {"from": "path", "regex": "CV_2x(?P<Lx>\\d+)_info\\.json$"}},
+     {"id": "gate-k1-pilot", "kind": "files", "glob": "validation/K1_2x*_fpilot.json",
+      "case": {"from": "path", "regex": "K1_2x(?P<Lx>\\d+)_fpilot\\.json$"}}
+    ],
+    "fallbacks": [{"state": "missing", "why": "no analysis of hardware or simulated counts is stored for this ladder size"}]
+   },
+   "13": {
+    "title": "interactive HTML",
+    "coupling": true,
+    "evidence": [
+     {"id": "explain-pages", "kind": "files", "glob": "explain/*2x*.html",
+      "case": {"from": "path", "regex": "explain/[^/]*2x(?P<Lx>\\d+)[^/]*\\.html$"}}
+    ],
+    "fallbacks": [{"state": "missing", "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)"}]
+   }
+  }
+ },
+ "not_covered_other": {
+  "lattice": "only open two-leg ladders and the single plaquette are covered; other lattices (square regions with more than two legs, cubes, periodic lattices) have no Hamiltonian, circuits or references in the repositories"
+ }
+}

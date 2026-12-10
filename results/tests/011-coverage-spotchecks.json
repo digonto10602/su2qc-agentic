@@ -1,0 +1,1 @@
+[["s1 2x2 compressed_twelve g2", 4.0, 4.0, true], ["s1 2x2 m", 0.75, 0.75, true], ["s5 2x4 g2", 4.0, 4.0, true], ["s3 header compressed_circuit_llm_2x3_classA.json.gz", "2x3", "2x3", true], ["s3 header 2x5_classA.json.gz", "2x5", "2x5", true], ["s3 header 2x6_classA.json.gz", "2x6", "2x6", true], ["s3 header compressed_circuit_llm_2x4_classA_v1.json.gz", "2x4", "2x4", true]]

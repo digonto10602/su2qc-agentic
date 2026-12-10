@@ -1,0 +1,302 @@
+{
+ "S2x4static": {
+  "rc": 0,
+  "wall": 2.47,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "missing": [
+   [
+    1,
+    "no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)"
+   ],
+   [
+    3,
+    "src/skqd/circuits_ir.py raises NotImplementedError for charged vertices (diag_gates): no circuits with static "
+   ],
+   [
+    5,
+    "no circuits with static charges exist (stage 3), so there are no gate counts to compare"
+   ],
+   [
+    6,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    7,
+    "no stored exact reference for this ladder size and no registered task at another coupling"
+   ],
+   [
+    8,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    10,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    11,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    12,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    13,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "missing",
+   "7": "missing",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "S2x2static": {
+  "rc": 0,
+  "wall": 2.44,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "missing": [
+   [
+    1,
+    "no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)"
+   ],
+   [
+    3,
+    "src/skqd/circuits_ir.py raises NotImplementedError for charged vertices (diag_gates): no circuits with static "
+   ],
+   [
+    5,
+    "no circuits with static charges exist (stage 3), so there are no gate counts to compare"
+   ],
+   [
+    6,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    7,
+    "no stored exact reference for this ladder size and no registered task at another coupling"
+   ],
+   [
+    8,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    10,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    11,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    12,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    13,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "missing",
+   "7": "missing",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "S2x3static_one_site": {
+  "rc": 0,
+  "wall": 2.42,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "missing": [
+   [
+    1,
+    "no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)"
+   ],
+   [
+    3,
+    "src/skqd/circuits_ir.py raises NotImplementedError for charged vertices (diag_gates): no circuits with static "
+   ],
+   [
+    5,
+    "no circuits with static charges exist (stage 3), so there are no gate counts to compare"
+   ],
+   [
+    6,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    8,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    10,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    11,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    12,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    13,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "missing",
+   "7": "stored",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "S2x3static_g2": {
+  "rc": 0,
+  "wall": 2.57,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "missing": [
+   [
+    1,
+    "no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)"
+   ],
+   [
+    3,
+    "src/skqd/circuits_ir.py raises NotImplementedError for charged vertices (diag_gates): no circuits with static "
+   ],
+   [
+    5,
+    "no circuits with static charges exist (stage 3), so there are no gate counts to compare"
+   ],
+   [
+    6,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    8,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    10,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    11,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    12,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    13,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "missing",
+   "7": "stored",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ }
+}

@@ -13,8 +13,8 @@ message on standard error):
     lookup REQUEST.json
     test2m [--start-dir DIR] [--cores N] ID...
 
-Implemented: ``test2m`` (step 1.2), ``compare`` (1.3).  ``replay`` (1.8), ``coverage`` and ``lookup`` (1.9)
-still raise NotImplementedError.
+Implemented: ``test2m`` (step 1.2), ``compare`` (1.3), ``replay`` (1.8), ``coverage`` and ``lookup`` (1.9).
+``lookup`` exits 0 when the request is covered, 1 for "not covered yet" (the answer is printed either way).
 """
 import argparse
 import json
@@ -72,7 +72,56 @@ def command_test2m(args):
     return 0 if result["ok"] else 1
 
 
-COMMANDS = {"compare": command_compare, "test2m": command_test2m}
+def find_task(name):
+    """The registered task called ``name``: every ``projects/*/registry`` folder is read (and validated)."""
+    from engine import registry
+    projects = os.path.join(ROOT, "projects")
+    environments = registry.load_environments(os.path.join(projects, "environments.json"))
+    found = {}
+    for project in sorted(os.listdir(projects)):
+        folder = os.path.join(projects, project, "registry")
+        if os.path.isdir(folder):
+            for task_name, task in registry.load_registry(folder, environments).items():
+                if task_name in found:
+                    raise registry.RegistryError(f"task {task_name!r} is registered in two projects")
+                found[task_name] = task
+    if name not in found:
+        raise registry.RegistryError(f"no registered task called {name!r}; known: {sorted(found)}")
+    return found[name], environments
+
+
+def command_replay(args):
+    """Replay one registered task in a scratch copy; exit 0 if the status is EQUAL, 1 otherwise."""
+    from engine import replay
+    task, environments = find_task(args.task)
+    result = replay.replay(task, project_root=ROOT, environments=environments, runs_dir=args.runs_dir,
+                           ledger_path=args.ledger, wait_seconds=args.wait_seconds)
+    print(json.dumps(result, indent=1))
+    return 0 if result["status"] == "EQUAL" else 1
+
+
+def command_coverage(args):
+    """Generate the coverage table from the rules and the clones; write coverage.json and coverage.md."""
+    from engine import coverage
+    table = coverage.generate(ROOT)
+    paths = coverage.write_outputs(table, args.out)
+    print(json.dumps({"written": paths, "cases": [c["id"] for c in table["cases"]],
+                      "sources": table["sources"]}, indent=1))
+    return 0
+
+
+def command_lookup(args):
+    """Answer one request file from a freshly generated table; exit 0 if covered, 1 for "not covered yet"."""
+    from engine import coverage
+    with open(args.request, encoding="utf-8") as fh:
+        request = json.load(fh)
+    answer = coverage.lookup(coverage.generate(ROOT), request)
+    print(json.dumps(answer, indent=1))
+    return 0 if answer["covered"] else 1
+
+
+COMMANDS = {"compare": command_compare, "test2m": command_test2m, "replay": command_replay,
+            "coverage": command_coverage, "lookup": command_lookup}
 
 
 def main(argv=None):

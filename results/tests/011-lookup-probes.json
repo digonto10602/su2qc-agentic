@@ -1,0 +1,1625 @@
+{
+ "L2x2": {
+  "rc": 0,
+  "wall": 2.89,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 12,
+  "stop": "stage 13: missing - no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+  "missing": [
+   [
+    13,
+    "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and a"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "runnable",
+   "7": "stored",
+   "8": "stored",
+   "9": "stored",
+   "10": "stored",
+   "11": "stored",
+   "12": "stored",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x3": {
+  "rc": 0,
+  "wall": 2.75,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 9,
+  "stop": "stage 10: missing - no stored noisy-simulation result for this ladder size",
+  "missing": [
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "runnable",
+   "7": "stored",
+   "8": "stored",
+   "9": "stored",
+   "10": "missing",
+   "11": "stored",
+   "12": "stored",
+   "13": "stored"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x4": {
+  "rc": 0,
+  "wall": 2.93,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 10,
+  "stop": "stage 11: needs-owner - a hardware run needs the owner's signature and money; agents never submit to a provider",
+  "missing": [
+   [
+    11,
+    "a hardware run needs the owner's signature and money; agents never submit to a provider"
+   ],
+   [
+    12,
+    "no analysis of hardware or simulated counts is stored for this ladder size"
+   ],
+   [
+    13,
+    "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and a"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "runnable",
+   "7": "stored",
+   "8": "stored",
+   "9": "stored",
+   "10": "stored",
+   "11": "needs-owner",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x5": {
+  "rc": 0,
+  "wall": 2.9,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate-count file of the five-encodings study matches this ladder size",
+  "missing": [
+   [
+    1,
+    "no gate-count file of the five-encodings study matches this ladder size"
+   ],
+   [
+    8,
+    "no vendor-compiled circuits are stored for this ladder size"
+   ],
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ],
+   [
+    11,
+    "a hardware run needs the owner's signature and money; agents never submit to a provider"
+   ],
+   [
+    12,
+    "no analysis of hardware or simulated counts is stored for this ladder size"
+   ],
+   [
+    13,
+    "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and a"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "stored",
+   "7": "stored",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "needs-owner",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x6": {
+  "rc": 0,
+  "wall": 2.78,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate-count file of the five-encodings study matches this ladder size",
+  "missing": [
+   [
+    1,
+    "no gate-count file of the five-encodings study matches this ladder size"
+   ],
+   [
+    8,
+    "no vendor-compiled circuits are stored for this ladder size"
+   ],
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ],
+   [
+    11,
+    "a hardware run needs the owner's signature and money; agents never submit to a provider"
+   ],
+   [
+    12,
+    "no analysis of hardware or simulated counts is stored for this ladder size"
+   ],
+   [
+    13,
+    "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and a"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "stored",
+   "7": "stored",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "needs-owner",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x7": {
+  "rc": 0,
+  "wall": 2.85,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate-count file of the five-encodings study matches this ladder size",
+  "missing": [
+   [
+    1,
+    "no gate-count file of the five-encodings study matches this ladder size"
+   ],
+   [
+    3,
+    "no frozen compressed family for this ladder size; building one by placing the existing 2x4 pieces is later wor"
+   ],
+   [
+    5,
+    "no stored two-qubit-gate count of a compressed circuit for this ladder size"
+   ],
+   [
+    6,
+    "the full check of the circuits at this size takes hours of CPU time (see the longer-runs list); it needs the o"
+   ],
+   [
+    7,
+    "an exact reference at this size needs more than 2 minutes of CPU time (the sector dimension grows about 20 tim"
+   ],
+   [
+    8,
+    "no vendor-compiled circuits are stored for this ladder size"
+   ],
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ],
+   [
+    11,
+    "a hardware run needs the owner's signature and money; agents never submit to a provider"
+   ],
+   [
+    12,
+    "no analysis of hardware or simulated counts is stored for this ladder size"
+   ],
+   [
+    13,
+    "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and a"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "needs-owner",
+   "7": "needs-owner",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "needs-owner",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x10": {
+  "rc": 0,
+  "wall": 2.82,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate-count file of the five-encodings study matches this ladder size",
+  "missing": [
+   [
+    1,
+    "no gate-count file of the five-encodings study matches this ladder size"
+   ],
+   [
+    3,
+    "no frozen compressed family for this ladder size; building one by placing the existing 2x4 pieces is later wor"
+   ],
+   [
+    5,
+    "no stored two-qubit-gate count of a compressed circuit for this ladder size"
+   ],
+   [
+    6,
+    "the full check of the circuits at this size takes hours of CPU time (see the longer-runs list); it needs the o"
+   ],
+   [
+    7,
+    "an exact reference at this size needs more than 2 minutes of CPU time (the sector dimension grows about 20 tim"
+   ],
+   [
+    8,
+    "no vendor-compiled circuits are stored for this ladder size"
+   ],
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ],
+   [
+    11,
+    "a hardware run needs the owner's signature and money; agents never submit to a provider"
+   ],
+   [
+    12,
+    "no analysis of hardware or simulated counts is stored for this ladder size"
+   ],
+   [
+    13,
+    "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and a"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "needs-owner",
+   "7": "needs-owner",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "needs-owner",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x3static": {
+  "rc": 0,
+  "wall": 2.68,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "missing": [
+   [
+    1,
+    "no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)"
+   ],
+   [
+    3,
+    "src/skqd/circuits_ir.py raises NotImplementedError for charged vertices (diag_gates): no circuits with static "
+   ],
+   [
+    5,
+    "no circuits with static charges exist (stage 3), so there are no gate counts to compare"
+   ],
+   [
+    6,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    8,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    10,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    11,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    12,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    13,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "missing",
+   "7": "stored",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x3_g5.5": {
+  "rc": 0,
+  "wall": 2.73,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+  "missing": [
+   [
+    1,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    3,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    5,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    6,
+    "the registered small gates run at the stored coupling only (g2 = [1.0, 2.0, 4.0]), not at g2 = 5.5"
+   ],
+   [
+    7,
+    "stored files exist only at g2 = [1.0, 2.0, 4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "missing",
+   "7": "missing",
+   "8": "stored",
+   "9": "stored",
+   "10": "missing",
+   "11": "stored",
+   "12": "stored",
+   "13": "stored"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x2_g5.5": {
+  "rc": 0,
+  "wall": 2.96,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+  "missing": [
+   [
+    1,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    3,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    5,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    6,
+    "the registered small gates run at the stored coupling only (g2 = [4.0]), not at g2 = 5.5"
+   ],
+   [
+    7,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    13,
+    "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and a"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "missing",
+   "7": "missing",
+   "8": "stored",
+   "9": "stored",
+   "10": "stored",
+   "11": "stored",
+   "12": "stored",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x3_g2": {
+  "rc": 0,
+  "wall": 2.89,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+  "missing": [
+   [
+    1,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    3,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    5,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "runnable",
+   "7": "stored",
+   "8": "stored",
+   "9": "stored",
+   "10": "missing",
+   "11": "stored",
+   "12": "stored",
+   "13": "stored"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x3_g2_wrongm": {
+  "rc": 0,
+  "wall": 3.23,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+  "missing": [
+   [
+    1,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    3,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    5,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    7,
+    "stored files exist only at g2 = [1.0, 2.0, 4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "runnable",
+   "7": "missing",
+   "8": "stored",
+   "9": "stored",
+   "10": "missing",
+   "11": "stored",
+   "12": "stored",
+   "13": "stored"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x3_g4_nom": {
+  "rc": 0,
+  "wall": 2.92,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 9,
+  "stop": "stage 10: missing - no stored noisy-simulation result for this ladder size",
+  "missing": [
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "runnable",
+   "7": "stored",
+   "8": "stored",
+   "9": "stored",
+   "10": "missing",
+   "11": "stored",
+   "12": "stored",
+   "13": "stored"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x3_j1": {
+  "rc": 1,
+  "wall": 2.54,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "ladders exist at j_max = 1/2 only; no Hamiltonian, circuits or references exist for the ladder at another j_max (only the 2x2 truncation check inside gate E3 is exact numbers, no circuits)",
+  "missing": [
+   [
+    null,
+    "ladders exist at j_max = 1/2 only; no Hamiltonian, circuits or references exist for the ladder at another j_ma"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x3_puregauge": {
+  "rc": 1,
+  "wall": 2.51,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "the ladder code always carries staggered quarks; a pure-gauge ladder (quarks = false) is not built",
+  "missing": [
+   [
+    null,
+    "the ladder code always carries staggered quarks; a pure-gauge ladder (quarks = false) is not built"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x3_quarksTrue": {
+  "rc": 0,
+  "wall": 2.67,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 9,
+  "stop": "stage 10: missing - no stored noisy-simulation result for this ladder size",
+  "missing": [
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "runnable",
+   "7": "stored",
+   "8": "stored",
+   "9": "stored",
+   "10": "missing",
+   "11": "stored",
+   "12": "stored",
+   "13": "stored"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "plq_half": {
+  "rc": 0,
+  "wall": 2.56,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 5,
+  "stop": "stage 6: missing - no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)",
+  "missing": [
+   [
+    6,
+    "no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 re"
+   ],
+   [
+    7,
+    "the exact verification of the adopted circuits is not stored as a result file nor registered as a task in mile"
+   ],
+   [
+    8,
+    "no vendor circuits for the single plaquette exist in the encoding repository: it stops before stage 8"
+   ],
+   [
+    9,
+    "no device-noise file is stored for the plaquette in the encoding repository"
+   ],
+   [
+    10,
+    "no noisy-simulation result for the plaquette exists in the encoding repository"
+   ],
+   [
+    11,
+    "no hardware files for the plaquette exist in the encoding repository"
+   ],
+   [
+    12,
+    "no counts exist for the plaquette, so nothing to analyse"
+   ],
+   [
+    13,
+    "no explanation page for the plaquette exists in the encoding repository"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "missing",
+   "7": "missing",
+   "8": "missing",
+   "9": "missing",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "encodings",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "other_rows",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "plq_1": {
+  "rc": 0,
+  "wall": 2.59,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 5,
+  "stop": "stage 6: missing - no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)",
+  "missing": [
+   [
+    6,
+    "no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 re"
+   ],
+   [
+    7,
+    "the exact verification of the adopted circuits is not stored as a result file nor registered as a task in mile"
+   ],
+   [
+    8,
+    "no vendor circuits for the single plaquette exist in the encoding repository: it stops before stage 8"
+   ],
+   [
+    9,
+    "no device-noise file is stored for the plaquette in the encoding repository"
+   ],
+   [
+    10,
+    "no noisy-simulation result for the plaquette exists in the encoding repository"
+   ],
+   [
+    11,
+    "no hardware files for the plaquette exist in the encoding repository"
+   ],
+   [
+    12,
+    "no counts exist for the plaquette, so nothing to analyse"
+   ],
+   [
+    13,
+    "no explanation page for the plaquette exists in the encoding repository"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "missing",
+   "7": "missing",
+   "8": "missing",
+   "9": "missing",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "encodings",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "other_rows",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "plq_1.5": {
+  "rc": 1,
+  "wall": 2.68,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "the single plaquette has gate tables at the j_max values listed in the table only; no encoding, circuit or reference exists at another j_max (j_max = 1.5 requested; stored: [0.5, 1.0])",
+  "missing": [
+   [
+    null,
+    "the single plaquette has gate tables at the j_max values listed in the table only; no encoding, circuit or ref"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "plq_quarks": {
+  "rc": 1,
+  "wall": 2.41,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "the single plaquette is pure gauge: no quarks and no static charges are built for it",
+  "missing": [
+   [
+    null,
+    "the single plaquette is pure gauge: no quarks and no static charges are built for it"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "sq3x3": {
+  "rc": 1,
+  "wall": 2.91,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "lattice 'square': only open two-leg ladders and the single plaquette are covered; other lattices (square regions with more than two legs, cubes, periodic lattices) have no Hamiltonian, circuits or references in the repositories",
+  "missing": [
+   [
+    null,
+    "lattice 'square': only open two-leg ladders and the single plaquette are covered; other lattices (square regio"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "ladder_Ly3": {
+  "rc": 1,
+  "wall": 2.49,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "only two-leg ladders (Ly = 2) exist; more than two legs needs sites with four links, which the circuits do not support yet",
+  "missing": [
+   [
+    null,
+    "only two-leg ladders (Ly = 2) exist; more than two legs needs sites with four links, which the circuits do not"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "ladder_periodic": {
+  "rc": 1,
+  "wall": 3.38,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "periodic boundary conditions: only open ladders exist in the code (no Hamiltonian terms, circuits or references with wrap-around links)",
+  "missing": [
+   [
+    null,
+    "periodic boundary conditions: only open ladders exist in the code (no Hamiltonian terms, circuits or reference"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "ladder_Lx1": {
+  "rc": 1,
+  "wall": 2.67,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "a ladder needs at least two columns (one plaquette); Lx < 2 has no gauge-invariant plaquette term",
+  "missing": [
+   [
+    null,
+    "a ladder needs at least two columns (one plaquette); Lx < 2 has no gauge-invariant plaquette term"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x7_static": {
+  "rc": 0,
+  "wall": 2.5,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+  "missing": [
+   [
+    1,
+    "no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)"
+   ],
+   [
+    3,
+    "src/skqd/circuits_ir.py raises NotImplementedError for charged vertices (diag_gates): no circuits with static "
+   ],
+   [
+    5,
+    "no circuits with static charges exist (stage 3), so there are no gate counts to compare"
+   ],
+   [
+    6,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    7,
+    "an exact reference at this size needs more than 2 minutes of CPU time (the sector dimension grows about 20 tim"
+   ],
+   [
+    8,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    10,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    11,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    12,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ],
+   [
+    13,
+    "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-s"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "missing",
+   "7": "needs-owner",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "L2x2_static_bad_site": {
+  "rc": 2,
+  "wall": 2.79,
+  "err": "error: RequestError: static_sites must be site numbers 0..3 of a 2x2 ladder"
+ },
+ "L2x3_jmax_half_int": {
+  "rc": 0,
+  "wall": 3.03,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 9,
+  "stop": "stage 10: missing - no stored noisy-simulation result for this ladder size",
+  "missing": [
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "runnable",
+   "7": "stored",
+   "8": "stored",
+   "9": "stored",
+   "10": "missing",
+   "11": "stored",
+   "12": "stored",
+   "13": "stored"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "MAL_empty": {
+  "rc": 2,
+  "wall": 3.06,
+  "err": "error: RequestError: field 'lattice' (text) is required"
+ },
+ "MAL_nolattice": {
+  "rc": 2,
+  "wall": 2.89,
+  "err": "error: RequestError: field 'lattice' (text) is required"
+ },
+ "MAL_Lx_text": {
+  "rc": 2,
+  "wall": 2.75,
+  "err": "error: RequestError: field 'Lx' must be an integer, got 'four'"
+ },
+ "MAL_Lx_float": {
+  "rc": 2,
+  "wall": 2.51,
+  "err": "error: RequestError: field 'Lx' must be an integer, got 2.5"
+ },
+ "MAL_unknown": {
+  "rc": 2,
+  "wall": 2.77,
+  "err": "error: RequestError: unknown request field(s): ['foo']; allowed: ['lattice', 'jmax', 'Lx', 'g2', 'm', 'static_sites', 'boundary', 'Ly', 'quarks']"
+ },
+ "MAL_nog2": {
+  "rc": 2,
+  "wall": 2.58,
+  "err": "error: RequestError: a ladder request needs the number field 'g2'"
+ },
+ "MAL_list": {
+  "rc": 2,
+  "wall": 2.67,
+  "err": "error: RequestError: a request is a JSON object"
+ },
+ "MAL_jmax_bool": {
+  "rc": 2,
+  "wall": 2.85,
+  "err": "error: RequestError: field 'jmax' (number) is required"
+ },
+ "MAL_Lx_bool": {
+  "rc": 2,
+  "wall": 2.54,
+  "err": "error: RequestError: field 'Lx' must be an integer, got True"
+ },
+ "MAL_Lx_neg": {
+  "rc": 1,
+  "wall": 2.61,
+  "err": "",
+  "covered": false,
+  "answer": "not covered yet",
+  "furthest": null,
+  "stop": "a ladder needs at least two columns (one plaquette); Lx < 2 has no gauge-invariant plaquette term",
+  "missing": [
+   [
+    null,
+    "a ladder needs at least two columns (one plaquette); Lx < 2 has no gauge-invariant plaquette term"
+   ]
+  ],
+  "nstored": {},
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "MAL_g2_neg": {
+  "rc": 0,
+  "wall": 2.51,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+  "missing": [
+   [
+    1,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    3,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    5,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    6,
+    "the registered small gates run at the stored coupling only (g2 = [4.0]), not at g2 = -4.0"
+   ],
+   [
+    7,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    13,
+    "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and a"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "missing",
+   "7": "missing",
+   "8": "stored",
+   "9": "stored",
+   "10": "stored",
+   "11": "stored",
+   "12": "stored",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "MAL_g2_nan": {
+  "rc": 0,
+  "wall": 2.47,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check",
+  "missing": [
+   [
+    1,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    3,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    5,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    6,
+    "the registered small gates run at the stored coupling only (g2 = [4.0]), not at g2 = nan"
+   ],
+   [
+    7,
+    "stored files exist only at g2 = [4.0]; another coupling needs a rebuild and a new exact check"
+   ],
+   [
+    13,
+    "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and a"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "missing",
+   "7": "missing",
+   "8": "stored",
+   "9": "stored",
+   "10": "stored",
+   "11": "stored",
+   "12": "stored",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "MAL_static_dups": {
+  "rc": 2,
+  "wall": 2.76,
+  "err": "error: RequestError: field 'static_sites' must be a list of distinct integer site numbers"
+ },
+ "MAL_static_str": {
+  "rc": 2,
+  "wall": 2.53,
+  "err": "error: RequestError: field 'static_sites' must be a list of distinct integer site numbers"
+ },
+ "MAL_Lx_huge": {
+  "rc": 0,
+  "wall": 2.43,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 0,
+  "stop": "stage 1: missing - no gate-count file of the five-encodings study matches this ladder size",
+  "missing": [
+   [
+    1,
+    "no gate-count file of the five-encodings study matches this ladder size"
+   ],
+   [
+    3,
+    "no frozen compressed family for this ladder size; building one by placing the existing 2x4 pieces is later wor"
+   ],
+   [
+    5,
+    "no stored two-qubit-gate count of a compressed circuit for this ladder size"
+   ],
+   [
+    6,
+    "the full check of the circuits at this size takes hours of CPU time (see the longer-runs list); it needs the o"
+   ],
+   [
+    7,
+    "an exact reference at this size needs more than 2 minutes of CPU time (the sector dimension grows about 20 tim"
+   ],
+   [
+    8,
+    "no vendor-compiled circuits are stored for this ladder size"
+   ],
+   [
+    10,
+    "no stored noisy-simulation result for this ladder size"
+   ],
+   [
+    11,
+    "a hardware run needs the owner's signature and money; agents never submit to a provider"
+   ],
+   [
+    12,
+    "no analysis of hardware or simulated counts is stored for this ladder size"
+   ],
+   [
+    13,
+    "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and a"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "missing",
+   "2": "stored",
+   "3": "missing",
+   "4": "optional",
+   "5": "missing",
+   "6": "needs-owner",
+   "7": "needs-owner",
+   "8": "missing",
+   "9": "stored",
+   "10": "missing",
+   "11": "needs-owner",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "stages",
+   "stopped_because"
+  ]
+ },
+ "MAL_badjson": {
+  "rc": 2,
+  "wall": 0.05,
+  "err": "error: JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ "MAL_dupkey": {
+  "rc": 0,
+  "wall": 2.69,
+  "err": "",
+  "covered": true,
+  "answer": "covered",
+  "furthest": 5,
+  "stop": "stage 6: missing - no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)",
+  "missing": [
+   [
+    6,
+    "no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 re"
+   ],
+   [
+    7,
+    "the exact verification of the adopted circuits is not stored as a result file nor registered as a task in mile"
+   ],
+   [
+    8,
+    "no vendor circuits for the single plaquette exist in the encoding repository: it stops before stage 8"
+   ],
+   [
+    9,
+    "no device-noise file is stored for the plaquette in the encoding repository"
+   ],
+   [
+    10,
+    "no noisy-simulation result for the plaquette exists in the encoding repository"
+   ],
+   [
+    11,
+    "no hardware files for the plaquette exist in the encoding repository"
+   ],
+   [
+    12,
+    "no counts exist for the plaquette, so nothing to analyse"
+   ],
+   [
+    13,
+    "no explanation page for the plaquette exists in the encoding repository"
+   ]
+  ],
+  "nstored": {
+   "0": "runnable",
+   "1": "stored",
+   "2": "stored",
+   "3": "stored",
+   "4": "optional",
+   "5": "stored",
+   "6": "missing",
+   "7": "missing",
+   "8": "missing",
+   "9": "missing",
+   "10": "missing",
+   "11": "missing",
+   "12": "missing",
+   "13": "missing"
+  },
+  "hs": null,
+  "keys": [
+   "answer",
+   "covered",
+   "encodings",
+   "evidence",
+   "furthest_stage",
+   "missing",
+   "other_rows",
+   "stages",
+   "stopped_because"
+  ]
+ }
+}

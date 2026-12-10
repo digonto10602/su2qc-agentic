@@ -1,0 +1,4164 @@
+{
+ "schema": 1,
+ "sources": {
+  "su2qc-encoding": {
+   "path": "work/su2qc-encoding",
+   "commit": "5f4dd14ce49c19a567e07980ecaa7a92e0322381",
+   "rules": "projects/su2qc-encoding/coverage_rules.json"
+  },
+  "su2qc-skqd": {
+   "path": "work/su2qc-skqd",
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "rules": "projects/su2qc-skqd/coverage_rules.json"
+  }
+ },
+ "cases": [
+  {
+   "id": "ladder-2x2",
+   "lattice": "ladder",
+   "Lx": 2,
+   "static": false,
+   "jmax": 0.5,
+   "stages": {
+    "0": {
+     "coupling": false,
+     "state": "runnable",
+     "evidence": [],
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)",
+     "n_files": 0
+    },
+    "1": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_lsh_2x2.json",
+       "sha256": "be6d1b38c2f0c6142e1119b807d666774949a4a55672190c3409716a48868911",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_spinnet_2x2.json",
+       "sha256": "0470d49f37e7e464b993d95e8e6a672259caced9790d5a71f081830c1a6461d6",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_twelve_2x2.json",
+       "sha256": "e09d13893467c79b8eec98b73617f248db5d9d326b6007a85fba1ff6e410745b",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/general_lsh_2x2.json",
+       "sha256": "5658d9d0c52cccd6ba90ea9df896e1e6ad05e90043408d79bd9330ae7725090a",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/general_spinnet_2x2.json",
+       "sha256": "d485b62c48a0b38aaa8aaa7641aa43a9b1ead6f01bb6a1d278b040f4f5bea982",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/general_twelve_2x2.json",
+       "sha256": "bd120eeb2bcf52d4fc565d913a002ae0ef6e82763bf9169ab1bea18e9cc4eb15",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/m7_lsh_2x2.json",
+       "sha256": "340387477232cfa305a8df7fa9bc7ff01449bbe2c191f69884fd94bf298d6a9a",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/m7_spinnet_2x2.json",
+       "sha256": "1755ca94c3f38c356cb55613dc573e14bdbeaa66ae14ddcad584ab466e922bc5",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/m7_twelve_2x2.json",
+       "sha256": "166096406842394f2496ea947777ba3c1515dffdcc0c9db76dbc0323b0a22423",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      }
+     ],
+     "n_files": 9
+    },
+    "2": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/MANUAL_lgt_circuit_compression.md",
+       "sha256": "6d84d672a99599d2df771ed3a96aeaa9c42aaeb365f4d32fdc0e71fac88eca6b",
+       "rule": "compression-manual"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/notes/009-family-api.md",
+       "sha256": "dedc918b052dcdda19ad627918d7382bc0ee611a3346365300556975f9ee9d50",
+       "rule": "family-api-note"
+      }
+     ],
+     "n_files": 2
+    },
+    "3": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/data/families/compressed_circuit_llm_2x2_classA.json.gz",
+       "sha256": "fbdd73b1ee35b0dbde838e7e8af37d678ca910d5f0fe5ef870cdaf3b6ea19e9c",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      },
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/data/families/compressed_circuit_llm_2x2_classA_k5.json.gz",
+       "sha256": "1b1e8a7742e533f008c1906b3449ca6e9c8508312971d9ad9ef04384bfd085c4",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      },
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/data/families/compressed_circuit_llm_2x2_classB.json.gz",
+       "sha256": "622f29d6829e0910565ec67d2c08308a40bff0d2703924a3b34a089476422367",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      },
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/data/families/compressed_circuit_llm_2x2_classB_k5.json.gz",
+       "sha256": "5425dd4a52b792ef55f4d5798c81e00be4ece5fce36b8f71eac775f629775084",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      }
+     ],
+     "n_files": 4
+    },
+    "4": {
+     "coupling": false,
+     "state": "optional",
+     "evidence": [],
+     "why": "the model search for more compression is optional; the frozen pipeline runs without it",
+     "n_files": 0
+    },
+    "5": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_twelve_2x2.json",
+       "sha256": "e09d13893467c79b8eec98b73617f248db5d9d326b6007a85fba1ff6e410745b",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "compressed-twelve-counts"
+      }
+     ],
+     "n_files": 1
+    },
+    "6": {
+     "coupling": true,
+     "state": "runnable",
+     "evidence": [],
+     "why": "the registered small gates (skqd.gate.E2, skqd.gate.CS, skqd.gate.E3) cover 2x2 to 2x4 within the 2-minute limit",
+     "n_files": 0
+    },
+    "7": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x2|g2=4.0|2B=0",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "references-json"
+      },
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x2|g2=4.0|2B=2",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "references-json"
+      }
+     ],
+     "n_files": 2
+    },
+    "8": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k1.json",
+       "sha256": "5a6581ba3e9335911f9174e7bfeea77b9b8aae5735de1591e9bdcf66db2cc58a",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k1.qpy.gz",
+       "sha256": "88b5526a1f65ab2038f6b2d9e10793fc8114702d795cd1394e1f9b6070ae3e7e",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k2.json",
+       "sha256": "4cd90e3580c0aeda55c4a3dd021797d237ab7c856f6647e0d72a90c3977fc9ac",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k2.qpy.gz",
+       "sha256": "ee40817360032f99719d9313e980c7ba2847f7ad8b2e1af637d97bf078049db5",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k3.json",
+       "sha256": "9967562b42d8b99de02386b5f4d5141801f7df78ef3b55ebdebe9807d168fdb2",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k3.qpy.gz",
+       "sha256": "b54334731303ff6023d909324d47509d711af0780a939cda60ae1f64088edb0c",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k4.json",
+       "sha256": "ea5a4e09740a512be5591523770e818bb4e42198c675ffab7a13b3f0bf854434",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k4.qpy.gz",
+       "sha256": "8e801deae187409e98e357b04b9800e83ebb54920d6ab0fbea1b19290b63324a",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k1.json",
+       "sha256": "cc523587cabc70bb228fe5f33bf23ddc4f81677f4b841ef64ade09b22860611c",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k1.qpy.gz",
+       "sha256": "309b6c6fe79eb1fadc22b1d99d93e56d08a8205290405aeefb7a524b31a5eb4c",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k2.json",
+       "sha256": "6a38bf02029c04c67bfb9132052702a8072685cc34ccaaf324091203685f3dd6",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k2.qpy.gz",
+       "sha256": "7ca93231b3e2a8539ae2ddd39b18e8e8fc30514e6e7a6d3a1ffdaa9824ef623f",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k3.json",
+       "sha256": "b92a0346c13f3acc30ef71730cdc6fdf4825a061206181ce642928eb13891d70",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k3.qpy.gz",
+       "sha256": "7b923101d59968f75eab1517214b4f188cc17547dcd1915a109a2d5f04b301b1",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k4.json",
+       "sha256": "aa2b688ef21a20d83a5f003bd5899c77211c7966d6fd7373df76e60f0bd8786f",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k4.qpy.gz",
+       "sha256": "4333402995e2f63588ca9d1077ec5853cd139468476b89110e6fbfa55e49ecf1",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k1.json",
+       "sha256": "e75162e13a149a17b8a0bec66b83ab43ff7b2af41219f7cb8ca45115d0c62822",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k1.qpy.gz",
+       "sha256": "7ec089df6433beae24284b6b3d8aada28e55e9ab68134030bc749624b65e65df",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k2.json",
+       "sha256": "50c013e7542dc11b6376ac14d8dfaf5a4763b3a127d177f99f91069b6a4872f4",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k2.qpy.gz",
+       "sha256": "3da4c61c0e0995c7889668bad8bad35a919929e20204ba0d72944ad96007a0c3",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k3.json",
+       "sha256": "650bf8f015eeb045bc2e631bd69a97ec9fef3270701fddbe608444de5efea47e",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k3.qpy.gz",
+       "sha256": "ac9c72ab8bf039db38d0e2f6b4a005a8a9d60e80a354246c844e9a7ba83bcde7",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k4.json",
+       "sha256": "e91279b2db6ad92b6e8edb1570248581d02af7acda55b41f506c7e5df0c8dda9",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k4.qpy.gz",
+       "sha256": "f6e247168ca217757816c946b7738a9ca67614b2fdc21c995709d8613e458fbc",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k1.json",
+       "sha256": "9937af157f19a0fcfd2cf6fb8a0985e9beb1520e5f853abf91005d3c57919bef",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k1.qpy.gz",
+       "sha256": "ebf4c6ec26409046653ddcc972eb335ec628e48829ab4632635a5bfe2e53ffe5",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k2.json",
+       "sha256": "8f407824f04bd70c8753d861ea5a5e0200e013dcb003d0a2142f21e512c0e033",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k2.qpy.gz",
+       "sha256": "9e1a81aef598e29956dd851735e82852b6113d7df49497980ad6ee46bcebefd6",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k3.json",
+       "sha256": "5f1bfe2f48754f3eba9a3b4b33d326a59f16297b1b662af950ef48925e7f6657",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k3.qpy.gz",
+       "sha256": "5ef7401fbec2f4519baf5b83823245018420c96737fd019760cb10cb5cbc8698",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k4.json",
+       "sha256": "65e0978c356ab301067898c3e7c764b20055245e1e127001f8416231aad54268",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k4.qpy.gz",
+       "sha256": "53be6e02033ca0fd6b9e166ca523bf5e7176d1e2be116cc04fa805f5332c04b7",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k1.json",
+       "sha256": "fd5a7f4ae15da4c03e7eed20deae25c668cfd8053c7d5ded2a01650e09ed6945",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k1.qpy.gz",
+       "sha256": "82f950874dda0deb20955d54b8cf799ad47171e26d3e359d0a9665bed731f994",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k2.json",
+       "sha256": "4d92a1344c9916814a785114816808d941122fe5970f2abc95cd1a6c36154add",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k2.qpy.gz",
+       "sha256": "ed30b435765d680b3696da0bc562e710cebf015d46a0d57833655bb6b5e5a240",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k3.json",
+       "sha256": "a2055a32d6145bf4a4a97e6bf4641566ed625dac6acd8d7e93a05d3d5d518606",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k3.qpy.gz",
+       "sha256": "36f96fbe025b6a1068b622740722d373ef4a2ca5f6f717c47b78b0c7cb18fa9a",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k4.json",
+       "sha256": "9930eb069718c4946a93e30fb7010753e8b18535bc9fe5be8a07ca1d2da30641",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k4.qpy.gz",
+       "sha256": "0c649a7e50ebd302e79586214a220d3290a96c67481d96489724d5cd689a0825",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k1.json",
+       "sha256": "2e1cf915d5543653da437f9ff562edd4d9782ebd8eb895a2c12a81b9ecc86285",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k1.qpy.gz",
+       "sha256": "599921678e46e509424c4a1dd0fdc521b29560e398c03d23b0dc4005d51187cd",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k2.json",
+       "sha256": "394946e3a5c2f70e54fd35eeb30b887dbbfcd3a8423f8d218ee38e5886946233",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k2.qpy.gz",
+       "sha256": "129bec6f521f7e8c9d1281db9506b400d1f17824c912eb8db483cbf7990ea467",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k3.json",
+       "sha256": "b0b4ce84ebcd7c6f35f022141db0b2729a7a31cf36ffda030842b4f49d8c1e46",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k3.qpy.gz",
+       "sha256": "cba34c477defc84886d9861b961d5ec2d2cbc50b1b8a95e6b61d4b0209266855",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k4.json",
+       "sha256": "5d464b2bbb90250f479e1d88a4715b24e7cb4f4073aec5b2c878dd2945b28c9f",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k4.qpy.gz",
+       "sha256": "376da471f0cc68e0267858ac181a8e9c22db430891d9eff4a47168b6e8a3cd31",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k1.json",
+       "sha256": "f21b9de09a58f2d5016400b10091354cc638ef9af1cfca542fe6c08cda6d5f76",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k1.qpy.gz",
+       "sha256": "67e6e0c78d268e647ce729828f4178c53624d65c069338c1b1a58a3bf297e390",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k2.json",
+       "sha256": "7168b7ee8e8d8454d13fcfe8052d22cd6adf8d1e0747e46410778a46bbdfec5b",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k2.qpy.gz",
+       "sha256": "b96bade1b911811c05509bc1aab8b6fdff32ba0d0a5aede03d01d8e5d321d5e4",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k3.json",
+       "sha256": "6953fcc6bba135c3dad3de716c0b23b2f64cb6d5f781aa2a39df226cbc0e32c2",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k3.qpy.gz",
+       "sha256": "f0bfc293ba2c4ea44ed4386153dfa3ca7c89de77f5804105506cc171dc6e9d8b",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k4.json",
+       "sha256": "13f608b846cf9a14720c824558df832e79830f2e035d1d4442f3cc79b8e3cdea",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k4.qpy.gz",
+       "sha256": "2edbbaa950789aedcdbd41f51cbf6a4a15ec5a1b821697c9b6cb540c2aef6d7e",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/cal_patch_all0.json",
+       "sha256": "ffd1839e037bbd724b9b8e5ae101804d9ee7fcad91e1cec07f2145637133e72f",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/cal_patch_all0.qpy.gz",
+       "sha256": "efba08612468c16801c36056cb8d996c35965debd74de34fd5ada0d9db5e4c5e",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/cal_patch_all1.json",
+       "sha256": "67145f23d9c997aeb59b08dffddb02641b91b35fd7fd705551ef04cef000a025",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/cal_patch_all1.qpy.gz",
+       "sha256": "f101daac31119ee2800ff1828a0b1f124eb50327b10ba1f5ba7bee8f2ec9372a",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/circuits_2x2/index.json",
+       "sha256": "4aa46e823fef92bbb8ef69cd46ba311022c485b92e683b1c8d7de8a37653cadd",
+       "rule": "quantinuum-circuit-index"
+      }
+     ],
+     "n_files": 61
+    },
+    "9": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/devices_20261002.json",
+       "sha256": "c986ab929de843b19f159b5e787363df85b109118f908a789dcd6e502635ac13",
+       "rule": "quantinuum-device-specs"
+      }
+     ],
+     "n_files": 1
+    },
+    "10": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/validation/QN_2x2.json",
+       "sha256": "db3341c9f33737f1b954eaac4a4bc781485a811be90e213aefd8237298ee512c",
+       "rule": "noise-gate-qn"
+      }
+     ],
+     "n_files": 1
+    },
+    "11": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref06_k1.json",
+       "sha256": "00cba15988e32f0b1abb181d19e065e8df4be3404590d503f11c3c1af0ce1c5b",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref06_k2.json",
+       "sha256": "3416a8b2ad625ef37546f6030d00519a2393877c91eb50b461695e80e7294b0e",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref06_k3.json",
+       "sha256": "a9633e1233cfc1d265ccfbd629ebeb15054658398a85c6c8960d839341d3703d",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref06_k4.json",
+       "sha256": "c6bfeed4228eb72e45875c4a7ce2aa39d6ab9d2751d5e1257d804663659c2e42",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref17_k1.json",
+       "sha256": "5021b89f59eba3d58a06263fee441282cfaeb7545745c227b2bac7563b6acc80",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref17_k2.json",
+       "sha256": "51e321133f7096f409e2cba40c0872416ba3bb59b64f31a479dbedc173a26f12",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref17_k3.json",
+       "sha256": "6838f550a8df078573ebd47b08b9daee3cf22127a09464a47321cf5a4de38723",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref17_k4.json",
+       "sha256": "31fc20bda8d150b588baaf04d714db9027a11924394eb865b4708c06ff3ae7c9",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref21_k1.json",
+       "sha256": "c98777418a8d1d094324d166011fdb6e3c86038974573af946fd86f6150a0f55",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref21_k2.json",
+       "sha256": "d1cb23750451a7d8bb1010bd3ef7e455e6eafd56e6a958e644252c8898ac1883",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref21_k3.json",
+       "sha256": "5108a04da239bda5f116fb93ad36b0e7234a31114d6eac755ebbfe1719ab4852",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref21_k4.json",
+       "sha256": "30df2da91709407782c80608667ba70cc58a8e7f6ab9a295910802c8db207ad2",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref30_k1.json",
+       "sha256": "e9346c8fa400f5f29aa825cea6f057b8cd07863fd77b21ba8a4712a6f92f7168",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref30_k2.json",
+       "sha256": "e51244e3986296737fc4e271709bb545a0304234406a3e56b4fb0f6db9914bb8",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref30_k3.json",
+       "sha256": "674b26123c7b8ec8c21c092b7e35f4d1b4a0450f8bcd31242bf0ae1312f5d4c7",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref30_k4.json",
+       "sha256": "4a68c44a881b0a1f722a6ab66b7c331fe897d232538f67af7ad9fbda1a978625",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref43_k1.json",
+       "sha256": "cde6ff32575d0cebd9c5bd72cbbda43bee24ecccb70b5639fefa31d339dd931a",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref43_k2.json",
+       "sha256": "a4e03eb70c67c0e7b0bb5b6c21282070215ba488b57c332a3a6ec1773deac784",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref43_k3.json",
+       "sha256": "f6f373e54053d2df96fde975daa74d631cacdc05479b9fa9ec32ff51495709a3",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref43_k4.json",
+       "sha256": "2b49711786233b34297bb17b3cc60273727d7b72eec05dac379f75a85624fd1b",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref07_k1.json",
+       "sha256": "d149a062dac5d08e6ffd0d67ba87da8babb3aa8ee3a027f102832d2454f71739",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref07_k2.json",
+       "sha256": "456aa5a173c3b468eae89281d0c22f974efedb96cdae7863fd473daf9cf603c1",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref07_k3.json",
+       "sha256": "3871c67acec9bc0eb7ad2c205f1a18cbb8435fdcac0a58c62129ec6074a2ee7c",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref07_k4.json",
+       "sha256": "2aa685486b270736f702cdc5300a63f29d6c9a63993f9c5b45577e4afdf991d6",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref14_k1.json",
+       "sha256": "8a20f72598b74c32972fde993a1b840888383b9537bc1b67c240560c6291ad24",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref14_k2.json",
+       "sha256": "f2f06d3c688b86bd17fe896fa496d2779b5103ad938e626973cea1029442ce87",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref14_k3.json",
+       "sha256": "9e41a1da9c31099e01cc6fa6047366883b82a20a4db0952ac4e75bbff11e175f",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref14_k4.json",
+       "sha256": "2ede89196cdc559e04c4ed1c3de09cef2bdf5e6558163079aba436e348272196",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/cal_patch_all0.json",
+       "sha256": "ffea087eb2eea0aaf0144a552f15395e388b232e83bfbf3f48e36848d5ebe31c",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/cal_patch_all1.json",
+       "sha256": "e5af4689b06627f9f75be7aea1fa0101272972304b5c8659614efc94caf82c7c",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/session.json",
+       "sha256": "07a0ea4f5bced4ca32510c24e233dd2f1f6fdde385282e4f0c38c5409567330c",
+       "rule": "hardware-session"
+      }
+     ],
+     "n_files": 31
+    },
+    "12": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/validation/CV_2x2_info.json",
+       "sha256": "54390bdc600096ab8e6f985f6bd4b93b3abff8dd100e6b9404a8030b32b5ccd4",
+       "rule": "gate-cv-info"
+      },
+      {
+       "path": "work/su2qc-skqd/validation/H0_2x2.json",
+       "sha256": "ebdb8ae98492bfd2a96ee4718b95f397df73c13fb273571321fbb3cf11cbe14b",
+       "rule": "gate-h0"
+      }
+     ],
+     "n_files": 2
+    },
+    "13": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+     "n_files": 0
+    }
+   },
+   "furthest_stage": 12,
+   "stopped_because": "stage 13: missing - no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+   "highest_stored_stage": 12,
+   "couplings": [
+    {
+     "g2": 4.0,
+     "m": 0.75
+    }
+   ]
+  },
+  {
+   "id": "ladder-2x3",
+   "lattice": "ladder",
+   "Lx": 3,
+   "static": false,
+   "jmax": 0.5,
+   "stages": {
+    "0": {
+     "coupling": false,
+     "state": "runnable",
+     "evidence": [],
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)",
+     "n_files": 0
+    },
+    "1": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_lsh_2x3.json",
+       "sha256": "f0baa313be8102f498fa0599ee4c0ffb819cee6d9c245f248b8e3de8d78bdf72",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_spinnet_2x3.json",
+       "sha256": "04465496a536d3b5dc639cc4709f8350ecca8375b4f12fa21f00433131fee314",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_twelve_2x3.json",
+       "sha256": "4ad4bc7340cdc30bd49bf7f880e49712847b42a0583fb08a3af0b97b52e45fd2",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/general_lsh_2x3.json",
+       "sha256": "62d9c570786217da4a196b46317eded65874168530ae15a14c78e0419e9e8205",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/general_spinnet_2x3.json",
+       "sha256": "467c96ce7839f6e8421be9122e53cf364b9a6c0dd10dfa98efa21ff4a6ca356f",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/general_twelve_2x3.json",
+       "sha256": "a610b84208102b6491071bbc3087951f62fd9e1c27fb0e7611c013fac5f59181",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/m7_lsh_2x3.json",
+       "sha256": "7af00d6f8269314031aa36dcb2b0c50cfc6df7bc4c872bdf7a8e3517f45b914c",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/m7_spinnet_2x3.json",
+       "sha256": "094d8ac33f83043a6cbcd194bd40541e569ff2a6dd98061cb2b5de05fbed7eb5",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/m7_twelve_2x3.json",
+       "sha256": "6b55bcfd948f1f44102742d63f0acf13958965e55aaa8266ff02ab5f73167b83",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      }
+     ],
+     "n_files": 9
+    },
+    "2": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/MANUAL_lgt_circuit_compression.md",
+       "sha256": "6d84d672a99599d2df771ed3a96aeaa9c42aaeb365f4d32fdc0e71fac88eca6b",
+       "rule": "compression-manual"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/notes/009-family-api.md",
+       "sha256": "dedc918b052dcdda19ad627918d7382bc0ee611a3346365300556975f9ee9d50",
+       "rule": "family-api-note"
+      }
+     ],
+     "n_files": 2
+    },
+    "3": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/data/families/compressed_circuit_llm_2x3_classA.json.gz",
+       "sha256": "ae12cff21d380b46b909d4e7892bc09fdc98241f1839954c6e7f3a53f5ff9ec6",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      },
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/data/families/compressed_circuit_llm_2x3_classA_k5.json.gz",
+       "sha256": "a89333b2c1458e09b728c1a14d6ad4899c8a9021f241634480c0eb647396efb3",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      },
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/data/families/compressed_circuit_llm_2x3_classB.json.gz",
+       "sha256": "0e75e43807b9086e41af77c778c0e5d32eecbdbfb953fbdb48fd17697e47ad62",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      },
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/data/families/compressed_circuit_llm_2x3_classB_k5.json.gz",
+       "sha256": "6d1f880e608427f3c64c3ac0ccbfbdb4fd27dd53518dc5307e1a027dfbf4d8dc",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      }
+     ],
+     "n_files": 4
+    },
+    "4": {
+     "coupling": false,
+     "state": "optional",
+     "evidence": [],
+     "why": "the model search for more compression is optional; the frozen pipeline runs without it",
+     "n_files": 0
+    },
+    "5": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_twelve_2x3.json",
+       "sha256": "4ad4bc7340cdc30bd49bf7f880e49712847b42a0583fb08a3af0b97b52e45fd2",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "compressed-twelve-counts"
+      }
+     ],
+     "n_files": 1
+    },
+    "6": {
+     "coupling": true,
+     "state": "runnable",
+     "evidence": [],
+     "why": "the registered small gates (skqd.gate.E2, skqd.gate.CS, skqd.gate.E3) cover 2x2 to 2x4 within the 2-minute limit",
+     "n_files": 0
+    },
+    "7": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x3|g2=1.0|2B=0",
+       "params": {
+        "g2": 1.0,
+        "m": 0.1875
+       },
+       "rule": "references-json"
+      },
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x3|g2=2.0|2B=0",
+       "params": {
+        "g2": 2.0,
+        "m": 0.375
+       },
+       "rule": "references-json"
+      },
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x3|g2=2.0|2B=2",
+       "params": {
+        "g2": 2.0,
+        "m": 0.375
+       },
+       "rule": "references-json"
+      },
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x3|g2=4.0|2B=0",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "references-json"
+      },
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x3|g2=4.0|2B=2",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "references-json"
+      },
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x3|g2=4.0|2B=4",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "references-json"
+      }
+     ],
+     "n_files": 6
+    },
+    "8": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/B0_ref117_k1.json",
+       "sha256": "42fdb5bd4a322237e18d37b3389e216138e6e187b252fc6c711baaa38e7dda19",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/B0_ref117_k1.qpy.gz",
+       "sha256": "eb3973a4cee8d3ed55de0d85422de27b494391e415845afad3bade84bba70e94",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/B1_ref29_k1.json",
+       "sha256": "34d7a8dcb2f2b6bc986e15e35cc3f5a8a8ebc641b2f645442b556211e9d164e3",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/B1_ref29_k1.qpy.gz",
+       "sha256": "bd1049d8daba5e42003eb574948d0c290aefdbad2a437af206c680a18ffad6d1",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/cal_patch_all0.json",
+       "sha256": "daff4d4052f40bad53c8cd4b485e802eaaef75e751ec1cced93b252ca04c7b4e",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/cal_patch_all0.qpy.gz",
+       "sha256": "ee5cf3ad1e413bf5b9a856e4f18c1df157435fc71367789ed434dbef06f6efcc",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/cal_patch_all1.json",
+       "sha256": "b33f37546b32b58233668728f61411c87942b9968f05b37979069c0ccb934337",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/cal_patch_all1.qpy.gz",
+       "sha256": "6027a09c8eb092be6cc41b38aa28f96cdb9a9fc9b1d9dbd03f95d5d03afa84b0",
+       "rule": "hardware-prep-circuits"
+      },
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/circuits_2x3/index.json",
+       "sha256": "9713328b6efc0b7b23bc4f2f729bf930d476a35caec6559840815b22ef032953",
+       "rule": "quantinuum-circuit-index"
+      }
+     ],
+     "n_files": 9
+    },
+    "9": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/devices_20261002.json",
+       "sha256": "c986ab929de843b19f159b5e787363df85b109118f908a789dcd6e502635ac13",
+       "rule": "quantinuum-device-specs"
+      }
+     ],
+     "n_files": 1
+    },
+    "10": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored noisy-simulation result for this ladder size",
+     "n_files": 0
+    },
+    "11": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_ibm_kingston/counts/B0_ref117_k1.json",
+       "sha256": "718b86302106c8c279607c7d86c1c61013025ac0bf87f8d1720dbf72d856988a",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_ibm_kingston/counts/B1_ref29_k1.json",
+       "sha256": "325118675495e52670e3e96ea6b211c2979f1cc512e3ef30563f8b95ba6ed7cc",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_ibm_kingston/counts/cal_patch_all0.json",
+       "sha256": "39934e0590c2dc967b7a6efa6eb275862fc922fc6d6f32b6077d6749cfa563ed",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_ibm_kingston/counts/cal_patch_all1.json",
+       "sha256": "e40c2511df9f396b9de852cbf418bf941363ab6dbb2596d40ed050d170d12efc",
+       "rule": "hardware-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/data/hardware/K1_2x3_ibm_kingston/session.json",
+       "sha256": "65cdcf407a6cfae83eacdaed25328e14e2ab2600186a2954d33fd72232457732",
+       "rule": "hardware-session"
+      }
+     ],
+     "n_files": 5
+    },
+    "12": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/validation/K1_2x3_fpilot.json",
+       "sha256": "fb2cf955e16ecd8fbc7bfb26112010182f008d45ba72c1b8cef335a0e32faf7c",
+       "rule": "gate-k1-pilot"
+      }
+     ],
+     "n_files": 1
+    },
+    "13": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/explain/dupflux_classA_2x3_circuits.html",
+       "sha256": "8cd1aad20e2507870b7c19768292a9da78d90e6845c01120823770bebf2e24be",
+       "rule": "explain-pages"
+      },
+      {
+       "path": "work/su2qc-skqd/explain/encodings_2x3.html",
+       "sha256": "35a27209dab8bdd3a92befd7f6f5a275996d5ceac65475d437fbe5546f089627",
+       "rule": "explain-pages"
+      },
+      {
+       "path": "work/su2qc-skqd/explain/encodings_2x3_hamiltonian.html",
+       "sha256": "fe2ca3d4ba318eda7df3a5c26bf09c52c3405a5e25bace87ba51a89c16518287",
+       "rule": "explain-pages"
+      },
+      {
+       "path": "work/su2qc-skqd/explain/skqd_tests_2x3_justification.html",
+       "sha256": "47b92e5869382604a3be7d6b25711883ff7a190cfa2c77650c77d19333ff32c8",
+       "rule": "explain-pages"
+      },
+      {
+       "path": "work/su2qc-skqd/explain/skqd_tests_2x3_results.html",
+       "sha256": "97fdbeaef2f56de9219bee3fc1bc5ff278ebcad5ff9150b78709b8660107db55",
+       "rule": "explain-pages"
+      },
+      {
+       "path": "work/su2qc-skqd/explain/skqd_tests_2x3_results_v2.html",
+       "sha256": "780846ef5513ac41e1699bbfb10d5e40db23f4ed8b9359a4de290139e99be48c",
+       "rule": "explain-pages"
+      }
+     ],
+     "n_files": 6
+    }
+   },
+   "furthest_stage": 9,
+   "stopped_because": "stage 10: missing - no stored noisy-simulation result for this ladder size",
+   "highest_stored_stage": 13,
+   "couplings": [
+    {
+     "g2": 1.0,
+     "m": 0.1875
+    },
+    {
+     "g2": 2.0,
+     "m": 0.375
+    },
+    {
+     "g2": 4.0,
+     "m": 0.75
+    }
+   ]
+  },
+  {
+   "id": "ladder-2x3-static",
+   "lattice": "ladder",
+   "Lx": 3,
+   "static": true,
+   "jmax": 0.5,
+   "stages": {
+    "0": {
+     "coupling": false,
+     "state": "runnable",
+     "evidence": [],
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)",
+     "n_files": 0
+    },
+    "1": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+     "n_files": 0
+    },
+    "2": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/MANUAL_lgt_circuit_compression.md",
+       "sha256": "6d84d672a99599d2df771ed3a96aeaa9c42aaeb365f4d32fdc0e71fac88eca6b",
+       "rule": "compression-manual"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/notes/009-family-api.md",
+       "sha256": "dedc918b052dcdda19ad627918d7382bc0ee611a3346365300556975f9ee9d50",
+       "rule": "family-api-note"
+      }
+     ],
+     "n_files": 2
+    },
+    "3": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "src/skqd/circuits_ir.py raises NotImplementedError for charged vertices (diag_gates): no circuits with static charges exist, so no compressed families either",
+     "n_files": 0
+    },
+    "4": {
+     "coupling": false,
+     "state": "optional",
+     "evidence": [],
+     "why": "the model search for more compression is optional; the frozen pipeline runs without it",
+     "n_files": 0
+    },
+    "5": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no circuits with static charges exist (stage 3), so there are no gate counts to compare",
+     "n_files": 0
+    },
+    "6": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    },
+    "7": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x3+static r=1|g2=2.0|2B=0",
+       "params": {
+        "g2": 2.0,
+        "m": 0.375
+       },
+       "rule": "references-json",
+       "note": "the stored static-charge references are for the placements named in the key (for example 'r=1'); the static_sites of a request are not matched against them"
+      },
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x3+static r=1|g2=4.0|2B=0",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "references-json",
+       "note": "the stored static-charge references are for the placements named in the key (for example 'r=1'); the static_sites of a request are not matched against them"
+      },
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x3+static r=2|g2=2.0|2B=0",
+       "params": {
+        "g2": 2.0,
+        "m": 0.375
+       },
+       "rule": "references-json",
+       "note": "the stored static-charge references are for the placements named in the key (for example 'r=1'); the static_sites of a request are not matched against them"
+      },
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x3+static r=2|g2=4.0|2B=0",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "references-json",
+       "note": "the stored static-charge references are for the placements named in the key (for example 'r=1'); the static_sites of a request are not matched against them"
+      }
+     ],
+     "note": "the stored static-charge references are for the placements named in the key (for example 'r=1'); the static_sites of a request are not matched against them",
+     "n_files": 4
+    },
+    "8": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    },
+    "9": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/devices_20261002.json",
+       "sha256": "c986ab929de843b19f159b5e787363df85b109118f908a789dcd6e502635ac13",
+       "rule": "quantinuum-device-specs"
+      }
+     ],
+     "n_files": 1
+    },
+    "10": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    },
+    "11": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    },
+    "12": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    },
+    "13": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    }
+   },
+   "furthest_stage": 0,
+   "stopped_because": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+   "highest_stored_stage": 9,
+   "couplings": [
+    {
+     "g2": 2.0,
+     "m": 0.375
+    },
+    {
+     "g2": 4.0,
+     "m": 0.75
+    }
+   ]
+  },
+  {
+   "id": "ladder-2x4",
+   "lattice": "ladder",
+   "Lx": 4,
+   "static": false,
+   "jmax": 0.5,
+   "stages": {
+    "0": {
+     "coupling": false,
+     "state": "runnable",
+     "evidence": [],
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)",
+     "n_files": 0
+    },
+    "1": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_lsh_2x4.json",
+       "sha256": "43533043bc38f9054d76cde169d02496309c6f563904cf598934c6cdace9ef36",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_spinnet_2x4.json",
+       "sha256": "9a4066cc8c6e91c750d11c78e906b8eef499038f916fbfa8ec6756b0153792a7",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_twelve_2x4.json",
+       "sha256": "b2bf1a918fb46583a5891796e0a77714fe38a4b4122e74e1e17606b52bf6b2ee",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/general_lsh_2x4.json",
+       "sha256": "88b23d2b2b8a64530357fb799b0a737a5ba61b5b3b09a081e6c28ba4c135572a",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/general_spinnet_2x4.json",
+       "sha256": "59acbd0b5b51ee58425f42c331aec0a5809423f346e02d3c9a7364f02c472483",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/general_twelve_2x4.json",
+       "sha256": "09c98b1dda9c02fac79cf924b3264d4f640fa7b1a95ab13c7c3ed0f8422e7654",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/m7_lsh_2x4.json",
+       "sha256": "8bd5d171200dd66b7e9420ed107d1bcb924b623c21f272400ec8905dc9739bb8",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/m7_spinnet_2x4.json",
+       "sha256": "80ce6e5aedb60e3b8e786aa8fddb885df1867347feeda464f942d87ab16c316e",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      },
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/m7_twelve_2x4.json",
+       "sha256": "a5abc2462bf89f36169c33f6a776dc2de7ee5547f012442c4e07d975004a3109",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "five-encodings-counts"
+      }
+     ],
+     "n_files": 9
+    },
+    "2": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/MANUAL_lgt_circuit_compression.md",
+       "sha256": "6d84d672a99599d2df771ed3a96aeaa9c42aaeb365f4d32fdc0e71fac88eca6b",
+       "rule": "compression-manual"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/notes/009-family-api.md",
+       "sha256": "dedc918b052dcdda19ad627918d7382bc0ee611a3346365300556975f9ee9d50",
+       "rule": "family-api-note"
+      }
+     ],
+     "n_files": 2
+    },
+    "3": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/data/families/compressed_circuit_llm_2x4_classA_v1.json.gz",
+       "sha256": "7c2d0b0abf80fbca9dabe9220481f9d6bbade83314fcde0ffb7ebd09cb2b39c3",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/data/families/compressed_circuit_llm_2x4_classA_v2.json.gz",
+       "sha256": "2631884e1b7ab1576da2ca7217eb12351393568eca451bd4438db2371f0e846f",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/data/families/compressed_circuit_llm_2x4_classB_v1.json.gz",
+       "sha256": "cd902c9a7f295236b1f3f1b5a94fe65de41c70ca536a12c2df5d374fd345d27b",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/data/families/compressed_circuit_llm_2x4_classB_v2.json.gz",
+       "sha256": "475a06c28d0f7f519ccc3558b062f9716f77b279a737f6abbc784e1066322c35",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-study-folders"
+      }
+     ],
+     "n_files": 4
+    },
+    "4": {
+     "coupling": false,
+     "state": "optional",
+     "evidence": [],
+     "why": "the model search for more compression is optional; the frozen pipeline runs without it",
+     "n_files": 0
+    },
+    "5": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/five_encodings_skqd_v1/results/counts/compressed_twelve_2x4.json",
+       "sha256": "b2bf1a918fb46583a5891796e0a77714fe38a4b4122e74e1e17606b52bf6b2ee",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "compressed-twelve-counts"
+      }
+     ],
+     "n_files": 1
+    },
+    "6": {
+     "coupling": true,
+     "state": "runnable",
+     "evidence": [],
+     "why": "the registered small gates (skqd.gate.E2, skqd.gate.CS, skqd.gate.E3) cover 2x2 to 2x4 within the 2-minute limit",
+     "n_files": 0
+    },
+    "7": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x4|g2=4.0|2B=0",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "references-json"
+      },
+      {
+       "path": "work/su2qc-skqd/data/references.json",
+       "sha256": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+       "key": "2x4|g2=4.0|2B=2",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "references-json"
+      }
+     ],
+     "n_files": 2
+    },
+    "8": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/circuits_2x4/index.json",
+       "sha256": "0666b72db08b65d9c18e70f5a9d5cb3a043f9f5a86e057a72dec81f2ec7b1101",
+       "rule": "quantinuum-circuit-index"
+      }
+     ],
+     "n_files": 1
+    },
+    "9": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/devices_20261002.json",
+       "sha256": "c986ab929de843b19f159b5e787363df85b109118f908a789dcd6e502635ac13",
+       "rule": "quantinuum-device-specs"
+      }
+     ],
+     "n_files": 1
+    },
+    "10": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/results/index.json",
+       "sha256": "79bb8900c3263fc643692e0dfdd560fbd4d22e2508c9e0e4c31b3874dd2ea842",
+       "rule": "noise-campaign-index"
+      },
+      {
+       "path": "work/su2qc-skqd/validation/QN_2x4.json",
+       "sha256": "0d81a8ccf04a372e3d612860941d1333d0fdc512458b34bea349431200c02b47",
+       "rule": "noise-gate-qn"
+      }
+     ],
+     "n_files": 2
+    },
+    "11": {
+     "coupling": true,
+     "state": "needs-owner",
+     "evidence": [],
+     "why": "a hardware run needs the owner's signature and money; agents never submit to a provider",
+     "n_files": 0
+    },
+    "12": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no analysis of hardware or simulated counts is stored for this ladder size",
+     "n_files": 0
+    },
+    "13": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+     "n_files": 0
+    }
+   },
+   "furthest_stage": 10,
+   "stopped_because": "stage 11: needs-owner - a hardware run needs the owner's signature and money; agents never submit to a provider",
+   "highest_stored_stage": 10,
+   "couplings": [
+    {
+     "g2": 4.0,
+     "m": 0.75
+    }
+   ]
+  },
+  {
+   "id": "ladder-2x5",
+   "lattice": "ladder",
+   "Lx": 5,
+   "static": false,
+   "jmax": 0.5,
+   "stages": {
+    "0": {
+     "coupling": false,
+     "state": "runnable",
+     "evidence": [],
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)",
+     "n_files": 0
+    },
+    "1": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no gate-count file of the five-encodings study matches this ladder size",
+     "n_files": 0
+    },
+    "2": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/MANUAL_lgt_circuit_compression.md",
+       "sha256": "6d84d672a99599d2df771ed3a96aeaa9c42aaeb365f4d32fdc0e71fac88eca6b",
+       "rule": "compression-manual"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/notes/009-family-api.md",
+       "sha256": "dedc918b052dcdda19ad627918d7382bc0ee611a3346365300556975f9ee9d50",
+       "rule": "family-api-note"
+      }
+     ],
+     "n_files": 2
+    },
+    "3": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/families/2x5_classA.json.gz",
+       "sha256": "72cbdbc14d44f49800a60aef7837070e698b522008cf99d4d5b64aa8ef01e8f5",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-ladder-study"
+      },
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/families/2x5_classB.json.gz",
+       "sha256": "b3df1bc1fa989ec2c452a2e24d42cb60d82968a516cf544fc04660d1660dc447",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-ladder-study"
+      }
+     ],
+     "n_files": 2
+    },
+    "4": {
+     "coupling": false,
+     "state": "optional",
+     "evidence": [],
+     "why": "the model search for more compression is optional; the frozen pipeline runs without it",
+     "n_files": 0
+    },
+    "5": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/results/m2/classA_2x5.json",
+       "sha256": "80c4b2de69a018df8a85c3f5f4839150925d0fe8d5ef6b5ccac2819df071620e",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "ladder-study-class-a-counts"
+      }
+     ],
+     "n_files": 1
+    },
+    "6": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/results/m2/fullcheck_2x5_classA.json",
+       "sha256": "3d08ae43d4224916040eb62894a9c505a2236b77ece747efa21996e165df1db0",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "ladder-study-fullcheck"
+      },
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/results/m2/fullcheck_2x5_classB.json",
+       "sha256": "70449eb2f00e4c46c1535f51434db99fae9743a360e8956f91d3f48735a6026d",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "ladder-study-fullcheck"
+      }
+     ],
+     "n_files": 2
+    },
+    "7": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/results/m1/exact_2x5_2B=0.json",
+       "sha256": "388374dc95f71b85dfd744768a6773fa1343509b277f10e450599d5037b3c35f",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "ladder-study-exact"
+      },
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/results/m1/exact_2x5_2B=2.json",
+       "sha256": "589389b37f216e4d5fc04aac01a069f77f18abc8cb71fdcd156f4e0bfdded53d",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "ladder-study-exact"
+      }
+     ],
+     "n_files": 2
+    },
+    "8": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no vendor-compiled circuits are stored for this ladder size",
+     "n_files": 0
+    },
+    "9": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/devices_20261002.json",
+       "sha256": "c986ab929de843b19f159b5e787363df85b109118f908a789dcd6e502635ac13",
+       "rule": "quantinuum-device-specs"
+      }
+     ],
+     "n_files": 1
+    },
+    "10": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored noisy-simulation result for this ladder size",
+     "n_files": 0
+    },
+    "11": {
+     "coupling": true,
+     "state": "needs-owner",
+     "evidence": [],
+     "why": "a hardware run needs the owner's signature and money; agents never submit to a provider",
+     "n_files": 0
+    },
+    "12": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no analysis of hardware or simulated counts is stored for this ladder size",
+     "n_files": 0
+    },
+    "13": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+     "n_files": 0
+    }
+   },
+   "furthest_stage": 0,
+   "stopped_because": "stage 1: missing - no gate-count file of the five-encodings study matches this ladder size",
+   "highest_stored_stage": 9,
+   "couplings": [
+    {
+     "g2": 4.0,
+     "m": 0.75
+    }
+   ]
+  },
+  {
+   "id": "ladder-2x6",
+   "lattice": "ladder",
+   "Lx": 6,
+   "static": false,
+   "jmax": 0.5,
+   "stages": {
+    "0": {
+     "coupling": false,
+     "state": "runnable",
+     "evidence": [],
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)",
+     "n_files": 0
+    },
+    "1": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no gate-count file of the five-encodings study matches this ladder size",
+     "n_files": 0
+    },
+    "2": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/MANUAL_lgt_circuit_compression.md",
+       "sha256": "6d84d672a99599d2df771ed3a96aeaa9c42aaeb365f4d32fdc0e71fac88eca6b",
+       "rule": "compression-manual"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/notes/009-family-api.md",
+       "sha256": "dedc918b052dcdda19ad627918d7382bc0ee611a3346365300556975f9ee9d50",
+       "rule": "family-api-note"
+      }
+     ],
+     "n_files": 2
+    },
+    "3": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/families/2x6_classA.json.gz",
+       "sha256": "44098e59f7633f33ae9d69ef4ea4a62b8305377664f928f84f7b3fa09dcc6c00",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-ladder-study"
+      },
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/families/2x6_classB.json.gz",
+       "sha256": "2ebe6b7f06588ab9a0dd32ddbc32bf5c6a0a3173bee200c7c24e2d79e4fd623f",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "frozen-families-ladder-study"
+      }
+     ],
+     "n_files": 2
+    },
+    "4": {
+     "coupling": false,
+     "state": "optional",
+     "evidence": [],
+     "why": "the model search for more compression is optional; the frozen pipeline runs without it",
+     "n_files": 0
+    },
+    "5": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/results/m2/classA_2x6.json",
+       "sha256": "4b352784acb8008d19204e4e73341f216ae3b60ff1c406b6df7ae8b97d13c09a",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "ladder-study-class-a-counts"
+      }
+     ],
+     "n_files": 1
+    },
+    "6": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/results/m2/fullcheck_2x6_classA.json",
+       "sha256": "4e8e4c725f86aa32072e5deabe830d48d6967ef7d2e70dcdc320ce32fd753f58",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "ladder-study-fullcheck"
+      },
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/results/m2/fullcheck_2x6_classB.json",
+       "sha256": "bf28ff6cd9451c30de7178a98aab83611f1d7f1f84bc0f46e938e1113cac32bf",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "ladder-study-fullcheck"
+      }
+     ],
+     "n_files": 2
+    },
+    "7": {
+     "coupling": true,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/results/m1/exact_2x6_2B=0.json",
+       "sha256": "a8593d9b01e92b425c1ea34b9fc7032eaead194a2cb3606c7ce0a6b0fcc49081",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "ladder-study-exact"
+      },
+      {
+       "path": "work/su2qc-skqd/ladder_2x5_2x6_v1/results/m1/exact_2x6_2B=2.json",
+       "sha256": "cfc5fd9c27701011a6ed3230e0eafbc8b9b44aebe334e892b28b005760b38cc9",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "ladder-study-exact"
+      }
+     ],
+     "n_files": 2
+    },
+    "8": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no vendor-compiled circuits are stored for this ladder size",
+     "n_files": 0
+    },
+    "9": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/devices_20261002.json",
+       "sha256": "c986ab929de843b19f159b5e787363df85b109118f908a789dcd6e502635ac13",
+       "rule": "quantinuum-device-specs"
+      }
+     ],
+     "n_files": 1
+    },
+    "10": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored noisy-simulation result for this ladder size",
+     "n_files": 0
+    },
+    "11": {
+     "coupling": true,
+     "state": "needs-owner",
+     "evidence": [],
+     "why": "a hardware run needs the owner's signature and money; agents never submit to a provider",
+     "n_files": 0
+    },
+    "12": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no analysis of hardware or simulated counts is stored for this ladder size",
+     "n_files": 0
+    },
+    "13": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+     "n_files": 0
+    }
+   },
+   "furthest_stage": 0,
+   "stopped_because": "stage 1: missing - no gate-count file of the five-encodings study matches this ladder size",
+   "highest_stored_stage": 9,
+   "couplings": [
+    {
+     "g2": 4.0,
+     "m": 0.75
+    }
+   ]
+  },
+  {
+   "id": "plaquette-jmax0.5",
+   "lattice": "plaquette",
+   "Lx": null,
+   "static": false,
+   "jmax": 0.5,
+   "encodings": [
+    {
+     "name": "twelve",
+     "model": "Kogut-Susskind, j_max = 1/2",
+     "evidence_counts": {
+      "stage2:compression-archive": 22,
+      "stage3:compression-archive": 22
+     }
+    },
+    {
+     "name": "spinnet",
+     "model": "Kogut-Susskind, j_max = 1/2",
+     "evidence_counts": {
+      "stage2:compression-archive": 23,
+      "stage3:compression-archive": 23
+     }
+    },
+    {
+     "name": "lsh",
+     "model": "Kogut-Susskind, j_max = 1/2",
+     "evidence_counts": {
+      "stage2:compression-archive": 29,
+      "stage3:compression-archive": 29
+     }
+    },
+    {
+     "name": "rishon",
+     "model": "SU(2) quantum link model + det term",
+     "evidence_counts": {
+      "stage2:compression-archive": 23,
+      "stage3:compression-archive": 23
+     }
+    },
+    {
+     "name": "fuzzy",
+     "model": "fuzzy gauge theory, K1 + r K2, r = 1",
+     "evidence_counts": {
+      "stage2:compression-archive": 0,
+      "stage3:compression-archive": 0
+     }
+    }
+   ],
+   "other_rows": [],
+   "stages": {
+    "0": {
+     "coupling": false,
+     "state": "runnable",
+     "evidence": [],
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)",
+     "n_files": 0
+    },
+    "1": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-encoding/results/crosscheck/gate-table.json",
+       "sha256": "437b888f75be446ec5d07b945a55ff8cc00497823a261ad004274159eef364c5",
+       "rule": "gate-table"
+      }
+     ],
+     "n_files": 1
+    },
+    "2": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-000.json",
+       "sha256": "9e5f67ce18c74abc820ab839f736cdd90381a798d35628f2bca5cd9a67d34556",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-001.json",
+       "sha256": "9ea83e3988b9e25179d02374335d1e7377fae694263cbf7b8208a0f74566ca78",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-002.json",
+       "sha256": "292c397d5dc1d2882ba1da62fe87e09370b6bf9ce75357cd9c330f7f3cd38833",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-003.json",
+       "sha256": "80edce4e06ba491a23391062d6597f1fd8a4fbd97a541e0c3d74d742aae00ea0",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-004.json",
+       "sha256": "9f8d0a8035f7873fc955d4794a1c4f8405c747a64c54e95bc59fad6c92a3ec26",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-005.json",
+       "sha256": "777080861097f658846f2950967da803a59dcdcfd59facfc8daed554ed636dfc",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-006.json",
+       "sha256": "4a7eccd341fc4a9c7b57bc7513bfa18a58290ff4d6e2536c0683993a6d77adca",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-007.json",
+       "sha256": "06b760262ebfe5cf2824b78f9daa251d72ec0c5e911eb36472cd0514eecca3ef",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-010.json",
+       "sha256": "849fb5f7c806a2dd68b93f2c647ce55406dc7b801f9dbdc5674f9fd589efb7b4",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-qiskit_l3.json",
+       "sha256": "3df19a951e0aa3b583b9e231c89587c493370cb4c509e284a880113279af68fc",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r01-F1-001.json",
+       "sha256": "35e00e520f5a2239b5ab86135a7c9c408c7e90344f4b7bee2d64df3828962984",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r01-F2-001.json",
+       "sha256": "39e956ce781e12171da081e921a99e986bcb9ba2f2bbe68fedc9bcee14db4fa9",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r01-F3-001.json",
+       "sha256": "ef332826221aaf5c6a7a68208006b069ef47f416f11af71e7b11ba5472728a0e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r01-F4-001.json",
+       "sha256": "4703b586aa65edf52ff515db4032cbbb4555f59c1e4f81215e67578bb0c4e2ad",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r01-F5-001.json",
+       "sha256": "449784eb5ad0c43cee8dea8c019e674faa24ec1e00773bfe3bc543a2d5c8dad4",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r02-F1-002.json",
+       "sha256": "dfe2a0987471b52c7c36c0dc25ea85c98a55198c8045d4b5c19c2bb6f8946a2a",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r02-F2-002.json",
+       "sha256": "b76e9dc143440ef21e21b00b64100f495ec7b8909dd0e78f6d579a5c9ebab1a3",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r02-F3-002.json",
+       "sha256": "40f221e38d127a10ada9ee55896122d23ec136e40ccb04419b992e89a628f3aa",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r02-F4-002.json",
+       "sha256": "9a3a3046265f596d02288a3ed5322074729a6de2a1f3f743abde110132e04c31",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r02-F5-002.json",
+       "sha256": "c05c896fa2a3a13bb2e6b901a18a041fa5d7e14d2eb959e9546a59d4fa7e32ec",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r03-F3-003.json",
+       "sha256": "554b276bc18082627abd58abd7fd3d5bdf5c0fa4a4ead3668a4355b6c22b0621",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r03-F5-003.json",
+       "sha256": "d0d9c9c9a339376b861a7879a655211245b9cae6f06b6d53b19b3667f34f95b8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r04-F1-003.json",
+       "sha256": "ff4712c821610f3951e4a046e2486d322cf2c1014d1bacff02f8a616946b89eb",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r04-F3-004.json",
+       "sha256": "823c16cd4ec79f7297a41be579c01da8a68a3dda1b12af4e936e1cf8c5d3232d",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r04-F5-004.json",
+       "sha256": "0a8f467e359b52ae6c950b4c535858aff6fcbc74919e0c0c9888d072b14f0bcc",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r05-F1-004.json",
+       "sha256": "5797017d2542bd00fd5a2684f8a0e4409e040152e2d53cdf9df43cac60792c7e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r05-F3-005.json",
+       "sha256": "b5631870757c279a16b238b591be053c9dfd43572ffce7cb858412c578b9aaac",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r05-F5-005.json",
+       "sha256": "f55905eba51cdc414e65587af313515801d9dee479f33b7ead8b2b5f475f8701",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r06-F3-006.json",
+       "sha256": "fee76ca9eb4fc2d5da4af9d3001d51b7e5dc8042c11f3a83d5ceadcf1aa46814",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r00-seed-000.json",
+       "sha256": "ce60f92d7bf9b92b780da843a97f72ff292cd39c354f90562dc8995fbce0d1ca",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r00-seed-001.json",
+       "sha256": "3e6a9cde7ad1051ecd50f64e94bc8071787bf06d251b9b49f95fe82460980a7b",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r00-seed-002.json",
+       "sha256": "c1e1a30664a34a18f2b1b6b0404dca1b3e0597b68f36892711669fcdb539a356",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r00-seed-010.json",
+       "sha256": "39bb02cdd74b7ca9c7115ec686571101322340c2f587d87b66dd31c4576d6b67",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r01-F1-001.json",
+       "sha256": "26be31e4cccccbd0fe752328e46d746b00d9278db905920bacbb2095d46588ff",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r01-F2-001.json",
+       "sha256": "0d7e2d29d7c159c2a7b349d1595788e264d72773822527567f0b4812eaf0023c",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r01-F4-001.json",
+       "sha256": "d400323e8b1694b0b798390583708247e1468f6eb0c384f417e927eb05f249e8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r01-F5-001.json",
+       "sha256": "d1019dba25be702c01918d4f723513d65047cc45c1213ef04bd08b394edefbc7",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r02-F1-002.json",
+       "sha256": "0d9158d7d12654cbe022b796ce247760e98406fdfa4f23b6b754b29d6e3632f5",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r02-F2-002.json",
+       "sha256": "a828fd0eb008befecdbaf1c412ae1090f8bfd2452a82c93747e5bfc493179c78",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r02-F3-001.json",
+       "sha256": "11ae8498095f6a9b0595432f9abbc739d4620df77c0154a0005cfee0fbc5e695",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r02-F4-002.json",
+       "sha256": "1bdffc5b9d906604d4cab7ed9dd758f8618e03af5f59da48bac1c37951ef36c8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r03-F1-003.json",
+       "sha256": "a5a01906014bb6631c885b7045e83c9df7fdf01cba3ae08af5c02a950f4fd739",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r03-F3-002.json",
+       "sha256": "fc47a7130214c84613f52031745166c853c0529fecaa50bf1da30bef2ae2b43a",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r03-F4-003.json",
+       "sha256": "e165f9d2488f8f18178e1009ebce607984219f0544058291c3f4a6f6217c1467",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r04-F1-004.json",
+       "sha256": "d093820e77944ba149e616703c9b5818387dd2c11af682da154578fdd573eedd",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r04-F3-003.json",
+       "sha256": "fc12cea80cc395cfdf536457038c23a1f22562e9dcf86d2638d7d3e007fa9c32",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r04-F4-004.json",
+       "sha256": "7201a18f783b6d2b22ead8ab76c3d60aa188b6005da951a5c7ddea43d773e731",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r05-F1-005.json",
+       "sha256": "319668800472572770cead9b33955448412138904c15d972a8ed2bd035be339e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r05-F3-005.json",
+       "sha256": "143bb20849038541c416c0403c54c215029eca2ea46e1827a023e9357a1f7597",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r05-F4-005.json",
+       "sha256": "b1232445a2e1b67d08158f2d8a70b40aeec79783366e502e045682e99f6d23ba",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r06-F1-006.json",
+       "sha256": "5e7b8fb97b70503842a8a5f96d84b7ac300a933f59cb681b904ac3a5555055d3",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r06-F3-006.json",
+       "sha256": "f47ec303693b3487f94d9c2d122d22d01f6c1fd0aa23b52dfd2344caefee9477",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-000.json",
+       "sha256": "d9058325f71d30810410fe36ead4fc9d871ec5536edee8b898022cc4ee7ff4ea",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-001.json",
+       "sha256": "d4d9f8b5a4d6b6e9ca098fd3d6165323123dc8abcda06412b0f0ced4788519ca",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-002.json",
+       "sha256": "4f7e99010403d7bff777f7ecb36ef641b8c0a640b63b9069025e3293d1219b8f",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-003.json",
+       "sha256": "4a3743bdf33191314cf9c9e5699e8e077057c4fc92f0e8d99234175aba560838",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-004.json",
+       "sha256": "56c3399e1c412f19d993cc85e35d0035dbb9d51df13303036bcb1c4b7833633e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-010.json",
+       "sha256": "962a779a6cad514acfc86f40a54291c45fd07cb7f363644006b7b61b805b8d70",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-011.json",
+       "sha256": "8b08693c2eb3ade7cc0bcbfd51cbd90352a83898141dc0772225f0db87fb0b7e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r01-F1-001.json",
+       "sha256": "eee0a1622149ab4328ac3006d4fe9b8e94c5639aa3c9984d644c667e6c10037c",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r01-F2-001.json",
+       "sha256": "6dc17576a1940dcc583803f98c68ce834eca9233ed6cb4324cf633ea3f228f7f",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r01-F3-001.json",
+       "sha256": "f76a3bfe97d013243c9ce8489e3c7c560e4d40077c0c7b53ffb075021f9dd068",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r01-F5-001.json",
+       "sha256": "06c2796cbb2aa02cbfeaa497a63384a9c18b6120da7339b8b0a633a09c983e73",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r02-F1-002.json",
+       "sha256": "7fd03b7a3014fd0e4ad000084caf33a3db6609775ec55c7a5d011d892622f282",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r02-F2-002.json",
+       "sha256": "164ee6694b95812a21fd8bc81788617bd8a94cf2507ded684e3536d938f21c2a",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r02-F3-002.json",
+       "sha256": "a9fd7d877a54e633138ce418c0e34f2b9394031059357425c8c869ef800e0909",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r02-F5-002.json",
+       "sha256": "904c94e0e0fd8dd567fb567fad761fb7a29b3be3cae91e82843d6de7663bfcea",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r03-F1-003.json",
+       "sha256": "d357ad494972f7bd2e3a422b94356645952bd63738a5252812ad9f5229ff9e32",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r03-F2-003.json",
+       "sha256": "9bad843f40a1c2cd110832df2588a400f5b11584396fd36ced7132a27233209b",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r03-F3-003.json",
+       "sha256": "97e54dc334eb04482c4aea06525a7f59c4d92918c57d5c0c1dc39772d5c2825b",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r04-F1-004.json",
+       "sha256": "50cd4e37d4f55f0d41fb6a42c1342c62b357b6f7a90871601cbbecf26303ab86",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r04-F3-004.json",
+       "sha256": "ed098fc8f4493b5ab3974e4195dd972605423400573ab5b1c077b71609120be5",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r05-F1-005.json",
+       "sha256": "c3b01020a0001a424ebbfa27cf91bf348b8a79593bf17e4bb8882ca27fedd0a5",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r05-F2-005.json",
+       "sha256": "5d9f61d427c18d8ae11d626a8b46ef68232cb76e8a75f0828cd74be908a30714",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r05-F3-005.json",
+       "sha256": "22d135e218fff21e20007dd1058e7d379ed62d9e3ac90f3b8cd188374f427b6d",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r00-seed-000.json",
+       "sha256": "8f4aa57cdeebbd9aee0c67e22e47ccc30b13ac95ea714e397c4a149655efa2ac",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r00-seed-001.json",
+       "sha256": "b2951fa65fc75f5a7613fd608435059cab3104e95459d3b729a1b98b42c5f188",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r00-seed-002.json",
+       "sha256": "00c639616437963062adf00b152252808ca33ac3ed3c554f824871600b747298",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r00-seed-010.json",
+       "sha256": "24deeb9d3d58304a4ac8a211c66123041c22101defd193b091bf618958c54429",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r00-seed-qiskit_l3.json",
+       "sha256": "a3531670955415f50bd032e4851134ee2d9ccc4e0cc3a3488a0d5045f491f5f6",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r01-F1-001.json",
+       "sha256": "16bd2560911e0a799b5b6816b7ae9758cc6e2dffd81f507fe2cc05c799842f84",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r01-F2-001.json",
+       "sha256": "b8427ddb65350634d7fb00fab14f23595eeff07f5bd1c413ac35919d96f803a4",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r01-F3-001.json",
+       "sha256": "d2b1f6e311476de3027af68fd82aef172787cfce2f00b3bbb7728fd5cdeebb6a",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r01-F4-001.json",
+       "sha256": "f736d565ff540037f93edd190e1719c0f2b26acfdb3a1cbff95f8c9e9b24af94",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r02-F1-002.json",
+       "sha256": "7b51dc0a40056a05ce06ae970381f619af48f1f4a5db4da4af49164dbfb7e2a5",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r02-F2-002.json",
+       "sha256": "7754e3eff81bf483e48355b052d3f1ee20582e1219bff3c3b2bf113b9e07b62c",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r02-F3-002.json",
+       "sha256": "327c8b535eaaabf6b2f0ebca8af6ca56394c59910d00e555d6dce0b831f256cf",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r02-F4-002.json",
+       "sha256": "cec2bc242ae3f15369d66497a26d72fafd57ed51c1f6bac2f7d7fdc9e84f1b16",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r03-F2-003.json",
+       "sha256": "7f7e278ec14806624d56978e9b98b97174cb80da5979debd0a082f8fd7cdc1a5",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r03-F3-003.json",
+       "sha256": "47c6f7ea0f93425c0763b2b1b4a6f6b1798f66de47d9703a192a261f8df2075e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r03-F4-003.json",
+       "sha256": "9133c59f11ed3e28ca64b4ea11b1431ac1e6c628da8291c97e1593cd76018f78",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r04-F2-004.json",
+       "sha256": "65109f7f2067dab1f41866f24273057230dfc5fd2cba44e0242c5d2d2415d5fb",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r04-F3-004.json",
+       "sha256": "dac04b3c153d957ae8c25ce3b284e738da5a96cdf922d30dd5ebd41f96e02c5d",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r04-F4-004.json",
+       "sha256": "82f4ce08296dae92305576a67972e6e6b892fe8442c4ae507f9a2712764f7526",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r05-F2-005.json",
+       "sha256": "e05fb6d0b994e2f888f63396a81c8c14ad2a98869ba9287cf73f1c9153eb1caa",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r05-F3-005.json",
+       "sha256": "569d01944b6e34857c6c5bbc7e07cfb3f6081cac2c9b597a250c038cf97f5d04",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r05-F4-005.json",
+       "sha256": "ffbc66cbf33b339884c4bb7f7aafc9bcc1aebb7ca06ff63c82c7854d21aa0ce5",
+       "rule": "compression-archive"
+      }
+     ],
+     "n_files": 97
+    },
+    "3": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-000.json",
+       "sha256": "9e5f67ce18c74abc820ab839f736cdd90381a798d35628f2bca5cd9a67d34556",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-001.json",
+       "sha256": "9ea83e3988b9e25179d02374335d1e7377fae694263cbf7b8208a0f74566ca78",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-002.json",
+       "sha256": "292c397d5dc1d2882ba1da62fe87e09370b6bf9ce75357cd9c330f7f3cd38833",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-003.json",
+       "sha256": "80edce4e06ba491a23391062d6597f1fd8a4fbd97a541e0c3d74d742aae00ea0",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-004.json",
+       "sha256": "9f8d0a8035f7873fc955d4794a1c4f8405c747a64c54e95bc59fad6c92a3ec26",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-005.json",
+       "sha256": "777080861097f658846f2950967da803a59dcdcfd59facfc8daed554ed636dfc",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-006.json",
+       "sha256": "4a7eccd341fc4a9c7b57bc7513bfa18a58290ff4d6e2536c0683993a6d77adca",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-007.json",
+       "sha256": "06b760262ebfe5cf2824b78f9daa251d72ec0c5e911eb36472cd0514eecca3ef",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-010.json",
+       "sha256": "849fb5f7c806a2dd68b93f2c647ce55406dc7b801f9dbdc5674f9fd589efb7b4",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r00-seed-qiskit_l3.json",
+       "sha256": "3df19a951e0aa3b583b9e231c89587c493370cb4c509e284a880113279af68fc",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r01-F1-001.json",
+       "sha256": "35e00e520f5a2239b5ab86135a7c9c408c7e90344f4b7bee2d64df3828962984",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r01-F2-001.json",
+       "sha256": "39e956ce781e12171da081e921a99e986bcb9ba2f2bbe68fedc9bcee14db4fa9",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r01-F3-001.json",
+       "sha256": "ef332826221aaf5c6a7a68208006b069ef47f416f11af71e7b11ba5472728a0e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r01-F4-001.json",
+       "sha256": "4703b586aa65edf52ff515db4032cbbb4555f59c1e4f81215e67578bb0c4e2ad",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r01-F5-001.json",
+       "sha256": "449784eb5ad0c43cee8dea8c019e674faa24ec1e00773bfe3bc543a2d5c8dad4",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r02-F1-002.json",
+       "sha256": "dfe2a0987471b52c7c36c0dc25ea85c98a55198c8045d4b5c19c2bb6f8946a2a",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r02-F2-002.json",
+       "sha256": "b76e9dc143440ef21e21b00b64100f495ec7b8909dd0e78f6d579a5c9ebab1a3",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r02-F3-002.json",
+       "sha256": "40f221e38d127a10ada9ee55896122d23ec136e40ccb04419b992e89a628f3aa",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r02-F4-002.json",
+       "sha256": "9a3a3046265f596d02288a3ed5322074729a6de2a1f3f743abde110132e04c31",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r02-F5-002.json",
+       "sha256": "c05c896fa2a3a13bb2e6b901a18a041fa5d7e14d2eb959e9546a59d4fa7e32ec",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r03-F3-003.json",
+       "sha256": "554b276bc18082627abd58abd7fd3d5bdf5c0fa4a4ead3668a4355b6c22b0621",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r03-F5-003.json",
+       "sha256": "d0d9c9c9a339376b861a7879a655211245b9cae6f06b6d53b19b3667f34f95b8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r04-F1-003.json",
+       "sha256": "ff4712c821610f3951e4a046e2486d322cf2c1014d1bacff02f8a616946b89eb",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r04-F3-004.json",
+       "sha256": "823c16cd4ec79f7297a41be579c01da8a68a3dda1b12af4e936e1cf8c5d3232d",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r04-F5-004.json",
+       "sha256": "0a8f467e359b52ae6c950b4c535858aff6fcbc74919e0c0c9888d072b14f0bcc",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r05-F1-004.json",
+       "sha256": "5797017d2542bd00fd5a2684f8a0e4409e040152e2d53cdf9df43cac60792c7e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r05-F3-005.json",
+       "sha256": "b5631870757c279a16b238b591be053c9dfd43572ffce7cb858412c578b9aaac",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r05-F5-005.json",
+       "sha256": "f55905eba51cdc414e65587af313515801d9dee479f33b7ead8b2b5f475f8701",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh/entries/r06-F3-006.json",
+       "sha256": "fee76ca9eb4fc2d5da4af9d3001d51b7e5dc8042c11f3a83d5ceadcf1aa46814",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r00-seed-000.json",
+       "sha256": "ce60f92d7bf9b92b780da843a97f72ff292cd39c354f90562dc8995fbce0d1ca",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r00-seed-001.json",
+       "sha256": "3e6a9cde7ad1051ecd50f64e94bc8071787bf06d251b9b49f95fe82460980a7b",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r00-seed-002.json",
+       "sha256": "c1e1a30664a34a18f2b1b6b0404dca1b3e0597b68f36892711669fcdb539a356",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r00-seed-010.json",
+       "sha256": "39bb02cdd74b7ca9c7115ec686571101322340c2f587d87b66dd31c4576d6b67",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r01-F1-001.json",
+       "sha256": "26be31e4cccccbd0fe752328e46d746b00d9278db905920bacbb2095d46588ff",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r01-F2-001.json",
+       "sha256": "0d7e2d29d7c159c2a7b349d1595788e264d72773822527567f0b4812eaf0023c",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r01-F4-001.json",
+       "sha256": "d400323e8b1694b0b798390583708247e1468f6eb0c384f417e927eb05f249e8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r01-F5-001.json",
+       "sha256": "d1019dba25be702c01918d4f723513d65047cc45c1213ef04bd08b394edefbc7",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r02-F1-002.json",
+       "sha256": "0d9158d7d12654cbe022b796ce247760e98406fdfa4f23b6b754b29d6e3632f5",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r02-F2-002.json",
+       "sha256": "a828fd0eb008befecdbaf1c412ae1090f8bfd2452a82c93747e5bfc493179c78",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r02-F3-001.json",
+       "sha256": "11ae8498095f6a9b0595432f9abbc739d4620df77c0154a0005cfee0fbc5e695",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r02-F4-002.json",
+       "sha256": "1bdffc5b9d906604d4cab7ed9dd758f8618e03af5f59da48bac1c37951ef36c8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r03-F1-003.json",
+       "sha256": "a5a01906014bb6631c885b7045e83c9df7fdf01cba3ae08af5c02a950f4fd739",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r03-F3-002.json",
+       "sha256": "fc47a7130214c84613f52031745166c853c0529fecaa50bf1da30bef2ae2b43a",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r03-F4-003.json",
+       "sha256": "e165f9d2488f8f18178e1009ebce607984219f0544058291c3f4a6f6217c1467",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r04-F1-004.json",
+       "sha256": "d093820e77944ba149e616703c9b5818387dd2c11af682da154578fdd573eedd",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r04-F3-003.json",
+       "sha256": "fc12cea80cc395cfdf536457038c23a1f22562e9dcf86d2638d7d3e007fa9c32",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r04-F4-004.json",
+       "sha256": "7201a18f783b6d2b22ead8ab76c3d60aa188b6005da951a5c7ddea43d773e731",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r05-F1-005.json",
+       "sha256": "319668800472572770cead9b33955448412138904c15d972a8ed2bd035be339e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r05-F3-005.json",
+       "sha256": "143bb20849038541c416c0403c54c215029eca2ea46e1827a023e9357a1f7597",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r05-F4-005.json",
+       "sha256": "b1232445a2e1b67d08158f2d8a70b40aeec79783366e502e045682e99f6d23ba",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r06-F1-006.json",
+       "sha256": "5e7b8fb97b70503842a8a5f96d84b7ac300a933f59cb681b904ac3a5555055d3",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/rishon/entries/r06-F3-006.json",
+       "sha256": "f47ec303693b3487f94d9c2d122d22d01f6c1fd0aa23b52dfd2344caefee9477",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-000.json",
+       "sha256": "d9058325f71d30810410fe36ead4fc9d871ec5536edee8b898022cc4ee7ff4ea",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-001.json",
+       "sha256": "d4d9f8b5a4d6b6e9ca098fd3d6165323123dc8abcda06412b0f0ced4788519ca",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-002.json",
+       "sha256": "4f7e99010403d7bff777f7ecb36ef641b8c0a640b63b9069025e3293d1219b8f",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-003.json",
+       "sha256": "4a3743bdf33191314cf9c9e5699e8e077057c4fc92f0e8d99234175aba560838",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-004.json",
+       "sha256": "56c3399e1c412f19d993cc85e35d0035dbb9d51df13303036bcb1c4b7833633e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-010.json",
+       "sha256": "962a779a6cad514acfc86f40a54291c45fd07cb7f363644006b7b61b805b8d70",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r00-seed-011.json",
+       "sha256": "8b08693c2eb3ade7cc0bcbfd51cbd90352a83898141dc0772225f0db87fb0b7e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r01-F1-001.json",
+       "sha256": "eee0a1622149ab4328ac3006d4fe9b8e94c5639aa3c9984d644c667e6c10037c",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r01-F2-001.json",
+       "sha256": "6dc17576a1940dcc583803f98c68ce834eca9233ed6cb4324cf633ea3f228f7f",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r01-F3-001.json",
+       "sha256": "f76a3bfe97d013243c9ce8489e3c7c560e4d40077c0c7b53ffb075021f9dd068",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r01-F5-001.json",
+       "sha256": "06c2796cbb2aa02cbfeaa497a63384a9c18b6120da7339b8b0a633a09c983e73",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r02-F1-002.json",
+       "sha256": "7fd03b7a3014fd0e4ad000084caf33a3db6609775ec55c7a5d011d892622f282",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r02-F2-002.json",
+       "sha256": "164ee6694b95812a21fd8bc81788617bd8a94cf2507ded684e3536d938f21c2a",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r02-F3-002.json",
+       "sha256": "a9fd7d877a54e633138ce418c0e34f2b9394031059357425c8c869ef800e0909",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r02-F5-002.json",
+       "sha256": "904c94e0e0fd8dd567fb567fad761fb7a29b3be3cae91e82843d6de7663bfcea",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r03-F1-003.json",
+       "sha256": "d357ad494972f7bd2e3a422b94356645952bd63738a5252812ad9f5229ff9e32",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r03-F2-003.json",
+       "sha256": "9bad843f40a1c2cd110832df2588a400f5b11584396fd36ced7132a27233209b",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r03-F3-003.json",
+       "sha256": "97e54dc334eb04482c4aea06525a7f59c4d92918c57d5c0c1dc39772d5c2825b",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r04-F1-004.json",
+       "sha256": "50cd4e37d4f55f0d41fb6a42c1342c62b357b6f7a90871601cbbecf26303ab86",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r04-F3-004.json",
+       "sha256": "ed098fc8f4493b5ab3974e4195dd972605423400573ab5b1c077b71609120be5",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r05-F1-005.json",
+       "sha256": "c3b01020a0001a424ebbfa27cf91bf348b8a79593bf17e4bb8882ca27fedd0a5",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r05-F2-005.json",
+       "sha256": "5d9f61d427c18d8ae11d626a8b46ef68232cb76e8a75f0828cd74be908a30714",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet/entries/r05-F3-005.json",
+       "sha256": "22d135e218fff21e20007dd1058e7d379ed62d9e3ac90f3b8cd188374f427b6d",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r00-seed-000.json",
+       "sha256": "8f4aa57cdeebbd9aee0c67e22e47ccc30b13ac95ea714e397c4a149655efa2ac",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r00-seed-001.json",
+       "sha256": "b2951fa65fc75f5a7613fd608435059cab3104e95459d3b729a1b98b42c5f188",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r00-seed-002.json",
+       "sha256": "00c639616437963062adf00b152252808ca33ac3ed3c554f824871600b747298",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r00-seed-010.json",
+       "sha256": "24deeb9d3d58304a4ac8a211c66123041c22101defd193b091bf618958c54429",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r00-seed-qiskit_l3.json",
+       "sha256": "a3531670955415f50bd032e4851134ee2d9ccc4e0cc3a3488a0d5045f491f5f6",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r01-F1-001.json",
+       "sha256": "16bd2560911e0a799b5b6816b7ae9758cc6e2dffd81f507fe2cc05c799842f84",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r01-F2-001.json",
+       "sha256": "b8427ddb65350634d7fb00fab14f23595eeff07f5bd1c413ac35919d96f803a4",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r01-F3-001.json",
+       "sha256": "d2b1f6e311476de3027af68fd82aef172787cfce2f00b3bbb7728fd5cdeebb6a",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r01-F4-001.json",
+       "sha256": "f736d565ff540037f93edd190e1719c0f2b26acfdb3a1cbff95f8c9e9b24af94",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r02-F1-002.json",
+       "sha256": "7b51dc0a40056a05ce06ae970381f619af48f1f4a5db4da4af49164dbfb7e2a5",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r02-F2-002.json",
+       "sha256": "7754e3eff81bf483e48355b052d3f1ee20582e1219bff3c3b2bf113b9e07b62c",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r02-F3-002.json",
+       "sha256": "327c8b535eaaabf6b2f0ebca8af6ca56394c59910d00e555d6dce0b831f256cf",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r02-F4-002.json",
+       "sha256": "cec2bc242ae3f15369d66497a26d72fafd57ed51c1f6bac2f7d7fdc9e84f1b16",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r03-F2-003.json",
+       "sha256": "7f7e278ec14806624d56978e9b98b97174cb80da5979debd0a082f8fd7cdc1a5",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r03-F3-003.json",
+       "sha256": "47c6f7ea0f93425c0763b2b1b4a6f6b1798f66de47d9703a192a261f8df2075e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r03-F4-003.json",
+       "sha256": "9133c59f11ed3e28ca64b4ea11b1431ac1e6c628da8291c97e1593cd76018f78",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r04-F2-004.json",
+       "sha256": "65109f7f2067dab1f41866f24273057230dfc5fd2cba44e0242c5d2d2415d5fb",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r04-F3-004.json",
+       "sha256": "dac04b3c153d957ae8c25ce3b284e738da5a96cdf922d30dd5ebd41f96e02c5d",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r04-F4-004.json",
+       "sha256": "82f4ce08296dae92305576a67972e6e6b892fe8442c4ae507f9a2712764f7526",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r05-F2-005.json",
+       "sha256": "e05fb6d0b994e2f888f63396a81c8c14ad2a98869ba9287cf73f1c9153eb1caa",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r05-F3-005.json",
+       "sha256": "569d01944b6e34857c6c5bbc7e07cfb3f6081cac2c9b597a250c038cf97f5d04",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/twelve/entries/r05-F4-005.json",
+       "sha256": "ffbc66cbf33b339884c4bb7f7aafc9bcc1aebb7ca06ff63c82c7854d21aa0ce5",
+       "rule": "compression-archive"
+      }
+     ],
+     "n_files": 97
+    },
+    "4": {
+     "coupling": false,
+     "state": "optional",
+     "evidence": [],
+     "why": "the model search for more compression is optional; the encoding repository's compression loop runs outside the frozen pipeline",
+     "n_files": 0
+    },
+    "5": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-encoding/results/crosscheck/gate-table.json",
+       "sha256": "437b888f75be446ec5d07b945a55ff8cc00497823a261ad004274159eef364c5",
+       "rule": "gate-table"
+      }
+     ],
+     "n_files": 1
+    },
+    "6": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)",
+     "n_files": 0
+    },
+    "7": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "the exact verification of the adopted circuits is not stored as a result file nor registered as a task in milestone 1",
+     "n_files": 0
+    },
+    "8": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no vendor circuits for the single plaquette exist in the encoding repository: it stops before stage 8",
+     "n_files": 0
+    },
+    "9": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no device-noise file is stored for the plaquette in the encoding repository",
+     "n_files": 0
+    },
+    "10": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no noisy-simulation result for the plaquette exists in the encoding repository",
+     "n_files": 0
+    },
+    "11": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no hardware files for the plaquette exist in the encoding repository",
+     "n_files": 0
+    },
+    "12": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no counts exist for the plaquette, so nothing to analyse",
+     "n_files": 0
+    },
+    "13": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no explanation page for the plaquette exists in the encoding repository",
+     "n_files": 0
+    }
+   },
+   "furthest_stage": 5,
+   "stopped_because": "stage 6: missing - no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)",
+   "highest_stored_stage": 5,
+   "couplings": []
+  },
+  {
+   "id": "plaquette-jmax1.0",
+   "lattice": "plaquette",
+   "Lx": null,
+   "static": false,
+   "jmax": 1.0,
+   "encodings": [
+    {
+     "name": "kslink_j1",
+     "model": "Kogut-Susskind, j_max = 1",
+     "evidence_counts": {
+      "stage2:compression-archive": 11,
+      "stage3:compression-archive": 11
+     }
+    },
+    {
+     "name": "spinnet_j1",
+     "model": "Kogut-Susskind, j_max = 1",
+     "evidence_counts": {
+      "stage2:compression-archive": 21,
+      "stage3:compression-archive": 21
+     }
+    },
+    {
+     "name": "lsh_j1",
+     "model": "Kogut-Susskind, j_max = 1",
+     "evidence_counts": {
+      "stage2:compression-archive": 11,
+      "stage3:compression-archive": 11
+     }
+    }
+   ],
+   "other_rows": [
+    {
+     "name": "rishon",
+     "model": "SU(2) quantum link model + det term",
+     "status": "not applicable: the model has no j_max (prompts/500 \u00a71; decided by Digonto 2026-12-02)"
+    },
+    {
+     "name": "fuzzy",
+     "model": "fuzzy gauge theory, K1 + r K2, r = 1",
+     "status": "not applicable: the model has no j_max (prompts/500 \u00a71; decided by Digonto 2026-12-02)"
+    }
+   ],
+   "stages": {
+    "0": {
+     "coupling": false,
+     "state": "runnable",
+     "evidence": [],
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)",
+     "n_files": 0
+    },
+    "1": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-encoding/results/j1/crosscheck/gate-table.json",
+       "sha256": "b5d4ca688ee5927482f5d3c1316efa81f02429d8bd77b1d5b911141467f320d0",
+       "rule": "gate-table"
+      }
+     ],
+     "n_files": 1
+    },
+    "2": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r00-seed-000.json",
+       "sha256": "700a0f0d5b31555c502ecb8e411cdf4bf0e4017f99d45e990301b8474ede9d20",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r01-F1-transcoder-001.json",
+       "sha256": "27464ce30721a202d6c04f7f73b2ea0e56961187699270b5c91a937d74ac33b4",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r01-F2-relaxed-001.json",
+       "sha256": "fbfae311e0f6a1725903804afa1684420215fc388bc5f793ec712cd7d90b87e3",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r01-F3-tcount-001.json",
+       "sha256": "27213d5f559564d92cc7b5f352229e9810c71d4a19f7c838fc469756eb6c1512",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r02-F1-transcoder-002.json",
+       "sha256": "7ac3708b13d3ff2d84f646063e28712984366f174d42e526b1fb20b6e3996d6b",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r02-F2-relaxed-002.json",
+       "sha256": "688a0cf5d14264ad6162ed688f56d28764d7206447c758ac2186190df725656e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r02-F3-tcount-002.json",
+       "sha256": "5c3fd78123b95510d21c49564b7a221d58c1c6a0d31a52b6bb1ce5e56b9ac2f8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r03-F1-transcoder-003.json",
+       "sha256": "882a261af0f93fbf32578113c2b8afd50fabcc2e354d811a8124ec51e50e9b05",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r03-F2-relaxed-003.json",
+       "sha256": "97dc7700f7d92f2efb2f23703c0a37a288bb1ca186b2591d3020eaef2f1afdfc",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r03-F3-tcount-003.json",
+       "sha256": "b035dacbe4c6d3518d76fcf68a942be3e411b43a22bed53cf2291de0ce093c6c",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r04-F1-transcoder-004.json",
+       "sha256": "cc0e69af75c5068d3328434ab46b14d6cbe5cc28f1aed40fa352283faddfce8c",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r00-seed-000.json",
+       "sha256": "fa5125684f62b5863987281580d59a13a6d25f68dad9a194bce3e5c8f05e41de",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r01-F1-transcoder-001.json",
+       "sha256": "288bd3305f07290578e0e38cd7b8344e2fbf4d8d30b9c27495bb0525ceab551e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r01-F2-relaxed-001.json",
+       "sha256": "5a2706d6c2069438894fcc7a6bbc96a7ca11a098c20dc519f2ce7f36a324fac8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r01-F3-native-001.json",
+       "sha256": "55e926aaf30307d25dff287cf38c8806804349daf34e4ee79f37eb039abe4417",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r02-F1-transcoder-002.json",
+       "sha256": "138c2fa8e433d042f4d2d5ef78daf58d7fa0cc25ca81a890ae8b77bfb099ce49",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r02-F2-relaxed-002.json",
+       "sha256": "455a2ea7e3fb66f93ef1061516de06a0b5e9d476a3dacc2d4baff6c999502ae8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r02-F3-native-002.json",
+       "sha256": "dcb237994effd55286c38fe6f4b9eb9e08c17b7e8d5667f6032d391adc6a8d39",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r03-F1-transcoder-003.json",
+       "sha256": "8415a2aee04f6e3cf61f17a0051687f31a4fd8dc0a4cb9e2ba381a37fd1116fe",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r03-F2-relaxed-003.json",
+       "sha256": "2e7a5976d72005ca8ba37c53ebb14a1a6bfb62a1b8003474acb8f0e3107aa317",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r03-F3-native-003.json",
+       "sha256": "2e0b7013d415b63a32587785c7a9efce57e932b60ea13e99eef87dcb5462f5ae",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r04-F2-relaxed-004.json",
+       "sha256": "defc92cf2aaeef021bea0554ea0761a1fb120dc2fd2d1beeb5232674b560f2ca",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r00-seed-000.json",
+       "sha256": "1438f73b27689b790913d8b354ca79c48e9d3eb9d00e4c4ec6490f37bba8e941",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r00-seed-010.json",
+       "sha256": "5e3c12c775b86e06110ee63816826d6570a90bcc972c236efcc962f29f9e7db3",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r01-F1-flagmux-001.json",
+       "sha256": "a66c87aeac8c3cb52497f9474bac82dbbaffdc9f9284eef1040e095e5dd28e60",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r01-F2-expreg-001.json",
+       "sha256": "a7bf38a134a5cc6dde0a41b6616ffc587a6b72147ea5d80845b8982ebd2a6376",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r01-F3-valueflags-001.json",
+       "sha256": "fc0125f9f36762b2d98e358fdb4c113bf04a37311618ac92bf0b89b189a2fb4d",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r02-F1-flagmux-002.json",
+       "sha256": "07168edda43a923bd233fc501b8e1be10dbe82f2266fca2e25a43bd264138254",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r02-F2-expreg-002.json",
+       "sha256": "1cc5795fa025cedae9093da021c0e49db277580215cd6320e04439a10fa42c99",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r02-F3-valueflags-002.json",
+       "sha256": "fe88a62a543885c918fd55b673038ba561e6b7d132199d7d085e91d8b54b2297",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r03-F1-flagmux-003.json",
+       "sha256": "3f83ce4179440f7aaf736f288b0e15f7905ecd7f32c1606e0efca79fe16cf082",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r03-F2-expreg-003.json",
+       "sha256": "90b8fbb2e8fa76d39314f3b33247df8c62c58950571ceb50e0042c514a4177f0",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r03-F3-valueflags-003.json",
+       "sha256": "cf92d5e4781431312c2b2f2eb734b7d01ed85fce6846669976e7c61a55b94e48",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r04-F2-expreg-004.json",
+       "sha256": "f0197817171578c369c25f046a49035e580668561e8c44c6eaaa87a4f59d81e6",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r04-F3-valueflags-004.json",
+       "sha256": "5530662f87c5b83c273202945bdb00989bf1f2b95318f3da22cb25ff40afa4d9",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r04-F4-sharedparity-001.json",
+       "sha256": "e3d8efcf2b549bfe0965bf73bf4dc912148806fc657ea1c56823d339ef87b887",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r05-F2-expreg-005.json",
+       "sha256": "fcf2ab1695697074d94530dd4534c51680de19ee2b8a61e8fecc6b89f1ad2c8f",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r05-F3-valueflags-005.json",
+       "sha256": "606891ce61e7d565f9c47cb31455bf2dd1c3ff539bf1164d3cb3e57ec1b336e1",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r05-F4-sharedparity-002.json",
+       "sha256": "aaccff9e1e48d407dd852b90e4ed413aa69872415e554a057283035f038d47af",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r06-F2-expreg-006.json",
+       "sha256": "65e1dbe39e7112e288e63e4450f96206f3dfc4473ff92ef6dcd0f670beebc77b",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r06-F3-valueflags-006.json",
+       "sha256": "cccca1eab6139ff9a30d8e38020e7dd9c5894726d9140f6f950b134e9fecd6fd",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r07-F2-expreg-007.json",
+       "sha256": "7cb4192d14577e4ea5c324d45e7e2307681b872e30d9b46f5fed909c355b0704",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r07-F3-valueflags-007.json",
+       "sha256": "350b0f241d46d9bc4d2786fe6ad9793ca214bedb6ded4a420f5eb5c24efa3a3f",
+       "rule": "compression-archive"
+      }
+     ],
+     "n_files": 43
+    },
+    "3": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r00-seed-000.json",
+       "sha256": "700a0f0d5b31555c502ecb8e411cdf4bf0e4017f99d45e990301b8474ede9d20",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r01-F1-transcoder-001.json",
+       "sha256": "27464ce30721a202d6c04f7f73b2ea0e56961187699270b5c91a937d74ac33b4",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r01-F2-relaxed-001.json",
+       "sha256": "fbfae311e0f6a1725903804afa1684420215fc388bc5f793ec712cd7d90b87e3",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r01-F3-tcount-001.json",
+       "sha256": "27213d5f559564d92cc7b5f352229e9810c71d4a19f7c838fc469756eb6c1512",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r02-F1-transcoder-002.json",
+       "sha256": "7ac3708b13d3ff2d84f646063e28712984366f174d42e526b1fb20b6e3996d6b",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r02-F2-relaxed-002.json",
+       "sha256": "688a0cf5d14264ad6162ed688f56d28764d7206447c758ac2186190df725656e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r02-F3-tcount-002.json",
+       "sha256": "5c3fd78123b95510d21c49564b7a221d58c1c6a0d31a52b6bb1ce5e56b9ac2f8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r03-F1-transcoder-003.json",
+       "sha256": "882a261af0f93fbf32578113c2b8afd50fabcc2e354d811a8124ec51e50e9b05",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r03-F2-relaxed-003.json",
+       "sha256": "97dc7700f7d92f2efb2f23703c0a37a288bb1ca186b2591d3020eaef2f1afdfc",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r03-F3-tcount-003.json",
+       "sha256": "b035dacbe4c6d3518d76fcf68a942be3e411b43a22bed53cf2291de0ce093c6c",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/kslink_j1/entries/r04-F1-transcoder-004.json",
+       "sha256": "cc0e69af75c5068d3328434ab46b14d6cbe5cc28f1aed40fa352283faddfce8c",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r00-seed-000.json",
+       "sha256": "fa5125684f62b5863987281580d59a13a6d25f68dad9a194bce3e5c8f05e41de",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r01-F1-transcoder-001.json",
+       "sha256": "288bd3305f07290578e0e38cd7b8344e2fbf4d8d30b9c27495bb0525ceab551e",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r01-F2-relaxed-001.json",
+       "sha256": "5a2706d6c2069438894fcc7a6bbc96a7ca11a098c20dc519f2ce7f36a324fac8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r01-F3-native-001.json",
+       "sha256": "55e926aaf30307d25dff287cf38c8806804349daf34e4ee79f37eb039abe4417",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r02-F1-transcoder-002.json",
+       "sha256": "138c2fa8e433d042f4d2d5ef78daf58d7fa0cc25ca81a890ae8b77bfb099ce49",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r02-F2-relaxed-002.json",
+       "sha256": "455a2ea7e3fb66f93ef1061516de06a0b5e9d476a3dacc2d4baff6c999502ae8",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r02-F3-native-002.json",
+       "sha256": "dcb237994effd55286c38fe6f4b9eb9e08c17b7e8d5667f6032d391adc6a8d39",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r03-F1-transcoder-003.json",
+       "sha256": "8415a2aee04f6e3cf61f17a0051687f31a4fd8dc0a4cb9e2ba381a37fd1116fe",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r03-F2-relaxed-003.json",
+       "sha256": "2e7a5976d72005ca8ba37c53ebb14a1a6bfb62a1b8003474acb8f0e3107aa317",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r03-F3-native-003.json",
+       "sha256": "2e0b7013d415b63a32587785c7a9efce57e932b60ea13e99eef87dcb5462f5ae",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/lsh_j1/entries/r04-F2-relaxed-004.json",
+       "sha256": "defc92cf2aaeef021bea0554ea0761a1fb120dc2fd2d1beeb5232674b560f2ca",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r00-seed-000.json",
+       "sha256": "1438f73b27689b790913d8b354ca79c48e9d3eb9d00e4c4ec6490f37bba8e941",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r00-seed-010.json",
+       "sha256": "5e3c12c775b86e06110ee63816826d6570a90bcc972c236efcc962f29f9e7db3",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r01-F1-flagmux-001.json",
+       "sha256": "a66c87aeac8c3cb52497f9474bac82dbbaffdc9f9284eef1040e095e5dd28e60",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r01-F2-expreg-001.json",
+       "sha256": "a7bf38a134a5cc6dde0a41b6616ffc587a6b72147ea5d80845b8982ebd2a6376",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r01-F3-valueflags-001.json",
+       "sha256": "fc0125f9f36762b2d98e358fdb4c113bf04a37311618ac92bf0b89b189a2fb4d",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r02-F1-flagmux-002.json",
+       "sha256": "07168edda43a923bd233fc501b8e1be10dbe82f2266fca2e25a43bd264138254",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r02-F2-expreg-002.json",
+       "sha256": "1cc5795fa025cedae9093da021c0e49db277580215cd6320e04439a10fa42c99",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r02-F3-valueflags-002.json",
+       "sha256": "fe88a62a543885c918fd55b673038ba561e6b7d132199d7d085e91d8b54b2297",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r03-F1-flagmux-003.json",
+       "sha256": "3f83ce4179440f7aaf736f288b0e15f7905ecd7f32c1606e0efca79fe16cf082",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r03-F2-expreg-003.json",
+       "sha256": "90b8fbb2e8fa76d39314f3b33247df8c62c58950571ceb50e0042c514a4177f0",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r03-F3-valueflags-003.json",
+       "sha256": "cf92d5e4781431312c2b2f2eb734b7d01ed85fce6846669976e7c61a55b94e48",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r04-F2-expreg-004.json",
+       "sha256": "f0197817171578c369c25f046a49035e580668561e8c44c6eaaa87a4f59d81e6",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r04-F3-valueflags-004.json",
+       "sha256": "5530662f87c5b83c273202945bdb00989bf1f2b95318f3da22cb25ff40afa4d9",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r04-F4-sharedparity-001.json",
+       "sha256": "e3d8efcf2b549bfe0965bf73bf4dc912148806fc657ea1c56823d339ef87b887",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r05-F2-expreg-005.json",
+       "sha256": "fcf2ab1695697074d94530dd4534c51680de19ee2b8a61e8fecc6b89f1ad2c8f",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r05-F3-valueflags-005.json",
+       "sha256": "606891ce61e7d565f9c47cb31455bf2dd1c3ff539bf1164d3cb3e57ec1b336e1",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r05-F4-sharedparity-002.json",
+       "sha256": "aaccff9e1e48d407dd852b90e4ed413aa69872415e554a057283035f038d47af",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r06-F2-expreg-006.json",
+       "sha256": "65e1dbe39e7112e288e63e4450f96206f3dfc4473ff92ef6dcd0f670beebc77b",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r06-F3-valueflags-006.json",
+       "sha256": "cccca1eab6139ff9a30d8e38020e7dd9c5894726d9140f6f950b134e9fecd6fd",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r07-F2-expreg-007.json",
+       "sha256": "7cb4192d14577e4ea5c324d45e7e2307681b872e30d9b46f5fed909c355b0704",
+       "rule": "compression-archive"
+      },
+      {
+       "path": "work/su2qc-encoding/compress/archive/spinnet_j1/entries/r07-F3-valueflags-007.json",
+       "sha256": "350b0f241d46d9bc4d2786fe6ad9793ca214bedb6ded4a420f5eb5c24efa3a3f",
+       "rule": "compression-archive"
+      }
+     ],
+     "n_files": 43
+    },
+    "4": {
+     "coupling": false,
+     "state": "optional",
+     "evidence": [],
+     "why": "the model search for more compression is optional; the encoding repository's compression loop runs outside the frozen pipeline",
+     "n_files": 0
+    },
+    "5": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-encoding/results/j1/crosscheck/gate-table.json",
+       "sha256": "b5d4ca688ee5927482f5d3c1316efa81f02429d8bd77b1d5b911141467f320d0",
+       "rule": "gate-table"
+      }
+     ],
+     "n_files": 1
+    },
+    "6": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)",
+     "n_files": 0
+    },
+    "7": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "the exact verification of the adopted circuits is not stored as a result file nor registered as a task in milestone 1",
+     "n_files": 0
+    },
+    "8": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no vendor circuits for the single plaquette exist in the encoding repository: it stops before stage 8",
+     "n_files": 0
+    },
+    "9": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no device-noise file is stored for the plaquette in the encoding repository",
+     "n_files": 0
+    },
+    "10": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no noisy-simulation result for the plaquette exists in the encoding repository",
+     "n_files": 0
+    },
+    "11": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no hardware files for the plaquette exist in the encoding repository",
+     "n_files": 0
+    },
+    "12": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no counts exist for the plaquette, so nothing to analyse",
+     "n_files": 0
+    },
+    "13": {
+     "coupling": false,
+     "state": "missing",
+     "evidence": [],
+     "why": "no explanation page for the plaquette exists in the encoding repository",
+     "n_files": 0
+    }
+   },
+   "furthest_stage": 5,
+   "stopped_because": "stage 6: missing - no registered task or stored full check of the plaquette circuits exists in milestone 1 (milestones 2 and 3 refine stages 6 and 7)",
+   "highest_stored_stage": 5,
+   "couplings": []
+  }
+ ],
+ "generic": {
+  "registered_tasks": [
+   "skqd.gate.CS",
+   "skqd.gate.E2",
+   "skqd.gate.E3",
+   "skqd.gate.L3"
+  ],
+  "scope": {
+   "lattice": "only open two-leg ladders and the single plaquette are covered; other lattices (square regions with more than two legs, cubes, periodic lattices) have no Hamiltonian, circuits or references in the repositories"
+  },
+  "plaquette": {
+   "scope": {
+    "not_covered": {
+     "jmax": "the single plaquette has gate tables at the j_max values listed in the table only; no encoding, circuit or reference exists at another j_max",
+     "quarks": "the single plaquette is pure gauge: no quarks and no static charges are built for it"
+    }
+   }
+  },
+  "ladder": {
+   "stages": {
+    "0": {
+     "coupling": false,
+     "state": "runnable",
+     "evidence": [],
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)",
+     "n_files": 0
+    },
+    "1": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no gate-count file of the five-encodings study matches this ladder size",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "state": "missing",
+       "why": "no gate-count file of the five-encodings study matches this ladder size"
+      }
+     ]
+    },
+    "2": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/MANUAL_lgt_circuit_compression.md",
+       "sha256": "6d84d672a99599d2df771ed3a96aeaa9c42aaeb365f4d32fdc0e71fac88eca6b",
+       "rule": "compression-manual"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/notes/009-family-api.md",
+       "sha256": "dedc918b052dcdda19ad627918d7382bc0ee611a3346365300556975f9ee9d50",
+       "rule": "family-api-note"
+      }
+     ],
+     "n_files": 2
+    },
+    "3": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no frozen compressed family for this ladder size; building one by placing the existing 2x4 pieces is later work (milestone 2) and not part of the stored files",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "state": "missing",
+       "why": "no frozen compressed family for this ladder size; building one by placing the existing 2x4 pieces is later work (milestone 2) and not part of the stored files"
+      }
+     ]
+    },
+    "4": {
+     "coupling": false,
+     "state": "optional",
+     "evidence": [],
+     "why": "the model search for more compression is optional; the frozen pipeline runs without it",
+     "n_files": 0
+    },
+    "5": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored two-qubit-gate count of a compressed circuit for this ladder size",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "state": "missing",
+       "why": "no stored two-qubit-gate count of a compressed circuit for this ladder size"
+      }
+     ]
+    },
+    "6": {
+     "coupling": true,
+     "state": "needs-owner",
+     "evidence": [],
+     "why": "the full check of the circuits at this size takes hours of CPU time (see the longer-runs list); it needs the owner's approval",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "when": {
+        "max_Lx": 4,
+        "task_registered": "skqd.gate.E3"
+       },
+       "state": "runnable",
+       "why": "the registered small gates (skqd.gate.E2, skqd.gate.CS, skqd.gate.E3) cover 2x2 to 2x4 within the 2-minute limit"
+      },
+      {
+       "when": {
+        "min_Lx": 5
+       },
+       "state": "needs-owner",
+       "why": "the full check of the circuits at this size takes hours of CPU time (see the longer-runs list); it needs the owner's approval"
+      },
+      {
+       "state": "missing",
+       "why": "no stored full check and no registered task covers this ladder size"
+      }
+     ]
+    },
+    "7": {
+     "coupling": true,
+     "state": "needs-owner",
+     "evidence": [],
+     "why": "an exact reference at this size needs more than 2 minutes of CPU time (the sector dimension grows about 20 times per column) or more memory than the limit; it is a request for the owner",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "when": {
+        "min_Lx": 5
+       },
+       "state": "needs-owner",
+       "why": "an exact reference at this size needs more than 2 minutes of CPU time (the sector dimension grows about 20 times per column) or more memory than the limit; it is a request for the owner"
+      },
+      {
+       "state": "missing",
+       "why": "no stored exact reference for this ladder size and no registered task at another coupling"
+      }
+     ]
+    },
+    "8": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no vendor-compiled circuits are stored for this ladder size",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "state": "missing",
+       "why": "no vendor-compiled circuits are stored for this ladder size"
+      }
+     ]
+    },
+    "9": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/devices_20261002.json",
+       "sha256": "c986ab929de843b19f159b5e787363df85b109118f908a789dcd6e502635ac13",
+       "rule": "quantinuum-device-specs"
+      }
+     ],
+     "n_files": 1
+    },
+    "10": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored noisy-simulation result for this ladder size",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "state": "missing",
+       "why": "no stored noisy-simulation result for this ladder size"
+      }
+     ]
+    },
+    "11": {
+     "coupling": true,
+     "state": "needs-owner",
+     "evidence": [],
+     "why": "a hardware run needs the owner's signature and money; agents never submit to a provider",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "state": "needs-owner",
+       "why": "a hardware run needs the owner's signature and money; agents never submit to a provider"
+      }
+     ]
+    },
+    "12": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no analysis of hardware or simulated counts is stored for this ladder size",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "state": "missing",
+       "why": "no analysis of hardware or simulated counts is stored for this ladder size"
+      }
+     ]
+    },
+    "13": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "state": "missing",
+       "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)"
+      }
+     ]
+    }
+   },
+   "scope": {
+    "jmax": [
+     0.5
+    ],
+    "legs": 2,
+    "min_Lx": 2,
+    "boundary": "open",
+    "not_covered": {
+     "boundary": "periodic boundary conditions: only open ladders exist in the code (no Hamiltonian terms, circuits or references with wrap-around links)",
+     "legs": "only two-leg ladders (Ly = 2) exist; more than two legs needs sites with four links, which the circuits do not support yet",
+     "Lx": "a ladder needs at least two columns (one plaquette); Lx < 2 has no gauge-invariant plaquette term",
+     "jmax": "ladders exist at j_max = 1/2 only; no Hamiltonian, circuits or references exist for the ladder at another j_max (only the 2x2 truncation check inside gate E3 is exact numbers, no circuits)",
+     "quarks": "the ladder code always carries staggered quarks; a pure-gauge ladder (quarks = false) is not built"
+    }
+   },
+   "furthest_stage": 0,
+   "stopped_because": "stage 1: missing - no gate-count file of the five-encodings study matches this ladder size"
+  },
+  "ladder-static": {
+   "stages": {
+    "0": {
+     "coupling": false,
+     "state": "runnable",
+     "evidence": [],
+     "why": "computed at request time from the machine state (engine/limits.py: idle cores of the share, free memory)",
+     "n_files": 0
+    },
+    "1": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)",
+     "n_files": 0
+    },
+    "2": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/MANUAL_lgt_circuit_compression.md",
+       "sha256": "6d84d672a99599d2df771ed3a96aeaa9c42aaeb365f4d32fdc0e71fac88eca6b",
+       "rule": "compression-manual"
+      },
+      {
+       "path": "work/su2qc-skqd/2x4_compression_using_ai_v1/notes/009-family-api.md",
+       "sha256": "dedc918b052dcdda19ad627918d7382bc0ee611a3346365300556975f9ee9d50",
+       "rule": "family-api-note"
+      }
+     ],
+     "n_files": 2
+    },
+    "3": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "src/skqd/circuits_ir.py raises NotImplementedError for charged vertices (diag_gates): no circuits with static charges exist, so no compressed families either",
+     "n_files": 0
+    },
+    "4": {
+     "coupling": false,
+     "state": "optional",
+     "evidence": [],
+     "why": "the model search for more compression is optional; the frozen pipeline runs without it",
+     "n_files": 0
+    },
+    "5": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no circuits with static charges exist (stage 3), so there are no gate counts to compare",
+     "n_files": 0
+    },
+    "6": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    },
+    "7": {
+     "coupling": true,
+     "state": "needs-owner",
+     "evidence": [],
+     "why": "an exact reference at this size needs more than 2 minutes of CPU time (the sector dimension grows about 20 times per column) or more memory than the limit; it is a request for the owner",
+     "n_files": 0,
+     "fallbacks": [
+      {
+       "when": {
+        "min_Lx": 5
+       },
+       "state": "needs-owner",
+       "why": "an exact reference at this size needs more than 2 minutes of CPU time (the sector dimension grows about 20 times per column) or more memory than the limit; it is a request for the owner"
+      },
+      {
+       "state": "missing",
+       "why": "no stored exact reference for this ladder size and no registered task at another coupling"
+      }
+     ]
+    },
+    "8": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    },
+    "9": {
+     "coupling": false,
+     "state": "stored",
+     "evidence": [
+      {
+       "path": "work/su2qc-skqd/data/quantinuum/devices_20261002.json",
+       "sha256": "c986ab929de843b19f159b5e787363df85b109118f908a789dcd6e502635ac13",
+       "rule": "quantinuum-device-specs"
+      }
+     ],
+     "n_files": 1
+    },
+    "10": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    },
+    "11": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    },
+    "12": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    },
+    "13": {
+     "coupling": true,
+     "state": "missing",
+     "evidence": [],
+     "why": "no stored result with static charges is found by the rules: only exact references (stage 7) and the not-case-specific stages 2 and 9 exist for static charges",
+     "n_files": 0
+    }
+   },
+   "scope": {
+    "jmax": [
+     0.5
+    ],
+    "legs": 2,
+    "min_Lx": 2,
+    "boundary": "open",
+    "not_covered": {
+     "boundary": "periodic boundary conditions: only open ladders exist in the code (no Hamiltonian terms, circuits or references with wrap-around links)",
+     "legs": "only two-leg ladders (Ly = 2) exist; more than two legs needs sites with four links, which the circuits do not support yet",
+     "Lx": "a ladder needs at least two columns (one plaquette); Lx < 2 has no gauge-invariant plaquette term",
+     "jmax": "ladders exist at j_max = 1/2 only; no Hamiltonian, circuits or references exist for the ladder at another j_max (only the 2x2 truncation check inside gate E3 is exact numbers, no circuits)",
+     "quarks": "the ladder code always carries staggered quarks; a pure-gauge ladder (quarks = false) is not built"
+    }
+   },
+   "furthest_stage": 0,
+   "stopped_because": "stage 1: missing - no gate counts with static charges are stored (the basis counts of gate E2 are not an encoding comparison)"
+  }
+ }
+}
