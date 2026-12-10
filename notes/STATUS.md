@@ -14,6 +14,8 @@
 | 2026-12-10 | Owner: cores 18–19 stay free for the owner, always. Owner: use the desktop optimally while sharing with the other Claude sessions. |
 | 2026-12-10 | Desktop share agreed with the su2qc-skqd session (cores 0–6, HC round 5 for 1–2 days) and the su2qc-encoding session (cores 10–17): **su2qc-agentic gets cores 7–9 and ≤ 3 GiB total** (stricter of the two proposals, 3 vs 4 GiB). Single source: `config/resources.json`. Enforced by: this session's process pinned to 7–9 (children inherit); confine hook refuses `taskset`/`numactl` outside the share and anything on 18–19; memory per job via `systemd-run --user --scope -p MemoryMax=… -p MemorySwapMax=0` (to be built into the runner). To borrow more cores, message the owning session first. The shared ledger `~/.claude/desktop-resources.md` is outside this folder (kickoff rule 1), so our row is kept by the other sessions on our message. |
 
+| 2026-12-10 | Owner (after an OOM kill at 11:34 — it was in su2qc-encoding's `su2qc.slice`, pids 76622/76625, not ours): leave 2 GiB for the owner, keep only our own chunk (3 GiB) for finishing our jobs, the rest is for the other sessions. `config/resources.json` → `owner_reserve_gib: 2`; admission floor stays 4 GiB free (kickoff rule 5, contains the owner's 2 GiB). Desktop memory now: owner 2 + desktop ≈6 + skqd 10 + encoding 9 + agentic 3 = 30 of 31.2 GiB. |
+
 ## Done
 
 - Day 1 step 0: confine hook `.claude/hooks/confine.py` + `tests/guard/test_confine.py` (7 tests PASS, live-blocked in session). Commit `2bb5077`.

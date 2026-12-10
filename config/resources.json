@@ -6,6 +6,8 @@
   "forbidden_reason": "Owner's interactive cores (owner instruction 2026-12-10). Never usable, even if 'cores' lists them.",
   "max_total_mem_gib": 3,
   "min_free_mem_gib": 4,
+  "owner_reserve_gib": 2,
+  "owner_reserve_reason": "Owner instruction 2026-12-10 after an OOM kill in another session's slice: always leave 2 GiB for the owner; this project keeps only its own chunk (max_total_mem_gib) for finishing its jobs; the rest belongs to the other sessions. min_free_mem_gib (4, kickoff rule 5) is the admission floor and already contains the owner's 2 GiB; it may never be set below owner_reserve_gib.",
   "memory_enforcement": "per job: systemd-run --user --scope -p MemoryMax=<cap> -p MemorySwapMax=0 (MemoryMax works on this machine; AllowedCPUs does not, cpuset is not delegated)",
   "core_enforcement": "taskset -c <cores>; the Claude Code session process is also pinned to these cores so every child inherits them",
   "gpu": "RTX 3070 8 GiB is shared; no GPU job without first agreeing with the other sessions",

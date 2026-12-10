@@ -10,3 +10,6 @@ __pycache__/
 *.key
 # throwaway agent workspaces
 scratch/
+# conductor run folders and ledger locks (plan 001 step 1.0)
+runs/
+ledger/*.lock
