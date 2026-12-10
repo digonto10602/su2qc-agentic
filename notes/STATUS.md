@@ -1,7 +1,7 @@
 # STATUS — su2qc-agentic
 
 - Updated: 2026-12-10 (Day 1)
-- Plan in force: `prompts/000-kickoff.md` (starter plan); `prompts/001-*` being written by the planner
+- Plan in force: `prompts/001-v1-build-plan.md` (under `prompts/000-kickoff.md`, which wins). Acceptance: `tests/acceptance/m1/` locked as `acceptance-v1` (145 tests).
 - Design background: `docs/design.md` (revision 3.1; the kickoff wins where they differ)
 - Coordinator: main Claude Code session. Only the coordinator edits this file, commits and tags.
 
@@ -23,16 +23,20 @@
 
 ## Current step
 
-Day 1: planner surveys both clones + memory notes and writes `prompts/001-*` (full v1 plan with milestones per kickoff day) and `tests/acceptance/m1/` (locked definition of correct for milestone 1). Then: coordinator runs `acceptance-lock`; builder generates the coverage table from the files.
+Milestone 1, steps 1.0 (stubs) + 1.1 (runner with limits and machine share) — builder. Next: tester `step` on `test_m1_limits.TestRunLimited`, `TestMachineShare` + discovery count 145.
+
+Done on Day 1 by the planner: survey `reports/research/002-survey-existing-pipeline-coverage.md` (10 differences from design §3), plan 001, `docs/METHODS.md`, m1 tests (52 deliberate bugs in a prototype: 51 caught, the last is numerically the same rule). Planner disclosures: ran tests once below the 4 GiB floor; ran `ssh-keygen -h` by mistake (`~/.ssh` checked unchanged, newest file 2026-12-07); L5 replay touched the GPU ≈0.5 s; early replays on cores 4–7.
+
+Owner decisions pending: plan 001 §11 (signature key; untracked source content; L5 CPU target; 4 GiB admission rule; coverage gaps; L3 two threads; §8 long runs).
 
 ## Open questions for the owner
 
 1. May the untracked `explain/` pages/generators and `explain/data/hw_2x2_runs.*` in su2qc-skqd be copied into the clone like the study folders? (report 001)
 2. su2qc-encoding has untracked `tests/acceptance/m19/`, `m20/` — ignore them (current assumption) or copy?
 
-## Open failures (attempt counters)
+## Open failures (attempt counters; reset at plan 001)
 
-None.
+None. Step 1.0–1.1: builder attempts 0, tester rounds 0.
 
 ## Limits in force (kickoff rules 4, 5)
 
