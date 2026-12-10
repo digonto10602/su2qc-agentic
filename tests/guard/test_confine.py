@@ -168,6 +168,28 @@ class BashDenied(unittest.TestCase):
         self.assertIsNone(bash("GIT_OPTIONAL_LOCKS=0 git log -1", cwd=SKQD))
         self.assertIsNone(bash("ls -la", cwd=SKQD))
 
+    def test_core_share(self):
+        # Share agreed with the other sessions: config/resources.json "cores"; 18-19 never.
+        with open(os.path.join(ROOT, "config", "resources.json")) as f:
+            share = json.load(f)["cores"]
+        self.assertIsNone(bash(f"taskset -c {share} python3 work/x.py"))
+        self.assertIsNone(bash(f"nice -n 10 taskset -c {share} /usr/bin/python3 -I -B tests/guard/test_confine.py"))
+        self.assertIsNone(bash("taskset -cp 12345"))                     # query only
+        for c in ["taskset -c 4-7 python3 x.py", "taskset -c 0-19 make", "taskset -c 18 python3 x.py",
+                  "taskset -c 7-9,19 python3 x.py", "taskset 0xC0000 python3 x.py",   # mask = cores 18,19
+                  "taskset 0x1 python3 x.py", "taskset -a -cp 0-6 12345", "taskset -pc 18-19 12345",
+                  "numactl --physcpubind=10-12 python3 x.py", "numactl -C 18 python3 x.py",
+                  "systemctl --user set-property su2qc.slice MemoryMax=3G",
+                  f"taskset -c {share} rm {SKQD}/x",                       # inner command still checked
+                  f"systemd-run --user --scope -p MemoryMax=3G rm {SKQD}/x",
+                  f"stdbuf -o L rm {SKQD}/x", f"nice -n 10 rm {SKQD}/x", f"ionice -c 3 rm {SKQD}/x",
+                  f"timeout -s KILL 10 rm {SKQD}/x", f"timeout 10s nice -n 5 rm {SKQD}/x",
+                  f"env -C {SKQD} touch x"]:
+            with self.subTest(cmd=c):
+                self.assertIsNotNone(bash(c), msg=c)
+        self.assertIsNone(bash(f"systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=0 "
+                               f"taskset -c {share} python3 work/x.py"))
+
     def test_fail_closed_on_bad_input(self):
         p = subprocess.run([sys.executable, "-I", "-B", HOOK], input="not json",
                            capture_output=True, text=True, timeout=20)

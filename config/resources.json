@@ -1,0 +1,13 @@
+{
+  "_comment": "Desktop share for su2qc-agentic. Read by .claude/hooks/confine.py and by the conductor's runner. Change only after agreeing with the other sessions (shared ledger: ~/.claude/desktop-resources.md, read-only for this project) and record the change in notes/STATUS.md.",
+  "agreed": "2026-12-10 with su2qc-skqd session (cores 0-6 during HC round 5) and su2qc-encoding session (cores 10-17)",
+  "cores": "7-9",
+  "forbidden_cores": [18, 19],
+  "forbidden_reason": "Owner's interactive cores (owner instruction 2026-12-10). Never usable, even if 'cores' lists them.",
+  "max_total_mem_gib": 3,
+  "min_free_mem_gib": 4,
+  "memory_enforcement": "per job: systemd-run --user --scope -p MemoryMax=<cap> -p MemorySwapMax=0 (MemoryMax works on this machine; AllowedCPUs does not, cpuset is not delegated)",
+  "core_enforcement": "taskset -c <cores>; the Claude Code session process is also pinned to these cores so every child inherits them",
+  "gpu": "RTX 3070 8 GiB is shared; no GPU job without first agreeing with the other sessions",
+  "nice": 10
+}

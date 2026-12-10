@@ -8,3 +8,5 @@ __pycache__/
 # secrets never enter this folder (kickoff rule 7)
 .env
 *.key
+# throwaway agent workspaces
+scratch/

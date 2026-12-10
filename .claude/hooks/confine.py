@@ -111,6 +111,73 @@ def check_file_tool(ti, cwd):
              f"Only {PROJECT} may be written (kickoff rule 1).")
 
 
+# ---------------------------------------------------------------- cores (config/resources.json)
+def parse_cpu_list(text):
+    cores = set()
+    for part in text.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        step = 1
+        if ":" in part:
+            part, st = part.split(":", 1)
+            step = int(st)
+        if "-" in part:
+            a, b = part.split("-", 1)
+            cores.update(range(int(a), int(b) + 1, step))
+        else:
+            cores.add(int(part))
+    return cores
+
+
+def allowed_cores():
+    """Cores this project may use: config/resources.json 'cores' minus 'forbidden_cores' (always 18, 19)."""
+    with open(os.path.join(PROJECT, "config", "resources.json")) as f:
+        cfg = json.load(f)
+    forbidden = set(cfg.get("forbidden_cores", [])) | {18, 19}
+    return parse_cpu_list(cfg["cores"]) - forbidden, cfg["cores"]
+
+
+def check_cores(cores, what):
+    ok, text = allowed_cores()
+    bad = sorted(set(cores) - ok)
+    if bad:
+        deny(f"{what} uses cores {bad}, outside this project's share ({text}, never 18-19). "
+             "The share is agreed with the other Claude sessions in config/resources.json; "
+             f"use `taskset -c {text}`.")
+
+
+def check_taskset(args, cwd, env):
+    """taskset [-a] [-p] [-c] LIST|MASK [cmd ... | pid]"""
+    i, as_list, pid_mode = 0, False, False
+    while i < len(args) and args[i].startswith("-"):
+        a = args[i]
+        if a in ("--cpu-list",):
+            as_list = True
+        elif a == "--pid":
+            pid_mode = True
+        elif a in ("--all-tasks",):
+            pass
+        elif not a.startswith("--"):
+            as_list = as_list or "c" in a
+            pid_mode = pid_mode or "p" in a
+        i += 1
+    rest = args[i:]
+    if pid_mode and len(rest) < 2:
+        return  # query only
+    if not rest:
+        return
+    spec = rest[0]
+    if as_list:
+        cores = parse_cpu_list(spec)
+    else:
+        m = int(spec, 16)
+        cores = {k for k in range(m.bit_length()) if m >> k & 1}
+    check_cores(cores, "taskset")
+    if not pid_mode and len(rest) > 1:
+        check_segment(shlex.join(rest[1:]), cwd, env)
+
+
 # ---------------------------------------------------------------- bash
 WRITE_DEST = {"cp", "mv", "rsync", "install", "ln", "scp"}      # last path arg (or -t DIR)
 WRITE_ALL = {"rm", "rmdir", "mkdir", "touch", "truncate", "chmod", "chown", "chgrp",
@@ -119,7 +186,11 @@ INTERP = {"python", "python3", "perl", "ruby", "node", "Rscript", "julia"}
 SHELLS = {"bash", "sh", "zsh", "dash"}
 SHELL_KEYWORDS = {"do", "then", "else", "elif", "if", "while", "until", "!", "{", "(", "time"}
 PREFIX_CMDS = {"sudo", "env", "command", "nice", "time", "nohup", "timeout",
-               "ionice", "taskset", "stdbuf", "exec", "builtin"}
+               "ionice", "stdbuf", "exec", "builtin"}
+# Options of prefix commands that take a separate value (e.g. `nice -n 10`, `stdbuf -o L`).
+PREFIX_OPT_VALUE = {"nice": {"-n", "--adjustment"}, "ionice": {"-c", "-n", "-p", "-P", "-u", "--class", "--classdata"},
+                    "timeout": {"-s", "-k", "--signal", "--kill-after"}, "stdbuf": {"-i", "-o", "-e"},
+                    "env": {"-u", "-C", "-S", "--unset", "--chdir", "--split-string"}, "sudo": {"-u", "-g", "-C"}}
 GIT_READONLY = {"status", "log", "show", "diff", "rev-parse", "ls-files", "ls-tree",
                 "describe", "cat-file", "blame", "shortlog", "rev-list", "grep",
                 "for-each-ref", "show-ref", "name-rev", "merge-base", "help", "version",
@@ -398,13 +469,22 @@ def check_segment(seg, cwd, env):
             toks = toks[1:]
             continue
         if os.path.basename(t) in PREFIX_CMDS:
+            pname = os.path.basename(t)
+            if pname == "env" and any(a in ("-C", "--chdir", "-S", "--split-string")
+                                      or a.startswith(("--chdir=", "--split-string=")) for a in toks[1:]
+                                      if a.startswith("-")):
+                deny("env -C/-S cannot be verified by the guard; write the command directly.")
             toks = toks[1:]
-            # skip options of the prefix command (and timeout's duration)
-            while toks and (toks[0].startswith("-") or re.fullmatch(r"[\d.]+[smhd]?", toks[0])
-                            or re.match(r"^[A-Za-z_]\w*=", toks[0])):
+            # skip the prefix command's options (with their values) and env assignments
+            while toks and (toks[0].startswith("-") or re.match(r"^[A-Za-z_]\w*=", toks[0])):
                 if re.match(r"^[A-Za-z_]\w*=", toks[0]):
-                    k, v = toks[0].split("=", 1); envassign[k] = v
-                toks = toks[1:]
+                    k, v = toks[0].split("=", 1)
+                    envassign[k] = v
+                    toks = toks[1:]
+                    continue
+                toks = toks[2:] if toks[0] in PREFIX_OPT_VALUE.get(pname, ()) else toks[1:]
+            if pname == "timeout" and toks and re.fullmatch(r"[\d.]+[smhd]?", toks[0]):
+                toks = toks[1:]  # the duration
             continue
         break
     if not toks:
@@ -552,6 +632,34 @@ def check_segment(seg, cwd, env):
                     if (a in ("-f", "--file") or re.match(r"^-?[a-zA-Z]*c[a-zA-Z]*f$", a)) and k + 1 < len(args) \
                             and re.match(r"^-?[a-zA-Z]*c", args[0]) and outside_write_target(args[k + 1], cwd, lenv):
                         deny(f"tar would create the archive {args[k+1]} outside the project.")
+        return cwd
+    if prog == "taskset":
+        check_taskset(args, cwd, lenv)
+        return cwd
+    if prog == "numactl":
+        for k, a in enumerate(args):
+            spec = None
+            if a in ("-C", "--physcpubind") and k + 1 < len(args):
+                spec = args[k + 1]
+            elif a.startswith("--physcpubind="):
+                spec = a.split("=", 1)[1]
+            if spec is not None:
+                check_cores(parse_cpu_list(spec), "numactl")
+        return cwd
+    if prog == "systemctl" and any(a in ("set-property", "edit", "enable", "disable", "mask",
+                                         "stop", "kill", "restart", "daemon-reload") for a in args):
+        deny("systemctl changes affect units outside this project; ask the owner.")
+    if prog == "systemd-run":
+        k = 0
+        with_val = {"-p", "--property", "--unit", "-u", "--slice", "-E", "--setenv",
+                    "--description", "--working-directory", "-M", "--machine", "--uid", "--gid", "--nice"}
+        while k < len(args) and args[k].startswith("-"):
+            if "AllowedCPUs" in args[k] or (args[k] in ("-p", "--property") and k + 1 < len(args)
+                                           and "AllowedCPUs" in args[k + 1]):
+                pass  # has no effect on this machine; harmless
+            k += 2 if args[k] in with_val else 1
+        if k < len(args):
+            check_segment(shlex.join(args[k:]), cwd, lenv)
         return cwd
     if prog in ("ssh", "sbatch", "srun", "salloc", "scancel"):
         deny(f"`{prog}` reaches an outside system (kickoff rule 6); ask the owner.")

@@ -11,6 +11,8 @@
 |---|---|
 | 2026-12-10 | No push now. After each milestone gate passes, the coordinator may push **su2qc-agentic only** to the owner's GitHub. Visibility of the GitHub repository (public/private) to be confirmed with the owner at the first push. Kickoff rule 6 still applies to everything else. |
 | 2026-12-10 | Design doc stays at `docs/design.md` (prompt number 000 is taken by the kickoff). |
+| 2026-12-10 | Owner: cores 18–19 stay free for the owner, always. Owner: use the desktop optimally while sharing with the other Claude sessions. |
+| 2026-12-10 | Desktop share agreed with the su2qc-skqd session (cores 0–6, HC round 5 for 1–2 days) and the su2qc-encoding session (cores 10–17): **su2qc-agentic gets cores 7–9 and ≤ 3 GiB total** (stricter of the two proposals, 3 vs 4 GiB). Single source: `config/resources.json`. Enforced by: this session's process pinned to 7–9 (children inherit); confine hook refuses `taskset`/`numactl` outside the share and anything on 18–19; memory per job via `systemd-run --user --scope -p MemoryMax=… -p MemorySwapMax=0` (to be built into the runner). To borrow more cores, message the owning session first. The shared ledger `~/.claude/desktop-resources.md` is outside this folder (kickoff rule 1), so our row is kept by the other sessions on our message. |
 
 ## Done
 
