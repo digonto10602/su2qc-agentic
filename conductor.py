@@ -11,13 +11,15 @@ message on standard error):
     replay TASK [--runs-dir DIR] [--ledger FILE] [--wait-seconds S]
     coverage [--out DIR]
     lookup REQUEST.json
-    evidence [--ledger FILE] [--out DIR]
+    evidence [--ledger FILE] [--out DIR] [--anchor-seq N --anchor-hash H [--anchor-source TEXT]]
     test2m [--start-dir DIR] [--cores N] ID...
 
 Implemented: ``test2m`` (step 1.2), ``compare`` (1.3), ``replay`` (1.8), ``coverage`` and ``lookup`` (1.9).
 ``lookup`` exits 0 when the request is covered, 1 for "not covered yet" (the answer is printed either way).
 ``evidence`` (1.10) writes ``results/replay/m1-replay.{md,json}`` from the ledger; exit 0 only if the ledger chain
-verifies and every row is EQUAL, 1 otherwise, 2 on error (for example no ledger file).
+verifies (against the external anchor ``--anchor-seq/--anchor-hash`` if given: a head recorded outside the ledger,
+the only way a cut tail is detected) and the latest entry of every task is EQUAL, 1 otherwise, 2 on error (for
+example no ledger file, or only one of the two anchor options).
 """
 import argparse
 import json
@@ -54,6 +56,11 @@ def build_parser():
     p = sub.add_parser("evidence", help="write the replay evidence report from the ledger")
     p.add_argument("--ledger", default=os.path.join(ROOT, "ledger", "runs.jsonl"))
     p.add_argument("--out", default=os.path.join(ROOT, "results", "replay"))
+    p.add_argument("--anchor-seq", type=int, default=None, metavar="N",
+                   help="seq of a ledger head recorded outside the ledger (with --anchor-hash)")
+    p.add_argument("--anchor-hash", default=None, metavar="H", help="hash of that head (64 hex digits)")
+    p.add_argument("--anchor-source", default=None, metavar="TEXT",
+                   help="where the anchor was recorded, quoted in the report (e.g. a report path)")
 
     p = sub.add_parser("test2m", help="run test ids through the 2-minute wrapper")
     p.add_argument("--start-dir", default=os.path.join(ROOT, "tests", "acceptance", "m1"))
@@ -127,17 +134,25 @@ def command_lookup(args):
 
 
 def command_evidence(args):
-    """Write the replay evidence report; exit 0 only if the ledger verifies and every row is EQUAL."""
+    """Write the replay evidence report; exit 0 only if the ledger verifies (against the external anchor, if one is
+    given) and the latest row of every task is EQUAL."""
     from engine import evidence
+    if (args.anchor_seq is None) != (args.anchor_hash is None):
+        raise ValueError("--anchor-seq and --anchor-hash go together")
+    if args.anchor_source is not None and args.anchor_seq is None:
+        raise ValueError("--anchor-source needs --anchor-seq and --anchor-hash")
+    anchor = None if args.anchor_seq is None else {"seq": args.anchor_seq, "hash": args.anchor_hash}
     ledger_path, out_dir = os.path.abspath(args.ledger), os.path.abspath(args.out)
     inside = os.path.commonpath([ledger_path, ROOT]) == ROOT
     if inside:                          # the report quotes the ledger path: keep it relative to the project
         ledger_path = os.path.relpath(ledger_path, ROOT)
         os.chdir(ROOT)
-    report, written = evidence.generate(ledger_path, out_dir)
-    print(json.dumps({"ledger": report["ledger"], "verify": report["verify"], "head": report["head"],
-                      "n_entries": report["n_entries"], "n_equal": report["n_equal"],
-                      "all_equal": report["all_equal"], "written": written}, indent=1))
+    report, written = evidence.generate(ledger_path, out_dir, anchor=anchor, anchor_source=args.anchor_source)
+    print(json.dumps({"ledger": report["ledger"], "verify": report["verify"], "anchor": report["anchor"],
+                      "head": report["head"], "n_entries": report["n_entries"], "n_tasks": report["n_tasks"],
+                      "n_equal": report["n_equal"], "all_equal": report["all_equal"],
+                      "superseded": [[s["seq"], s["task"]] for s in report["superseded"]],
+                      "written": written}, indent=1))
     return 0 if report["verify"]["ok"] and report["all_equal"] else 1
 
 

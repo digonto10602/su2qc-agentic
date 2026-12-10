@@ -1,0 +1,95 @@
+{
+ "verify_plain": 10,
+ "verify_anchor7": 10,
+ "verify_anchor9": 10,
+ "wrong_hash7": "refused: entry 7 differs from the anchor (replaced or re-written)",
+ "beyond": "refused: ledger has 10 entries but the anchor is entry 10: the tail was cut",
+ "wrong_hash9": "refused: entry 9 differs from the anchor (replaced or re-written)",
+ "n_entries": 10,
+ "head": {
+  "seq": 9,
+  "hash": "68e7e03d14373bfe8b742ea1063add98955acc4176799a899afe76988860be46"
+ },
+ "latest": {
+  "skqd.gate.CS": {
+   "seq": 1,
+   "status": "EQUAL",
+   "hash_match": true,
+   "task_sha256": "8365dbbd1bf9"
+  },
+  "skqd.gate.CV_2x2_info": {
+   "seq": 9,
+   "status": "EQUAL",
+   "hash_match": true,
+   "task_sha256": "dd3fbd6c3123"
+  },
+  "skqd.gate.E2": {
+   "seq": 0,
+   "status": "EQUAL",
+   "hash_match": true,
+   "task_sha256": "2fa5fa63a3cb"
+  },
+  "skqd.gate.E3": {
+   "seq": 2,
+   "status": "EQUAL",
+   "hash_match": true,
+   "task_sha256": "c2c77a78c504"
+  },
+  "skqd.gate.H0_dryrun": {
+   "seq": 6,
+   "status": "EQUAL",
+   "hash_match": true,
+   "task_sha256": "8131eca9bc4c"
+  },
+  "skqd.gate.H0_model": {
+   "seq": 7,
+   "status": "EQUAL",
+   "hash_match": true,
+   "task_sha256": "117a80b93d07"
+  },
+  "skqd.gate.L2": {
+   "seq": 4,
+   "status": "EQUAL",
+   "hash_match": true,
+   "task_sha256": "63f0a731e80a"
+  },
+  "skqd.gate.L3": {
+   "seq": 8,
+   "status": "EQUAL",
+   "hash_match": true,
+   "task_sha256": "cdf2c97530a1"
+  }
+ },
+ "tasks_in_registry": [
+  "skqd.gate.CS",
+  "skqd.gate.CV_2x2_info",
+  "skqd.gate.E2",
+  "skqd.gate.E3",
+  "skqd.gate.H0_dryrun",
+  "skqd.gate.H0_model",
+  "skqd.gate.L2",
+  "skqd.gate.L3"
+ ],
+ "tasks_in_ledger": [
+  "skqd.gate.CS",
+  "skqd.gate.CV_2x2_info",
+  "skqd.gate.E2",
+  "skqd.gate.E3",
+  "skqd.gate.H0_dryrun",
+  "skqd.gate.H0_model",
+  "skqd.gate.L2",
+  "skqd.gate.L3"
+ ],
+ "superseded": [
+  {
+   "seq": 3,
+   "task": "skqd.gate.L3",
+   "matches_current": false
+  },
+  {
+   "seq": 5,
+   "task": "skqd.gate.CV_2x2_info",
+   "matches_current": false
+  }
+ ]
+}

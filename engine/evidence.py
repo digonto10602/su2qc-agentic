@@ -1,9 +1,19 @@
 """Replay evidence report generated purely from the ledger (plan prompts/001 section 5, step 1.10).
 
 ``build`` reads the ledger (``engine.ledger.Ledger``, which checks the whole hash chain), takes the head
-``{seq, hash}`` and the result of ``Ledger.verify()``, and turns every entry into one row: task, the clone's
-commit, status, the three comparison levels (Equal / Exact / byte-identical, docs/METHODS.md section 1) per
-declared output, CPU seconds, peak memory, wall seconds, and the ledger sequence number and hash of the entry.
+``{seq, hash}`` and the result of ``Ledger.verify()``, and turns the **latest entry of each task** into one row:
+task, the clone's commit, status, the gate's own exit code, the three comparison levels (Equal / Exact /
+byte-identical, docs/METHODS.md section 1) per declared output, CPU seconds, peak memory, wall seconds, and the
+ledger sequence number and hash of the entry.  Earlier entries of the same task (for example a replay before its
+registry entry was corrected) are *superseded*: they are listed separately with their ``seq``, ``task_sha256`` and
+status, and "all EQUAL" is stated over the latest rows only.
+
+Anchor (audit 001 N6): a hash chain shows that no entry was edited, inserted or removed in the middle, but a ledger
+whose last entries were cut is still a valid chain.  A cut tail is detectable only against a head recorded
+*outside* the ledger (a gate report, a tag).  ``build(..., anchor={"seq", "hash"}, anchor_source=text)`` verifies
+against such an external head and the report names its source; without one the report says plainly that a cut
+tail cannot be detected and quotes the head for later anchoring.  The ledger's own last entry is never used as
+the anchor (that check would be circular).
 ``write_outputs`` writes ``m1-replay.md`` and ``m1-replay.json`` from that dict.  No number is typed by hand and
 nothing is read from anywhere but the ledger: the report is a view of the ledger, so it cannot disagree with it.
 
@@ -48,28 +58,58 @@ def _row(entry):
     }
 
 
-def build(ledger_path):
-    """The report as a dict: ``{"ledger", "verify", "head", "n_entries", "n_equal", "all_equal", "rows"}``.
+def _check_anchor(anchor):
+    if anchor is None:
+        return None
+    if (not isinstance(anchor, dict) or set(anchor) != {"seq", "hash"} or isinstance(anchor["seq"], bool)
+            or not isinstance(anchor["seq"], int) or anchor["seq"] < 0 or not isinstance(anchor["hash"], str)
+            or len(anchor["hash"]) != 64 or any(c not in "0123456789abcdef" for c in anchor["hash"])):
+        raise EvidenceError(f"an anchor is {{'seq': int >= 0, 'hash': 64 lower-case hex digits}}, got {anchor!r}")
+    return {"seq": anchor["seq"], "hash": anchor["hash"]}
 
-    ``verify`` is ``{"ok", "entries", "error"}`` from ``Ledger.verify()`` and ``Ledger.verify(anchor=head)``; if the
-    chain is damaged there are no rows (nothing in a damaged ledger is evidence) and ``ok`` is false.
+
+def build(ledger_path, anchor=None, anchor_source=None):
+    """The report as a dict: ``{"ledger", "verify", "anchor", "head", "n_entries", "n_tasks", "n_equal",
+    "all_equal", "rows", "superseded"}``.
+
+    ``verify`` is ``{"ok", "entries", "error"}`` from ``Ledger.verify(anchor=anchor)``.  ``anchor`` is an external
+    head ``{"seq", "hash"}`` (recorded outside this ledger, e.g. in a gate report; ``anchor_source`` names where),
+    or None: then only the chain is checked and the report says that a cut tail is not detectable.  If the chain is
+    damaged or the anchor does not match there are no rows (nothing in such a ledger is evidence) and ``ok`` is false.
+    ``rows`` holds the latest entry of each task (in ledger order), ``superseded`` every earlier entry of a task
+    with the ``seq`` of the entry that replaced it; ``n_equal`` and ``all_equal`` count the rows only.
     ``ledger`` is the path as given; the caller should pass a path relative to the project so that the report does
     not carry a user name."""
+    anchor = _check_anchor(anchor)
+    anchor_info = None if anchor is None else {**anchor, "source": anchor_source or "given by the caller"}
     if not os.path.isfile(ledger_path):
         raise EvidenceError(f"no ledger file at {ledger_path}")
     led = ledger_module.Ledger(ledger_path)
     try:
         entries = led.entries()
         head = led.head()
-        count = led.verify(anchor=head) if head is not None else led.verify()
+        count = led.verify(anchor=anchor)
         verify = {"ok": True, "entries": count, "error": None}
     except ledger_module.LedgerError as exc:
         return {"ledger": str(ledger_path), "verify": {"ok": False, "entries": None, "error": str(exc)},
-                "head": None, "n_entries": 0, "n_equal": 0, "all_equal": False, "rows": []}
-    rows = [_row(entry) for entry in entries]
+                "anchor": anchor_info, "head": None, "n_entries": 0, "n_tasks": 0, "n_equal": 0, "all_equal": False,
+                "rows": [], "superseded": []}
+    latest = {}
+    for entry in entries:
+        latest[entry["record"]["task"]] = entry["seq"]
+    rows, superseded = [], []
+    for entry in entries:
+        row = _row(entry)
+        newest = latest[row["task"]]
+        if entry["seq"] == newest:
+            rows.append(row)
+        else:
+            superseded.append({"seq": row["seq"], "task": row["task"], "task_sha256": row["task_sha256"],
+                               "status": row["status"], "hash": row["hash"], "superseded_by": newest})
     n_equal = sum(1 for row in rows if row["status"] == "EQUAL")
-    return {"ledger": str(ledger_path), "verify": verify, "head": head, "n_entries": len(rows),
-            "n_equal": n_equal, "all_equal": bool(rows) and n_equal == len(rows), "rows": rows}
+    return {"ledger": str(ledger_path), "verify": verify, "anchor": anchor_info, "head": head,
+            "n_entries": len(entries), "n_tasks": len(rows), "n_equal": n_equal,
+            "all_equal": bool(rows) and n_equal == len(rows), "rows": rows, "superseded": superseded}
 
 
 # ----------------------------------------------------------------------------------------------- text form
@@ -81,38 +121,66 @@ def _cell(value, spec):
     return "-" if value is None else format(value, spec)
 
 
+def _gate_exit(row):
+    """The gate's own verdict as its exit code: EQUAL says the stored result was reproduced, not that it passed."""
+    code = row["returncode"]
+    if code is None:
+        return "-"
+    return "0" if code == 0 else f"**{code} (gate's own verdict: failure)**"
+
+
+def _short(value, n=16):
+    return "-" if value is None else f"`{value[:n]}`"
+
+
 def to_markdown(report):
     """The Markdown text of ``report`` (a dict from ``build``)."""
-    verify, head = report["verify"], report["head"]
+    verify, head, anchor = report["verify"], report["head"], report.get("anchor")
+    result = f"PASS, {verify['entries']} entries" if verify["ok"] else f"FAIL, {verify['error']}"
     lines = [
         "# Replay evidence, milestone 1 (generated from the ledger)",
         "",
         f"Ledger: `{report['ledger']}`. Generated by `engine/evidence.py` (`build`, `write_outputs`); "
         "every value below is copied from a ledger entry, none is typed by hand.",
         "",
-        "**Ledger check** (`Ledger.verify()` with the head as anchor): "
-        + (f"PASS, {verify['entries']} entries" if verify["ok"] else f"FAIL, {verify['error']}") + ".",
-        "",
     ]
+    if anchor is not None:
+        lines += [f"**Ledger check** (`Ledger.verify()` over the whole hash chain, with the external anchor "
+                  f"`seq` = {anchor['seq']}, `hash` = `{anchor['hash']}`, recorded outside this ledger in "
+                  f"{anchor['source']}): {result}. The anchor entry is still in its place, so no entry up to it "
+                  "was removed, replaced or re-written; entries after it are covered by the chain only.", ""]
+    else:
+        lines += [f"**Ledger check** (`Ledger.verify()` over the whole hash chain, no external anchor): {result}. "
+                  "The chain shows that no entry was edited, inserted or removed before the last one. A cut tail "
+                  "(the last entries removed) leaves a valid chain and is detectable only against a head recorded "
+                  "outside this ledger (`conductor.py evidence --anchor-seq N --anchor-hash H`); the head below is "
+                  "quoted for that purpose.", ""]
     if head is not None:
         lines += [f"**Ledger head**: `seq` = {head['seq']}, `hash` = `{head['hash']}`.", ""]
-    lines += [f"**Rows**: {report['n_entries']} entries, {report['n_equal']} with status EQUAL; "
-              f"every row EQUAL: {'yes' if report['all_equal'] else 'NO'}.", ""]
+    n_superseded = len(report.get("superseded") or [])
+    lines += [f"**Rows** (the latest entry of each task): {report['n_tasks']} tasks, {report['n_equal']} with status "
+              f"EQUAL; all EQUAL over the latest rows: {'yes' if report['all_equal'] else 'NO'}. "
+              f"Ledger entries: {report['n_entries']}, of which {n_superseded} superseded (listed below).", ""]
     lines += [
         "Equal, Exact and byte-identical are the three comparison levels of `docs/METHODS.md` section 1 "
         "(Equal: integers, texts and flags equal, decimals within the stated tolerance, volatile keys removed; "
         "Exact: the same with decimals equal to the last bit; byte-identical: the files are the same bytes). "
         "The status of a task is EQUAL when every declared output is Equal.",
         "",
+        "EQUAL means that the replay reproduced the stored result, **not** that the gate passed. The column "
+        "\"gate exit\" is the exit code of the gate script in the replay: a non-zero code is the gate's own verdict "
+        "\"failure\"; such a row is EQUAL only because the task expects that exit code and the reproduced result "
+        "records the same failure as the stored one.",
+        "",
         "## Tasks",
         "",
-        "| seq | task | clone commit | status | CPU s | peak memory MiB | wall s | entry hash |",
-        "|---|---|---|---|---|---|---|---|",
+        "| seq | task | clone commit | status | gate exit | CPU s | peak memory MiB | wall s | entry hash |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for row in report["rows"]:
         peak = None if row["peak_rss_bytes"] is None else row["peak_rss_bytes"] / MIB
         lines.append(f"| {row['seq']} | `{row['task']}` | `{row['commit'][:12]}` | {row['status']} | "
-                     f"{_cell(row['cpu_seconds'], '.2f')} | {_cell(peak, '.1f')} | "
+                     f"{_gate_exit(row)} | {_cell(row['cpu_seconds'], '.2f')} | {_cell(peak, '.1f')} | "
                      f"{_cell(row['wall_seconds'], '.2f')} | `{row['hash'][:16]}` |")
     lines += ["", "## Outputs", "",
               "| seq | task | output | Equal | Exact | byte-identical |", "|---|---|---|---|---|---|"]
@@ -127,8 +195,17 @@ def to_markdown(report):
             lines.append(f"- seq {row['seq']}, `{row['task']}`: {row['status']}"
                          + (f" (refused by {row['refused_by']})" if row["refused_by"] else "")
                          + (f": {row['reason']}" if row["reason"] else ""))
-    lines += ["", "Full entry hashes, input counts, limits and interpreter versions are in the JSON twin "
-                  f"`{REPORT_NAME}.json`; the complete records are in the ledger.", ""]
+    if report.get("superseded"):
+        lines += ["", "## Superseded entries", "",
+                  "Earlier entries of a task that has a later entry in the ledger. They stay in the ledger "
+                  "(append-only) but are not rows of the report; a different `task_sha256` means the registry "
+                  "entry of the task changed between the two runs.", "",
+                  "| seq | task | task_sha256 | status | entry hash | superseded by seq |", "|---|---|---|---|---|---|"]
+        for old in report["superseded"]:
+            lines.append(f"| {old['seq']} | `{old['task']}` | {_short(old['task_sha256'])} | {old['status']} | "
+                         f"`{old['hash'][:16]}` | {old['superseded_by']} |")
+    lines += ["", "Full entry hashes and task hashes, input counts, limits and interpreter versions are in the JSON "
+                  f"twin `{REPORT_NAME}.json`; the complete records are in the ledger.", ""]
     return "\n".join(lines)
 
 
@@ -145,7 +222,7 @@ def write_outputs(report, out_dir):
     return [md_path, json_path]
 
 
-def generate(ledger_path, out_dir):
+def generate(ledger_path, out_dir, anchor=None, anchor_source=None):
     """``build`` + ``write_outputs``; returns ``(report, [md_path, json_path])``."""
-    report = build(ledger_path)
+    report = build(ledger_path, anchor=anchor, anchor_source=anchor_source)
     return report, write_outputs(report, out_dir)

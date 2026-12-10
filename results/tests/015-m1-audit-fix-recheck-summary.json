@@ -1,0 +1,52 @@
+{
+  "report": "reports/tests/015-m1-audit-fix-recheck.md",
+  "date": "2026-12-10",
+  "git_commit": "6a1b4a9",
+  "note_commit": "working tree = HEAD + uncommitted fix (conductor.py, engine/evidence.py, ledger/runs.jsonl, two registry files, results/replay, tests/unit/test_evidence.py, tests/unit/test_registry_seeds.py); HEAD differs from 9d6caa8 only in notes/STATUS.md",
+  "clone": "work/su2qc-skqd @ 33fed93d",
+  "machine_share": "cores 7-9, nice 10, MemAvailable >= 11 GiB before every run",
+  "seeds": {
+    "L3_seed_transpiler": 7,
+    "L3_routed_cz_by_seed_heavy_hex_d3_level3": {"7": 55459, "8": 55392, "9": 54697},
+    "L3_all_to_all_coarse_step_cz_by_seed": {"7": 35606, "8": 35606, "9": 35606, "10": 35606, "11": 35606},
+    "CV_baseline_seeds": "23..222 (200 consecutive integers, gate_H0_2x2.py:50, used at gate_CV.py:195)",
+    "CV_draw_seeds": "2030..2049 (gate_CV.py:74, used at gate_CV.py:1339)",
+    "random_seeds_recorded_by_the_test_harness": "none: all calls are deterministic; E3 eigsh start vector unseeded"
+  },
+  "regression_test": {
+    "current_registry": {"ran": 6, "passed": 6},
+    "HEAD_registry_files": {"ran": 6, "passed": 2, "failed": 4,
+      "failed_tests": ["test_every_task_records_the_seeds_of_rules_a_and_b[L3]",
+                       "test_every_traced_seed_source_is_recorded[CV_2x2_info]",
+                       "test_every_traced_seed_source_is_recorded[L3]",
+                       "test_a_seed_range_states_its_range_and_first_value (ranges 1 != 2)"]}
+  },
+  "ledger": {
+    "entries": 10,
+    "first_8_lines_identical_to_HEAD": true,
+    "verify_plain": 10,
+    "verify_anchor_seq7_b7c76627": 10,
+    "verify_anchor_seq9_68e7e03d": 10,
+    "wrong_anchor_refused": true,
+    "latest_task_hashes_match_registry": "8/8",
+    "head": {"seq": 9, "hash": "68e7e03d14373bfe8b742ea1063add98955acc4176799a899afe76988860be46"},
+    "sha256_of_runs_jsonl_unchanged_by_this_test_run": "4cef0a3699051f51efbefc9eae28586d1b5f2119bea00f493482035bfd4ee399"
+  },
+  "evidence": {
+    "reproduced_byte_identically": true,
+    "exit_codes": {"anchor_seq7_right": 0, "no_anchor": 0, "wrong_hash": 1, "wrong_seq": 1, "seq_beyond_head": 1, "only_one_anchor_arg": 2, "source_without_anchor": 2, "bad_hash_format": 2, "cut_tail_no_anchor": 0, "cut_tail_vs_anchor9": 1, "edited_entry": 1}
+  },
+  "replays_scratch": {
+    "L3": {"status": "EQUAL", "exact": true, "gate_returncode": 1, "cpu_s": 12.24, "peak_rss_MiB": 541, "wall_s": 10.6},
+    "E3_x2": {"status": ["EQUAL", "EQUAL"], "max_abs_diff_vs_stored_over_239_floats": [2.913e-13, 1.847e-13], "equal_tolerance": "rel 1e-9 or abs 1e-12"}
+  },
+  "tests": {
+    "acceptance_m1_registry": {"ran": 15, "passed": 15, "cpu_s": 1.2, "wall_s": 11.4},
+    "acceptance_m1_replay": {"ran": 13, "passed": 13, "cpu_s": 95.7, "wall_s": 101.3, "max_test_cpu_s": 23.1},
+    "unit_filtered": {"ran": 259, "passed": 259, "wall_s": 41.3, "excluded": "test_limits.TestRunner.test_kernel_oom_kill_of_one_process_ends_the_whole_job (OOM-noise rule); folder total 260 = 247 (report 014) + 6 seed tests + 7 new evidence tests"},
+    "guard": {"ran": 11, "passed": 11},
+    "acceptance_check": "PASS (matches acceptance-v1)"
+  },
+  "oom_kills": {"kernel_log_events_last_24h_before": 330, "after": 330, "ours": 0},
+  "hygiene": "no login name and no home-folder path in any changed or new file (incl. ledger lines 8, 9)"
+}

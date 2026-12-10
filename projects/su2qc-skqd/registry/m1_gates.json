@@ -63,13 +63,13 @@
       "outputs": [
         {"path": "validation/L3.json", "compare": "json", "volatile": ["/runtime_s", "/environment"], "reference": "validation/L3.json"}
       ],
-      "seeds": [],
+      "seeds": [{"name": "seed_transpiler", "value": 7, "where": "src/skqd/circuits_qiskit.py:105"}],
       "cost": {"kind": "none", "cpu_seconds": 60, "mem_bytes": 1073741824, "cores": 2},
       "check": {"type": "equal-to-reference"},
       "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "RAYON_NUM_THREADS": "2"},
       "expected_returncode": 1,
       "description": "Laptop gate L3 (CZ counts through the Qiskit transpiler); the stored gate status is FAIL.",
-      "notes": "Pending owner decision 11.6 (prompts/001): 2 transpiler threads. With one thread the CZ counts differ from the stored file (16 integers); with 2 or more they are identical, so the thread count is part of the task. The script exits 1 because its own gate says FAIL, as stored (expected_returncode 1). Measured 2026-12-10: 7.9 s CPU, 544 MiB."
+      "notes": "Pending owner decision 11.6 (prompts/001): 2 transpiler threads. With one thread the CZ counts differ from the stored file (16 integers); with 2 or more they are identical, so the thread count is part of the task. The script exits 1 because its own gate says FAIL, as stored (expected_returncode 1). Measured 2026-12-10: 7.9 s CPU, 544 MiB. Seed 7 is the default seed of cq.transpile_counts (src/skqd/circuits_qiskit.py:105), passed as seed_transpiler to Qiskit transpile at src/skqd/circuits_qiskit.py:112; the script calls it without a seed at scripts/laptop_L3_cz_counts.py:50, 54 and 60 (8 transpilations at optimization level 3, whose layout and routing trials are random). The 16 CZ counts and depths come from these seeded trials; validation/L3.json does not record the seed (audit 001 B1, reports/fixes/001)."
     }
   ]
 }

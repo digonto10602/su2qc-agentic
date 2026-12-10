@@ -1,0 +1,26 @@
+{
+ "validation/E3.json|6e10ef": {
+  "n_floats": 239,
+  "max_abs": 2.913225216616411e-13,
+  "max_rel_where_abs_gt_1e-12": 0.0,
+  "violations_of_equal_tol": 0
+ },
+ "validation/E3.json|2a73d7": {
+  "n_floats": 239,
+  "max_abs": 1.8474111129762605e-13,
+  "max_rel_where_abs_gt_1e-12": 0.0,
+  "violations_of_equal_tol": 0
+ },
+ "data/references.json|6e10ef": {
+  "n_floats": 179,
+  "max_abs": 2.913225216616411e-13,
+  "max_rel_where_abs_gt_1e-12": 0.0,
+  "violations_of_equal_tol": 0
+ },
+ "data/references.json|2a73d7": {
+  "n_floats": 179,
+  "max_abs": 1.8474111129762605e-13,
+  "max_rel_where_abs_gt_1e-12": 0.0,
+  "violations_of_equal_tol": 0
+ }
+}
