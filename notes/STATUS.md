@@ -38,7 +38,8 @@ Steps 1.0–1.1 DONE (`reports/tests/001`, commit `41507d8`). Step 1.2 DONE: 2-m
 
 **NEXT ACTION (resume here):**
 1. F6 DONE: `test2m --cores N` (tester PASS `reports/tests/003-m1-step-1-2b-cores.md`, commit `0e8e9d0`).
-2. Step 1.3 RUNNING (builder): `engine/compare.py` + `conductor.py compare`; done-check `test_m1_compare.*` (39). Then tester `step`.
+2. Step 1.3 BUILT (uncommitted: `engine/compare.py`, `conductor.py compare`, `tests/unit/test_compare.py`; builder: 39/39 compare tests, 82/82 unit). Tester `step` RUNNING.
+2b. Step 1.4 (ledger, `engine/ledger.py`, done-check `test_m1_ledger.TestLedger.*` (14)) RUNNING (builder) in parallel.
 3. Then 1.4 ledger, 1.5 registry, 1.6 signing/guards, 1.7 project registry, 1.8 replay, 1.9 coverage, 1.10 replay evidence, 1.11 gate (plan 001 §5).
 Builder agent to continue: the one that did 1.0–1.2 (if the harness offers it); else a fresh builder briefed from plan 001 §4–§5, METHODS, reports/tests/001–002 and this file. Attempts: builder 0, tester 0. OOM-noise rule (owner worried by ~84 kernel OOM messages 11:50–12:05, all our deliberate memory-cap tests; no real work killed): memory-kill tests run once per step, only when `engine/limits.py` changes and at milestone gates; next builder task (with step 1.2): name every runner scope `su2qc-agentic-<job id>.scope` via `systemd-run --unit` so the kernel log shows the owner; no adversarial probes that trigger the kernel OOM killer. Builder flags for later: over-budget-but-exited jobs reported KILLED_*; nested runners double-count memory; discovery must run without `-t .`.
 
