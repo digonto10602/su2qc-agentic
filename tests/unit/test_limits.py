@@ -6,6 +6,7 @@ tests check the pieces: parsing, environment scrubbing, accounting, both memory-
 import json
 import os
 import signal
+import subprocess
 import time
 import unittest
 from collections import namedtuple
@@ -26,6 +27,15 @@ class TestParsing(unittest.TestCase):
         for bad in ("", "seven", "9-7", "1-", "-1", "1,,2", "1;2", None, 7, ["7"]):
             with self.assertRaises(ValueError, msg=repr(bad)):
                 L.parse_core_list(bad)
+
+    def test_absurd_core_ranges_cost_nothing(self):
+        t0 = time.monotonic()
+        self.assertEqual(L.parse_core_list("0-999999999"), list(range(os.cpu_count())))
+        self.assertEqual(L.parse_core_list("5000-999999999"), [])          # nothing of it exists on this machine
+        self.assertEqual(L.parse_core_list("3,2-4", limit=4), [2, 3])
+        with self.assertRaises(ValueError):
+            L.parse_core_list("0-" + "9" * 300)
+        self.assertLess(time.monotonic() - t0, 1.0)
 
     def test_proc_stat_with_awkward_command_name(self):
         # pid 4242, comm "(a) b (c", state S, ppid 7, pgrp 4242, session 4242; utime 150 stime 50 cutime 100 cstime 0 ticks
@@ -82,6 +92,14 @@ class TestResources(unittest.TestCase):
         path.write_text("[1, 2]")
         with self.assertRaises(L.LimitError):
             L.load_resources(str(path))
+
+    def test_absurd_core_range_in_the_share_file(self):
+        t0 = time.monotonic()
+        r = L.load_resources(self.share(cores="0-999999999"))
+        self.assertEqual(r["cores"], sorted(set(range(os.cpu_count())) - {18, 19}))
+        self.assertLess(time.monotonic() - t0, 1.0)
+        with self.assertRaises(L.LimitError):                                # nothing of it on this machine
+            L.load_resources(self.share(cores="5000-999999999"))
 
     def test_no_core_number_of_the_share_in_engine_code(self):
         spec = json.loads(L.DEFAULT_RESOURCES.read_text())["cores"]
@@ -299,19 +317,23 @@ class TestRunner(RunnerCase):
             self.assertEqual((d / "e").read_text().strip(), "oops")
             self.assertEqual(r["cores"], project_share()[:1])
 
-    def test_cpu_wall_and_memory_kills_in_both_modes(self):
+    def test_cpu_and_wall_kills_in_both_modes(self):
         for mode in self.MODES:
             r = self.run_job("while True:\n    pass\n", cpu_seconds=1, kernel_memory_scope=mode)
             self.assertEqual(r["status"], "KILLED_CPU", mode)
             self.assertLess(r["cpu_seconds"], 1 + 1.5)
             r = self.run_job("import time; time.sleep(30)", wall_seconds=0.5, kernel_memory_scope=mode)
             self.assertEqual(r["status"], "KILLED_WALL", mode)
-            r = self.run_job("b = bytearray(300 * 1024 * 1024)\nfor i in range(0, len(b), 4096):\n    b[i] = 1\n"
-                             "import time; time.sleep(30)", mem_bytes=100 * MIB, kernel_memory_scope=mode)
-            self.assertEqual(r["status"], "KILLED_MEMORY", mode)
-            self.assertGreaterEqual(r["peak_rss_bytes"], 60 * MIB, mode)
 
-    def test_memory_of_the_tree_is_summed_in_both_modes(self):
+    # The memory-kill tests use polling only: the runner kills before the kernel does, so they leave no kernel OOM
+    # message on a shared machine.  The kernel path has its own single test below.
+    def test_memory_kill_by_polling(self):
+        r = self.run_job("b = bytearray(300 * 1024 * 1024)\nfor i in range(0, len(b), 4096):\n    b[i] = 1\n"
+                         "import time; time.sleep(30)", mem_bytes=100 * MIB, kernel_memory_scope=False)
+        self.assertEqual(r["status"], "KILLED_MEMORY")
+        self.assertGreaterEqual(r["peak_rss_bytes"], 60 * MIB)
+
+    def test_memory_of_the_tree_is_summed_by_polling(self):
         code = ("import os, time\n"
                 "for i in range(2):\n"
                 "    if os.fork() == 0:\n"
@@ -321,9 +343,8 @@ class TestRunner(RunnerCase):
                 "        time.sleep(30)\n"
                 "        os._exit(0)\n"
                 "time.sleep(30)\n")
-        for mode in self.MODES:
-            r = self.run_job(code, mem_bytes=120 * MIB, kernel_memory_scope=mode)    # each child alone fits
-            self.assertEqual(r["status"], "KILLED_MEMORY", mode)
+        r = self.run_job(code, mem_bytes=120 * MIB, kernel_memory_scope=False)    # each child alone fits
+        self.assertEqual(r["status"], "KILLED_MEMORY")
 
     def test_kernel_oom_kill_of_one_process_ends_the_whole_job(self):
         # Two children of 120 MiB each under a limit of 200 MiB: the kernel kills one of them at MemoryMax, the
@@ -347,13 +368,14 @@ class TestRunner(RunnerCase):
                  "from engine import limits as L\n"
                  f"r = L.run_limited({child(inner)!r}, cpu_seconds=10, mem_bytes={200 * MIB}, cores={project_share()[:1]!r},\n"
                  "                  wall_seconds=30)\n"
-                 f"open({str(d / 'status')!r}, 'w').write(r['status'] + ' ' + r['memory_enforcement'])\n")
-        for attempt in range(3):                                  # the race between kernel and poll is timing-dependent
-            t0 = time.monotonic()
-            r = self.run_job(outer, mem_bytes=GIB, cpu_seconds=15, wall_seconds=40, kernel_memory_scope=None)
-            self.assertEqual(r["status"], "OK")
-            self.assertEqual((d / "status").read_text(), "KILLED_MEMORY systemd-scope")
-            self.assertLess(time.monotonic() - t0, 10)           # killed at once, not after the 20 s of sleeping
+                 f"open({str(d / 'status')!r}, 'w').write(r['status'] + ' ' + r['memory_enforcement'] + ' ' + str(r['peak_rss_bytes']))\n")
+        t0 = time.monotonic()
+        r = self.run_job(outer, mem_bytes=GIB, cpu_seconds=15, wall_seconds=40, kernel_memory_scope=None)
+        self.assertEqual(r["status"], "OK")
+        status, enforcement, peak = (d / "status").read_text().split()
+        self.assertEqual((status, enforcement), ("KILLED_MEMORY", "systemd-scope"))
+        self.assertGreaterEqual(int(peak), 0.8 * 200 * MIB)      # memory.peak of the scope, not the 11 MB the poll saw
+        self.assertLess(time.monotonic() - t0, 10)               # killed at once, not after the 20 s of sleeping
 
     def test_nothing_survives_a_normal_exit_either(self):
         d = tmpdir(self)
@@ -389,6 +411,84 @@ class TestRunner(RunnerCase):
             time.sleep(0.05)
         self.assertFalse(_alive(pid))
 
+    # ---- F1: SIGTERM and SIGHUP end the runner like SIGINT: job killed, record removed
+    def _signal_the_runner(self, signum, scope):
+        d = tmpdir(self)
+        pid_file = d / "pid"
+        job = f"import os, time; open({str(pid_file)!r}, 'w').write(str(os.getpid())); time.sleep(50)"
+        runner = (f"import sys, pathlib; sys.path.insert(0, {str(ROOT)!r})\n"
+                  "from engine import limits as L\n"
+                  f"L.RUNNING_DIR = pathlib.Path({str(d / 'jobs')!r})\n"
+                  f"L.run_limited({child(job)!r}, cpu_seconds=10, mem_bytes={64 * MIB}, cores={project_share()[:1]!r},\n"
+                  f"              wall_seconds=60, kernel_memory_scope={scope!r})\n")
+        proc = subprocess.Popen(child(runner), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL)
+        self.addCleanup(proc.kill)
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline and not pid_file.exists():
+            time.sleep(0.02)
+        self.assertTrue(pid_file.exists(), "the job never started")
+        job_pid = int(pid_file.read_text())
+        self.assertEqual(len(list((d / "jobs").glob("*.json"))), 1)       # the record exists while the job runs
+        proc.send_signal(signum)
+        self.assertEqual(proc.wait(timeout=15), 128 + signum)            # ended by SystemExit(128 + signal)
+        self.assertFalse(_alive(job_pid), "the job outlived the runner")
+        self.assertEqual(list((d / "jobs").glob("*")), [], "the running-job record was left behind")
+
+    def test_sigterm_kills_the_job_and_removes_the_record(self):
+        self._signal_the_runner(signal.SIGTERM, False)
+
+    def test_sighup_kills_the_job_and_removes_the_record(self):
+        self._signal_the_runner(signal.SIGHUP, None)               # also with the scope where it exists
+
+    def test_termination_handlers_are_restored_and_ignored_signals_stay_ignored(self):
+        before = {s: signal.getsignal(s) for s in L.TERMINATION_SIGNALS}
+        self.assertEqual(self.run_job("print(1)", kernel_memory_scope=False)["status"], "OK")
+        self.assertEqual({s: signal.getsignal(s) for s in L.TERMINATION_SIGNALS}, before)
+        old = signal.signal(signal.SIGHUP, signal.SIG_IGN)
+        try:
+            self.run_job("print(1)", kernel_memory_scope=False)
+            self.assertEqual(signal.getsignal(signal.SIGHUP), signal.SIG_IGN)
+        finally:
+            signal.signal(signal.SIGHUP, old)
+
+    # ---- F2: a daemon that double-forks and leaves the session is still counted and killed (scope mode)
+    ESCAPER = ("import os, time\n"
+               "if os.fork() == 0:\n"
+               "    os.setsid()\n"
+               "    if os.fork() == 0:\n"
+               "        open(PIDFILE, 'w').write(str(os.getpid()))\n"
+               "        while True:\n"
+               "            pass\n"
+               "    os._exit(0)\n")
+
+    def _wait_dead(self, pid):
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline and _alive(pid):
+            time.sleep(0.05)
+        self.assertFalse(_alive(pid), "the daemon survived")
+
+    def test_daemon_that_left_the_session_is_counted_and_killed_in_scope_mode(self):
+        if not L.systemd_scope_available():
+            self.skipTest("no user service manager here: polling cannot follow an orphaned daemon")
+        d = tmpdir(self)
+        code = self.ESCAPER.replace("PIDFILE", repr(str(d / "pid"))) + "time.sleep(30)\n"
+        r = self.run_job(code, cpu_seconds=2, kernel_memory_scope=True)
+        self.assertEqual(r["status"], "KILLED_CPU")                    # the orphan's CPU time is counted
+        self.assertGreaterEqual(r["cpu_seconds"], 1.5)
+        self.assertLessEqual(r["cpu_seconds"], 2 + 1.5)
+        self._wait_dead(int((d / "pid").read_text()))
+
+    def test_daemon_left_behind_after_the_job_ended_is_killed_in_scope_mode(self):
+        if not L.systemd_scope_available():
+            self.skipTest("no user service manager here: polling cannot follow an orphaned daemon")
+        d = tmpdir(self)
+        wait = (f"while not os.path.exists({str(d / 'pid')!r}):\n    time.sleep(0.01)\n")
+        code = self.ESCAPER.replace("PIDFILE", repr(str(d / "pid"))) + wait + "os._exit(0)\n"
+        r = self.run_job(code, kernel_memory_scope=True)               # the job itself ends normally at once
+        self.assertEqual((r["status"], r["returncode"]), ("OK", 0))
+        self._wait_dead(int((d / "pid").read_text()))
+
     def test_runner_interrupted_kills_the_job(self):
         d = tmpdir(self)
         pid_file = d / "pid"
@@ -414,10 +514,13 @@ class TestRunner(RunnerCase):
         d = tmpdir(self)
         code = ("import os\n"
                 "rel = [l for l in open('/proc/self/cgroup') if l.startswith('0::')][0][3:].strip()\n"
-                f"open({str(d / 'max')!r}, 'w').write(open('/sys/fs/cgroup' + rel + '/memory.max').read())\n")
+                f"open({str(d / 'max')!r}, 'w').write(open('/sys/fs/cgroup' + rel + '/memory.max').read())\n"
+                f"open({str(d / 'unit')!r}, 'w').write(rel.rsplit('/', 1)[-1])\n")
         r = self.run_job(code, mem_bytes=200 * MIB, kernel_memory_scope=True)
         self.assertEqual((r["status"], r["memory_enforcement"]), ("OK", "systemd-scope"))
         self.assertEqual(int((d / "max").read_text()), 200 * MIB)
+        unit = (d / "unit").read_text()                          # kernel OOM lines show the owner through this name
+        self.assertTrue(unit.startswith("su2qc-agentic-") and unit.endswith(".scope"), unit)
 
 
 def _alive(pid):

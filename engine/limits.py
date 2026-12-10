@@ -22,14 +22,19 @@ to deliver the kill.
 Where ``systemd-run --user --scope`` works, the job additionally runs inside a transient scope with
 ``MemoryMax=<limit>`` and ``MemorySwapMax=0``: the kernel then enforces the memory limit exactly, also between two
 polls.  The polling stays the primary method (it works without a user service manager); the scope is a second
-barrier.  Core binding (``sched_setaffinity``) and niceness are applied to the job before it starts.
+barrier.  Each scope is named ``su2qc-agentic-<job id>`` so that kernel OOM messages show whose job it was.  Core binding (``sched_setaffinity``) and niceness are applied to the job before it starts.
 
 Known limits of the method (flagged, not hidden):
-* A job that leaves its session (``setsid``) and is then orphaned escapes the tree accounting; descendants that
-  keep their parent chain are still found.  The memory scope (a cgroup) is not escaped.
+* In scope mode the job's cgroup is the authority: its member list, ``cpu.stat`` and ``cgroup.kill`` also cover a
+  daemon that double-forks and calls ``setsid``.  In polling mode (no user service manager) such a daemon, once
+  orphaned, escapes the accounting and the kill; descendants that keep their parent chain are still found.
+  A job that matters for METHODS "nothing of the task may survive" is therefore run with the scope.
 * Shared pages of forked workers are counted once per worker, so the memory sum can only over-estimate.
 * ``peak_rss_bytes`` is the larger of the polled tree sum and the kernel's ``ru_maxrss`` (one process), so a very
-  short job is still measured.
+  short job is still measured; after a kernel OOM kill in scope mode also the cgroup's ``memory.peak`` (which
+  includes cache, so it can only over-estimate).
+* SIGTERM and SIGHUP end the runner through ``SystemExit`` after the job has been killed and its record removed
+  (main thread only); SIGKILL of the runner cannot be handled.
 * A job that ends successfully but over its CPU or memory limit (between two polls) is reported as
   ``KILLED_CPU`` / ``KILLED_MEMORY``: the limit is a budget, and an overrun is an error even if nothing was left
   to kill.  ``returncode`` still shows the real exit code.
@@ -42,6 +47,7 @@ import re
 import shutil
 import signal
 import subprocess
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -89,10 +95,19 @@ def _is_int(value):
     return isinstance(value, int) and not isinstance(value, bool)
 
 
-def parse_core_list(spec):
-    """``"4-6"`` -> [7, 8, 9]; ``"3,5-6"`` -> [3, 5, 6].  Raises ValueError for anything else."""
+MAX_CORE_SPEC_CHARS = 200
+
+
+def parse_core_list(spec, limit=None):
+    """``"4-6"`` -> [4, 5, 6]; ``"3,5-6"`` -> [3, 5, 6].  Raises ValueError for anything else.
+
+    Core numbers at or above ``limit`` (default: the number of cores of this machine) are dropped without ever
+    being enumerated, so an absurd range such as ``"0-999999999"`` costs nothing."""
     if not isinstance(spec, str) or not spec.strip():
         raise ValueError(f"core list must be non-empty text such as '4-6' or '3,5-6', got {spec!r}")
+    if len(spec) > MAX_CORE_SPEC_CHARS:
+        raise ValueError(f"core list longer than {MAX_CORE_SPEC_CHARS} characters")
+    limit = (os.cpu_count() or 1) if limit is None else limit
     cores = set()
     for part in spec.split(","):
         match = re.fullmatch(r"\s*(\d+)\s*(?:-\s*(\d+)\s*)?", part)
@@ -102,7 +117,7 @@ def parse_core_list(spec):
         high = int(match.group(2)) if match.group(2) is not None else low
         if high < low:
             raise ValueError(f"reversed core range {part!r} in {spec!r}")
-        cores.update(range(low, high + 1))
+        cores.update(range(low, min(high, limit - 1) + 1))
     return sorted(cores)
 
 
@@ -315,13 +330,15 @@ def _snapshot():
     return records
 
 
-def tree_members(records, root_pid):
+def tree_members(records, root_pid, extra_pids=()):
     """Records of the job's process tree: every member of the session ``root_pid`` plus every descendant of the
-    root by parent links (this also finds a child that left the session while it still has a parent)."""
+    root by parent links (this also finds a child that left the session while it still has a parent), plus the
+    processes ``extra_pids`` (members of the job's cgroup) and their descendants."""
+    extra = set(extra_pids)
     by_parent = {}
     for record in records:
         by_parent.setdefault(record["ppid"], []).append(record)
-    members = {r["pid"]: r for r in records if r["sid"] == root_pid or r["pid"] == root_pid}
+    members = {r["pid"]: r for r in records if r["sid"] == root_pid or r["pid"] == root_pid or r["pid"] in extra}
     pending = list(members)
     while pending:
         for child in by_parent.get(pending.pop(), ()):
@@ -331,21 +348,29 @@ def tree_members(records, root_pid):
     return list(members.values())
 
 
-def tree_usage(root_pid):
-    """(cpu_seconds, rss_bytes, live_pids) of the job's process tree now."""
-    members = tree_members(_snapshot(), root_pid)
+def tree_usage(root_pid, extra_pids=()):
+    """(cpu_seconds, rss_bytes, live_pids) of the job's process tree now.
+
+    ``extra_pids`` are further members known from the job's cgroup (``cgroup.procs``); they and their
+    descendants are counted as well."""
+    members = tree_members(_snapshot(), root_pid, extra_pids)
     return (sum(m["cpu_seconds"] for m in members), sum(m["rss_bytes"] for m in members),
             [m["pid"] for m in members if m["state"] not in ("Z", "X")])
 
 
-def _kill_tree(root_pid, grace_seconds=3.0):
-    """SIGKILL the session and every descendant until nothing of the tree is alive (zombies do not count).
+def _kill_tree(root_pid, scope=None, grace_seconds=3.0):
+    """SIGKILL the whole job until nothing of it is alive (zombies do not count).
 
-    Each round first looks at the whole tree and only then kills, so a child cannot be orphaned (and lost from
-    the parent chain) before it has been seen."""
+    With a ``scope`` the kernel kills every process of the cgroup at once (``cgroup.kill``), including a daemon
+    that left the session.  In addition each round first looks at the whole tree and only then kills, so a child
+    cannot be orphaned (and lost from the parent chain) before it has been seen."""
     deadline = time.monotonic() + grace_seconds
     while True:
-        _, _, live = tree_usage(root_pid)
+        if scope is not None:
+            scope.locate(root_pid)
+            scope.kill()
+        extra = scope.pids() if scope is not None else ()
+        _, _, live = tree_usage(root_pid, extra)
         live = [pid for pid in live if pid != os.getpid()]
         for pid in live:
             with contextlib.suppress(ProcessLookupError, PermissionError):
@@ -361,11 +386,13 @@ def _kill_tree(root_pid, grace_seconds=3.0):
 
 # ============================================================================= kernel memory scope (systemd)
 _SCOPE_PROBE = {}
+SCOPE_PREFIX = "su2qc-agentic-"                 # every scope carries the project's name: kernel OOM lines show the owner
+CGROUP_ROOT = Path("/sys/fs/cgroup")
 
 
-def _scope_prefix(mem_bytes):
-    return ["systemd-run", "--user", "--scope", "--quiet", "-p", f"MemoryMax={mem_bytes}", "-p", "MemorySwapMax=0",
-            "-p", "OOMPolicy=continue", "--"]
+def _scope_command(mem_bytes, unit):
+    return ["systemd-run", "--user", "--scope", "--quiet", f"--unit={unit}", "-p", f"MemoryMax={mem_bytes}",
+            "-p", "MemorySwapMax=0", "-p", "OOMPolicy=continue", "--"]
 
 
 def systemd_scope_available(env=None):
@@ -375,8 +402,9 @@ def systemd_scope_available(env=None):
         binary = shutil.which("systemd-run")
         true = shutil.which("true")
         if binary and true:
+            unit = f"{SCOPE_PREFIX}probe-{os.getpid()}-{uuid.uuid4().hex[:8]}"
             try:
-                probe = subprocess.run(_scope_prefix(2 ** 30) + [true], env=env, stdin=subprocess.DEVNULL,
+                probe = subprocess.run(_scope_command(2 ** 30, unit) + [true], env=env, stdin=subprocess.DEVNULL,
                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15)
                 ok = probe.returncode == 0
             except (OSError, subprocess.TimeoutExpired):
@@ -385,34 +413,78 @@ def systemd_scope_available(env=None):
     return _SCOPE_PROBE["available"]
 
 
-def _cgroup_dir(pid):
-    """Directory of the transient scope the process lives in, or None if it is not in a ``run-*.scope``.
-
-    Right after the start the job is still inside the runner's own cgroup (which is itself a ``run-*.scope`` when
-    the runner was started by ``systemd-run``, for example a test inside a limited job); callers compare with
-    the runner's own scope and wait until the job has moved into its own."""
+def _read_int(path, key=None):
+    """An integer from a cgroup file (single value, or the value of ``key`` in a ``key value`` file); 0 if the
+    file is gone (the scope ended) or unreadable."""
     try:
-        with open(f"/proc/{pid}/cgroup") as handle:
-            for line in handle:
-                if line.startswith("0::"):
-                    relative = line[3:].strip()
-                    if relative.rsplit("/", 1)[-1].startswith("run-") and relative.endswith(".scope"):
-                        return Path("/sys/fs/cgroup") / relative.lstrip("/")
-    except OSError:
-        pass
-    return None
-
-
-def _oom_kills(cgroup):
-    """Number of kernel OOM kills inside the cgroup so far (``memory.events``), 0 if it cannot be read."""
-    try:
-        for line in (cgroup / "memory.events").read_text().splitlines():
+        text = Path(path).read_text()
+        if key is None:
+            return int(text.strip())
+        for line in text.splitlines():
             name, _, value = line.partition(" ")
-            if name == "oom_kill":
+            if name == key:
                 return int(value)
     except (OSError, ValueError):
         pass
     return 0
+
+
+class _Scope:
+    """The transient systemd scope (a cgroup) one job runs in.
+
+    The cgroup knows every process of the job, also a daemon that double-forked and left the session, so it is
+    the authority for accounting and killing where it exists.  The unit name is chosen by the runner
+    (``su2qc-agentic-<job id>.scope``), which makes the cgroup path findable even after the job's first process
+    has ended."""
+
+    def __init__(self, job_id):
+        self.unit = f"{SCOPE_PREFIX}{job_id}"
+        self.path = None
+
+    def locate(self, pid):
+        """Find the cgroup directory (once it exists); returns True when it is known."""
+        if self.path is not None and self.path.is_dir():
+            return True
+        uid = os.getuid()
+        user_manager = CGROUP_ROOT / "user.slice" / f"user-{uid}.slice" / f"user@{uid}.service"
+        name = f"{self.unit}.scope"
+        found = next(user_manager.glob(f"*/{name}"), None) if user_manager.is_dir() else None
+        if found is None:                           # another slice layout: ask the job's own cgroup
+            with contextlib.suppress(OSError):
+                with open(f"/proc/{pid}/cgroup") as handle:
+                    for line in handle:
+                        if line.startswith("0::") and line[3:].strip().rsplit("/", 1)[-1] == name:
+                            found = CGROUP_ROOT / line[3:].strip().lstrip("/")
+        self.path = found
+        return found is not None
+
+    def pids(self):
+        """Process ids now in the cgroup."""
+        if self.path is None:
+            return []
+        try:
+            return [int(x) for x in (self.path / "cgroup.procs").read_text().split()]
+        except (OSError, ValueError):
+            return []
+
+    def cpu_seconds(self):
+        """CPU time of everything that ever ran in the cgroup (``cpu.stat`` usage_usec)."""
+        return _read_int(self.path / "cpu.stat", "usage_usec") / 1e6 if self.path else 0.0
+
+    def memory_peak(self):
+        """High-water mark of the cgroup's memory (``memory.peak``: resident pages plus cache, so an over-estimate
+        of resident memory); 0 where the kernel has no such file."""
+        return _read_int(self.path / "memory.peak") if self.path else 0
+
+    def oom_kills(self):
+        """Kernel OOM kills inside the cgroup so far (``memory.events``)."""
+        return _read_int(self.path / "memory.events", "oom_kill") if self.path else 0
+
+    def kill(self):
+        """Ask the kernel to SIGKILL every process of the cgroup (``cgroup.kill``, Linux 5.14 or later)."""
+        if self.path is not None:
+            with contextlib.suppress(OSError):                 # the cgroup is gone once its last process ended
+                (self.path / "cgroup.kill").write_text("1")
 
 
 # ============================================================================= the runner
@@ -475,6 +547,50 @@ def _check_program(argv0, cwd, env):
         raise LimitError(f"program {argv0!r} was not found or is not executable")
 
 
+TERMINATION_SIGNALS = (signal.SIGTERM, signal.SIGHUP)       # SIGINT already raises KeyboardInterrupt
+
+
+@contextlib.contextmanager
+def _terminating_signals_raise():
+    """While a job runs, SIGTERM and SIGHUP end the runner through ``SystemExit(128 + signal)`` so that the
+    ``finally`` clauses (kill the job, remove its record) run, as they do for SIGINT.  A signal that the caller
+    ignores stays ignored; outside the main thread nothing can be installed (documented limit).  SIGKILL cannot
+    be caught: the job then lives on until its own limits end it, and its record is pruned as stale."""
+    if threading.current_thread() is not threading.main_thread():
+        yield
+        return
+
+    def handler(signum, frame):
+        raise SystemExit(128 + signum)
+
+    previous = {}
+    try:
+        for signum in TERMINATION_SIGNALS:
+            old = signal.getsignal(signum)
+            if old != signal.SIG_IGN:
+                previous[signum] = signal.signal(signum, handler)
+        yield
+    finally:
+        for signum, old in previous.items():
+            signal.signal(signum, old)
+
+
+@contextlib.contextmanager
+def _signals_held():
+    """Hold termination signals back while the job is cleaned up; one that arrived meanwhile is delivered at
+    the end of the block (and then ends the runner after the cleanup, not in the middle of it)."""
+    held = {signal.SIGINT, *TERMINATION_SIGNALS}
+    try:
+        old_mask = signal.pthread_sigmask(signal.SIG_BLOCK, held)
+    except (AttributeError, ValueError):
+        yield
+        return
+    try:
+        yield
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, old_mask)
+
+
 def run_limited(argv, *, cpu_seconds, mem_bytes, cores, wall_seconds=None, cwd=None, env=None, stdout_path=None,
                 stderr_path=None, resources=None, kernel_memory_scope=None):
     """Run ``argv`` (never through a shell) under the limits and return what happened.
@@ -489,7 +605,7 @@ def run_limited(argv, *, cpu_seconds, mem_bytes, cores, wall_seconds=None, cwd=N
     Returns ``{"status", "returncode", "cpu_seconds", "peak_rss_bytes", "wall_seconds", "cores",
     "memory_enforcement"}`` with status one of ``STATUSES`` and ``memory_enforcement`` ``"systemd-scope"`` or
     ``"polling"``.  A bad request raises ``LimitError`` before anything starts.  Nothing of the job survives
-    this call, also when the runner itself fails."""
+    this call, also when the runner is interrupted by SIGINT, SIGTERM or SIGHUP (not SIGKILL)."""
     share, cores = _validate_request(argv, cpu_seconds, mem_bytes, cores, wall_seconds, cwd, env, resources)
     child_env = build_environment(env)
     _check_program(argv[0], cwd, child_env)
@@ -498,7 +614,9 @@ def run_limited(argv, *, cpu_seconds, mem_bytes, cores, wall_seconds=None, cwd=N
         use_scope = systemd_scope_available(child_env)
         if kernel_memory_scope and not use_scope:
             raise LimitError("kernel_memory_scope=True but 'systemd-run --user --scope -p MemoryMax=...' does not work here")
-    command = (_scope_prefix(mem_bytes) if use_scope else []) + list(argv)
+    job_id = uuid.uuid4().hex[:12]
+    scope = _Scope(job_id) if use_scope else None
+    command = (_scope_command(mem_bytes, scope.unit) if use_scope else []) + list(argv)
     nice_step = max(0, share["nice"] - os.nice(0))
 
     def bind_and_nice():                              # runs in the child between fork and exec
@@ -506,71 +624,90 @@ def run_limited(argv, *, cpu_seconds, mem_bytes, cores, wall_seconds=None, cwd=N
         if nice_step:
             os.nice(nice_step)
 
-    job_file = _register_job(mem_bytes, list(argv), RUNNING_DIR)
     started = time.monotonic()
     proc = None
-    try:
-        with contextlib.ExitStack() as files:
-            out = files.enter_context(open(stdout_path, "wb")) if stdout_path else subprocess.DEVNULL
-            err = files.enter_context(open(stderr_path, "wb")) if stderr_path else subprocess.DEVNULL
-            proc = subprocess.Popen(command, cwd=cwd, env=child_env, stdin=subprocess.DEVNULL, stdout=out,
-                                    stderr=err, start_new_session=True, preexec_fn=bind_and_nice)
-            outcome = _supervise(proc.pid, cpu_seconds, mem_bytes, wall_seconds, started, use_scope)
-    finally:
-        if proc is not None:
-            _kill_tree(proc.pid)                       # also reached when the runner is interrupted
-            with contextlib.suppress(ChildProcessError):
-                os.wait4(proc.pid, 0)
-            proc.poll()                                # tell the Popen object the job is gone (no ResourceWarning)
-        with contextlib.suppress(FileNotFoundError):
-            job_file.unlink()
+    job_file = None
+    outcome = None
+    with _terminating_signals_raise():
+        try:
+            job_file = _register_job(mem_bytes, list(argv), RUNNING_DIR)
+            with contextlib.ExitStack() as files:
+                out = files.enter_context(open(stdout_path, "wb")) if stdout_path else subprocess.DEVNULL
+                err = files.enter_context(open(stderr_path, "wb")) if stderr_path else subprocess.DEVNULL
+                proc = subprocess.Popen(command, cwd=cwd, env=child_env, stdin=subprocess.DEVNULL, stdout=out,
+                                        stderr=err, start_new_session=True, preexec_fn=bind_and_nice)
+                outcome = _supervise(proc.pid, cpu_seconds, mem_bytes, wall_seconds, started, scope)
+        finally:
+            with _signals_held():
+                if proc is not None:
+                    _kill_tree(proc.pid, scope)        # also reached when the runner is interrupted
+                    with contextlib.suppress(ChildProcessError):
+                        os.wait4(proc.pid, 0)
+                    proc.poll()                        # tell the Popen object the job is gone (no ResourceWarning)
+                if job_file is not None:
+                    with contextlib.suppress(FileNotFoundError):
+                        job_file.unlink()
     return _final_report(outcome, cpu_seconds, mem_bytes, cores, started, use_scope)
 
 
-def _supervise(pid, cpu_limit, mem_limit, wall_limit, started, use_scope):
-    """Poll the job until it ends or breaks a limit; kill the whole tree on a break.  Returns raw facts."""
-    status, cpu, peak, rusage, exit_code, cgroup = None, 0.0, 0, None, None, None
-    own_cgroup = _cgroup_dir(os.getpid()) if use_scope else None
+def _supervise(pid, cpu_limit, mem_limit, wall_limit, started, scope):
+    """Poll the job until it ends or breaks a limit; kill the whole job on a break.  Returns raw facts.
+
+    Where the job has a cgroup (``scope``) its member list, CPU time (``cpu.stat``), peak memory (``memory.peak``)
+    and OOM counter (``memory.events``) are used as well as the process tree."""
+    status, cpu, peak, rusage, exit_code = None, 0.0, 0, None, None
+    cgroup_peak, oom_seen = 0, False
     while True:
         done, wait_status, rusage_now = os.wait4(pid, os.WNOHANG)
-        tree_cpu, tree_rss, _ = tree_usage(pid)
+        have_scope = scope is not None and scope.locate(pid)
+        tree_cpu, tree_rss, _ = tree_usage(pid, scope.pids() if have_scope else ())
+        if have_scope:
+            tree_cpu = max(tree_cpu, scope.cpu_seconds())   # also counts a daemon that left the session
+            cgroup_peak = max(cgroup_peak, scope.memory_peak())
         cpu, peak = max(cpu, tree_cpu), max(peak, tree_rss)
         if done:
             rusage, exit_code = rusage_now, os.waitstatus_to_exitcode(wait_status)
             break
-        if use_scope and cgroup is None:
-            candidate = _cgroup_dir(pid)
-            if candidate != own_cgroup:                 # the job has moved into the scope made for it
-                cgroup = candidate
+        oom_seen = have_scope and scope.oom_kills() > 0
         if cpu >= cpu_limit:
             status = "KILLED_CPU"
-        elif tree_rss > mem_limit or (cgroup is not None and _oom_kills(cgroup) > 0):
+        elif tree_rss > mem_limit or oom_seen:
             status = "KILLED_MEMORY"                  # polled sum, or the kernel already killed a process at MemoryMax
         elif wall_limit is not None and time.monotonic() - started >= wall_limit:
             status = "KILLED_WALL"
         if status:
-            _kill_tree(pid)
+            if have_scope:
+                cgroup_peak = max(cgroup_peak, scope.memory_peak())    # read before the kill ends the scope
+            _kill_tree(pid, scope)
             _, wait_status, rusage = os.wait4(pid, 0)
             exit_code = os.waitstatus_to_exitcode(wait_status)
             break
-        time.sleep(POLL_SECONDS)
-    return {"status": status, "cpu": cpu, "peak": peak, "rusage": rusage, "exit_code": exit_code}
+        # look often until the scope exists, so that a very fast daemon cannot slip through unseen
+        looking = scope is not None and not have_scope and time.monotonic() - started < 2.0
+        time.sleep(0.01 if looking else POLL_SECONDS)
+    return {"status": status, "cpu": cpu, "peak": peak, "rusage": rusage, "exit_code": exit_code,
+            "cgroup_peak": cgroup_peak, "oom_seen": oom_seen}
 
 
 def _final_report(outcome, cpu_limit, mem_limit, cores, started, use_scope):
     rusage = outcome["rusage"]
     cpu = max(outcome["cpu"], rusage.ru_utime + rusage.ru_stime)       # kernel accounting of the collected job
     peak = max(outcome["peak"], rusage.ru_maxrss * 1024)               # ru_maxrss is in KiB on Linux
+    cgroup_peak = outcome.get("cgroup_peak", 0)
     status, exit_code = outcome["status"], outcome["exit_code"]
+    kernel_kill = bool(outcome.get("oom_seen"))
     if status is None:
-        if use_scope and exit_code == -signal.SIGKILL and peak >= OOM_PEAK_FRACTION * mem_limit:
+        if use_scope and exit_code == -signal.SIGKILL and max(peak, cgroup_peak) >= OOM_PEAK_FRACTION * mem_limit:
             status = "KILLED_MEMORY"                  # the kernel killed the last process at MemoryMax
+            kernel_kill = True
         elif cpu > cpu_limit:
             status = "KILLED_CPU"                     # ended between two polls, but over its budget
         elif peak > mem_limit:
             status = "KILLED_MEMORY"
         else:
             status = "OK" if exit_code == 0 else "FAILED"
+    if kernel_kill:
+        peak = max(peak, cgroup_peak)                 # the poll may have missed what the kernel saw before it killed
     return {"status": status, "returncode": exit_code, "cpu_seconds": cpu, "peak_rss_bytes": peak,
             "wall_seconds": time.monotonic() - started, "cores": list(cores),
             "memory_enforcement": "systemd-scope" if use_scope else "polling"}

@@ -13,10 +13,11 @@ message on standard error):
     lookup REQUEST.json
     test2m [--start-dir DIR] ID...
 
-STUB (step 1.0): every command raises NotImplementedError until its step (1.2 test2m, 1.3 compare,
-1.8 replay, 1.9 coverage and lookup).
+Implemented: ``test2m`` (step 1.2).  ``compare`` (1.3), ``replay`` (1.8), ``coverage`` and ``lookup`` (1.9)
+still raise NotImplementedError.
 """
 import argparse
+import json
 import os
 import sys
 
@@ -53,6 +54,17 @@ def build_parser():
     return parser
 
 
+def command_test2m(args):
+    """Run test ids through the 2-minute wrapper; exit 0 if every test passed, 1 otherwise."""
+    from engine import testwrap
+    result = testwrap.run_tests(args.ids, start_dir=args.start_dir)
+    print(json.dumps(result, indent=1))
+    return 0 if result["ok"] else 1
+
+
+COMMANDS = {"test2m": command_test2m}
+
+
 def main(argv=None):
     parser = build_parser()
     try:
@@ -60,7 +72,10 @@ def main(argv=None):
     except SystemExit as exc:                    # argparse already wrote its message on standard error
         return 2 if exc.code else 0
     try:
-        raise NotImplementedError(f"conductor.py {args.command}: not implemented yet")
+        handler = COMMANDS.get(args.command)
+        if handler is None:
+            raise NotImplementedError(f"conductor.py {args.command}: not implemented yet")
+        return handler(args)
     except Exception as exc:                     # a tool error is exit code 2 with the message on standard error
         print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
