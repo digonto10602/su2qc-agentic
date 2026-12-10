@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 HOOK = os.path.join(ROOT, ".claude", "hooks", "confine.py")
 SKQD = os.path.expanduser("~/Projects/su2qc-skqd")
 ENC = os.path.expanduser("~/Projects/su2qc-encoding")
+HOME = os.path.expanduser("~")
 
 
 def run_hook(tool, tool_input, cwd=ROOT):
@@ -125,7 +126,7 @@ class BashDenied(unittest.TestCase):
             f"git clone {SKQD}",                              # implicit destination
             "git push origin main" if False else f"git --git-dir={SKQD}/.git reset HEAD~1",
             f"python3 -c \"open('{SKQD}/x','w').write('1')\"",
-            "python3 -c \"import os; os.remove('~/.bashrc')\"",
+            f"python3 -c \"import os; os.remove('{HOME}/.bashrc')\"",
             f"python3 - <<'EOF'\nimport shutil\nshutil.rmtree('{SKQD}/src')\nEOF",
             f"bash -c 'echo x > {ENC}/f'",
             f"sh -c \"rm {SKQD}/a\"",
