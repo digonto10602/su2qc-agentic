@@ -1,0 +1,213 @@
+{
+ "commit": "3d949a6 (+uncommitted builder files)",
+ "date": "2026-12-10",
+ "machine": "desktop, cores 7-9, nice 10",
+ "parameters": "see reports/tests/001; probe scripts in scratch/tester/probe1.py",
+ "seed": "none (deterministic probes)",
+ "runs": {
+  "P1_grandchildren_poll": {
+   "status": "KILLED_CPU",
+   "returncode": -9,
+   "cpu_seconds": 3.14,
+   "peak_rss_bytes": 48861184,
+   "wall_seconds": 1.124421345999508,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "polling"
+  },
+  "P2_mem_tree_poll": {
+   "status": "KILLED_MEMORY",
+   "returncode": -9,
+   "cpu_seconds": 0.12,
+   "peak_rss_bytes": 501075968,
+   "wall_seconds": 0.14488121799968212,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "polling"
+  },
+  "P2b_mem_single_poll": {
+   "status": "KILLED_MEMORY",
+   "returncode": -9,
+   "cpu_seconds": 0.126339,
+   "peak_rss_bytes": 398938112,
+   "wall_seconds": 0.1423401770007331,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "polling"
+  },
+  "P2c_mem_spike_exit_poll": {
+   "status": "KILLED_MEMORY",
+   "returncode": -9,
+   "cpu_seconds": 0.128301,
+   "peak_rss_bytes": 402210816,
+   "wall_seconds": 0.14181207599995105,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "polling"
+  },
+  "P7_true_poll": {
+   "status": "OK",
+   "returncode": 0,
+   "cpu_seconds": 0.000716,
+   "peak_rss_bytes": 11202560,
+   "wall_seconds": 0.11305094199997257,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "polling"
+  },
+  "P9_poll": {
+   "status": "OK",
+   "returncode": 0,
+   "cpu_seconds": 0.01292,
+   "peak_rss_bytes": 11853824,
+   "wall_seconds": 0.11297955099962564,
+   "cores": [
+    7
+   ],
+   "memory_enforcement": "polling"
+  },
+  "P7b_overbudget_poll": {
+   "status": "KILLED_CPU",
+   "returncode": -9,
+   "cpu_seconds": 0.112342,
+   "peak_rss_bytes": 11202560,
+   "wall_seconds": 0.14018065799973556,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "polling"
+  },
+  "wall_poll": {
+   "status": "KILLED_WALL",
+   "returncode": -9,
+   "cpu_seconds": 0.007587999999999999,
+   "peak_rss_bytes": 11202560,
+   "wall_seconds": 1.0815735699998186,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "polling"
+  },
+  "P1_grandchildren_scope": {
+   "status": "KILLED_CPU",
+   "returncode": -9,
+   "cpu_seconds": 3.3,
+   "peak_rss_bytes": 49119232,
+   "wall_seconds": 1.1829411589997108,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "P2_mem_tree_scope": {
+   "status": "KILLED_MEMORY",
+   "returncode": -9,
+   "cpu_seconds": 0.08,
+   "peak_rss_bytes": 11206656,
+   "wall_seconds": 0.1413873749997947,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "P2b_mem_single_scope": {
+   "status": "KILLED_MEMORY",
+   "returncode": -9,
+   "cpu_seconds": 0.099281,
+   "peak_rss_bytes": 320344064,
+   "wall_seconds": 0.14106680799977767,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "P2c_mem_spike_exit_scope": {
+   "status": "KILLED_MEMORY",
+   "returncode": -9,
+   "cpu_seconds": 0.105408,
+   "peak_rss_bytes": 320610304,
+   "wall_seconds": 0.14191803999983676,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "P7_true_scope": {
+   "status": "OK",
+   "returncode": 0,
+   "cpu_seconds": 0.001976,
+   "peak_rss_bytes": 11223040,
+   "wall_seconds": 0.11359482100033347,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "P9_scope": {
+   "status": "OK",
+   "returncode": 0,
+   "cpu_seconds": 0.014755999999999998,
+   "peak_rss_bytes": 11853824,
+   "wall_seconds": 0.11375568600033148,
+   "cores": [
+    7
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "P7b_overbudget_scope": {
+   "status": "KILLED_CPU",
+   "returncode": -9,
+   "cpu_seconds": 0.101411,
+   "peak_rss_bytes": 11223040,
+   "wall_seconds": 0.14514508899992506,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "systemd-scope"
+  },
+  "wall_scope": {
+   "status": "KILLED_WALL",
+   "returncode": -9,
+   "cpu_seconds": 0.009113,
+   "peak_rss_bytes": 11223040,
+   "wall_seconds": 1.0797841710000284,
+   "cores": [
+    7,
+    8,
+    9
+   ],
+   "memory_enforcement": "systemd-scope"
+  }
+ }
+}

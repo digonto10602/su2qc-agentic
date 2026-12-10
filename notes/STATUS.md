@@ -32,7 +32,7 @@
 
 ## Current step
 
-Milestone 1, steps 1.0 (stubs) + 1.1 (runner with limits and machine share) — builder. Next: tester `step` on `test_m1_limits.TestRunLimited`, `TestMachineShare` + discovery count 145.
+Milestone 1, steps 1.0 (stubs) + 1.1 (runner with limits and machine share): builder DONE (uncommitted: `conductor.py`, `engine/`, `tests/unit/`; reports 23/23 limits tests, 31/31 unit tests; found and fixed a nested-scope memory-limit bug). NOW: tester `step` running. On PASS: commit, then step 1.2 (2-minute test wrapper; watch nested runners — builder flag). OOM-noise rule (owner worried by ~84 kernel OOM messages 11:50–12:05, all our deliberate memory-cap tests; no real work killed): memory-kill tests run once per step, only when `engine/limits.py` changes and at milestone gates; next builder task (with step 1.2): name every runner scope `su2qc-agentic-<job id>.scope` via `systemd-run --unit` so the kernel log shows the owner; no adversarial probes that trigger the kernel OOM killer. Builder flags for later: over-budget-but-exited jobs reported KILLED_*; nested runners double-count memory; discovery must run without `-t .`.
 
 Done on Day 1 by the planner: survey `reports/research/002-survey-existing-pipeline-coverage.md` (10 differences from design §3), plan 001, `docs/METHODS.md`, m1 tests (52 deliberate bugs in a prototype: 51 caught, the last is numerically the same rule). Planner disclosures: ran tests once below the 4 GiB floor; ran `ssh-keygen -h` by mistake (`~/.ssh` checked unchanged, newest file 2026-12-07); L5 replay touched the GPU ≈0.5 s; early replays on cores 4–7.
 
