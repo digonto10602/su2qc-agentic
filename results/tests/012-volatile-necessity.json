@@ -1,0 +1,139 @@
+{
+ "L2": {
+  "volatile": [
+   "/runtime_s",
+   "/environment",
+   "/data/timing/*/1"
+  ],
+  "equal": true,
+  "exact": true,
+  "removed": 4,
+  "n_values": 28,
+  "drop_one": {
+   "/runtime_s": {
+    "equal": false,
+    "ndiff": 1
+   },
+   "/environment": {
+    "equal": false,
+    "ndiff": 7
+   },
+   "/data/timing/*/1": {
+    "equal": false,
+    "ndiff": 2
+   }
+  },
+  "removed_paths": [
+   "/data/timing/0/1",
+   "/data/timing/1/1",
+   "/environment",
+   "/runtime_s"
+  ],
+  "sensitivity": {
+   "status_flip": false,
+   "n_leaves_nonvolatile": 28,
+   "n_criteria_leaves": 16,
+   "tested": 44,
+   "undetected": []
+  }
+ },
+ "CV_2x2_info": {
+  "volatile": [
+   "/runtime_s",
+   "/environment"
+  ],
+  "equal": true,
+  "exact": true,
+  "removed": 2,
+  "n_values": 19045,
+  "drop_one": {
+   "/runtime_s": {
+    "equal": false,
+    "ndiff": 1
+   },
+   "/environment": {
+    "equal": false,
+    "ndiff": 7
+   }
+  },
+  "sensitivity": {
+   "status_flip": false,
+   "n_leaves_nonvolatile": 19045,
+   "n_criteria_leaves": 8,
+   "tested": 308,
+   "undetected": []
+  }
+ },
+ "H0_dryrun": {
+  "volatile": [
+   "/runtime_s",
+   "/environment"
+  ],
+  "equal": true,
+  "exact": true,
+  "removed": 2,
+  "n_values": 9105,
+  "drop_one": {
+   "/runtime_s": {
+    "equal": false,
+    "ndiff": 1
+   },
+   "/environment": {
+    "equal": false,
+    "ndiff": 7
+   }
+  },
+  "sensitivity": {
+   "status_flip": false,
+   "n_leaves_nonvolatile": 9105,
+   "n_criteria_leaves": 36,
+   "tested": 334,
+   "undetected": []
+  }
+ },
+ "H0_model": {
+  "volatile": [
+   "/runtime_s",
+   "/environment",
+   "/data/runtimes/analysis_s"
+  ],
+  "equal": true,
+  "exact": true,
+  "removed": 3,
+  "n_values": 858,
+  "drop_one": {
+   "/runtime_s": {
+    "equal": false,
+    "ndiff": 1
+   },
+   "/environment": {
+    "equal": false,
+    "ndiff": 7
+   },
+   "/data/runtimes/analysis_s": {
+    "equal": false,
+    "ndiff": 1
+   }
+  },
+  "alt_data_runtimes": {
+   "equal": true,
+   "removed": [
+    "/data/runtimes",
+    "/environment",
+    "/runtime_s"
+   ]
+  },
+  "removed_paths": [
+   "/data/runtimes/analysis_s",
+   "/environment",
+   "/runtime_s"
+  ],
+  "sensitivity": {
+   "status_flip": false,
+   "n_leaves_nonvolatile": 858,
+   "n_criteria_leaves": 20,
+   "tested": 318,
+   "undetected": []
+  }
+ }
+}

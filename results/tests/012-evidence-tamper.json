@@ -1,0 +1,38 @@
+{
+ "edit_cpu": {
+  "verify_ok": false,
+  "rows": 0,
+  "all_equal": false,
+  "err": "ledger line 4: hash does not match the content (entry edited)"
+ },
+ "edit_status": {
+  "verify_ok": false,
+  "rows": 0,
+  "all_equal": false,
+  "err": "ledger line 6: hash does not match the content (entry edited)"
+ },
+ "cut_tail": {
+  "verify_ok": true,
+  "rows": 7,
+  "all_equal": true,
+  "err": ""
+ },
+ "drop_mid": {
+  "verify_ok": false,
+  "rows": 0,
+  "all_equal": false,
+  "err": "ledger line 4: seq is 4, expected 3 (an entry is missing, added or moved)"
+ },
+ "swap": {
+  "verify_ok": false,
+  "rows": 0,
+  "all_equal": false,
+  "err": "ledger line 2: seq is 2, expected 1 (an entry is missing, added or moved)"
+ },
+ "garbage": {
+  "verify_ok": false,
+  "rows": 0,
+  "all_equal": false,
+  "err": "ledger line 9: not an entry with exactly the keys ['hash', 'prev', 'record', 'seq']"
+ }
+}

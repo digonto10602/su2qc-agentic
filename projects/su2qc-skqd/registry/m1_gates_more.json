@@ -1,0 +1,109 @@
+{
+  "description": "Further small replay tasks of su2qc-skqd (L2, CV_2x2_info, H0_dryrun, H0_model), written against clone commit 33fed93d for milestone 1 step 1.10. Inputs were found by tracing every file the scripts open in a scratch copy (Python audit hook) and checked by replay. Not registered: L5 (see m1_gates.json) and CF_estimator_2x2_info (input not verified).",
+  "tasks": [
+    {
+      "name": "skqd.gate.L2",
+      "stage": 5,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "scripts/laptop_L2_qiskit_check.py"],
+      "environment": "coding",
+      "inputs": ["src", "scripts/laptop_L2_qiskit_check.py"],
+      "outputs": [
+        {"path": "validation/L2.json", "compare": "json", "volatile": ["/runtime_s", "/environment", "/data/timing/*/1"], "reference": "validation/L2.json"}
+      ],
+      "seeds": [
+        {"name": "aer_simulator_and_transpiler", "value": 11, "where": "src/skqd/circuits_qiskit.py:214"}
+      ],
+      "cost": {"kind": "none", "cpu_seconds": 30, "mem_bytes": 1073741824, "cores": 1},
+      "check": {"type": "equal-to-reference"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"},
+      "description": "Laptop gate L2 of su2qc-skqd (Qiskit circuits against the numpy reference at 2x2, CPU sampling, no GPU option).",
+      "notes": "Seed 11 is the default seed of cq.sample (Aer simulator and transpiler), called without a seed at scripts/laptop_L2_qiskit_check.py:87. Volatile: the two wall-clock timing texts at /data/timing/0/1 and /data/timing/1/1 (nested, hence the wildcard); the status, criteria and every other value are compared. Measured 2026-12-10: 3.0 s CPU; Equal and Exact against the stored file with 1, 2 and 4 Rayon threads (the result does not depend on the transpiler thread count, unlike L3), so the pin is one thread."
+    },
+    {
+      "name": "skqd.gate.CV_2x2_info",
+      "stage": 7,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "scripts/gate_CV.py", "--source", "counts", "data/hardware/H0_2x2_ibm_kingston/counts", "--model", "2"],
+      "environment": "coding",
+      "inputs": [
+        "src",
+        "scripts/gate_CV.py",
+        "scripts/gate_H0_2x2.py",
+        "scripts/gate_H0_ddtest.py",
+        "scripts/gate_H0_kpilot.py",
+        "data/references.json",
+        "data/hardware/H0_2x2_ibm_kingston/counts",
+        "validation/H0_2x2.json"
+      ],
+      "outputs": [
+        {"path": "validation/CV_2x2_info.json", "compare": "json", "volatile": ["/runtime_s", "/environment"], "reference": "validation/CV_2x2_info.json"}
+      ],
+      "seeds": [
+        {"name": "draw_seeds_2030_to_2049_first", "value": 2030, "where": "scripts/gate_CV.py:74"}
+      ],
+      "cost": {"kind": "none", "cpu_seconds": 30, "mem_bytes": 1073741824, "cores": 1},
+      "check": {"type": "equal-to-reference"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"},
+      "description": "Gate CV_2x2_info of su2qc-skqd (convergence curves on the recorded ibm_kingston counts; information only).",
+      "notes": "Nothing volatile beyond the runtime and the environment block: the stored file and the replay are Equal and Exact (measured 2026-12-10: 4.5 s CPU). The 20 draw seeds are the consecutive integers 2030..2049 (DRAW_SEEDS_2X2 = range(2030, 2050) at scripts/gate_CV.py:74, used as np.random.default_rng(int(ds)) at scripts/gate_CV.py:1339); the registry lists the first, since a seed entry holds one integer. The script reads validation/H0_2x2.json and data/references.json as inputs and imports three further gate scripts for their constants."
+    },
+    {
+      "name": "skqd.gate.H0_dryrun",
+      "stage": 7,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "scripts/gate_H0.py", "--counts", "data/hardware/H0_dryrun/counts", "--out", "H0_dryrun"],
+      "environment": "coding",
+      "inputs": [
+        "src",
+        "scripts/gate_H0.py",
+        "scripts/gate_H0P.py",
+        "scripts/h0_backends.py",
+        "data/hardware/H0_dryrun/counts",
+        "validation/H0P.json"
+      ],
+      "outputs": [
+        {"path": "validation/H0_dryrun.json", "compare": "json", "volatile": ["/runtime_s", "/environment"], "reference": "validation/H0_dryrun.json"}
+      ],
+      "seeds": [],
+      "cost": {"kind": "none", "cpu_seconds": 30, "mem_bytes": 1073741824, "cores": 1},
+      "check": {"type": "equal-to-reference"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"},
+      "description": "Gate H0_dryrun of su2qc-skqd (H0 analysis on the stored dry-run counts).",
+      "notes": "No random numbers are drawn on this path (the random-string acceptance is an exhaustive count over all bit strings; SCHEDULE_SEED of gate_H0P.py is not used). Nothing volatile beyond the runtime and the environment block: Equal and Exact (measured 2026-12-10: 2.5 s CPU)."
+    },
+    {
+      "name": "skqd.gate.H0_model",
+      "stage": 7,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "scripts/gate_H0_model.py"],
+      "environment": "coding",
+      "inputs": [
+        "src",
+        "scripts/gate_H0_model.py",
+        "scripts/gate_H0P.py",
+        "scripts/h0_backends.py",
+        "data/hardware/H0_diag_J1/counts",
+        "data/hardware/H0_diag_J2/counts",
+        "data/hardware/H0_diag_J3/counts",
+        "data/hardware/H0_diag_J4/counts",
+        "data/hardware/H0_ibm_fez/calibration_20260922T1400Z.json",
+        "data/hardware/H0_ibm_fez_canary/counts",
+        "data/hardware/H0_model",
+        "data/hardware/H0_prep/index.json",
+        "data/hardware/H0_prep/circuits"
+      ],
+      "outputs": [
+        {"path": "validation/H0_model.json", "compare": "json", "volatile": ["/runtime_s", "/environment", "/data/runtimes/analysis_s"], "reference": "validation/H0_model.json"}
+      ],
+      "seeds": [
+        {"name": "schedule_seed_transpiler", "value": 7, "where": "scripts/gate_H0P.py:471"}
+      ],
+      "cost": {"kind": "none", "cpu_seconds": 30, "mem_bytes": 1073741824, "cores": 1},
+      "check": {"type": "equal-to-reference"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"},
+      "description": "Gate H0_model of su2qc-skqd (post-diction of the H0 hardware counts by the noise model, from stored Aer samples).",
+      "notes": "Seed 7 (SCHEDULE_SEED) is copied into the output at scripts/gate_H0_model.py:465; the Aer seeds 11, 2011, 4011 and 6011 are in the names of the stored sample files, not drawn at run time. Volatile: the wall-clock time /data/runtimes/analysis_s (the only key under /data/runtimes; nested). No simulation is run: the seeded Aer samples are read from data/hardware/H0_model. Measured 2026-12-10: 1.0 s CPU; Equal and Exact apart from that key."
+    }
+  ]
+}

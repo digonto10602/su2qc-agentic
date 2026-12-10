@@ -1,0 +1,38 @@
+{
+ "skqd.gate.L2 RAYON_NUM_THREADS=4": {
+  "status": "EQUAL",
+  "cmp": [
+   [
+    "validation/L2.json",
+    true,
+    true
+   ]
+  ],
+  "cpu": 2.905121,
+  "rss_MiB": 193.85546875
+ },
+ "skqd.gate.L2 RAYON_NUM_THREADS=2": {
+  "status": "EQUAL",
+  "cmp": [
+   [
+    "validation/L2.json",
+    true,
+    true
+   ]
+  ],
+  "cpu": 2.859622,
+  "rss_MiB": 193.765625
+ },
+ "skqd.gate.H0_dryrun OMP_NUM_THREADS=4": {
+  "status": "EQUAL",
+  "cmp": [
+   [
+    "validation/H0_dryrun.json",
+    true,
+    true
+   ]
+  ],
+  "cpu": 2.3676310000000003,
+  "rss_MiB": 109.15625
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "commit": "0114447",
+ "clone_commit": "33fed93d",
+ "date": "2026-12-10",
+ "cores": "7-9",
+ "seeds": "none drawn by tester; task seeds as in registry",
+ "ledger_scratch": "scratch/tester/rp_s110/ledger.jsonl (4 entries, head seq 3 hash 81b54d23dc6616d0fe4db3d8f340d273b85656ead8d1b6f3c370a2156ed00293)",
+ "real_ledger_head": {
+  "seq": 7,
+  "hash": "b7c76627de85e4b5fd3cd06064ff04706d32993291bef081774782db7dc217dd"
+ },
+ "replays": {
+  "L2": {
+   "rc": 0,
+   "status": "EQUAL",
+   "wall": 3.5,
+   "child_cpu_incl_conductor": 3.0,
+   "run": {
+    "status": "OK",
+    "returncode": 0,
+    "cpu_seconds": 2.713695,
+    "peak_rss_bytes": 203239424,
+    "wall_seconds": 2.813675595996756,
+    "cores": [
+     9
+    ],
+    "memory_enforcement": "systemd-scope"
+   },
+   "seq": 0,
+   "n_cmp": 1,
+   "cmp": [
+    [
+     "validation/L2.json",
+     true,
+     true,
+     false
+    ]
+   ],
+   "stderr": ""
+  },
+  "CV_2x2_info": {
+   "rc": 0,
+   "status": "EQUAL",
+   "wall": 4.8,
+   "child_cpu_incl_conductor": 4.4,
+   "run": {
+    "status": "OK",
+    "returncode": 0,
+    "cpu_seconds": 3.956552,
+    "peak_rss_bytes": 130420736,
+    "wall_seconds": 4.113127939999686,
+    "cores": [
+     7
+    ],
+    "memory_enforcement": "systemd-scope"
+   },
+   "seq": 1,
+   "n_cmp": 1,
+   "cmp": [
+    [
+     "validation/CV_2x2_info.json",
+     true,
+     true,
+     false
+    ]
+   ],
+   "stderr": ""
+  },
+  "H0_dryrun": {
+   "rc": 0,
+   "status": "EQUAL",
+   "wall": 3.4,
+   "child_cpu_incl_conductor": 3.0,
+   "run": {
+    "status": "OK",
+    "returncode": 0,
+    "cpu_seconds": 2.549837,
+    "peak_rss_bytes": 114331648,
+    "wall_seconds": 2.668549616999371,
+    "cores": [
+     8
+    ],
+    "memory_enforcement": "systemd-scope"
+   },
+   "seq": 2,
+   "n_cmp": 1,
+   "cmp": [
+    [
+     "validation/H0_dryrun.json",
+     true,
+     true,
+     false
+    ]
+   ],
+   "stderr": ""
+  },
+  "H0_model": {
+   "rc": 0,
+   "status": "EQUAL",
+   "wall": 1.9,
+   "child_cpu_incl_conductor": 1.4,
+   "run": {
+    "status": "OK",
+    "returncode": 0,
+    "cpu_seconds": 1.074785,
+    "peak_rss_bytes": 110686208,
+    "wall_seconds": 1.1563862879993394,
+    "cores": [
+     7
+    ],
+    "memory_enforcement": "systemd-scope"
+   },
+   "seq": 3,
+   "n_cmp": 1,
+   "cmp": [
+    [
+     "validation/H0_model.json",
+     true,
+     true,
+     false
+    ]
+   ],
+   "stderr": ""
+  }
+ }
+}

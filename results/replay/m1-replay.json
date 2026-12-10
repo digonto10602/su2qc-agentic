@@ -1,0 +1,312 @@
+{
+ "all_equal": true,
+ "head": {
+  "hash": "b7c76627de85e4b5fd3cd06064ff04706d32993291bef081774782db7dc217dd",
+  "seq": 7
+ },
+ "ledger": "ledger/runs.jsonl",
+ "n_entries": 8,
+ "n_equal": 8,
+ "rows": [
+  {
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "comparisons": [
+    {
+     "byte_identical": false,
+     "equal": true,
+     "error": null,
+     "exact": true,
+     "output": "validation/E2.json"
+    }
+   ],
+   "cpu_seconds": 4.415344,
+   "environment": {
+    "name": "coding",
+    "python": "~/miniforge3/envs/coding/bin/python",
+    "python_version": "3.12.16"
+   },
+   "hash": "45aae4ce15493288f986eb4164d0f232d9401fb296fd87b1f32a2b9cca24c5b6",
+   "limits": {
+    "cores": 1,
+    "cpu_seconds": 30,
+    "mem_bytes": 1073741824
+   },
+   "n_inputs": 42,
+   "peak_rss_bytes": 150958080,
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "reason": "",
+   "refused_by": null,
+   "returncode": 0,
+   "run_status": "OK",
+   "seq": 0,
+   "status": "EQUAL",
+   "task": "skqd.gate.E2",
+   "task_sha256": "2fa5fa63a3cbad7ebee4f8bf157e469c32256a936e21a623f4b9e7eb205874a4",
+   "wall_seconds": 4.551539820000471
+  },
+  {
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "comparisons": [
+    {
+     "byte_identical": false,
+     "equal": true,
+     "error": null,
+     "exact": false,
+     "output": "validation/CS.json"
+    }
+   ],
+   "cpu_seconds": 2.935586,
+   "environment": {
+    "name": "coding",
+    "python": "~/miniforge3/envs/coding/bin/python",
+    "python_version": "3.12.16"
+   },
+   "hash": "4fd3c502846433d231807e36bfc788ad59efd812a5bc7846e1796575a22bf904",
+   "limits": {
+    "cores": 1,
+    "cpu_seconds": 30,
+    "mem_bytes": 1073741824
+   },
+   "n_inputs": 42,
+   "peak_rss_bytes": 611917824,
+   "prev": "45aae4ce15493288f986eb4164d0f232d9401fb296fd87b1f32a2b9cca24c5b6",
+   "reason": "",
+   "refused_by": null,
+   "returncode": 0,
+   "run_status": "OK",
+   "seq": 1,
+   "status": "EQUAL",
+   "task": "skqd.gate.CS",
+   "task_sha256": "8365dbbd1bf9cdbcea1ac9d3d73aee28e1b6597af5292b8852ccbdddc729f03b",
+   "wall_seconds": 3.057703926002432
+  },
+  {
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "comparisons": [
+    {
+     "byte_identical": false,
+     "equal": true,
+     "error": null,
+     "exact": false,
+     "output": "validation/E3.json"
+    },
+    {
+     "byte_identical": false,
+     "equal": true,
+     "error": null,
+     "exact": false,
+     "output": "data/references.json"
+    }
+   ],
+   "cpu_seconds": 17.422797,
+   "environment": {
+    "name": "coding",
+    "python": "~/miniforge3/envs/coding/bin/python",
+    "python_version": "3.12.16"
+   },
+   "hash": "af722adb453fe5bc4e3307cb2793dd4017ad1826fce7bc9919148fc15b5a4e8d",
+   "limits": {
+    "cores": 1,
+    "cpu_seconds": 60,
+    "mem_bytes": 1073741824
+   },
+   "n_inputs": 43,
+   "peak_rss_bytes": 226979840,
+   "prev": "4fd3c502846433d231807e36bfc788ad59efd812a5bc7846e1796575a22bf904",
+   "reason": "",
+   "refused_by": null,
+   "returncode": 0,
+   "run_status": "OK",
+   "seq": 2,
+   "status": "EQUAL",
+   "task": "skqd.gate.E3",
+   "task_sha256": "c2c77a78c504f2cdaf72e062ea6ddd7b69667353e656e984bf6f66ed9286a7c0",
+   "wall_seconds": 17.57167193100031
+  },
+  {
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "comparisons": [
+    {
+     "byte_identical": false,
+     "equal": true,
+     "error": null,
+     "exact": true,
+     "output": "validation/L3.json"
+    }
+   ],
+   "cpu_seconds": 10.7249,
+   "environment": {
+    "name": "coding",
+    "python": "~/miniforge3/envs/coding/bin/python",
+    "python_version": "3.12.16"
+   },
+   "hash": "a51b6f9beeb7ff74052a412c5452f477fc9b62ca467fd045cb867469f6c12054",
+   "limits": {
+    "cores": 2,
+    "cpu_seconds": 60,
+    "mem_bytes": 1073741824
+   },
+   "n_inputs": 42,
+   "peak_rss_bytes": 563453952,
+   "prev": "af722adb453fe5bc4e3307cb2793dd4017ad1826fce7bc9919148fc15b5a4e8d",
+   "reason": "",
+   "refused_by": null,
+   "returncode": 1,
+   "run_status": "FAILED",
+   "seq": 3,
+   "status": "EQUAL",
+   "task": "skqd.gate.L3",
+   "task_sha256": "8a3cf0cd620abe6793a7910adc51325c7f20fad1df6c9fcb572a30b6a2357cf3",
+   "wall_seconds": 8.453576155003248
+  },
+  {
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "comparisons": [
+    {
+     "byte_identical": false,
+     "equal": true,
+     "error": null,
+     "exact": true,
+     "output": "validation/L2.json"
+    }
+   ],
+   "cpu_seconds": 2.901455,
+   "environment": {
+    "name": "coding",
+    "python": "~/miniforge3/envs/coding/bin/python",
+    "python_version": "3.12.16"
+   },
+   "hash": "52085db7c6bf06f18d588c476a1e40686e0919819b5a5e387c2e21a7a061b61c",
+   "limits": {
+    "cores": 1,
+    "cpu_seconds": 30,
+    "mem_bytes": 1073741824
+   },
+   "n_inputs": 42,
+   "peak_rss_bytes": 203235328,
+   "prev": "a51b6f9beeb7ff74052a412c5452f477fc9b62ca467fd045cb867469f6c12054",
+   "reason": "",
+   "refused_by": null,
+   "returncode": 0,
+   "run_status": "OK",
+   "seq": 4,
+   "status": "EQUAL",
+   "task": "skqd.gate.L2",
+   "task_sha256": "63f0a731e80adf7c82bf073f5faf75239156690d86b05b3c7413554ae8bcfdb4",
+   "wall_seconds": 3.0310227099980693
+  },
+  {
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "comparisons": [
+    {
+     "byte_identical": false,
+     "equal": true,
+     "error": null,
+     "exact": true,
+     "output": "validation/CV_2x2_info.json"
+    }
+   ],
+   "cpu_seconds": 3.905183,
+   "environment": {
+    "name": "coding",
+    "python": "~/miniforge3/envs/coding/bin/python",
+    "python_version": "3.12.16"
+   },
+   "hash": "dcdb549c97318c9e044e43d211d1cdcc01c1f101d27a8c4304e4ea7bcfd6d693",
+   "limits": {
+    "cores": 1,
+    "cpu_seconds": 30,
+    "mem_bytes": 1073741824
+   },
+   "n_inputs": 77,
+   "peak_rss_bytes": 130154496,
+   "prev": "52085db7c6bf06f18d588c476a1e40686e0919819b5a5e387c2e21a7a061b61c",
+   "reason": "",
+   "refused_by": null,
+   "returncode": 0,
+   "run_status": "OK",
+   "seq": 5,
+   "status": "EQUAL",
+   "task": "skqd.gate.CV_2x2_info",
+   "task_sha256": "1319e772159cd8d7ddcf55147e211d66cb1c2b0d05b06ecb4180f3c3659a673e",
+   "wall_seconds": 4.007491887001379
+  },
+  {
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "comparisons": [
+    {
+     "byte_identical": false,
+     "equal": true,
+     "error": null,
+     "exact": true,
+     "output": "validation/H0_dryrun.json"
+    }
+   ],
+   "cpu_seconds": 2.418379,
+   "environment": {
+    "name": "coding",
+    "python": "~/miniforge3/envs/coding/bin/python",
+    "python_version": "3.12.16"
+   },
+   "hash": "cb08e900801229ec5c5d523e27d3b9b61d286b916977f6a179c5f3c575cd37db",
+   "limits": {
+    "cores": 1,
+    "cpu_seconds": 30,
+    "mem_bytes": 1073741824
+   },
+   "n_inputs": 171,
+   "peak_rss_bytes": 114384896,
+   "prev": "dcdb549c97318c9e044e43d211d1cdcc01c1f101d27a8c4304e4ea7bcfd6d693",
+   "reason": "",
+   "refused_by": null,
+   "returncode": 0,
+   "run_status": "OK",
+   "seq": 6,
+   "status": "EQUAL",
+   "task": "skqd.gate.H0_dryrun",
+   "task_sha256": "8131eca9bc4cf0c403d6072831062fd6c25da33baed726bc20f314cf4e67b8aa",
+   "wall_seconds": 2.489690774000337
+  },
+  {
+   "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
+   "comparisons": [
+    {
+     "byte_identical": false,
+     "equal": true,
+     "error": null,
+     "exact": true,
+     "output": "validation/H0_model.json"
+    }
+   ],
+   "cpu_seconds": 0.9564900000000001,
+   "environment": {
+    "name": "coding",
+    "python": "~/miniforge3/envs/coding/bin/python",
+    "python_version": "3.12.16"
+   },
+   "hash": "b7c76627de85e4b5fd3cd06064ff04706d32993291bef081774782db7dc217dd",
+   "limits": {
+    "cores": 1,
+    "cpu_seconds": 30,
+    "mem_bytes": 1073741824
+   },
+   "n_inputs": 325,
+   "peak_rss_bytes": 111415296,
+   "prev": "cb08e900801229ec5c5d523e27d3b9b61d286b916977f6a179c5f3c575cd37db",
+   "reason": "",
+   "refused_by": null,
+   "returncode": 0,
+   "run_status": "OK",
+   "seq": 7,
+   "status": "EQUAL",
+   "task": "skqd.gate.H0_model",
+   "task_sha256": "117a80b93d07aff47b84b168deb43ee2d9b11c852d63d0d5aea0d68212a1da34",
+   "wall_seconds": 1.1022192789969267
+  }
+ ],
+ "verify": {
+  "entries": 8,
+  "error": null,
+  "ok": true
+ }
+}
