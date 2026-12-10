@@ -1,0 +1,1696 @@
+{
+ "rows": [
+  {
+   "group": "verify",
+   "label": "owner signature, owner list",
+   "expect": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "owner signature, list with namespaces=\"su2qc-agentic\"",
+   "expect": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "list restricted to namespace git",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "list gives the key to another identity",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "list holds only the stranger under owner",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "stranger's signature",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "owner signed in namespace git",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "owner signed in namespace file",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "identity argument other than owner",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "namespace argument other than su2qc-agentic",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "signature of doc.json used for doc2.json",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "file changed by one trailing space",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "file restored",
+   "expect": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "missing signature file",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "missing file",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "missing signer list",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "empty signer list",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "garbage signer list",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "garbage signature",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "empty signature",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "signature with one block altered",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "directory as file",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "tool does not exist",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "tool is /bin/false",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "tool is /bin/true (rc 0, no Good)",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "tool is empty text",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "tool is a directory",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "tool is python (rc 2)",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "bad argument: NUL in path",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "bad argument: None file",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "bad argument: None signers",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "bad argument: int",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "tool prints Good but exits 1",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "tool exits 0 but prints Bad",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "tool exits 0, Good only on stderr",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "tool hangs (timeout patched to 2 s)",
+   "expect": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "verify",
+   "label": "hang returns within timeout + 3 s",
+   "expect": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "free short task",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds exactly 120 passes",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds 120.0001 needs long-run",
+   "expect": "LongRunError",
+   "got": "LongRunError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds 121 needs long-run",
+   "expect": "LongRunError",
+   "got": "LongRunError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds 1e9",
+   "expect": "LongRunError",
+   "got": "LongRunError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'paid' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'Paid' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'quantum' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'NONE' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'None' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind ' none' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'none ' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'none\\n' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'non\u0435' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind '' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'free' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'gpu-hours' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 'hardware' without approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind None (not text)",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind 0 (not text)",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind True (not text)",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind ['none'] (not text)",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost.kind {'none': 1} (not text)",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "kind none, max_spend 0",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "kind none, max_spend 0.0",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "kind none, max_spend 1 (contradictory)",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "kind none, max_spend 0.01",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "kind none, max_spend True",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "kind none, max_spend False",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "kind none, max_spend NaN (cannot be hashed)",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "kind none, max_spend -1",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "kind none, max_spend \"0\"",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds True",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds False",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds nan",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds inf",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds -1",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds 0",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds '30'",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds None",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cpu_seconds [30]",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "no cost",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "no name",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "cost is a list",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "task is a list",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "task is None",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "task",
+   "label": "unhashable task content",
+   "expect": "GuardError",
+   "got": "GuardError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "paid task, no approvals",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "paid task with signed paid-task approval",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "key order of the task does not matter",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "same task with max_spend 6 (voided)",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "same task other name",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "same task other command",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "same task, one note added",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "approvals_dir None",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "approvals_dir missing",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "allowed_signers None",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "allowed_signers empty file",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "approval verified against stranger-only list",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "stranger's signature on a paid approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "paid approval signed in namespace git",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "paid approval without .sig",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "paid approval edited after signing",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "long-run approval does not pay",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "threshold-change approval does not pay",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "paid approval for another subject",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "paid approval for another digest",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "paid approval with upper-case digest",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "kind with other case",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "junk, list and 2 MiB files beside a good approval",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "a directory named dir.json",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "approval",
+   "label": "approval with an extra key (still signed)",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "long",
+   "label": "long free task, no approval",
+   "expect": "LongRunError",
+   "got": "LongRunError",
+   "ok": true
+  },
+  {
+   "group": "long",
+   "label": "with long-run approval",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "long",
+   "label": "longer (601 s) voids it",
+   "expect": "LongRunError",
+   "got": "LongRunError",
+   "ok": true
+  },
+  {
+   "group": "long",
+   "label": "paid-task approval does not allow long run",
+   "expect": "LongRunError",
+   "got": "LongRunError",
+   "ok": true
+  },
+  {
+   "group": "both",
+   "label": "paid+long with only paid approval",
+   "expect": "LongRunError",
+   "got": "LongRunError",
+   "ok": true
+  },
+  {
+   "group": "both",
+   "label": "paid+long with only long approval",
+   "expect": "PaidTaskError",
+   "got": "PaidTaskError",
+   "ok": true
+  },
+  {
+   "group": "both",
+   "label": "paid+long with both",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "manifest keys relative and sorted",
+   "expect": "['thr/a.json', 'thr/b.json']",
+   "got": "['thr/a.json', 'thr/b.json']",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "manifest digest = sha256",
+   "expect": "7022624830f97ca59938648d716d30aa98c509116a011b84bb6d65788b3dc7b5",
+   "got": "7022624830f97ca59938648d716d30aa98c509116a011b84bb6d65788b3dc7b5",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "unchanged",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "file changed, no approval",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "signed approval of this content",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "changed again, old approval",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "approval names another file",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "approval of kind paid-task",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "stranger's approval",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "approval subject written ./thr/a.json",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "good approval again",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "approval against allowed_signers=None",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "file restored to locked content (approval irrelevant)",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "locked file removed",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "locked file replaced by a symlink to another file",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: malformed JSON",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: no files key",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: files is a list",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: digest not text",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: empty file",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: entry ./thr/a.json",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: entry ../x",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: absolute entry",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: entry is the project folder",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: entry is a directory",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: missing lock file",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "lock file: lock file top-level list",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "empty manifest {\"files\": {}} passes (nothing locked)",
+   "expect": "passes",
+   "got": "passes",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "manifest of absolute path outside",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "manifest of ../x",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "manifest of directory",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "threshold",
+   "label": "manifest of missing",
+   "expect": "ThresholdChangeError",
+   "got": "ThresholdChangeError",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed src/x.py",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed results/new.json",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed src/sub/deep/new.txt",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed tests/acceptance-x/foo",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed tests/test_x.py",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed owner2/x",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed configs/x",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed prompts/000-kickoff.md.bak",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed prompts/001-plan.md",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed ledger2/x",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed .github/x",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed .claude-x/y",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed work/su2qc-skqd-extra/x",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed work/other/x",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed a b/c",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "allowed Q/x",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'tests/acceptance/m1/test_x.py'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'tests/acceptance'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'tests/acceptance/'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'tests/acceptance/../acceptance/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'tests/./acceptance/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'src/../tests/acceptance/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'owner/approvals/new.json'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'owner/thresholds.lock.json'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'owner'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'config/resources.json'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '.claude/settings.json'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '.git/config'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '.git'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'ledger/runs.jsonl'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'prompts/000-kickoff.md'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'work/su2qc-skqd/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'work/su2qc-skqd'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'work/su2qc-encoding/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'work/memory-notes/n.md'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'src/link_to_owner/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'results/link_acc/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'results/link_acc'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'results/link_out/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'results/rel_link/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'results/dangling'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'results/kick_link'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '../outside/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '..'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '.'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused ''",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '   '",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '~/Projects/su2qc-agentic/scratch/tester/gp/w/q'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '~/Projects/su2qc-agentic/scratch/tester/gp/w/q/'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '~/Projects/su2qc-agentic/scratch/tester/gp/w/q-evil/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '~/Projects/su2qc-agentic/scratch/tester/gp/w/q-evil/owner/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '/etc/passwd'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '/tmp/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '~'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '~/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '~root/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused '../q-evil/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'src/../../q-evil/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "refused 'results/link_out'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "type/odd b'tests/acceptance/x'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "type/odd b'src/ok.py'",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "type/odd None",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "type/odd 5",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "type/odd 'a\\x00b'",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "type/odd '~/Projects/su2qc-agentic/scratch/tester/gp/w/q/",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "type/odd '~/Projects/su2qc-agentic/scratch/tester/gp/w/ql",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "type/odd '~/Projects/su2qc-agentic/scratch/tester/gp/w/ql",
+   "expect": "refused",
+   "got": "allowed",
+   "ok": false
+  },
+  {
+   "group": "path",
+   "label": "loop symlink (informational: write would fail anyway)",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "root given with trailing slash",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "root given as a symlink to the project",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "root as symlink, ordinary path",
+   "expect": "allowed",
+   "got": "allowed",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "root given as relative path",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "root is a file-like nonsense",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "root None",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "evil sibling as root candidate: path inside q-evil with root q",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "root q-evil vs path in q (prefix without separator the other way)",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "sibling q2 (shares text prefix of root q)",
+   "expect": "refused",
+   "got": "refused",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "changeset names the offender",
+   "expect": "named",
+   "got": "named",
+   "ok": true
+  },
+  {
+   "group": "path",
+   "label": "changeset all fine",
+   "expect": "ok",
+   "got": "ok",
+   "ok": true
+  },
+  {
+   "group": "calls",
+   "label": "engine made ssh-keygen calls (count > 50)",
+   "expect": "True",
+   "got": "False",
+   "ok": false
+  },
+  {
+   "group": "calls",
+   "label": "every engine call has -f",
+   "expect": "0",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "calls",
+   "label": "every engine call is \"-Y verify\" (never sign, never keygen)",
+   "expect": "0",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "calls",
+   "label": "every engine call gives -n su2qc-agentic",
+   "expect": "0",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "calls",
+   "label": "every engine call has stdin set (file or /dev/null)",
+   "expect": "0",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "calls",
+   "label": "every engine call has a timeout",
+   "expect": "0",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "calls",
+   "label": "the -f argument is always the signers file given",
+   "expect": "0",
+   "got": "0",
+   "ok": true
+  }
+ ],
+ "n_engine_calls": 41,
+ "sample_calls": [
+  {
+   "argv": [
+    "ssh-keygen",
+    "-Y",
+    "verify",
+    "-f",
+    "~/Projects/su2qc-agentic/scratch/tester/gp/w/allowed_signers",
+    "-I",
+    "owner",
+    "-n",
+    "su2qc-agentic",
+    "-s",
+    "~/Projects/su2qc-agentic/scratch/tester/gp/w/doc.json.sig"
+   ],
+   "stdin": true,
+   "timeout": 30
+  },
+  {
+   "argv": [
+    "ssh-keygen",
+    "-Y",
+    "verify",
+    "-f",
+    "~/Projects/su2qc-agentic/scratch/tester/gp/w/allowed_signers_ns",
+    "-I",
+    "owner",
+    "-n",
+    "su2qc-agentic",
+    "-s",
+    "~/Projects/su2qc-agentic/scratch/tester/gp/w/doc.json.sig"
+   ],
+   "stdin": true,
+   "timeout": 30
+  },
+  {
+   "argv": [
+    "ssh-keygen",
+    "-Y",
+    "verify",
+    "-f",
+    "~/Projects/su2qc-agentic/scratch/tester/gp/w/allowed_signers_git",
+    "-I",
+    "owner",
+    "-n",
+    "su2qc-agentic",
+    "-s",
+    "~/Projects/su2qc-agentic/scratch/tester/gp/w/doc.json.sig"
+   ],
+   "stdin": true,
+   "timeout": 30
+  }
+ ]
+}
