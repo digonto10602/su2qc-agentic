@@ -1,0 +1,395 @@
+{
+ "independent hash chain recompute (5 entries, genesis 64 zeros, non-ASCII text)": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "head equals last hash": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "edit_one_byte: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "ws_after_colon: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "ws_trailing_space: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "crlf: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "extra_blank_line: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "delete_middle: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "swap_lines_1_2: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "duplicate_line: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "torn_last_line_half: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "torn_last_line_missing_newline: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "torn_one_byte_of_last: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "bom_prefix: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "invalid_utf8: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "hash_uppercase: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "seq_as_float: verify()": {
+  "got": "ok",
+  "expected": "LedgerError",
+  "pass": false
+ },
+ "extra_key_in_entry: verify()": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "empty_file: verify()": {
+  "got": "ok",
+  "expected": "ok",
+  "pass": true
+ },
+ "cut_tail_2_entries: verify()": {
+  "got": "ok",
+  "expected": "ok",
+  "pass": true
+ },
+ "cut_tail_2_entries: verify(anchor)": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "cut_all: verify()": {
+  "got": "ok",
+  "expected": "ok",
+  "pass": true
+ },
+ "cut_all: verify(anchor)": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "rewritten_consistent_chain: verify()": {
+  "got": "ok",
+  "expected": "ok",
+  "pass": true
+ },
+ "rewritten_consistent_chain: verify(anchor)": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "anchor of intact ledger": {
+  "got": [
+   "ok",
+   5
+  ],
+  "expected": [
+   "ok",
+   5
+  ],
+  "pass": true
+ },
+ "anchor wrong hash": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "anchor seq beyond": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "anchor older entry still valid": {
+  "got": [
+   "ok",
+   5
+  ],
+  "expected": [
+   "ok",
+   5
+  ],
+  "pass": true
+ },
+ "bad anchor {'seq': True, 'hash': 'x'}": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "bad anchor {'seq': -1, 'hash': 'x'}": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "bad anchor 'abc'": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "bad anchor {'seq': 1}": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "bad anchor {'seq': 1, 'hash': 'x', 'extra': 1}": {
+  "got": "LedgerError",
+  "expected": "LedgerError",
+  "pass": true
+ },
+ "append on damaged (edit_one_byte): refused and bytes unchanged": {
+  "got": [
+   "refused",
+   true
+  ],
+  "expected": [
+   "refused",
+   true
+  ],
+  "pass": true
+ },
+ "append on damaged (ws_after_colon): refused and bytes unchanged": {
+  "got": [
+   "refused",
+   true
+  ],
+  "expected": [
+   "refused",
+   true
+  ],
+  "pass": true
+ },
+ "append on damaged (delete_middle): refused and bytes unchanged": {
+  "got": [
+   "refused",
+   true
+  ],
+  "expected": [
+   "refused",
+   true
+  ],
+  "pass": true
+ },
+ "append on damaged (swap_lines_1_2): refused and bytes unchanged": {
+  "got": [
+   "refused",
+   true
+  ],
+  "expected": [
+   "refused",
+   true
+  ],
+  "pass": true
+ },
+ "append on damaged (torn_last_line_half): refused and bytes unchanged": {
+  "got": [
+   "refused",
+   true
+  ],
+  "expected": [
+   "refused",
+   true
+  ],
+  "pass": true
+ },
+ "append on damaged (torn_last_line_missing_newline): refused and bytes unchanged": {
+  "got": [
+   "refused",
+   true
+  ],
+  "expected": [
+   "refused",
+   true
+  ],
+  "pass": true
+ },
+ "append on damaged (bom_prefix): refused and bytes unchanged": {
+  "got": [
+   "refused",
+   true
+  ],
+  "expected": [
+   "refused",
+   true
+  ],
+  "pass": true
+ },
+ "append on damaged (crlf): refused and bytes unchanged": {
+  "got": [
+   "refused",
+   true
+  ],
+  "expected": [
+   "refused",
+   true
+  ],
+  "pass": true
+ },
+ "append hitting a real write limit (partial write): LedgerError, file restored byte-for-byte": {
+  "got": [
+   true,
+   true
+  ],
+  "expected": [
+   true,
+   true
+  ],
+  "pass": true
+ },
+ "ledger still verifies and appends after the failed write": {
+  "got": [
+   [
+    "ok",
+    2
+   ],
+   2
+  ],
+  "expected": [
+   [
+    "ok",
+    2
+   ],
+   2
+  ],
+  "pass": true
+ },
+ "readers on a missing file: [] / None / ok 0": {
+  "got": [
+   [],
+   null,
+   [
+    "ok",
+    0
+   ]
+  ],
+  "expected": [
+   [],
+   null,
+   [
+    "ok",
+    0
+   ]
+  ],
+  "pass": true
+ },
+ "readers created neither file nor folder": {
+  "got": [
+   false,
+   false
+  ],
+  "expected": [
+   false,
+   false
+  ],
+  "pass": true
+ },
+ "record check: missing field": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "record check: not dict": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "record check: empty task": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "record check: commit int": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "record check: env list": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "record check: NaN": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "record check: inf": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "record check: bytes": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "record check: tuple key": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "record check: set": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "record check: object": {
+  "got": "refused",
+  "expected": "refused",
+  "pass": true
+ },
+ "empty-record check left file absent or empty": {
+  "got": true,
+  "expected": true,
+  "pass": true
+ },
+ "returned entry not aliasing caller record": {
+  "got": "EQUAL",
+  "expected": "EQUAL",
+  "pass": true
+ }
+}
