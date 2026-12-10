@@ -1,0 +1,17 @@
+{
+  "description": "Named interpreters used by registered tasks. 'python' is what {python} stands for in a task command. Verified to exist on 2026-12-10; never modified by the conductor.",
+  "environments": {
+    "coding": {
+      "python": "~/miniforge3/envs/coding/bin/python",
+      "read_only": true,
+      "env": {"PYTHONDONTWRITEBYTECODE": "1"},
+      "description": "Existing conda environment with numpy, scipy, qiskit, cudaq (Python 3.12). Used read-only: nothing is installed into it."
+    },
+    "system": {
+      "python": "/usr/bin/python3",
+      "read_only": true,
+      "env": {"PYTHONDONTWRITEBYTECODE": "1"},
+      "description": "System Python, standard library only. The conductor itself runs in it."
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "description": "Milestone-1 replay tasks of su2qc-skqd, written against clone commit 33fed93d. L5 (CUDA-Q check) is deliberately not registered: pending owner decision 11.3 (target qpp-cpu).",
+  "tasks": [
+    {
+      "name": "skqd.gate.E2",
+      "stage": 7,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "scripts/gate_E2.py"],
+      "environment": "coding",
+      "inputs": ["src", "scripts/gate_E2.py"],
+      "outputs": [
+        {"path": "validation/E2.json", "compare": "json", "volatile": ["/runtime_s", "/environment"], "reference": "validation/E2.json"}
+      ],
+      "seeds": [{"name": "rng", "value": 20260914, "where": "scripts/gate_E2.py:40"}],
+      "cost": {"kind": "none", "cpu_seconds": 30, "mem_bytes": 1073741824, "cores": 1},
+      "check": {"type": "equal-to-reference"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+      "description": "Gate E2 of su2qc-skqd (state counts, vertex tables, codewords, decoder).",
+      "notes": "Measured 2026-12-10 (report 002): 4.7 s CPU, 144 MiB; Equal and Exact against the stored file."
+    },
+    {
+      "name": "skqd.gate.CS",
+      "stage": 7,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "scripts/report_circuit_structure.py"],
+      "environment": "coding",
+      "inputs": ["src", "scripts/report_circuit_structure.py"],
+      "outputs": [
+        {"path": "validation/CS.json", "compare": "json", "volatile": ["/runtime_s", "/environment"], "reference": "validation/CS.json"}
+      ],
+      "seeds": [{"name": "rng", "value": 3, "where": "scripts/report_circuit_structure.py:69"}],
+      "cost": {"kind": "none", "cpu_seconds": 30, "mem_bytes": 1073741824, "cores": 1},
+      "check": {"type": "equal-to-reference"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+      "description": "Circuit-structure gate CS of su2qc-skqd.",
+      "notes": "Measured 2026-12-10 (report 002): 2.5 s CPU, 583 MiB; Equal, not Exact (round-off about 3e-18)."
+    },
+    {
+      "name": "skqd.gate.E3",
+      "stage": 7,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "scripts/gate_E3.py"],
+      "environment": "coding",
+      "inputs": ["src", "scripts/gate_E3.py", "data/references.json"],
+      "outputs": [
+        {"path": "validation/E3.json", "compare": "json", "volatile": ["/runtime_s", "/environment", "/data/build_time_s"], "reference": "validation/E3.json"},
+        {"path": "data/references.json", "compare": "json", "volatile": [], "reference": "data/references.json"}
+      ],
+      "seeds": [],
+      "cost": {"kind": "none", "cpu_seconds": 60, "mem_bytes": 1073741824, "cores": 1},
+      "check": {"type": "equal-to-reference"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+      "description": "Gate E3 of su2qc-skqd (reference energies); side output data/references.json.",
+      "notes": "Unseeded: the sparse eigen-solver starts from a random vector (METHODS 2), so decimals differ at about 1e-13 relative: Equal, not Exact. The gate rewrites its own input data/references.json, which is why the replay runs in a scratch copy and compares that file too. Measured 2026-12-10: 12.0 s CPU, 217 MiB."
+    },
+    {
+      "name": "skqd.gate.L3",
+      "stage": 5,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "scripts/laptop_L3_cz_counts.py"],
+      "environment": "coding",
+      "inputs": ["src", "scripts/laptop_L3_cz_counts.py"],
+      "outputs": [
+        {"path": "validation/L3.json", "compare": "json", "volatile": ["/runtime_s", "/environment"], "reference": "validation/L3.json"}
+      ],
+      "seeds": [],
+      "cost": {"kind": "none", "cpu_seconds": 60, "mem_bytes": 1073741824, "cores": 2},
+      "check": {"type": "equal-to-reference"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "RAYON_NUM_THREADS": "2"},
+      "expected_returncode": 1,
+      "description": "Laptop gate L3 (CZ counts through the Qiskit transpiler); the stored gate status is FAIL.",
+      "notes": "Pending owner decision 11.6 (prompts/001): 2 transpiler threads. With one thread the CZ counts differ from the stored file (16 integers); with 2 or more they are identical, so the thread count is part of the task. The script exits 1 because its own gate says FAIL, as stored (expected_returncode 1). Measured 2026-12-10: 7.9 s CPU, 544 MiB."
+    }
+  ]
+}

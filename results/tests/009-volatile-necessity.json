@@ -1,0 +1,113 @@
+{
+ "skqd.gate.E2:validation/E2.json": {
+  "declared": [
+   "/runtime_s",
+   "/environment"
+  ],
+  "equal_with_all": true,
+  "needed": {
+   "/runtime_s": [
+    true,
+    [
+     "/runtime_s"
+    ]
+   ],
+   "/environment": [
+    true,
+    [
+     "/environment/cpu_count",
+     "/environment/git_commit",
+     "/environment/numpy",
+     "/environment/platform"
+    ]
+   ]
+  }
+ },
+ "skqd.gate.CS:validation/CS.json": {
+  "declared": [
+   "/runtime_s",
+   "/environment"
+  ],
+  "equal_with_all": true,
+  "needed": {
+   "/runtime_s": [
+    true,
+    [
+     "/runtime_s"
+    ]
+   ],
+   "/environment": [
+    true,
+    [
+     "/environment/cpu_count",
+     "/environment/git_commit",
+     "/environment/numpy",
+     "/environment/platform"
+    ]
+   ]
+  }
+ },
+ "skqd.gate.E3:validation/E3.json": {
+  "declared": [
+   "/runtime_s",
+   "/environment",
+   "/data/build_time_s"
+  ],
+  "equal_with_all": true,
+  "needed": {
+   "/runtime_s": [
+    true,
+    [
+     "/runtime_s"
+    ]
+   ],
+   "/environment": [
+    true,
+    [
+     "/environment/cpu_count",
+     "/environment/git_commit",
+     "/environment/numpy",
+     "/environment/platform"
+    ]
+   ],
+   "/data/build_time_s": [
+    true,
+    [
+     "/data/build_time_s/2x2",
+     "/data/build_time_s/2x3",
+     "/data/build_time_s/2x3+static(0, 2)",
+     "/data/build_time_s/2x3+static(0, 4)"
+    ]
+   ]
+  }
+ },
+ "skqd.gate.E3:data/references.json": {
+  "declared": [],
+  "equal_with_all": true,
+  "needed": {}
+ },
+ "skqd.gate.L3:validation/L3.json": {
+  "declared": [
+   "/runtime_s",
+   "/environment"
+  ],
+  "equal_with_all": true,
+  "needed": {
+   "/runtime_s": [
+    true,
+    [
+     "/runtime_s"
+    ]
+   ],
+   "/environment": [
+    true,
+    [
+     "/environment/cpu_count",
+     "/environment/git_commit",
+     "/environment/numpy",
+     "/environment/platform"
+    ]
+   ]
+  }
+ }
+}
