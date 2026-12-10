@@ -1,0 +1,13 @@
+# generated 2026-12-10T10:47:17-05:00 by: GIT_OPTIONAL_LOCKS=0 git -C <repo> diff --stat
+## su2qc-skqd
+ .claude/agents/planner-fable.md                    |   2 +-
+ CLAUDE.md                                          |   4 +-
+ explain/index.html                                 |  23 ++-
+ .../notes/HANDOFF-2026-12-02.md                    |  59 ++++++
+ noisy_encodings_skqd_v1/notes/HC-ROUND-LOG.md      |   3 +
+ noisy_encodings_skqd_v1/scripts/h_report.py        | 222 ++++++++++++++++++---
+ prompts/README.md                                  |   4 +-
+ prompts/ROUTING.md                                 |   4 +-
+ scripts/run_gate.py                                |   2 +-
+ 9 files changed, 282 insertions(+), 41 deletions(-)
+## su2qc-encoding
