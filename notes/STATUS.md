@@ -31,7 +31,13 @@
 - Day 1 step 0: confine hook `.claude/hooks/confine.py` + `tests/guard/test_confine.py` (7 tests PASS, live-blocked in session). Commit `2bb5077`.
 - Clones `work/su2qc-skqd` @ `33fed93d`, `work/su2qc-encoding` @ `5f4dd14c`; three untracked study folders copied without raw data; 98 memory notes copied to `work/memory-notes/` (unscreened). See `reports/research/001-source-repos-uncommitted-changes.md`.
 
-## Current step
+## MILESTONE 1 DONE (2026-12-10) — tag `milestone-1`
+
+Gate: tester full PASS (`reports/tests/014`), audit FAIL → fixer (`reports/fixes/001`) → tester PASS (`015`, `016`) → re-audit PASS WITH NOTES (`reports/audits/002`), benchmark baseline (`reports/benchmarks/001`). Ledger head seq 9 `68e7e03d14373bfe8b742ea1063add98955acc4176799a899afe76988860be46`.
+**History was rewritten before the first push** (login name and home paths → `~`): all commit ids cited above and in reports before this point are OLD ids — translate with `notes/history-rewrite-2026-12-10.md`. `acceptance-v1` is now `1250853` (locked files unchanged, acceptance-check PASS).
+**NEXT:** push (public, owner decision); then milestone 2 — read plan 001 §5 M2 rows; first planner run for the open items: N2–N5, N7 of `reports/audits/001`, seed `{first,count}` + library-default seeds in METHODS §2.1, coverage "furthest stage" definition and 2x7+ reading (interim coordinator decisions above, owner may change), testwrap load-sample speed-up, flaky-under-load `test_cpu_limit_is_enforced_on_the_gate`, 1.5b inline-code check. Owner decisions still open: plan §11 (signature key, untracked material, L5 CPU/GPU, 4 GiB admission, coverage gaps, L3 threads, §8 long runs).
+
+## Current step (history of milestone 1; commit ids are pre-rewrite)
 
 Steps 1.0–1.1 DONE (`reports/tests/001`, commit `41507d8`). Step 1.2 DONE: 2-minute wrapper + runner fixes F1–F4 + scope names (`reports/tests/002-m1-step-1-2-wrapper.md`, commit `cde6fdf`).
 
