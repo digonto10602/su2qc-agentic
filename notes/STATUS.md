@@ -34,7 +34,7 @@
 
 Steps 1.0–1.1 DONE (`reports/tests/001`, commit `41507d8`). Step 1.2 DONE: 2-minute wrapper + runner fixes F1–F4 + scope names (`reports/tests/002-m1-step-1-2-wrapper.md`, commit `cde6fdf`).
 
-**PAUSED 12:21 EST at 89 % of the five-hour usage window (resets 15:20 EST); no new agents until then.**
+**RESUMED 15:37 EST** (paused 12:21–15:37 for the five-hour usage window). Running now: tester on F6; builder on step 1.3 in parallel (compare.py first, conductor.py last).
 
 **NEXT ACTION (resume here):**
 1. F6 is BUILT but UNCOMMITTED (`conductor.py`, `engine/testwrap.py`, `tests/unit/test_testwrap.py`; snapshot `refs/checkpoints/20261210T172137Z`): `test2m --cores N` / `run_tests(n_cores=N)`. Builder reports: locked process-tree test passes via `test2m --cores 3` (2.98 s CPU); 24/24 limits tests (memory-kill tests deliberately not run, memory code untouched); 53/53 unit. → Tester `step` on F6 (no memory-kill tests needed), then commit.
