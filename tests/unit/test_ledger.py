@@ -216,7 +216,7 @@ class TestRecords(LedgerCase):
         self.refused(rec(extra={"GITHUB_TOKEN": "v"}), "nested under another field")
 
     def test_secret_values_of_known_shapes(self):
-        shapes = ["nvapi-AbCdEf0123456789", "sk-abcdefgh12345678", "-----BEGIN OPENSSH PRIVATE KEY-----",
+        shapes = ["nvapi-AbCdEf0123456789", "sk-abcdefgh12345678ABCDEFGH", "-----BEGIN OPENSSH PRIVATE KEY-----",
                   "ghp_" + "a" * 36, "AKIA" + "A" * 16, "xoxb-1234567890-abcdef", "hf_" + "a" * 30,
                   "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc-DEF", "Bearer abcdefghijklmnopqrstu"]
         for value in shapes:
@@ -234,6 +234,72 @@ class TestRecords(LedgerCase):
                      note="sk-learn style names are fine: sk-x; hash " + "f" * 64 + " commit " + "0" * 40)
         self.led.append(record)
         self.assertEqual(self.led.entries()[0]["record"], record)
+
+    def test_path_maps_hold_only_sha256_or_null(self):
+        fake = "f4k3f4k3f4k3f4k3"
+        for field, bad in (("inputs", {"API_KEY": fake}), ("outputs", {"password": fake}),
+                           ("references", {"token": fake}), ("inputs", {"a.py": [fake]}),
+                           ("inputs", {"a.py": "A" * 64}), ("inputs", {"a.py": "a" * 63}),
+                           ("outputs", {"a.py": "a" * 65}), ("outputs", {"a.py": 5}), ("outputs", {"a.py": ""}),
+                           ("references", {"a.py": {"x": None}}), ("references", {"a.py": True}),
+                           ("references", ["a" * 64]), ("references", "a" * 64)):
+            with self.assertRaises(G.LedgerError, msg=f"{field} {bad}") as ctx:
+                self.led.append(rec(**{field: bad}))
+            self.assertIn(field, str(ctx.exception))
+            self.assertNotIn(fake, str(ctx.exception))          # the value is never echoed
+        self.assertFalse(self.path.exists())
+        good = rec(inputs={"a.py": "0123456789abcdef" * 4, "b/c.txt": "a" * 64}, outputs={"o.json": None},
+                   references={"o.json": "b" * 64, "p.json": None})
+        self.led.append(good)
+        self.assertEqual(self.led.entries()[0]["record"], good)
+
+    def test_generic_names_are_not_refused(self):
+        for name in ("max_tokens", "input_tokens", "output_tokens", "tokens", "n_keys", "sort_key", "keys", "key",
+                     "cache_key", "primary_key", "sortKey", "token_count", "token_limit", "prompt_token_count",
+                     "tokenizer", "monkey", "keyboard", "secretary", "author", "passport", "KEY", "Keys"):
+            self.assertFalse(G.secret_name(name), name)
+            self.led.append(rec(environment={name: 1}, usage={name: 123}))
+        self.led.append(rec(max_tokens=1000, input_tokens=5, n_keys=3, sort_key="x", key=1, keys=[1]))
+        self.assertEqual(len(self.led.entries()), 23)
+
+    def test_credential_names_are_refused(self):
+        for name in ("password", "PASSWD", "passphrase", "secret", "client_secret", "credential", "credentials",
+                     "api_key", "apikey", "apiKey", "api-key", "API_KEY", "access_key", "AccessKey", "private_key",
+                     "SSH_PRIVATE_KEY", "auth", "Authorization", "access_token", "auth_token", "api_token",
+                     "bearer_token", "refresh_token", "token", "Token", "HF_TOKEN", "GITHUB_TOKEN", "IBM-Token",
+                     "NVIDIA_API_KEY", "IBM_QUANTUM_KEY", "OPENAI_API_KEY", "AWS_SECRET_ACCESS_KEY", "x-api-key",
+                     "api_tokens", "access_keys", "ssh_key", "api token", "MyToken2"):
+            self.assertTrue(G.secret_name(name), name)
+            self.refused(rec(environment={name: "v"}), name)
+            self.refused(rec(**{name: "v"}), name)
+
+    def test_names_inside_a_path_map_are_file_paths(self):
+        self.led.append(rec(inputs={"config/api_key.txt": "a" * 64, "token": None}))        # a path, not a variable
+        self.refused_after(rec(inputs={"a.py": None, "x": {"token": None}}))
+
+    def test_ordinary_text_is_not_mistaken_for_a_key_value(self):
+        for text in ("task-E3-replay", "disk-backup-2", "risk-free", "risk-assessment-of-the-new-layout",
+                     "mask-layout-v2", "desk-calendar-2026", "sk-learn-x", "ask-me-anything-about-lattices"):
+            self.assertFalse(G.find_secret({"k": text}), text)
+            self.assertFalse(G.find_secret({"k": f"run {text} done"}), text)
+        for text in ("sk-" + "A1b2C3d4" * 3, "key=sk-" + "A1b2C3d4" * 3, "x sk-proj-" + "a" * 30,
+                     "nvapi-" + "Zz9" * 10, "AKIA" + "B" * 16, "(hf_" + "a" * 30 + ")"):
+            self.assertTrue(G.find_secret({"k": text}), text)
+        self.led.append(rec(task="task-E3-replay", environment={"name": "disk-backup-2"}, note="risk-free"))
+        self.refused_after(rec(note="sk-" + "A1b2C3d4" * 3))
+        self.refused_after(rec(note="prefix_sk-" + "A1b2C3d4" * 3))
+
+    def test_a_directory_is_not_a_ledger(self):
+        folder = self.dir / "folder"
+        folder.mkdir()
+        led = G.Ledger(folder)
+        for call in (led.entries, led.verify, led.head, lambda: led.append(rec(0))):
+            with self.assertRaises(G.LedgerError):
+                call()
+        plain = self.dir / "plain.txt"
+        plain.write_text("")
+        with self.assertRaises(G.LedgerError):                   # a file where a folder should be
+            G.Ledger(plain / "ledger.jsonl").entries()
 
     def test_nothing_of_a_refused_record_reaches_the_file(self):
         self.led.append(rec(0))

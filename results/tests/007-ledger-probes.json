@@ -1,0 +1,2937 @@
+[
+ {
+  "group": "name passes",
+  "label": "max_tokens",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "input_tokens",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "tokens",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "n_keys",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "sort_key",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "key",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "token_count",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "keys",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "cache_key",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "primary_key",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "output_tokens",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "total_tokens",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "num_tokens",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "token_limit",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "keyboard",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "monkey",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "tokenizer",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "secretary",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "passport",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "keyword",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "hotkey",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "keyframes",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "tokens_per_second",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "token_budget",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "KEY",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name passes",
+  "label": "Key",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "password",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "password",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "secret",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "secret",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "api_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "api_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "access_token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "access_token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "HF_TOKEN",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "HF_TOKEN",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "NVIDIA_API_KEY",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "NVIDIA_API_KEY",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "bearer",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "bearer",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "passphrase",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "passphrase",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "apiKey",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "apiKey",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "ApiKey",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "ApiKey",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "API_KEY",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "API_KEY",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "x-api-key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "x-api-key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "secret_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "secret_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "privateKey",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "privateKey",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "authToken",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "authToken",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "credentials",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "credentials",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "Token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "Token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "TOKEN",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "TOKEN",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "my_token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "my_token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "github_token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "github_token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "auth",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "auth",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "authorization",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "authorization",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "SECRET",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "SECRET",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "PASSWD",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "PASSWD",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "IBM_QUANTUM_KEY",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "IBM_QUANTUM_KEY",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "openai_api_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "openai_api_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "api-key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "api-key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "api.key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "api.key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "api key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "api key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "apikey",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "apikey",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "access.token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "access.token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "refreshToken",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "refreshToken",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "bearer_token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "bearer_token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "client_secret",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "client_secret",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "session_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "session_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "signing_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "signing_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "ssh_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "ssh_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "private_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "private_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "master_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "master_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "auth_token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "auth_token",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "api_tokens",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "api_tokens",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "accessTokens",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "accessTokens",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "token_value",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "token_value",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "secret_value",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "secret_value",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "aws_secret_access_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "aws_secret_access_key",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "AWS_ACCESS_KEY_ID",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "AWS_ACCESS_KEY_ID",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "name refused (top-level)",
+  "label": "accesskeyid",
+  "expect_refused": true,
+  "got_refused": false,
+  "ok": false,
+  "note": ""
+ },
+ {
+  "group": "name refused (in environment)",
+  "label": "accesskeyid",
+  "expect_refused": true,
+  "got_refused": false,
+  "ok": false,
+  "note": ""
+ },
+ {
+  "group": "builder choice: SORT_KEY refused (all caps *_KEY)",
+  "label": "SORT_KEY",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": "documented consequence"
+ },
+ {
+  "group": "builder choice: CACHE_KEY refused",
+  "label": "CACHE_KEY",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "builder choice: PRIMARY_KEY refused",
+  "label": "PRIMARY_KEY",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "builder choice: MAX_TOKENS",
+  "label": "MAX_TOKENS",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "builder choice: SORT-KEY refused (caps hyphen)",
+  "label": "SORT-KEY",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "builder choice: sort_KEY mixed passes",
+  "label": "sort_KEY",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "builder choice: IBM_Quantum_Key mixed-case",
+  "label": "IBM_Quantum_Key",
+  "expect_refused": null,
+  "got_refused": false,
+  "ok": false,
+  "note": "informational"
+ },
+ {
+  "group": "builder choice: NVIDIA_API_KEY2",
+  "label": "NVIDIA_API_KEY2",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "builder choice: auth exact refused",
+  "label": "auth",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "builder choice: authorization exact refused",
+  "label": "authorization",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "builder choice: author passes",
+  "label": "author",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "builder choice: authority/authentication/authenticated",
+  "label": "authenticated",
+  "expect_refused": null,
+  "got_refused": false,
+  "ok": false,
+  "note": "informational"
+ },
+ {
+  "group": "builder choice: oauth_status",
+  "label": "oauth_status",
+  "expect_refused": null,
+  "got_refused": false,
+  "ok": false,
+  "note": "informational"
+ },
+ {
+  "group": "builder choice: auth_method",
+  "label": "auth_method",
+  "expect_refused": null,
+  "got_refused": true,
+  "ok": false,
+  "note": "informational"
+ },
+ {
+  "group": "builder choice: Authorization header value text",
+  "label": "note",
+  "expect_refused": null,
+  "got_refused": false,
+  "ok": false,
+  "note": "informational"
+ },
+ {
+  "group": "builder choice: authored_by",
+  "label": "authored_by",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "run",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "status",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "cpu_seconds",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "peak_mem_bytes",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "wall_seconds",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "seeds",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "scope",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "returncode",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "comparisons",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "task_sha256",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "refused_by",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "ledger_seq",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "hash_of_keys",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "max_tokens",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "cache_hits",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "keyed_by",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "sorted_keys",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "replay-style field names pass",
+  "label": "n_tokens",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "task-E3-replay",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "task-E3-replay",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "disk-backup-2",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "disk-backup-2",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "risk-free",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "risk-free",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "sk-learn-gradient",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "sk-learn-gradient",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "mask-layout-v2",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "mask-layout-v2",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "desk-calendar",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "desk-calendar",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "task-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "task-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "disk-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "disk-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "risk-zzzzzzzzzzzzzzzzzzzzzzzzz",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "risk-zzzzzzzzzzzzzzzzzzzzzzzzz",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "brisk-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "brisk-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "asterisk-aaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "asterisk-aaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "sk-short",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "sk-short",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "sk-aaaaaaaaaaaaaaaaaaa",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "sk-aaaaaaaaaaaaaaaaaaa",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value passes",
+  "label": "my-sk-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "expect_refused": false,
+  "got_refused": true,
+  "ok": false,
+  "note": ""
+ },
+ {
+  "group": "value passes as path key",
+  "label": "my-sk-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "expect_refused": false,
+  "got_refused": true,
+  "ok": false,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "sk-20",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "sk-20",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "sk-20",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "sk-20",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "sk-20",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "sk-24",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "sk-24",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "sk-24",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "sk-24",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "sk-24",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "sk-proj",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "sk-proj",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "sk-proj",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "sk-proj",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "sk-proj",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "sk-in-sentence",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "sk-in-sentence",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "sk-in-sentence",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "sk-in-sentence",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "sk-in-sentence",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "sk at start of line",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "sk at start of line",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "sk at start of line",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "sk at start of line",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "sk at start of line",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "sk after quote",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "sk after quote",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "sk after quote",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "sk after quote",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "sk after quote",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "sk after =",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "sk after =",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "sk after =",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "sk after =",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "sk after =",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "sk after colon",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "sk after colon",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "sk after colon",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "sk after colon",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "sk after colon",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "sk after slash",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "sk after slash",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "sk after slash",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "sk after slash",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "sk after slash",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "sk after underscore",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "sk after underscore",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "sk after underscore",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "sk after underscore",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "sk after underscore",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "nvapi",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "nvapi",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "nvapi",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "nvapi",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "nvapi",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "ghp",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "ghp",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "ghp",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "ghp",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "ghp",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "AKIA",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "AKIA",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "AKIA",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "AKIA",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "AKIA",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "PEM",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "PEM",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "PEM",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "PEM",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "PEM",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "PEM RSA",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "PEM RSA",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "PEM RSA",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "PEM RSA",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "PEM RSA",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "Bearer",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "Bearer",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "Bearer",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "Bearer",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "Bearer",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "xoxb",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "xoxb",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "xoxb",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "xoxb",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "xoxb",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "hf",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "hf",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "hf",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "hf",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "hf",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "JWT",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "JWT",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "JWT",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "JWT",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "JWT",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "github_pat",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "github_pat",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "github_pat",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "github_pat",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "github_pat",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused",
+  "label": "AIza",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (nested)",
+  "label": "AIza",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (in environment)",
+  "label": "AIza",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as inputs key)",
+  "label": "AIza",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value refused (as top-level key name)",
+  "label": "AIza",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "value boundary: x-sk-... prefixed by letter",
+  "label": "k",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": "by design"
+ },
+ {
+  "group": "value boundary: 9sk-",
+  "label": "k",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": "by design: digit prefix"
+ },
+ {
+  "group": "value boundary: -sk- preceded by hyphen",
+  "label": "k",
+  "expect_refused": null,
+  "got_refused": true,
+  "ok": false,
+  "note": "informational"
+ },
+ {
+  "group": "S1",
+  "label": "inputs API_KEY plain",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "S1",
+  "label": "outputs password plain",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "S1",
+  "label": "references token plain",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "S1",
+  "label": "inputs a.py list",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "S1",
+  "label": "inputs a.py dict",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "S1",
+  "label": "inputs path 'config/api_key.txt' value deadbeef",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "64 lower hex",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "64 lower hex",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "64 lower hex",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "null",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "null",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "null",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "upper hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "upper hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "upper hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "63 hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "63 hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "63 hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "65 hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "65 hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "65 hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "hex with 'g'",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "hex with 'g'",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "hex with 'g'",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "empty",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "empty",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "empty",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "int",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "int",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "int",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "bool",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "bool",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "bool",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "list of hash",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "list of hash",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "list of hash",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "dict",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "dict",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "dict",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "sha256: prefix",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "sha256: prefix",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "sha256: prefix",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "trailing newline",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "trailing newline",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "trailing newline",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "leading space",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "leading space",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "leading space",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "float",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "float",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "float",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "unicode digits (Arabic-Indic)",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "unicode digits (Arabic-Indic)",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "unicode digits (Arabic-Indic)",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null inputs",
+  "label": "fullwidth hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null outputs",
+  "label": "fullwidth hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null references",
+  "label": "fullwidth hex",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null",
+  "label": "empty maps ok",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null",
+  "label": "references null whole",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null",
+  "label": "references list",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null",
+  "label": "references absent ok",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null",
+  "label": "path key shaped like a secret value",
+  "expect_refused": true,
+  "got_refused": true,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null",
+  "label": "secret-name key with hash value (path exempt)",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": "path-key exemption retained"
+ },
+ {
+  "group": "hash-or-null",
+  "label": "environment may hold text",
+  "expect_refused": false,
+  "got_refused": false,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "group": "hash-or-null",
+  "label": "extra nested field holding a hash map under a different name",
+  "expect_refused": false,
+  "got_refused": true,
+  "ok": false,
+  "note": "only the three named maps are hash-only; other names are name+value checked, path-key not exempt: key api_key.txt"
+ },
+ {
+  "group": "extra map",
+  "label": "extra map key api_key.txt",
+  "expect_refused": null,
+  "got_refused": true,
+  "ok": false,
+  "note": "informational"
+ },
+ {
+  "group": "extra map",
+  "label": "extra map key notes.txt",
+  "expect_refused": null,
+  "got_refused": false,
+  "ok": false,
+  "note": "informational"
+ },
+ {
+  "group": "directory path",
+  "label": "append",
+  "expect": "LedgerError",
+  "got": "LedgerError",
+  "ok": true
+ },
+ {
+  "group": "directory path",
+  "label": "entries",
+  "expect": "LedgerError",
+  "got": "LedgerError",
+  "ok": true
+ },
+ {
+  "group": "directory path",
+  "label": "verify",
+  "expect": "LedgerError",
+  "got": "LedgerError",
+  "ok": true
+ },
+ {
+  "group": "directory path",
+  "label": "head",
+  "expect": "LedgerError",
+  "got": "LedgerError",
+  "ok": true
+ },
+ {
+  "group": "parent is a file",
+  "label": "append",
+  "expect": "(informational)",
+  "got": "CRASH FileExistsError",
+  "ok": true
+ },
+ {
+  "group": "parent is a file",
+  "label": "entries",
+  "expect": "(informational)",
+  "got": "LedgerError",
+  "ok": true
+ },
+ {
+  "group": "append",
+  "label": "realistic record",
+  "expect": "ok",
+  "got": "ok seq 0 verify 1",
+  "ok": true
+ },
+ {
+  "group": "append refuses",
+  "label": "model",
+  "expect": "LedgerError, file unchanged",
+  "got": "LedgerError, unchanged",
+  "ok": true
+ },
+ {
+  "group": "append refuses",
+  "label": "references",
+  "expect": "LedgerError, file unchanged",
+  "got": "LedgerError, unchanged",
+  "ok": true
+ }
+]

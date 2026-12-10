@@ -16,6 +16,24 @@ Guarantees:
   writers never interleave or fork the chain; readers take a shared lock and never see a half-written line.
 * The class has no method that changes or removes an entry; the file is only ever appended to.
 * A record containing a key name or a value that looks like an access key is refused (kickoff rule 7).
+  What is refused (``find_secret``, ``check_record``):
+
+  - Values under ``inputs``, ``outputs`` and ``references`` (maps ``{file path: SHA-256}``) must be 64 lower-case hex
+    digits or null; anything else is refused with the field's name (the value itself is never echoed).  The file
+    paths used as keys of these maps are not tested as variable names, only for the shape of a key.
+  - Names (checked word by word after splitting at punctuation, digits and camelCase, so ``monkey``, ``keyboard``,
+    ``secretary``, ``tokenizer`` pass).  Refused: ``password``, ``passwd``, ``passphrase``, ``secret``,
+    ``credential(s)``, ``auth``, ``authorization``, ``bearer``, ``apikey``, ``accesskey``, ``privatekey``;
+    ``api_key``, ``apiKey``, ``x-api-key``, ``access_key``, ``private_key``, ``ssh_key`` (``key`` or ``keys`` right
+    after api, access, private, secret, ssh, auth, signing, encryption, master, bearer, refresh, session, client);
+    a bare ``token`` or ``HF_TOKEN``, ``access_token``, ``refresh_token`` (singular ``token`` anywhere, except
+    count-style names such as ``token_count``, ``token_limit``); ``api_tokens`` (plural after such a qualifier);
+    and env-style names ending in ``_KEY`` written in capitals (``NVIDIA_API_KEY``, ``IBM_QUANTUM_KEY``).
+    Accepted: ``max_tokens``, ``input_tokens``, ``tokens``, ``n_keys``, ``sort_key``, ``keys``, ``key``,
+    ``cache_key``, ``primary_key``, ``token_count``.
+  - Values of the shape of well-known keys (``nvapi-``, ``sk-`` + 20 or more characters, ``ghp_``, ``AKIA``, PEM
+    private keys, JWTs, ``Bearer ...`` and so on) when they do not continue a longer word: ``task-E3-replay``,
+    ``disk-backup-2`` and ``risk-free`` pass.
 
 Standard library only, POSIX file locking.
 """
@@ -33,16 +51,25 @@ PATH_MAP_FIELDS = ("inputs", "outputs", "references")             # objects whos
 GENESIS = "0" * 64
 ENTRY_KEYS = {"seq", "prev", "hash", "record"}
 
-# Words that make a key name look like an access key (checked per word, so "monkey" and "keyboard" pass).
-SECRET_WORDS = frozenset({"key", "keys", "token", "tokens", "secret", "secrets", "password", "passwords", "passwd",
-                          "credential", "credentials", "apikey", "apikeys", "accesskey", "privatekey", "secretkey",
-                          "authtoken", "accesstoken"})
-# Value shapes of well-known access keys.
+# Words that always make a key name look like a credential (checked per word, so "monkey" and "secretary" pass).
+CREDENTIAL_WORDS = frozenset({"password", "passwords", "passwd", "passphrase", "secret", "secrets", "credential",
+                              "credentials", "auth", "authorization", "bearer", "apikey", "apikeys", "accesskey",
+                              "privatekey", "privkey", "secretkey", "sshkey", "signingkey", "clientsecret",
+                              "authtoken", "accesstoken", "apitoken", "bearertoken", "refreshtoken"})
+# A word that turns a following "key", "keys" or "tokens" into a credential name ("api_key", "access_tokens").
+QUALIFIER_WORDS = frozenset({"api", "access", "private", "secret", "ssh", "auth", "signing", "encryption", "master",
+                             "bearer", "refresh", "session", "client"})
+# "token_count", "token_limit": a number about tokens, not a token.
+TOKEN_COUNT_WORDS = frozenset({"count", "counts", "limit", "limits", "budget", "usage", "total", "length"})
+ENV_KEY_NAME = re.compile(r"[A-Z0-9]+(?:[_-][A-Z0-9]+)*[_-]KEY")           # NVIDIA_API_KEY, IBM_QUANTUM_KEY
+HEX_SHA256 = re.compile(r"[0-9a-f]{64}")
+# Value shapes of well-known access keys; none may start in the middle of a longer word ("task-", "disk-", "risk-").
 SECRET_VALUE = re.compile(
-    r"nvapi-[A-Za-z0-9_\-]{8,}|sk-[A-Za-z0-9_\-]{8,}|-----BEGIN [A-Z ]*PRIVATE KEY|"
+    r"(?<![A-Za-z0-9])(?:"
+    r"nvapi-[A-Za-z0-9_\-]{8,}|sk-[A-Za-z0-9_\-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY|"
     r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9\-]{10,}|"
     r"hf_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_\-]{30,}|eyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]+|"
-    r"Bearer\s+[A-Za-z0-9._\-]{20,}")
+    r"Bearer\s+[A-Za-z0-9._\-]{20,})")
 
 
 class LedgerError(Exception):
@@ -70,6 +97,23 @@ def _words(name):
     return [w.lower() for w in re.split(r"[^A-Za-z]+", spaced) if w]
 
 
+def secret_name(name):
+    """True if a key name denotes a credential (rule in the module docstring)."""
+    if ENV_KEY_NAME.fullmatch(name):
+        return True
+    words = _words(name)
+    if CREDENTIAL_WORDS & set(words):
+        return True
+    for i, word in enumerate(words):
+        before = words[i - 1] if i else ""
+        after = words[i + 1] if i + 1 < len(words) else ""
+        if word in ("key", "keys", "tokens") and before in QUALIFIER_WORDS:
+            return True
+        if word == "token" and not (after in TOKEN_COUNT_WORDS and before not in QUALIFIER_WORDS):
+            return True
+    return False
+
+
 def find_secret(value, path="", *, path_keys=False):
     """JSON Pointer of the first key name or value that looks like an access key, or None.
 
@@ -79,7 +123,7 @@ def find_secret(value, path="", *, path_keys=False):
         for key, child in value.items():
             key = str(key)
             where = f"{path}/{key}"
-            if SECRET_VALUE.search(key) or (not path_keys and SECRET_WORDS & set(_words(key))):
+            if SECRET_VALUE.search(key) or (not path_keys and secret_name(key)):
                 return where
             found = find_secret(child, where)
             if found:
@@ -115,9 +159,20 @@ def _check_json_value(value, path):
     raise LedgerError(f"record has a value of type {type(value).__name__} at {path or '/'} that JSON cannot hold")
 
 
+def _check_hash_map(name, value):
+    """``inputs``, ``outputs``, ``references`` hold ``{file path: 64 lower-case hex SHA-256 or null}`` and nothing else,
+    so a credential cannot hide under a file-path key.  The offending value is not echoed."""
+    if not isinstance(value, dict):
+        raise LedgerError(f"field {name!r} must be an object {{file path: SHA-256 or null}}, got {type(value).__name__}")
+    for path, digest in value.items():
+        if digest is not None and not (isinstance(digest, str) and HEX_SHA256.fullmatch(digest)):
+            raise LedgerError(f"field {name!r}: the value of {path!r} must be 64 lower-case hex digits (SHA-256) or "
+                              f"null, got a {type(digest).__name__}")
+
+
 def check_record(record):
-    """Refuse a record that lacks a required field, has a wrong type, cannot be written as JSON, or looks like it
-    holds an access key.  Raises ``LedgerError``."""
+    """Refuse a record that lacks a required field, has a wrong type, cannot be written as JSON, has a value in
+    ``inputs``, ``outputs`` or ``references`` that is not a SHA-256 or null, or looks like it holds an access key.  Raises ``LedgerError``."""
     if not isinstance(record, dict):
         raise LedgerError(f"a record is an object, got {type(record).__name__}")
     missing = [name for name in REQUIRED_FIELDS if name not in record]
@@ -125,15 +180,17 @@ def check_record(record):
         raise LedgerError(f"record lacks required field(s) {missing}")
     for name in TEXT_FIELDS:
         if not isinstance(record[name], str) or not record[name]:
-            raise LedgerError(f"field {name!r} must be non-empty text, got {record[name]!r}")
+            raise LedgerError(f"field {name!r} must be non-empty text, got a {type(record[name]).__name__}")
     for name in MAPPING_FIELDS:
         if not isinstance(record[name], dict):
             raise LedgerError(f"field {name!r} must be an object, got {type(record[name]).__name__}")
     _check_json_value(record, "")
     for name, value in record.items():
-        if SECRET_VALUE.search(name) or SECRET_WORDS & set(_words(name)):
+        if SECRET_VALUE.search(name) or secret_name(name):
             found = f"/{name}"
         else:
+            if name in PATH_MAP_FIELDS:
+                _check_hash_map(name, value)
             found = find_secret(value, f"/{name}", path_keys=name in PATH_MAP_FIELDS)
         if found:
             raise LedgerError(f"record seems to hold an access key at {found}; it is never written to the ledger")
@@ -211,9 +268,13 @@ class Ledger:
             fd = os.open(self.path, os.O_RDONLY)
         except FileNotFoundError:
             return []
+        except (IsADirectoryError, NotADirectoryError) as exc:
+            raise LedgerError(f"{self.path} is not a ledger file: {exc}") from exc
         try:
             fcntl.flock(fd, fcntl.LOCK_SH)               # a writer in the middle of a line is waited for
             return _parse_chain(_read_all(fd))
+        except IsADirectoryError as exc:                 # a directory opens read-only but cannot be read
+            raise LedgerError(f"{self.path} is not a ledger file: {exc}") from exc
         finally:
             os.close(fd)
 
@@ -249,7 +310,10 @@ class Ledger:
         directory = Path(self.path).resolve().parent
         directory.mkdir(parents=True, exist_ok=True)
         existed = os.path.exists(self.path)
-        fd = os.open(self.path, os.O_RDWR | os.O_CREAT | os.O_APPEND, 0o644)
+        try:
+            fd = os.open(self.path, os.O_RDWR | os.O_CREAT | os.O_APPEND, 0o644)
+        except (IsADirectoryError, NotADirectoryError) as exc:
+            raise LedgerError(f"{self.path} is not a ledger file: {exc}") from exc
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
             data = _read_all(fd)
