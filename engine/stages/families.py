@@ -190,13 +190,22 @@ def _candidates(skqd, lattice, family_class):
     return found
 
 
+def _recorded_sha256(stage, relative_path):
+    """The SHA-256 the coverage table records for the file at ``relative_path`` (stage evidence), or ``None``."""
+    for item in stage.get("evidence") or ():
+        if item.get("path") == relative_path and isinstance(item.get("sha256"), str):
+            return item["sha256"]
+    return None
+
+
 def fetch(request, *, project_root, run_dir, family_class="A", clones=None, table=None):
     """Copy the verified family of the request into ``run_dir``.
 
     Returns ``{"family", "source_path", "sha256", "path", "verified", "n_circuits", "n_2q", "circuits":
     [{circuit_id, n_2q, content_sha256}]}``.  ``FamilyError`` if the coverage table does not say that stage 3 is
     ``stored`` for this request (size and coupling), if the lattice is not a ladder, if the class is not ``A`` or
-    ``B``, or if verification fails; nothing is left in ``run_dir`` then.  ``table``: a coverage table already
+    ``B``, if verification fails, or if the file's SHA-256 differs from the one the coverage table records for it
+    (or the table records none); nothing is left in ``run_dir`` then.  ``table``: a coverage table already
     generated for this project (default: generated here)."""
     project_root = os.path.abspath(str(project_root))
     if family_class not in ("A", "B"):
@@ -219,6 +228,13 @@ def fetch(request, *, project_root, run_dir, family_class="A", clones=None, tabl
     chosen = candidates[0]
     if chosen["bad"]:
         raise FamilyError(f"family {chosen['name']} fails verification: circuits {chosen['bad']}")
+    recorded = _recorded_sha256(stage, _rel(chosen["path"], project_root))
+    if recorded is None:
+        raise FamilyError(f"the coverage table records no hash for {_rel(chosen['path'], project_root)}, so the file "
+                          f"cannot be compared with the frozen one")
+    if _sha256_file(chosen["path"]) != recorded:
+        raise FamilyError(f"{_rel(chosen['path'], project_root)} is not the frozen file: its SHA-256 differs from the "
+                          f"one in the coverage table ({recorded[:12]})")
     created = not os.path.isdir(run_dir)
     os.makedirs(run_dir, exist_ok=True)
     destination = os.path.join(str(run_dir), os.path.basename(chosen["path"]))
@@ -228,7 +244,7 @@ def fetch(request, *, project_root, run_dir, family_class="A", clones=None, tabl
         shutil.copyfile(chosen["path"], destination)
         digest = _sha256_file(chosen["path"])
         copy = verify_family(destination)                     # verified again where it will be used
-        if copy["sha256"] != digest or not copy["ok"]:
+        if copy["sha256"] != recorded or copy["sha256"] != digest or not copy["ok"]:
             raise FamilyError(f"the copy of {chosen['name']} in the run folder fails verification: {copy['bad']}")
         circuits = [{"circuit_id": c["metadata"]["circuit_id"], "n_2q": c["metadata"]["n_2q"],
                      "content_sha256": c["metadata"]["content_sha256"]} for c in _load(destination)["circuits"]]

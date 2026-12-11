@@ -101,6 +101,11 @@ def _materialise_inputs(clone, inputs, run_dir):
     return hashes
 
 
+def head_commit(clone):
+    """The commit the clone is at (full hash)."""
+    return _git(clone, "rev-parse", "HEAD").strip()
+
+
 def _git_bytes(clone, *args):
     """Like ``_git`` but returns ``(returncode, stdout bytes)`` and does not raise on a failing git command."""
     env = {**os.environ, "GIT_OPTIONAL_LOCKS": "0"}
@@ -268,6 +273,84 @@ def _compare_output(output, reference, produced_path, written=True):
     return {"output": output["path"], "reference": output["reference"], "written": True, **result}
 
 
+# ----------------------------------------------------------------------------------------------- scratch run
+def run_task_in_scratch(task, command, *, project_root, runs_dir, record, python, job_env, cores=None, resources=None,
+                        wait_seconds=0, prepare=None, extra_inputs=None, age=()):
+    """The part of a run that replay and the verifier checks share: make a scratch folder, copy the inputs into it,
+    wait for the machine share, run the command under the limits, hash the outputs.
+
+    ``record`` is the ledger record of the caller; this function fills ``inputs`` (every tracked, untracked, project
+    and extra input with its SHA-256), the lists ``untracked_inputs`` and ``project_inputs`` (they must exist in the
+    record when the task has such inputs), ``environment["python_version"]`` and ``outputs`` (SHA-256 of every output
+    the task declares, ``None`` if absent).  ``prepare(run_dir)``: called once the folder exists, before any input is
+    copied; it returns ``None`` or ``(refused_by, reason)`` to stop the run.  ``extra_inputs``: ``{relative path:
+    bytes}`` written into the folder after the copies and recorded as inputs.  ``age``: relative paths whose time is
+    set to the year 2000 before the run (outputs that are also inputs).  ``cores``: the cores of the machine share or
+    ``None`` to wait for idle ones.  The caller has checked the guards.
+
+    Returns ``{"refused_by", "reason", "run", "run_dir", "before"}``.  ``refused_by`` is ``None`` when the command
+    ran (``run`` is the result of ``limits.run_limited``, ``run_dir`` the kept folder, ``before`` the modification
+    times in ns of the aged files); otherwise it is ``"memory"``, ``"cores"`` or whatever ``prepare`` returned, the
+    folder is removed and ``run`` and ``run_dir`` are ``None``."""
+    clone = os.path.join(project_root, "work", task["repo"])
+    cost = task["cost"]
+    run_dir = os.path.join(runs_dir, f"{time.strftime('%Y%m%dT%H%M%S')}-{task['name']}-{uuid.uuid4().hex[:6]}")
+    guards.check_write(run_dir, project_root)
+    os.makedirs(os.path.join(run_dir, CONDUCTOR_DIR))
+    keep = False
+    before = {}
+    try:
+        stop = prepare(run_dir) if prepare else None
+        if stop:
+            return {"refused_by": stop[0], "reason": stop[1], "run": None, "run_dir": None, "before": before}
+        record["inputs"] = _materialise_inputs(clone, task["inputs"], run_dir)
+        for relative in task.get("untracked_inputs", ()):
+            for copied in _copy_tree(clone, relative, run_dir):
+                record["inputs"][copied] = _sha256_file(os.path.join(run_dir, copied))
+                record["untracked_inputs"].append(copied)
+        for relative in task.get("project_inputs", ()):
+            for copied in _copy_tree(project_root, relative, run_dir):
+                record["project_inputs"][copied] = _sha256_file(os.path.join(run_dir, copied))
+        for relative, data in (extra_inputs or {}).items():
+            with open(os.path.join(run_dir, relative), "wb") as handle:
+                handle.write(data)
+            record["inputs"][relative] = hashlib.sha256(data).hexdigest()
+        record["environment"]["python_version"] = _python_version(python)
+        for relative in age:                                  # outputs that exist now are copies of inputs: age them
+            produced = os.path.join(run_dir, relative)
+            if os.path.isfile(produced):
+                os.utime(produced, (OLD_MTIME, OLD_MTIME))
+                before[relative] = os.stat(produced).st_mtime_ns
+
+        # admission: memory first, then idle cores of the share; wait, never push in
+        deadline = time.monotonic() + wait_seconds
+        verdict = _wait_for_memory(cost["mem_bytes"], deadline, resources)
+        if not verdict["admit"]:
+            return {"refused_by": "memory", "reason": verdict["reason"], "run": None, "run_dir": None,
+                    "before": before}
+        if cores is None:
+            cores = _wait_for_cores(cost["cores"], deadline, resources)
+            if len(cores) < cost["cores"]:
+                return {"refused_by": "cores", "run": None, "run_dir": None, "before": before,
+                        "reason": f"{len(cores)} of the {cost['cores']} idle core(s) needed are free in the machine "
+                                  f"share"}
+
+        # run in the scratch copy (the runner counts the job in runs/_running while it lives)
+        argv = [python if part == "{python}" else part for part in command]
+        run = limits.run_limited(
+            argv, cpu_seconds=cost["cpu_seconds"], mem_bytes=cost["mem_bytes"], cores=cores, cwd=run_dir,
+            env=job_env, resources=resources, wall_seconds=10 * cost["cpu_seconds"] + 60,
+            stdout_path=os.path.join(run_dir, CONDUCTOR_DIR, "stdout.txt"),
+            stderr_path=os.path.join(run_dir, CONDUCTOR_DIR, "stderr.txt"))
+        keep = True
+    finally:
+        if not keep:
+            shutil.rmtree(run_dir, ignore_errors=True)       # nothing ran: no evidence to keep
+    for output in task["outputs"]:
+        record["outputs"][output["path"]] = _sha256_or_none(os.path.join(run_dir, output["path"]))
+    return {"refused_by": None, "reason": "", "run": run, "run_dir": run_dir, "before": before}
+
+
 # ----------------------------------------------------------------------------------------------- replay
 def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="none", model="none",
            approvals_dir=None, allowed_signers=None, references_dir=None, cores=None, resources=None,
@@ -297,7 +380,7 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
     cost = task["cost"]
 
     record = {"task": task["name"], "task_sha256": registry.task_sha256(task),
-              "commit": _git(clone, "rev-parse", "HEAD").strip(),
+              "commit": head_commit(clone),
               "conductor": conductor_provenance(), "machine": machine_description(),
               "environment": {"name": task["environment"], "python": environment["python"]},
               "inputs": {}, "outputs": {}, "references": {}, "seeds": task["seeds"], "harness": harness,
@@ -332,16 +415,12 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
     except guards.GuardError as exc:
         return finish("REFUSED", refused_by="guard", reason=str(exc))
 
-    # 2. scratch copy, references, input hashes
-    run_dir = os.path.join(runs_dir, f"{time.strftime('%Y%m%dT%H%M%S')}-{task['name']}-{uuid.uuid4().hex[:6]}")
-    guards.check_write(run_dir, project_root)
-    os.makedirs(os.path.join(run_dir, CONDUCTOR_DIR))
-    keep = False
+    # 2.-4. scratch copy, references, input hashes, admission, run (references: committed files or an explicit
+    # folder, kept in memory only - a gate that overwrote a copy in its own folder would otherwise be compared with
+    # itself - and a volatile key may not hide a verdict in them)
     reference_data = {}                                      # the stored references, held in memory
-    try:
-        # the references: committed files (or an explicit folder), kept in memory only (a gate that overwrote
-        # a copy in its own folder would otherwise be compared with itself); a volatile key may not hide a
-        # verdict in them
+
+    def read_references(_run_dir):
         for output in task["outputs"]:
             if reference_source == "HEAD":
                 data = _committed_bytes(clone, output["reference"])
@@ -355,51 +434,17 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
             reference_data[output["path"]] = data
             hits = _volatile_hits(output, data)
             if hits:
-                return finish("REFUSED", refused_by="volatile",
-                              reason=f"the volatile keys of output {output['path']!r} would hide a flag, a verdict "
-                                     f"word or a verdict key of the stored reference at: {', '.join(hits)}")
-        record["inputs"] = _materialise_inputs(clone, task["inputs"], run_dir)
-        for relative in task.get("untracked_inputs", ()):
-            for copied in _copy_tree(clone, relative, run_dir):
-                record["inputs"][copied] = _sha256_file(os.path.join(run_dir, copied))
-                record["untracked_inputs"].append(copied)
-        for relative in task.get("project_inputs", ()):
-            for copied in _copy_tree(project_root, relative, run_dir):
-                record["project_inputs"][copied] = _sha256_file(os.path.join(run_dir, copied))
-        record["environment"]["python_version"] = _python_version(python)
-        before = {}                                       # outputs that exist now are copies of inputs: age them
-        for output in task["outputs"]:
-            produced = os.path.join(run_dir, output["path"])
-            if os.path.isfile(produced):
-                os.utime(produced, (OLD_MTIME, OLD_MTIME))
-                before[output["path"]] = os.stat(produced).st_mtime_ns
+                return ("volatile", f"the volatile keys of output {output['path']!r} would hide a flag, a verdict "
+                                    f"word or a verdict key of the stored reference at: {', '.join(hits)}")
+        return None
 
-        # 3. admission: memory first, then idle cores of the share; wait, never push in
-        deadline = time.monotonic() + wait_seconds
-        verdict = _wait_for_memory(cost["mem_bytes"], deadline, resources)
-        if not verdict["admit"]:
-            return finish("REFUSED", refused_by="memory", reason=verdict["reason"])
-        if cores is None:
-            cores = _wait_for_cores(cost["cores"], deadline, resources)
-            if len(cores) < cost["cores"]:
-                return finish("REFUSED", refused_by="cores",
-                              reason=f"{len(cores)} of the {cost['cores']} idle core(s) needed are free in the "
-                                     f"machine share")
-
-        # 4. run in the scratch copy (the runner counts the job in runs/_running while it lives)
-        argv = [python if part == "{python}" else part for part in command]
-        run = limits.run_limited(
-            argv, cpu_seconds=cost["cpu_seconds"], mem_bytes=cost["mem_bytes"], cores=cores, cwd=run_dir,
-            env=job_env, resources=resources, wall_seconds=10 * cost["cpu_seconds"] + 60,
-            stdout_path=os.path.join(run_dir, CONDUCTOR_DIR, "stdout.txt"),
-            stderr_path=os.path.join(run_dir, CONDUCTOR_DIR, "stderr.txt"))
-        keep = True
-    finally:
-        if not keep:
-            shutil.rmtree(run_dir, ignore_errors=True)       # nothing ran: no evidence to keep
-
-    for output in task["outputs"]:
-        record["outputs"][output["path"]] = _sha256_or_none(os.path.join(run_dir, output["path"]))
+    scratch = run_task_in_scratch(
+        task, command, project_root=project_root, runs_dir=runs_dir, record=record, python=python, job_env=job_env,
+        cores=cores, resources=resources, wait_seconds=wait_seconds, prepare=read_references,
+        age=[output["path"] for output in task["outputs"]])
+    if scratch["refused_by"]:
+        return finish("REFUSED", refused_by=scratch["refused_by"], reason=scratch["reason"])
+    run, run_dir, before = scratch["run"], scratch["run_dir"], scratch["before"]
     if run["status"].startswith("KILLED"):
         return finish(run["status"], run=run, run_dir=run_dir)
     if run["returncode"] != task.get("expected_returncode", 0):

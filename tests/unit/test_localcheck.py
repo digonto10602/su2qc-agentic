@@ -70,11 +70,64 @@ class TestVerdict(unittest.TestCase):
         self.assertTrue(LC._verdict(3, mapping, produced)[0]["hop0"]["pass"])
         produced["terms"]["hop0"]["max_abs_diff"] = LC.TOLERANCE * 1.01
         self.assertFalse(LC._verdict(3, mapping, produced)[0]["hop0"]["pass"])
-        for value in (None, float("nan"), "0", True):
+        produced["terms"]["hop0"]["max_abs_diff"] = None             # different supports or code words: a verdict, FAIL
+        terms, n_pass, problem = LC._verdict(3, mapping, produced)
+        self.assertEqual((terms["hop0"]["pass"], n_pass, problem), (False, len(terms) - 1, ""))
+        produced["terms"]["hop0"]["max_abs_diff"] = 3                  # an integer is a number
+        self.assertFalse(LC._verdict(3, mapping, produced)[0]["hop0"]["pass"])
+        produced["terms"]["hop0"]["max_abs_diff"] = 0                  # and zero is the best possible result
+        self.assertTrue(LC._verdict(3, mapping, produced)[0]["hop0"]["pass"])
+
+    def test_a_difference_must_be_a_finite_number_of_at_least_zero(self):
+        """N1: a maximum of absolute values is never negative; anything else is a malformed result, not a pass."""
+        mapping, _ = self.produced()
+        for value in (-1.0, -1e-30, -1, float("nan"), float("inf"), -float("inf"), "0", "0.0", True, False, [], {}, 10 ** 400):
+            _, produced = self.produced()
             produced["terms"]["hop0"]["max_abs_diff"] = value
-            terms, n_pass, _ = LC._verdict(3, mapping, produced)
-            self.assertFalse(terms["hop0"]["pass"], value)
-            self.assertEqual(n_pass, len(terms) - 1)
+            terms, n_pass, problem = LC._verdict(3, mapping, produced)
+            if value == 10 ** 400:                                   # a huge integer is a finite number: it fails the bar
+                self.assertEqual((problem, n_pass), ("", len(terms) - 1))
+                continue
+            self.assertIn("hop0", problem, repr(value))
+            self.assertIn("max_abs_diff", problem)
+            self.assertEqual((terms, n_pass), ({}, 0))
+        _, produced = self.produced()
+        del produced["terms"]["hop0"]["max_abs_diff"]
+        self.assertIn("max_abs_diff", LC._verdict(3, mapping, produced)[2])
+
+    def test_a_malformed_entry_is_a_problem_not_an_exception(self):
+        """N2: the shape of every term entry is checked; no AttributeError or KeyError reaches the caller."""
+        mapping, _ = self.produced()
+        changes = {
+            "text": lambda t: "hop0 is fine",
+            "null": lambda t: None,
+            "list": lambda t: [t],
+            "number": lambda t: 0.0,
+            "no support": lambda t: {k: v for k, v in t.items() if k != "support"},
+            "support text": lambda t: {**t, "support": "01"},
+            "support null": lambda t: {**t, "support": None},
+            "support empty": lambda t: {**t, "support": []},
+            "support floats": lambda t: {**t, "support": [0.5]},
+            "support bool": lambda t: {**t, "support": [True]},
+            "support negative": lambda t: {**t, "support": [-1]},
+            "no n_local_states": lambda t: {k: v for k, v in t.items() if k != "n_local_states"},
+            "n_local_states zero": lambda t: {**t, "n_local_states": 0},
+            "n_local_states text": lambda t: {**t, "n_local_states": "2"},
+            "n_local_states float": lambda t: {**t, "n_local_states": 2.0},
+            "no source": lambda t: {k: v for k, v in t.items() if k != "source"},
+            "source text": lambda t: {**t, "source": "x"},
+            "source null": lambda t: {**t, "source": None},
+            "relation number": lambda t: {**t, "relation": 1},
+        }
+        for label, change in changes.items():
+            _, produced = self.produced()
+            produced["terms"]["hop1"] = change(produced["terms"]["hop1"])
+            terms, n_pass, problem = LC._verdict(3, mapping, produced)
+            self.assertIn("hop1", problem, label)
+            self.assertEqual((terms, n_pass), ({}, 0), label)
+        _, produced = self.produced()
+        produced["terms"]["hop1"]["relation"] = None                  # null is what the script writes for "differs"
+        self.assertEqual(LC._verdict(3, mapping, produced)[2], "")
 
     def test_a_result_that_is_not_the_requested_check_is_a_problem_not_a_verdict(self):
         mapping, produced = self.produced()
@@ -112,6 +165,67 @@ class TestRegisteredTask(unittest.TestCase):
         self.assertEqual(task["outputs"][0]["path"], LC.OUTPUT)
         self.assertEqual(task["project_inputs"], ["projects/su2qc-skqd/scripts/local_term_check.py"])
         self.assertEqual(registry.bind_command(task, {"Lx": 6})[-2:], ["--lx", "6"])
+
+
+class TestMalformedScriptResultEndsFailed(unittest.TestCase):
+    """N1 and N2 end to end: the run itself is replaced by a stand-in that leaves a given result file; the verdict,
+    the ledger record and the run folder are the real ones."""
+
+    def local_check(self, text, ledger_name="runs.jsonl"):
+        from unittest import mock
+        root = tmpdir(self)
+        run_dir = root / "run"
+        run_dir.mkdir()
+        (run_dir / LC.OUTPUT).write_text(text)
+        scratch = {"refused_by": None, "reason": "", "run": {"status": "DONE", "returncode": 0}, "run_dir": str(run_dir),
+                   "before": {}}
+        envs = registry.load_environments(str(ROOT / "projects" / "environments.json"))
+        with mock.patch.object(LC.replay, "run_task_in_scratch", return_value=scratch) as call:
+            out = LC.local_term_check(3, project_root=str(ROOT), environments=envs, runs_dir=str(root / "runs"),
+                                      ledger_path=str(root / ledger_name))
+        self.assertEqual(call.call_count, 1)
+        lines = (root / ledger_name).read_text().splitlines()
+        return out, [json.loads(line) for line in lines], run_dir
+
+    def result(self, change):
+        mapping = ladder.term_map(3)
+        terms = {name: {"support": [0], "n_local_states": 2, "relation": "identical", "max_abs_diff": 0.0,
+                        "source": {"lattice": t["source_lattice"], "term": t["source_term"], "sign": t["sign"],
+                                   "source_support": [0]}} for name, t in mapping["terms"].items()}
+        produced = {"Lx": 3, "n_qubits": ladder.geometry(3)["n_qubits"], "terms": terms}
+        change(produced)
+        return json.dumps(produced)
+
+    def test_a_good_result_passes_and_is_recorded(self):
+        out, records, _ = self.local_check(self.result(lambda p: None))
+        self.assertEqual((out["status"], out["n_pass"], len(records)), ("PASS", 9, 1))
+        self.assertEqual(records[0]["record"]["status"], "PASS")
+
+    def test_malformed_results_end_failed_with_a_ledger_record_and_keep_the_folder(self):
+        def negative(p):
+            p["terms"]["hop0"]["max_abs_diff"] = -1.0
+
+        def text_entry(p):
+            p["terms"]["hop2"] = "oops"
+
+        def null_entry(p):
+            p["terms"]["hop2"] = None
+
+        def no_support(p):
+            del p["terms"]["hop2"]["support"]
+
+        for label, text in (("negative", self.result(negative)), ("text entry", self.result(text_entry)),
+                            ("null entry", self.result(null_entry)), ("no support", self.result(no_support)),
+                            ("nan", self.result(lambda p: p["terms"]["hop0"].update(max_abs_diff=float("nan")))),
+                            ("not json", "{"), ("deep", "[" * 100000), ("a list", "[]")):
+            out, records, run_dir = self.local_check(text)
+            self.assertEqual(out["status"], "FAILED", label)
+            self.assertEqual(out["n_pass"], 0, label)
+            self.assertEqual(out["terms"], {}, label)
+            self.assertEqual([r["record"]["status"] for r in records], ["FAILED"], label)
+            self.assertEqual(out["ledger_seq"], records[0]["seq"], label)
+            self.assertTrue(out["reason"], label)
+            self.assertTrue(run_dir.is_dir(), label)                 # the evidence stays, as for any other bad result
 
 
 class TestScriptComparison(unittest.TestCase):

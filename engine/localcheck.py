@@ -13,10 +13,8 @@ script, the term map, the interpreter, the limits, the run and the verdict.
 """
 import hashlib
 import json
+import math
 import os
-import shutil
-import time
-import uuid
 
 from . import guards, ladder, ledger, limits, registry, replay
 
@@ -75,9 +73,38 @@ def _load_task(project_root, environments):
     return tasks[TASK]
 
 
+def _is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _entry_problem(name, got):
+    """Why the script's entry for term ``name`` is not the shape the script writes (``""`` if it is): an object with
+    a ``source`` object, a ``support`` list of qubit numbers, a positive ``n_local_states``, a ``relation`` that is
+    text or null and a ``max_abs_diff`` that is null (the supports or local code words differ) or a finite number of
+    at least 0 (a maximum of absolute values)."""
+    if not isinstance(got, dict):
+        return f"term {name}: the entry is not an object"
+    if not isinstance(got.get("source"), dict):
+        return f"term {name}: the entry has no 'source' object"
+    support = got.get("support")
+    if not isinstance(support, list) or not support or not all(_is_int(q) and q >= 0 for q in support):
+        return f"term {name}: 'support' is not a list of qubit numbers"
+    if not _is_int(got.get("n_local_states")) or got["n_local_states"] < 1:
+        return f"term {name}: 'n_local_states' is not a positive integer"
+    if got.get("relation") is not None and not isinstance(got["relation"], str):
+        return f"term {name}: 'relation' is neither text nor null"
+    difference = got.get("max_abs_diff", "missing")
+    if difference is not None and (isinstance(difference, bool) or not isinstance(difference, (int, float))
+                                   or (isinstance(difference, float) and not math.isfinite(difference)) or difference < 0):
+        return f"term {name}: 'max_abs_diff' is {difference!r}, not null or a finite number of at least 0"
+    return ""
+
+
 def _verdict(Lx, mapping, produced):
     """Judge the numbers written by the script: ``(terms, n_pass, problem)``; ``problem`` is a text if the file does
-    not describe the requested check (then the status is FAILED, not FAIL)."""
+    not describe the requested check or has a malformed entry (then the status is FAILED, not FAIL).  A term whose
+    ``max_abs_diff`` is null (different supports or local code words) does not pass; a number passes if it is at
+    most ``TOLERANCE``."""
     if not isinstance(produced, dict) or produced.get("Lx") != Lx or not isinstance(produced.get("terms"), dict):
         return {}, 0, "the result file is not a result for this ladder"
     if produced.get("n_qubits") != ladder.geometry(Lx)["n_qubits"]:
@@ -86,19 +113,22 @@ def _verdict(Lx, mapping, produced):
     expected = list(mapping["terms"])
     if list(produced["terms"]) != expected:
         return {}, 0, "the script did not check exactly the terms of the ladder, in order"
+    for name in expected:                                    # the shape of every entry first, then the verdicts
+        problem = _entry_problem(name, produced["terms"][name])
+        if problem:
+            return {}, 0, problem
     terms, n_pass = {}, 0
     for name in expected:
         got, wanted = produced["terms"][name], mapping["terms"][name]
-        source = got.get("source", {})
+        source = got["source"]
         if (source.get("lattice"), source.get("term"), source.get("sign")) != \
                 (wanted["source_lattice"], wanted["source_term"], wanted["sign"]):
             return {}, 0, f"term {name}: the script checked another source than the term map names"
-        difference = got.get("max_abs_diff")
-        passed = isinstance(difference, (int, float)) and not isinstance(difference, bool) \
-            and difference == difference and difference <= TOLERANCE
-        n_pass += bool(passed)
+        difference = got["max_abs_diff"]
+        passed = difference is not None and difference <= TOLERANCE
+        n_pass += passed
         terms[name] = {"support": got["support"], "n_local_states": got["n_local_states"], "source": source,
-                       "relation": got.get("relation"), "max_abs_diff": difference, "pass": bool(passed)}
+                       "relation": got.get("relation"), "max_abs_diff": difference, "pass": passed}
     return terms, n_pass, ""
 
 
@@ -138,7 +168,7 @@ def local_term_check(Lx, *, project_root, environments, runs_dir, ledger_path, t
     job_env = {**environment.get("env", {}), **task.get("env", {})}
     full_env = limits.build_environment(job_env)
     record = {"task": task["name"], "task_sha256": registry.task_sha256(task),
-              "commit": replay._git(clone, "rev-parse", "HEAD").strip(),
+              "commit": replay.head_commit(clone),
               "conductor": replay.conductor_provenance(), "machine": replay.machine_description(),
               "environment": {"name": task["environment"], "python": environment["python"]},
               "inputs": {}, "untracked_inputs": [], "project_inputs": {}, "outputs": {}, "seeds": task["seeds"],
@@ -163,47 +193,14 @@ def local_term_check(Lx, *, project_root, environments, runs_dir, ledger_path, t
     except guards.GuardError as exc:
         return finish("REFUSED", refused_by="guard", reason=str(exc))
 
-    run_dir = os.path.join(runs_dir, f"{time.strftime('%Y%m%dT%H%M%S')}-{task['name']}-{uuid.uuid4().hex[:6]}")
-    guards.check_write(run_dir, project_root)
-    os.makedirs(os.path.join(run_dir, replay.CONDUCTOR_DIR))
-    keep = False
-    try:
-        record["inputs"] = replay._materialise_inputs(clone, task["inputs"], run_dir)
-        for relative in task["untracked_inputs"]:
-            for copied in replay._copy_tree(clone, relative, run_dir):
-                record["inputs"][copied] = replay._sha256_file(os.path.join(run_dir, copied))
-                record["untracked_inputs"].append(copied)
-        for relative in task["project_inputs"]:
-            for copied in replay._copy_tree(project_root, relative, run_dir):
-                record["project_inputs"][copied] = replay._sha256_file(os.path.join(run_dir, copied))
-        with open(os.path.join(run_dir, TERM_MAP_FILE), "wb") as handle:
-            handle.write(map_bytes)
-        record["inputs"][TERM_MAP_FILE] = map_sha
-        record["environment"]["python_version"] = replay._python_version(python)
-
-        deadline = time.monotonic() + wait_seconds
-        verdict = replay._wait_for_memory(cost["mem_bytes"], deadline, resources)
-        if not verdict["admit"]:
-            return finish("REFUSED", refused_by="memory", reason=verdict["reason"])
-        if cores is None:
-            cores = replay._wait_for_cores(cost["cores"], deadline, resources)
-            if len(cores) < cost["cores"]:
-                return finish("REFUSED", refused_by="cores",
-                              reason=f"{len(cores)} of the {cost['cores']} idle core(s) needed are free in the "
-                                     f"machine share")
-        argv = [python if part == "{python}" else part for part in command]
-        run = limits.run_limited(
-            argv, cpu_seconds=cost["cpu_seconds"], mem_bytes=cost["mem_bytes"], cores=cores, cwd=run_dir,
-            env=job_env, resources=resources, wall_seconds=10 * cost["cpu_seconds"] + 60,
-            stdout_path=os.path.join(run_dir, replay.CONDUCTOR_DIR, "stdout.txt"),
-            stderr_path=os.path.join(run_dir, replay.CONDUCTOR_DIR, "stderr.txt"))
-        keep = True
-    finally:
-        if not keep:
-            shutil.rmtree(run_dir, ignore_errors=True)       # nothing ran: no evidence to keep
+    scratch = replay.run_task_in_scratch(
+        task, command, project_root=project_root, runs_dir=runs_dir, record=record, python=python, job_env=job_env,
+        cores=cores, resources=resources, wait_seconds=wait_seconds, extra_inputs={TERM_MAP_FILE: map_bytes})
+    if scratch["refused_by"]:
+        return finish("REFUSED", refused_by=scratch["refused_by"], reason=scratch["reason"])
+    run, run_dir = scratch["run"], scratch["run_dir"]
 
     produced_path = os.path.join(run_dir, OUTPUT)
-    record["outputs"][OUTPUT] = replay._sha256_or_none(produced_path)
     if run["status"].startswith("KILLED"):
         return finish(run["status"], run=run, run_dir=run_dir)
     if run["returncode"] != 0:
@@ -219,7 +216,7 @@ def local_term_check(Lx, *, project_root, environments, runs_dir, ledger_path, t
     try:
         with open(produced_path, encoding="utf-8") as handle:
             produced = json.load(handle)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, RecursionError) as exc:
         return finish("FAILED", run=run, run_dir=run_dir, reason=f"no usable {OUTPUT}: {exc}")
     terms, n_pass, problem = _verdict(Lx, mapping, produced)
     if problem:

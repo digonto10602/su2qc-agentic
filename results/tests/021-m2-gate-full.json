@@ -1,0 +1,252 @@
+{
+ "report": "reports/tests/021-m2-gate-full.md",
+ "date": "2026-12-11",
+ "git_head": "754b0c1",
+ "working_tree": "dirty (Part A files)",
+ "machine": "cores 7-9 only (nice 10, taskset), MemAvailable about 18 GiB, no GPU, load average 8-10",
+ "seeds": "no stochastic test of mine; test seeds are those of the locked tests",
+ "commands": {
+  "acceptance": "nice -n 10 taskset -c 7-9 /usr/bin/python3 -I -B conductor.py test2m --start-dir tests/acceptance/<m1|m2> --cores 1 --busy-retries 3 <ids of one file>  (one call per file; test_m1_limits.TestRunLimited.test_cpu_limit_counts_the_whole_process_tree rerun alone with --cores 3)",
+  "unit": "nice -n 10 taskset -c 7-9 /usr/bin/python3 -I -B -m unittest discover -s tests/unit -p 'test_*.py' -v",
+  "guard": "same with -s tests/guard",
+  "evidence": "conductor.py evidence --out scratch/tester/r4/evid --anchor-seq 12 --anchor-hash d0d3e1da... --anchor-source 'notes/STATUS.md (head of 2026-12-11)'",
+  "coverage": "conductor.py coverage --out scratch/tester/r4/cov"
+ },
+ "acceptance_per_file": {
+  "test_m1_compare": {
+   "n": 39,
+   "passed": 39,
+   "cpu": 1.8,
+   "wall_call": 6.5,
+   "max_cpu": 0.1,
+   "peak_mib": 31,
+   "busy_reruns": []
+  },
+  "test_m1_coverage": {
+   "n": 15,
+   "passed": 15,
+   "cpu": 32.6,
+   "wall_call": 37.1,
+   "max_cpu": 3.8,
+   "peak_mib": 783,
+   "busy_reruns": []
+  },
+  "test_m1_guards": {
+   "n": 23,
+   "passed": 23,
+   "cpu": 1.2,
+   "wall_call": 3.8,
+   "max_cpu": 0.1,
+   "peak_mib": 22,
+   "busy_reruns": []
+  },
+  "test_m1_ledger": {
+   "n": 14,
+   "passed": 14,
+   "cpu": 0.7,
+   "wall_call": 2.9,
+   "max_cpu": 0.1,
+   "peak_mib": 54,
+   "busy_reruns": []
+  },
+  "test_m1_limits": {
+   "n": 26,
+   "passed": 26,
+   "cpu": 12.5,
+   "wall_call": 16.7,
+   "max_cpu": 3.3,
+   "peak_mib": 159,
+   "busy_reruns": []
+  },
+  "test_m1_registry": {
+   "n": 15,
+   "passed": 15,
+   "cpu": 0.7,
+   "wall_call": 2.6,
+   "max_cpu": 0.1,
+   "peak_mib": 21,
+   "busy_reruns": []
+  },
+  "test_m1_replay": {
+   "n": 13,
+   "passed": 13,
+   "cpu": 62.0,
+   "wall_call": 69.3,
+   "max_cpu": 11.8,
+   "peak_mib": 615,
+   "busy_reruns": []
+  },
+  "test_m2_counts": {
+   "n": 10,
+   "passed": 10,
+   "cpu": 25.8,
+   "wall_call": 28.7,
+   "max_cpu": 5.5,
+   "peak_mib": 782,
+   "busy_reruns": []
+  },
+  "test_m2_encoding": {
+   "n": 9,
+   "passed": 9,
+   "cpu": 3.6,
+   "wall_call": 5.0,
+   "max_cpu": 1.6,
+   "peak_mib": 776,
+   "busy_reruns": []
+  },
+  "test_m2_families": {
+   "n": 14,
+   "passed": 14,
+   "cpu": 54.8,
+   "wall_call": 59.9,
+   "max_cpu": 19.5,
+   "peak_mib": 850,
+   "busy_reruns": []
+  },
+  "test_m2_ladder": {
+   "n": 17,
+   "passed": 17,
+   "cpu": 32.8,
+   "wall_call": 37.4,
+   "max_cpu": 9.1,
+   "peak_mib": 776,
+   "busy_reruns": []
+  },
+  "test_m2_localcheck": {
+   "n": 7,
+   "passed": 7,
+   "cpu": 35.5,
+   "wall_call": 41.3,
+   "max_cpu": 10.7,
+   "peak_mib": 473,
+   "busy_reruns": []
+  },
+  "test_m2_registry": {
+   "n": 14,
+   "passed": 14,
+   "cpu": 0.7,
+   "wall_call": 2.5,
+   "max_cpu": 0.1,
+   "peak_mib": 23,
+   "busy_reruns": []
+  },
+  "test_m2_replay_fixes": {
+   "n": 10,
+   "passed": 10,
+   "cpu": 5.7,
+   "wall_call": 14.0,
+   "max_cpu": 4.7,
+   "peak_mib": 144,
+   "busy_reruns": []
+  },
+  "test_m2_request": {
+   "n": 13,
+   "passed": 13,
+   "cpu": 29.3,
+   "wall_call": 36.2,
+   "max_cpu": 7.4,
+   "peak_mib": 802,
+   "busy_reruns": []
+  },
+  "test_m2_stage67": {
+   "n": 4,
+   "passed": 4,
+   "cpu": 26.9,
+   "wall_call": 30.0,
+   "max_cpu": 26.7,
+   "peak_mib": 777,
+   "busy_reruns": []
+  },
+  "test_m2_survey": {
+   "n": 11,
+   "passed": 11,
+   "cpu": 0.5,
+   "wall_call": 2.1,
+   "max_cpu": 0.0,
+   "peak_mib": 22,
+   "busy_reruns": []
+  },
+  "test_m2_testwrap": {
+   "n": 9,
+   "passed": 9,
+   "cpu": 2.2,
+   "wall_call": 9.5,
+   "max_cpu": 0.4,
+   "peak_mib": 38,
+   "busy_reruns": []
+  }
+ },
+ "acceptance_totals": {
+  "m1": {
+   "tests": 145,
+   "pass": 145
+  },
+  "m2": {
+   "tests": 118,
+   "pass": 118
+  }
+ },
+ "unit": {
+  "ran": 458,
+  "ok": true,
+  "wall_s": 52.4,
+  "cpu_s": 33.5,
+  "peak_rss_mib": 811
+ },
+ "guard": {
+  "ran": 11,
+  "ok": true
+ },
+ "oom_kills_before": 131,
+ "oom_kills_after": 134,
+ "oom_kills_new": [
+  {
+   "time": "12:31:17",
+   "scope": "su2qc-agentic-35b286cf81ff.scope",
+   "phase": "acceptance test_m1_limits (memory-kill test)"
+  },
+  {
+   "time": "12:31:18",
+   "scope": "su2qc-agentic-262e06a0d8aa.scope",
+   "phase": "acceptance test_m1_limits (memory-kill test)"
+  },
+  {
+   "time": "12:39:31",
+   "scope": "su2qc-agentic-4bf20ea60dfb.scope",
+   "phase": "unit test_limits.TestRunner.test_kernel_oom_kill_of_one_process_ends_the_whole_job"
+  }
+ ],
+ "acceptance_check": "PASS: tests/acceptance matches acceptance-v2",
+ "ledger": {
+  "entries": 13,
+  "verify_with_anchor": "OK",
+  "anchor_seq": 12,
+  "anchor_hash": "d0d3e1da7ae89544ab5b0caa915df6ff3c843cc6fdb192589c0f7a4265aad1ce",
+  "wrong_anchor": "refused (LedgerError)",
+  "md5_before_after": "94330d3abb96eefc0cab9f87f07f566d",
+  "evidence_exit": 0,
+  "n_tasks": 8,
+  "n_equal": 8,
+  "not_reproducible": []
+ },
+ "coverage_identity": {
+  "coverage.json": "identical (md5 c9d881d0212c0e0cf32a74017e0965c2)",
+  "coverage.md": "identical (md5 421100d380a889d6e7a89289a8c15d69)"
+ },
+ "part_A": {
+  "N1_N2_end_to_end_cases": 40,
+  "N1_N2_cases_pass": 40,
+  "N6_cases": 12,
+  "N6_cases_pass": 10,
+  "N6_probe_defects": "2 probe cases (table without 'evidence' key / evidence null) raise KeyError/TypeError inside coverage.lookup (pre-existing code, not fetch)",
+  "N5_cv_replay": "record key set identical to ledger seq 12; 7 value differences, all provenance/time/volatile-output hash",
+  "N5_private_helper_grep": "1 hit: engine/pipeline.py:142 replay._sha256_file (pre-existing in HEAD, not in the localcheck path)"
+ },
+ "hygiene": {
+  "login_name_hits": 0,
+  "home_path_hits": "5 lines in reports/PROVENANCE text that name the the home-path pattern only; no real path",
+  "email_hits": "example.invalid fixtures only",
+  "key_hits": "fake probe values in results/tests/007 and unit-test strings only",
+  "gitignore": "work/, runs/, scratch/, graphify-out/ ignored"
+ }
+}

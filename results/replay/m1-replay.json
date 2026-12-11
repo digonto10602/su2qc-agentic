@@ -1,16 +1,16 @@
 {
  "all_equal": true,
  "anchor": {
-  "hash": "b7c76627de85e4b5fd3cd06064ff04706d32993291bef081774782db7dc217dd",
-  "seq": 7,
-  "source": "reports/tests/012-m1-step-1-10-replay-evidence.md (head of 2026-12-10)"
+  "hash": "d0d3e1da7ae89544ab5b0caa915df6ff3c843cc6fdb192589c0f7a4265aad1ce",
+  "seq": 12,
+  "source": "notes/STATUS.md (head of 2026-12-11)"
  },
  "head": {
-  "hash": "68e7e03d14373bfe8b742ea1063add98955acc4176799a899afe76988860be46",
-  "seq": 9
+  "hash": "d0d3e1da7ae89544ab5b0caa915df6ff3c843cc6fdb192589c0f7a4265aad1ce",
+  "seq": 12
  },
  "ledger": "ledger/runs.jsonl",
- "n_entries": 10,
+ "n_entries": 13,
  "n_equal": 8,
  "n_tasks": 8,
  "not_reproducible": [],
@@ -285,30 +285,30 @@
      "output": "validation/CV_2x2_info.json"
     }
    ],
-   "cpu_seconds": 3.922646,
+   "cpu_seconds": 4.072598,
    "environment": {
     "name": "coding",
     "python": "~/miniforge3/envs/coding/bin/python",
     "python_version": "3.12.16"
    },
-   "hash": "68e7e03d14373bfe8b742ea1063add98955acc4176799a899afe76988860be46",
+   "hash": "d0d3e1da7ae89544ab5b0caa915df6ff3c843cc6fdb192589c0f7a4265aad1ce",
    "limits": {
     "cores": 1,
     "cpu_seconds": 30,
     "mem_bytes": 1073741824
    },
    "n_inputs": 77,
-   "peak_rss_bytes": 130301952,
-   "prev": "54109f3b9188e8a50fcb8be0d3af56b82bf3ebc211a93fda0f73cc79aca53ff8",
+   "peak_rss_bytes": 129986560,
+   "prev": "8310391efc24971b77bdda30483cc670ef65c7fe5cb4b61b4ca51bc5d7716a49",
    "reason": "",
    "refused_by": null,
    "returncode": 0,
    "run_status": "OK",
-   "seq": 9,
+   "seq": 12,
    "status": "EQUAL",
    "task": "skqd.gate.CV_2x2_info",
-   "task_sha256": "dd3fbd6c3123d1295454298fdd32e31f711fe8e406f3ea49e62226c6c97c4cfb",
-   "wall_seconds": 4.022065011999075
+   "task_sha256": "6553448e9ced5d00800929e195793d70084a2c86715274dc54de9e6ac62ded12",
+   "wall_seconds": 4.161570240001311
   }
  ],
  "superseded": [
@@ -324,13 +324,37 @@
    "hash": "dcdb549c97318c9e044e43d211d1cdcc01c1f101d27a8c4304e4ea7bcfd6d693",
    "seq": 5,
    "status": "EQUAL",
-   "superseded_by": 9,
+   "superseded_by": 12,
    "task": "skqd.gate.CV_2x2_info",
    "task_sha256": "1319e772159cd8d7ddcf55147e211d66cb1c2b0d05b06ecb4180f3c3659a673e"
+  },
+  {
+   "hash": "68e7e03d14373bfe8b742ea1063add98955acc4176799a899afe76988860be46",
+   "seq": 9,
+   "status": "EQUAL",
+   "superseded_by": 12,
+   "task": "skqd.gate.CV_2x2_info",
+   "task_sha256": "dd3fbd6c3123d1295454298fdd32e31f711fe8e406f3ea49e62226c6c97c4cfb"
+  },
+  {
+   "hash": "e1383ad6bffead40589adc8ef3318027e560df8a07075dc38b474572402645a0",
+   "seq": 10,
+   "status": "EQUAL",
+   "superseded_by": 12,
+   "task": "skqd.gate.CV_2x2_info",
+   "task_sha256": "6553448e9ced5d00800929e195793d70084a2c86715274dc54de9e6ac62ded12"
+  },
+  {
+   "hash": "8310391efc24971b77bdda30483cc670ef65c7fe5cb4b61b4ca51bc5d7716a49",
+   "seq": 11,
+   "status": "EQUAL",
+   "superseded_by": 12,
+   "task": "skqd.gate.CV_2x2_info",
+   "task_sha256": "6553448e9ced5d00800929e195793d70084a2c86715274dc54de9e6ac62ded12"
   }
  ],
  "verify": {
-  "entries": 10,
+  "entries": 13,
   "error": null,
   "ok": true
  }

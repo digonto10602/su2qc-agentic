@@ -510,5 +510,48 @@ for target in ("validation/out.json", "_conductor/refs/validation/out.json", "re
         self.assertEqual((out["status"], out["comparisons"][0]["written"]), ("DIFFERENT", False))
 
 
+class TestRunTaskInScratch(FakeProject):
+    """N5: the shared scratch run that replay and the verifier checks use."""
+
+    def scratch(self, task=None, **kw):
+        task = task or make_task()
+        record = {"inputs": {}, "outputs": {}, "environment": {"name": "system", "python": PY}}
+        kw.setdefault("cores", self.cores)
+        out = replay.run_task_in_scratch(task, registry.bind_command(task, {}), project_root=str(self.root),
+                                         runs_dir=str(self.runs), record=record, python=PY,
+                                         job_env=dict(task["env"]), **kw)
+        return out, record
+
+    def test_it_runs_hashes_and_records(self):
+        out, record = self.scratch(extra_inputs={"extra.json": b"{}"})
+        self.assertEqual((out["refused_by"], out["run"]["returncode"]), (None, 0))
+        self.assertTrue(os.path.isfile(os.path.join(out["run_dir"], "validation", "out.json")))
+        self.assertEqual(sorted(record["inputs"]), ["extra.json", "scripts/gate.py", "src/lib.py"])
+        self.assertEqual(record["inputs"]["extra.json"], sha256(b"{}"))
+        with open(os.path.join(out["run_dir"], "validation", "out.json"), "rb") as handle:
+            self.assertEqual(record["outputs"], {"validation/out.json": sha256(handle.read())})
+        self.assertIn("python_version", record["environment"])
+
+    def test_a_refusal_removes_the_folder_and_runs_nothing(self):
+        out, record = self.scratch(prepare=lambda run_dir: ("volatile", "a reason"))
+        self.assertEqual((out["refused_by"], out["reason"], out["run"], out["run_dir"]), ("volatile", "a reason", None, None))
+        self.assertEqual(self.run_dirs(), [])
+        self.assertEqual((record["inputs"], record["outputs"]), ({}, {}))      # prepare stopped it before any copy
+        self.admission.return_value = {"admit": False, "reason": "no memory"}
+        out, _ = self.scratch()
+        self.assertEqual((out["refused_by"], out["reason"]), ("memory", "no memory"))
+        self.assertEqual(self.run_dirs(), [])
+
+    def test_aged_outputs_are_reported(self):
+        task = make_task(inputs=["src", "scripts/gate.py", "validation/out.json"])
+        out, _ = self.scratch(task, age=["validation/out.json", "validation/none.json"])
+        self.assertEqual(list(out["before"]), ["validation/out.json"])
+
+    def test_the_verifier_check_modules_use_no_private_helper_of_replay(self):
+        for name in ("localcheck",):
+            with open(os.path.join(ROOT, "engine", f"{name}.py"), encoding="utf-8") as handle:
+                self.assertNotIn("replay._", handle.read(), name)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -158,15 +158,23 @@ class TestList(Project):
         self.assertTrue(out["families"][0]["path"].startswith("elsewhere"))
 
 
-def stored(state="stored"):
-    return {"covered": True, "stopped_because": "x", "stages": {"3": {"state": state, "why": "no circuits at this coupling"}}}
+def stored(state="stored", root=None, record=None):
+    """A made-up coverage answer; ``root``: its stage-3 evidence lists every family file of the made-up clone with the
+    hash it has now (``record``: path -> hash overrides, a ``None`` hash leaves the file out)."""
+    stage = {"state": state, "why": "no circuits at this coupling"}
+    if root is not None:
+        evidence = {F._rel(path, root): F._sha256_file(path) for path in F._family_files(F._clone(root, F.SKQD, None))}
+        evidence.update(record or {})
+        stage["evidence"] = [{"path": path, "sha256": digest} for path, digest in sorted(evidence.items())
+                             if digest is not None]
+    return {"covered": True, "stopped_because": "x", "stages": {"3": stage}}
 
 
 class TestFetch(Project):
-    def fetch(self, Lx=2, cls="A", state="stored", **more):
+    def fetch(self, Lx=2, cls="A", state="stored", record=None, **more):
         self.run_dir = self.root / "run"
         request = {"lattice": "ladder", "Lx": Lx, "jmax": 0.5, "g2": 4.0}
-        with mock.patch.object(F.coverage, "lookup", return_value=stored(state)):
+        with mock.patch.object(F.coverage, "lookup", return_value=stored(state, str(self.root), record)):
             return F.fetch(request, project_root=str(self.root), run_dir=str(self.run_dir), family_class=cls,
                            table={}, **more)
 
@@ -204,6 +212,38 @@ class TestFetch(Project):
             self.fetch(2, "A")
         self.assertIn("cc_2x2_classA_v2-1", str(caught.exception))
         self.assertFalse(self.run_dir.exists())
+
+    def test_a_file_that_differs_from_the_hash_in_the_coverage_table_is_not_fetched(self):
+        """N6: a family rewritten consistently (its own hashes and counts agree) is still not the frozen file."""
+        rel = "work/su2qc-skqd/2x2_compression_using_ai_v1/data/families/cc_2x2_classA_v2.json.gz"
+        path = self.root / rel
+        recorded = F._sha256_file(str(path))
+        document = json.load(gzip.open(path, "rt"))
+        document["circuits"][0]["gates"][-2][2] = 0.5                 # an angle changed ...
+        document["circuits"][0]["metadata"]["content_sha256"] = F.gates_sha256(document["circuits"][0]["gates"])
+        with gzip.open(path, "wt") as handle:                         # ... and the file kept consistent
+            json.dump(document, handle)
+        self.assertTrue(F.verify_family(str(path))["ok"])
+        with self.assertRaises(F.FamilyError) as caught:
+            self.fetch(2, "A", record={rel: recorded})
+        self.assertIn("not the frozen file", str(caught.exception))
+        self.assertIn(rel, str(caught.exception))
+        self.assertFalse(self.run_dir.exists())
+
+    def test_a_file_the_table_does_not_record_is_not_fetched(self):
+        rel = "work/su2qc-skqd/2x2_compression_using_ai_v1/data/families/cc_2x2_classA_v2.json.gz"
+        with self.assertRaises(F.FamilyError) as caught:
+            self.fetch(2, "A", record={rel: None})
+        self.assertIn("records no hash", str(caught.exception))
+        self.assertFalse(self.run_dir.exists())
+        with self.assertRaises(F.FamilyError):                       # a stage without evidence at all
+            with mock.patch.object(F.coverage, "lookup", return_value=stored()):
+                F.fetch({"lattice": "ladder", "Lx": 2, "jmax": 0.5, "g2": 4.0}, project_root=str(self.root),
+                        run_dir=str(self.run_dir), table={})
+        self.assertFalse(self.run_dir.exists())
+
+    def test_a_matching_hash_fetches(self):
+        self.assertTrue(self.fetch(2, "A")["verified"])
 
     def test_refusals(self):
         for kwargs in (dict(state="missing"), dict(state="runnable"), dict(cls="C"), dict(Lx=3)):
@@ -244,7 +284,7 @@ class TestHandlers(Project):
         json.dumps(out)
 
     def test_stage_3_copies_into_a_family_folder_of_the_run_folder(self):
-        with mock.patch.object(F.coverage, "lookup", return_value=stored()):
+        with mock.patch.object(F.coverage, "lookup", return_value=stored(root=str(self.root))):
             out = F.handler_stage3(self.context())
         self.assertEqual(out["status"], "DONE")
         self.assertEqual(out["result"]["path"], str(self.root / "run" / "family" / "cc_2x2_classA_v2.json.gz"))
