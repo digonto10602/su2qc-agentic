@@ -1,0 +1,51 @@
+{
+ "report": "reports/tests/018-m2-step-2-1-request-pipeline-r1-r2a-dirty.md",
+ "commit": "9e7fd38 (HEAD; the code under test is uncommitted in the working tree)",
+ "date": "2026-12-11",
+ "mode": "step",
+ "seed": "none (no stochastic test; the CV replay in the ledger used its registered seed ranges)",
+ "machine": "12th Gen Intel i7-12700KF, cores 7-9 (nice 10), load average 10-12, MemAvailable 15-16 GiB, no GPU",
+ "A": {
+  "R1_probe": {
+   "fixed_code": {"head_reference_overwritten_by_gate": "DIFFERENT", "explicit_reference_dir_overwritten": "DIFFERENT", "control_same_value": "EQUAL"},
+   "old_code_HEAD_replay_py": {"head_reference_overwritten_by_gate": "EQUAL (false)", "explicit_reference_dir_overwritten": "EQUAL (false)", "control_same_value": "EQUAL"},
+   "places_overwritten_by_gate": ["run-folder output", "every file of the same name anywhere in the run folder", "every .json under _conductor", "clone working-tree copy", "explicit reference folder"]
+  },
+  "R2a": {"refused": ["{x}.py as script", "src/{x}/run.py as script", "{python} as script", "-{x} before the script"], "accepted": ["{x} in an argument after the script", "literal script"]},
+  "dirty": {
+   "false": ["edit of notes, ledger, reports, results, tests, config", "untracked conductor_new.py, notes/, scratch/, tests/", "ignored pyc"],
+   "true": ["tracked edit in engine/, conductor.py, projects/", "untracked file in engine/ (also engine/stages/) or projects/"]
+  },
+  "ledger": {
+   "lines_at_head": 11, "lines_now": 12, "prefix_identical": true, "verify_with_anchor_seq10": "OK", "head_seq": 11,
+   "head_hash": "8310391efc24971b77bdda30483cc670ef65c7fe5cb4b61b4ca51bc5d7716a49",
+   "task": "skqd.gate.CV_2x2_info", "task_hash_matches_registry": true, "status": "EQUAL", "exact": true,
+   "conductor": {"commit": "f7744c0cc3b8c7a45275c7cb263ca855edd05669", "dirty": true},
+   "threads_all_1": true, "machine_keys": ["cpu_model", "mem_total_bytes", "n_cpus"],
+   "reference_source": "HEAD", "worktree_differs": [], "login_or_home_in_ledger": false
+  }
+ },
+ "B": {
+  "done_check": "8/8 PASS",
+  "other_request_tests_failing_only_because_stages_1_to_3_5_are_not_built": {
+   "test_round_trip_on_2x2": "stage list [0] != [0, 1, 2, 3]",
+   "test_stop_after_in_the_request_and_as_an_argument": "[0] != [0, 1]",
+   "test_the_coverage_table_decides_how_far_a_request_goes": "[0] != [0, 1, 2, 3, 4, 5]",
+   "test_one_command_runs_a_request": "furthest_stage_done 0 != 3"
+  },
+  "pass_in_addition": ["test_static_charges_stop_where_the_table_says (a step 2.2 done-check; stage 0 was registered by the other builder while I tested)"],
+  "malformed_cli_cases": 50,
+  "exit2_no_stdout_nothing_written": 45,
+  "accepted_as_valid_but_not_covered": ["Lx=0", "Lx=-2", "jmax=-0.5", "jmax=0.25", "lattice=triangle"],
+  "request_hash_numeric_spelling": {"g2 4 vs 4.0": "different", "jmax 1 vs 1.0": "different", "m 0 vs 0.0 vs -0.0": "three different hashes"}
+ },
+ "regression": {
+  "unit_folder": "354 OK, 65.7 s wall (includes the builders' new tests)",
+  "tests_guard": "11 OK",
+  "acceptance_check": "PASS (acceptance-v2)",
+  "m1_compare_coverage_ledger_registry_replay_via_wrapper": "96/96 PASS, 133.5 s CPU, 12.0 min wall (5 tests needed one BUSY rerun: core contention with the builders)",
+  "m2_earlier_tests_via_wrapper": "31/31 PASS (12 registry + 10 replay_fixes + 9 testwrap), 12.0 s CPU, 56 s wall, 3 BUSY reruns"
+ },
+ "kernel_log_killed_process_lines": {"before": 126, "after": 131, "note": "5 lines at 11:14-11:17, memory cgroup kills of python3 (about 105 MB resident) in scopes su2qc-agentic-*.scope; no memory-kill test was in my command list"},
+ "real_ledger_md5_unchanged_by_tester": true
+}
