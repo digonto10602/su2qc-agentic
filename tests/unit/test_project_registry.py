@@ -27,7 +27,8 @@ class TestShippedRegistry(unittest.TestCase):
             self.assertEqual(entry["env"]["PYTHONDONTWRITEBYTECODE"], "1")
 
     def test_tasks_present_and_stable_hashes(self):
-        self.assertEqual(sorted(self.reg), ["skqd.gate.CS", "skqd.gate.CV_2x2_info", "skqd.gate.E2", "skqd.gate.E3",
+        self.assertEqual(sorted(self.reg), ["skqd.gate.CS", "skqd.gate.CV_2x2_info", "skqd.gate.E1", "skqd.gate.E2",
+                                            "skqd.gate.E3",
                                             "skqd.gate.H0_dryrun", "skqd.gate.H0_model", "skqd.gate.L2", "skqd.gate.L3"])
         for task in self.reg.values():
             self.assertEqual(R.task_sha256(task), R.task_sha256(dict(reversed(list(task.items())))))
@@ -46,7 +47,7 @@ class TestShippedRegistry(unittest.TestCase):
             for seed in task["seeds"]:
                 path, line = seed["where"].rsplit(":", 1)
                 text = (CLONE / path).read_text().splitlines()[int(line) - 1]
-                self.assertIn(str(seed["value"]), text, f"{task['name']}: {seed}")
+                self.assertIn(str(R.seed_values(seed)[0]), text, f"{task['name']}: {seed}")   # first value of a range
 
     def test_thread_counts_are_pinned(self):
         for task in self.reg.values():

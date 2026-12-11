@@ -1,0 +1,332 @@
+{
+ "commit": "29c97ba (uncommitted working tree of engine/registry.py, engine/replay.py, engine/testwrap.py, conductor.py, registry json, unit tests)",
+ "date": "2026-12-11",
+ "machine": "12th Gen Intel i7-12700KF, cores 7-9 (taskset, nice 10)",
+ "seed": "none (no stochastic test)",
+ "m2_steps_2_0a_c": [
+  {
+   "id": "test_m2_registry.TestVolatileAgainstReference.test_run_metadata_may_be_volatile",
+   "status": "PASS",
+   "cpu_seconds": 0.062751,
+   "wall_seconds": 0.1453637329977937,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestVolatileAgainstReference.test_flags_words_and_verdict_keys_are_found_at_any_depth",
+   "status": "PASS",
+   "cpu_seconds": 0.059418,
+   "wall_seconds": 0.1411113740032306,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestVolatileAgainstReference.test_integers_are_not_flags",
+   "status": "PASS",
+   "cpu_seconds": 0.05893399999999999,
+   "wall_seconds": 0.1415585659997305,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestVolatileAgainstReference.test_registered_tasks_hide_nothing",
+   "status": "PASS",
+   "cpu_seconds": 0.08607899999999999,
+   "wall_seconds": 0.1412115520070074,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestCommandRule.test_script_options_belong_to_the_script",
+   "status": "PASS",
+   "cpu_seconds": 0.061453999999999995,
+   "wall_seconds": 0.14244802999019157,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestCommandRule.test_inline_code_in_any_spelling_is_refused",
+   "status": "PASS",
+   "cpu_seconds": 0.068284,
+   "wall_seconds": 0.14523107999411877,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestCommandRule.test_the_script_must_be_a_declared_input",
+   "status": "PASS",
+   "cpu_seconds": 0.072256,
+   "wall_seconds": 0.1483002050081268,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestCommandRule.test_registered_tasks_still_load",
+   "status": "FAIL",
+   "cpu_seconds": 0.07641200000000001,
+   "wall_seconds": 0.14915283001028,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestSeedRanges.test_range_form",
+   "status": "PASS",
+   "cpu_seconds": 0.071254,
+   "wall_seconds": 0.14809281899943016,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestSeedRanges.test_expand",
+   "status": "PASS",
+   "cpu_seconds": 0.073794,
+   "wall_seconds": 0.14793367899255827,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestSeedRanges.test_cv_task_states_its_two_seed_ranges_as_ranges",
+   "status": "PASS",
+   "cpu_seconds": 0.089997,
+   "wall_seconds": 0.14604775900079403,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestNewTaskFields.test_untracked_and_project_inputs_and_parameters",
+   "status": "PASS",
+   "cpu_seconds": 0.08126699999999999,
+   "wall_seconds": 0.15471313199668657,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestNewTaskFields.test_task_hash_covers_the_new_fields",
+   "status": "PASS",
+   "cpu_seconds": 0.05826799999999999,
+   "wall_seconds": 0.14052758300385904,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_registry.TestNewTaskFields.test_local_term_check_task_is_registered",
+   "status": "FAIL",
+   "cpu_seconds": 0.067782,
+   "wall_seconds": 0.15913160100171808,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_edited_reference_in_the_folder_is_not_used",
+   "status": "PASS",
+   "cpu_seconds": 0.189737,
+   "wall_seconds": 0.9136019510042388,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_reference_overwritten_by_the_gate_itself_cannot_make_it_pass",
+   "status": "PASS",
+   "cpu_seconds": 0.187462,
+   "wall_seconds": 0.9071136269922135,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_clean_clone_reports_nothing_unusual",
+   "status": "PASS",
+   "cpu_seconds": 0.21083200000000002,
+   "wall_seconds": 0.9208645660110051,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_explicit_reference_folder_is_named_as_such",
+   "status": "PASS",
+   "cpu_seconds": 0.20707399999999998,
+   "wall_seconds": 0.9250542049994692,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_replay_fixes.TestOutputThatIsAlsoAnInput.test_output_not_written_by_the_command_is_not_equal",
+   "status": "PASS",
+   "cpu_seconds": 0.200582,
+   "wall_seconds": 0.9121500100009143,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_replay_fixes.TestOutputThatIsAlsoAnInput.test_output_rewritten_with_the_same_content_is_equal",
+   "status": "PASS",
+   "cpu_seconds": 0.186799,
+   "wall_seconds": 0.9078298319946043,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_replay_fixes.TestVolatileAgainstTheReference.test_pointer_whose_subtree_holds_a_flag_is_refused_before_the_run",
+   "status": "PASS",
+   "cpu_seconds": 0.121667,
+   "wall_seconds": 0.2607186769891996,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_replay_fixes.TestVolatileAgainstTheReference.test_harmless_volatile_keys_still_pass",
+   "status": "PASS",
+   "cpu_seconds": 0.204593,
+   "wall_seconds": 0.9135824650002178,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_replay_fixes.TestRecordProvenance.test_tiny_record_names_conductor_threads_and_machine",
+   "status": "PASS",
+   "cpu_seconds": 0.21425099999999997,
+   "wall_seconds": 0.9207038710010238,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_replay_fixes.TestRecordProvenance.test_real_gate_record",
+   "status": "PASS",
+   "cpu_seconds": 5.144396,
+   "wall_seconds": 5.793359357005102,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_testwrap.TestLoadSample.test_one_sample_serves_the_tests_that_follow_quickly",
+   "status": "PASS",
+   "cpu_seconds": 0.706799,
+   "wall_seconds": 1.1794808900012868,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_testwrap.TestLoadSample.test_every_call_starts_with_a_fresh_sample",
+   "status": "PASS",
+   "cpu_seconds": 0.35492199999999996,
+   "wall_seconds": 0.5081530390016269,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_testwrap.TestLoadSample.test_an_old_sample_is_not_used",
+   "status": "PASS",
+   "cpu_seconds": 0.665665,
+   "wall_seconds": 1.1366284760006238,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_testwrap.TestLoadSample.test_a_busy_sample_is_never_reused",
+   "status": "PASS",
+   "cpu_seconds": 0.24217499999999997,
+   "wall_seconds": 0.47166764200665057,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_testwrap.TestLoadSample.test_still_refuses_when_the_share_stays_busy",
+   "status": "PASS",
+   "cpu_seconds": 0.268188,
+   "wall_seconds": 0.3603309889876982,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_testwrap.TestMachineBusy.test_busy_test_is_run_again_and_reported",
+   "status": "PASS",
+   "cpu_seconds": 0.252477,
+   "wall_seconds": 1.5542088139918633,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_testwrap.TestMachineBusy.test_test_that_stays_busy_is_busy_not_pass",
+   "status": "PASS",
+   "cpu_seconds": 0.45655199999999996,
+   "wall_seconds": 2.7467840739991516,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_testwrap.TestMachineBusy.test_ordinary_failure_is_final_at_once",
+   "status": "PASS",
+   "cpu_seconds": 0.37312199999999995,
+   "wall_seconds": 1.1427911420032615,
+   "attempts": 1,
+   "busy_attempts": 0
+  },
+  {
+   "id": "test_m2_testwrap.TestMachineBusy.test_retry_count_is_bounded",
+   "status": "PASS",
+   "cpu_seconds": 0.076765,
+   "wall_seconds": 0.14781790399865713,
+   "attempts": 1,
+   "busy_attempts": 0
+  }
+ ],
+ "m1_suite_run1": {
+  "command": "conductor.py test2m --cores 3 <143 ids>",
+  "wall_s": 211,
+  "cpu_s": 146.5,
+  "test_wall_sum_s": 159.0,
+  "n": 143,
+  "pass": 143,
+  "loadavg_before": "12.37 11.66 11.17",
+  "loadavg_after": "11.47 11.14 11.04"
+ },
+ "m1_suite_run2": {
+  "wall_s": 192.52532525800052,
+  "samples": 40,
+  "sample_seconds_total": 20.0,
+  "ok": true,
+  "n": 143,
+  "cpu_s": 141.423726,
+  "test_wall_sum_s": 153.34746898490994,
+  "statuses": {
+   "PASS": 143
+  },
+  "attempts_gt1": [],
+  "load_before": "12.18 11.52 11.19 12/1647 2687565",
+  "load_after": "10.93 11.35 11.19 13/1701 2704881"
+ },
+ "benchmark_001": {
+  "wall_median_s": 245,
+  "wall_range_s": [
+   219,
+   265
+  ],
+  "cpu_s": 148,
+  "load": "7.5-15.5",
+  "builder_contended_s": 288
+ },
+ "unit": {
+  "command": "scratch/builder/run_filtered.py tests/unit 'test_*.py'",
+  "ran": 304,
+  "ok": true,
+  "wall_s": 44.0
+ },
+ "guard": {
+  "ran": 11,
+  "ok": true
+ },
+ "acceptance_check": "PASS (matches acceptance-v2)",
+ "ledger": {
+  "lines_head": 10,
+  "lines_now": 11,
+  "prefix_identical": true,
+  "verify_anchor_seq9": "OK",
+  "head_seq10": "e1383ad6bffead40589adc8ef3318027e560df8a07075dc38b474572402645a0",
+  "cv_task_sha256": "6553448e9ced5d00800929e195793d70084a2c86715274dc54de9e6ac62ded12",
+  "cv_task_hash_equals_registry": true,
+  "real_ledger_modified_by_tester": false
+ },
+ "oom_kills_today_before_after": [
+  48,
+  48
+ ]
+}

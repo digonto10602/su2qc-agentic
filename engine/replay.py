@@ -2,11 +2,14 @@
 
 The clone of the source repository is never written.  For each replay the task's declared inputs are taken out of
 the clone at its ``HEAD`` commit (``git archive``, committed content only) into a fresh run folder, the command
-runs there under the limits of ``engine.limits``, each declared output is compared with its reference file in the
-untouched clone, and one ledger entry is appended whatever the outcome.
+runs there under the limits of ``engine.limits``, each declared output is compared with its reference file as
+committed in the clone (``git show HEAD:<path>``, METHODS 5.3; a reference folder can be given explicitly), and one
+ledger entry is appended whatever the outcome.  Files of ``untracked_inputs`` (not in the commit) are copied from the
+clone's folder and ``project_inputs`` from this project; both are hashed and named in the record.
 
-Order inside ``replay``: validate the task -> guard (``guards.check_task``) -> scratch copy and input hashes ->
-admission by memory (free memory floor, share cap, jobs already running) -> idle cores of the machine share ->
+Order inside ``replay``: validate the task -> guard (``guards.check_task``) -> references and the volatile-key check
+against them (``REFUSED`` with ``refused_by: "volatile"`` if a pointer would hide a flag or a verdict) -> scratch copy
+and input hashes -> admission by memory (free memory floor, share cap, jobs already running) -> idle cores of the machine share ->
 run -> compare.  If memory or cores are not available the replay waits up to ``wait_seconds`` and then returns
 ``REFUSED`` (kickoff rule 5: wait, never push in); the scratch copy of a refused replay is removed because
 nothing ran in it.  The scratch copy of a replay that ran is kept: its outputs are what the ledger hashes
@@ -16,6 +19,7 @@ Standard library only.
 """
 import hashlib
 import os
+import platform
 import shutil
 import subprocess
 import tarfile
@@ -30,7 +34,10 @@ POLL_SECONDS = 2.0                           # pause between two admission quest
 CORE_SAMPLE_SECONDS = 0.5                    # window of one idle-core measurement
 GIT_TIMEOUT_SECONDS = 120
 PYTHON_PROBE_TIMEOUT_SECONDS = 60
-COMPARISON_KEYS = ("output", "equal", "exact", "byte_identical", "error")     # what the ledger keeps of a comparison
+COMPARISON_KEYS = ("output", "equal", "exact", "byte_identical", "written", "error")   # what the ledger keeps
+OLD_MTIME = 946684800                        # 2000-01-01: an output that is also an input gets this time before the run
+REFERENCE_DIR = "refs"                       # committed references written below CONDUCTOR_DIR for the comparison
+ENGINE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repository that holds engine/
 
 
 class ReplayError(Exception):
@@ -94,6 +101,115 @@ def _materialise_inputs(clone, inputs, run_dir):
     return hashes
 
 
+def _git_bytes(clone, *args):
+    """Like ``_git`` but returns ``(returncode, stdout bytes)`` and does not raise on a failing git command."""
+    env = {**os.environ, "GIT_OPTIONAL_LOCKS": "0"}
+    try:
+        result = subprocess.run(["git", "-C", clone, *args], env=env, capture_output=True,
+                                stdin=subprocess.DEVNULL, timeout=GIT_TIMEOUT_SECONDS)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ReplayError(f"git {args[0]} on {clone} could not run: {type(exc).__name__}: {exc}") from exc
+    return result.returncode, result.stdout
+
+
+def _committed_bytes(clone, path):
+    """The bytes of ``path`` as committed at the clone's HEAD, or None if the commit has no such file."""
+    code, data = _git_bytes(clone, "show", f"HEAD:{path}")
+    return data if code == 0 else None
+
+
+def _worktree_differs(clone, paths):
+    """Sorted tracked files below ``paths`` whose content in the clone's folder differs from the commit (what a
+    reader of the folder would see that the replay does not use)."""
+    code, data = _git_bytes(clone, "diff", "--name-only", "-z", "HEAD", "--", *paths)
+    if code != 0:
+        raise ReplayError(f"git diff on {clone} failed (exit {code})")
+    return sorted({name.decode("utf-8", "surrogateescape") for name in data.split(b"\0") if name})
+
+
+def _copy_tree(source_root, relative, run_dir):
+    """Copy ``source_root/relative`` (a file or a folder) into ``run_dir`` under the same relative path; refuses a
+    missing path and symbolic links; skips Python byte-code.  Returns the relative paths of the files copied."""
+    source = os.path.join(source_root, relative)
+    if os.path.islink(source) or not os.path.exists(source):
+        raise ReplayError(f"input {relative!r} does not exist in {source_root} (or is a symbolic link)")
+    copied = []
+
+    def copy_file(src, rel):
+        if os.path.islink(src):
+            raise ReplayError(f"input {rel!r} is a symbolic link; links are not followed")
+        target = os.path.join(run_dir, rel)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        shutil.copyfile(src, target)
+        copied.append(rel)
+
+    if os.path.isfile(source):
+        copy_file(source, relative)
+    else:
+        for base, dirs, files in os.walk(source):
+            dirs[:] = sorted(d for d in dirs if d != "__pycache__")
+            for name in sorted(files):
+                if not name.endswith(".pyc"):
+                    src = os.path.join(base, name)
+                    copy_file(src, os.path.relpath(src, source_root))
+    if not copied:
+        raise ReplayError(f"input {relative!r} of {source_root} holds no file")
+    return copied
+
+
+def _cpu_model():
+    try:
+        with open("/proc/cpuinfo", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                if line.startswith("model name"):
+                    return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return platform.processor() or platform.machine() or "unknown"
+
+
+def _mem_total_bytes():
+    with open("/proc/meminfo", encoding="ascii", errors="replace") as handle:
+        for line in handle:
+            if line.startswith("MemTotal:"):
+                return int(line.split()[1]) * 1024
+    raise ReplayError("MemTotal not found in /proc/meminfo")
+
+
+def machine_description():
+    """What the ledger says about the machine: no host name, no user name, no path (the ledger is public)."""
+    return {"n_cpus": os.cpu_count(), "cpu_model": _cpu_model(), "mem_total_bytes": _mem_total_bytes()}
+
+
+def conductor_provenance():
+    """``{"commit", "dirty"}`` of the repository that holds ``engine/`` (not of the clone): ``dirty`` is true if a
+    tracked file differs from the commit or an untracked file lies in ``engine/`` or is ``conductor.py``."""
+    code, head = _git_bytes(ENGINE_ROOT, "rev-parse", "HEAD")
+    if code != 0:
+        raise ReplayError(f"the conductor's own repository {ENGINE_ROOT} has no readable commit")
+    code, changed = _git_bytes(ENGINE_ROOT, "status", "--porcelain", "--untracked-files=no")
+    code2, new = _git_bytes(ENGINE_ROOT, "ls-files", "--others", "--exclude-standard", "--", "engine", "conductor.py")
+    if code != 0 or code2 != 0:
+        raise ReplayError(f"git status of the conductor's own repository {ENGINE_ROOT} failed")
+    return {"commit": head.decode("ascii").strip(), "dirty": bool(changed.strip() or new.strip())}
+
+
+def _volatile_hits(output, data):
+    """Places below the output's volatile pointers in the stored reference ``data`` (bytes) that hide a flag or a
+    verdict (``registry.volatile_offenders``).  An unreadable reference hides nothing here: the comparison reports it."""
+    if data is None or output["compare"] == "bytes" or not output["volatile"]:
+        return []
+    try:
+        text = compare._decode_utf8(data, output["reference"])
+        if output["compare"] == "json":
+            return registry.volatile_offenders(output["volatile"], compare._parse_json(text, output["reference"]))
+        docs = [compare._parse_json(line, output["reference"]) for line in text.split("\n") if line.strip()]
+        return [f"/{number}{hit}" for number, doc in enumerate(docs)       # a pointer applies to every line
+                for hit in registry.volatile_offenders(output["volatile"], doc)]
+    except ValueError:
+        return []
+
+
 def _python_version(python):
     try:
         result = subprocess.run([python, "-I", "-c", "import sys; print(sys.version.split()[0])"],
@@ -125,9 +241,16 @@ def _wait_for_cores(n_cores, deadline, resources):
         time.sleep(min(POLL_SECONDS, max(0.0, deadline - time.monotonic())))
 
 
-def _compare_output(output, reference_path, produced_path):
+def _compare_output(output, reference_path, produced_path, written=True):
     """``compare_files(reference, produced)`` as a dict; an unreadable file or malformed JSON is a not-Equal
-    comparison that says why (``error``), not an exception."""
+    comparison that says why (``error``), not an exception.  ``written`` is False if the command did not write the
+    output (METHODS 5.3): the comparison is then not made and the result is not Equal."""
+    if not written:
+        return {"output": output["path"], "reference": output["reference"], "equal": False, "exact": False,
+                "byte_identical": False, "differences": [], "volatile_removed": [], "n_values": 0, "sha256_a": None,
+                "sha256_b": None, "written": False,
+                "error": f"the command did not write {output['path']}: the file is the unchanged copy of a declared "
+                         f"input"}
     try:
         result = compare.compare_files(reference_path, produced_path, volatile=output["volatile"],
                                        kind=output["compare"])
@@ -135,37 +258,57 @@ def _compare_output(output, reference_path, produced_path):
         result = {"equal": False, "exact": False, "byte_identical": False, "differences": [],
                   "volatile_removed": [], "n_values": 0, "sha256_a": None, "sha256_b": None,
                   "error": f"{type(exc).__name__}: {exc}"}
-    return {"output": output["path"], "reference": output["reference"], **result}
+    return {"output": output["path"], "reference": output["reference"], "written": True, **result}
 
 
 # ----------------------------------------------------------------------------------------------- replay
 def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="none", model="none",
            approvals_dir=None, allowed_signers=None, references_dir=None, cores=None, resources=None,
-           wait_seconds=0):
+           wait_seconds=0, parameters=None, request_sha256=None):
     """Replay one task; returns the dict described in plan section 4:
-    ``{"task", "status", "comparisons", "run", "run_dir", "ledger_seq", "refused_by", "reason"}``.
+    ``{"task", "status", "comparisons", "run", "run_dir", "ledger_seq", "refused_by", "reason",
+    "reference_source", "worktree_differs"}``.
 
-    ``references_dir``: where the reference files are looked up (default: the clone).  ``cores``: a list of cores
-    of the machine share, or None to wait for idle ones.  Raises ``registry.RegistryError``, ``guards.GuardError``
-    only for a bad task or path (a refused task is returned as ``REFUSED``), ``limits.LimitError`` for a bad
-    request, ``ReplayError`` when the clone or an input cannot be used."""
+    ``references_dir``: a folder to read the reference files from; by default they are the committed files of the
+    clone (``reference_source`` ``"HEAD"``, otherwise ``"directory"``).  ``cores``: a list of cores of the machine
+    share, or None to wait for idle ones.  ``parameters``: values of the task's declared parameters (``{name:
+    integer}``).  ``request_sha256``: the request this replay belongs to, written into the record.  Raises
+    ``registry.RegistryError``, ``guards.GuardError`` only for a bad task or path (a refused task is returned as
+    ``REFUSED``), ``limits.LimitError`` for a bad request, ``ReplayError`` when the clone or an input cannot be
+    used."""
     registry.validate_task(task, environments)
+    command = registry.bind_command(task, parameters or {})
     runs_dir = os.path.abspath(runs_dir)        # git archive runs in the clone's folder: no relative paths past here
     if task["check"]["type"] == "verifier":
         raise ReplayError(f"{task['name']}: check type 'verifier' is not supported by replay in milestone 1")
     clone = os.path.join(project_root, "work", task["repo"])
     approvals_dir = approvals_dir or os.path.join(project_root, "owner", "approvals")
     allowed_signers = allowed_signers or os.path.join(project_root, "owner", "allowed_signers")
-    references_dir = references_dir or clone
+    reference_source = "directory" if references_dir else "HEAD"
     environment = environments[task["environment"]]
     python = os.path.expanduser(environment["python"])
     cost = task["cost"]
 
     record = {"task": task["name"], "task_sha256": registry.task_sha256(task),
               "commit": _git(clone, "rev-parse", "HEAD").strip(),
+              "conductor": conductor_provenance(), "machine": machine_description(),
               "environment": {"name": task["environment"], "python": environment["python"]},
               "inputs": {}, "outputs": {}, "references": {}, "seeds": task["seeds"], "harness": harness,
-              "model": model, "limits": {key: cost[key] for key in ("cpu_seconds", "mem_bytes", "cores")}}
+              "model": model, "limits": {key: cost[key] for key in ("cpu_seconds", "mem_bytes", "cores")},
+              "reference_source": reference_source}
+    record["worktree_differs"] = _worktree_differs(
+        clone, [*task["inputs"], *(output["reference"] for output in task["outputs"])])
+    job_env = {**environment.get("env", {}), **task.get("env", {})}
+    full_env = limits.build_environment(job_env)
+    record["threads"] = {name: full_env[name] for name in limits.THREAD_ENV}
+    if "parameters" in task:
+        record["parameters"] = dict(parameters)
+    if request_sha256 is not None:
+        record["request_sha256"] = request_sha256
+    if task.get("untracked_inputs"):
+        record["untracked_inputs"] = []
+    if task.get("project_inputs"):
+        record["project_inputs"] = {}
     ledger_file = ledger.Ledger(ledger_path)
 
     def finish(status, *, comparisons=(), run=None, run_dir=None, refused_by=None, reason=""):
@@ -173,7 +316,8 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
                       comparisons=[{key: c.get(key) for key in COMPARISON_KEYS if key in c} for c in comparisons])
         entry = ledger_file.append(record)
         return {"task": task["name"], "status": status, "comparisons": list(comparisons), "run": run,
-                "run_dir": run_dir, "ledger_seq": entry["seq"], "refused_by": refused_by, "reason": reason}
+                "run_dir": run_dir, "ledger_seq": entry["seq"], "refused_by": refused_by, "reason": reason,
+                "reference_source": reference_source, "worktree_differs": record["worktree_differs"]}
 
     # 1. guard: money and long runs need an owner signature
     try:
@@ -181,14 +325,52 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
     except guards.GuardError as exc:
         return finish("REFUSED", refused_by="guard", reason=str(exc))
 
-    # 2. scratch copy and input hashes
+    # 2. scratch copy, references, input hashes
     run_dir = os.path.join(runs_dir, f"{time.strftime('%Y%m%dT%H%M%S')}-{task['name']}-{uuid.uuid4().hex[:6]}")
     guards.check_write(run_dir, project_root)
     os.makedirs(os.path.join(run_dir, CONDUCTOR_DIR))
     keep = False
+    reference_paths = {}
     try:
+        # the references: committed files (or an explicit folder); a volatile key may not hide a verdict in them
+        for output in task["outputs"]:
+            if reference_source == "HEAD":
+                data = _committed_bytes(clone, output["reference"])
+            else:
+                path = os.path.join(references_dir, output["reference"])
+                data = None
+                if os.path.isfile(path):
+                    with open(path, "rb") as handle:
+                        data = handle.read()
+            record["references"][output["path"]] = None if data is None else hashlib.sha256(data).hexdigest()
+            reference_paths[output["path"]] = os.path.join(references_dir or "", output["reference"])
+            if reference_source == "HEAD":
+                reference_paths[output["path"]] = os.path.join(run_dir, CONDUCTOR_DIR, REFERENCE_DIR,
+                                                               output["reference"])
+                if data is not None:
+                    os.makedirs(os.path.dirname(reference_paths[output["path"]]), exist_ok=True)
+                    with open(reference_paths[output["path"]], "wb") as handle:
+                        handle.write(data)
+            hits = _volatile_hits(output, data)
+            if hits:
+                return finish("REFUSED", refused_by="volatile",
+                              reason=f"the volatile keys of output {output['path']!r} would hide a flag, a verdict "
+                                     f"word or a verdict key of the stored reference at: {', '.join(hits)}")
         record["inputs"] = _materialise_inputs(clone, task["inputs"], run_dir)
+        for relative in task.get("untracked_inputs", ()):
+            for copied in _copy_tree(clone, relative, run_dir):
+                record["inputs"][copied] = _sha256_file(os.path.join(run_dir, copied))
+                record["untracked_inputs"].append(copied)
+        for relative in task.get("project_inputs", ()):
+            for copied in _copy_tree(project_root, relative, run_dir):
+                record["project_inputs"][copied] = _sha256_file(os.path.join(run_dir, copied))
         record["environment"]["python_version"] = _python_version(python)
+        before = {}                                       # outputs that exist now are copies of inputs: age them
+        for output in task["outputs"]:
+            produced = os.path.join(run_dir, output["path"])
+            if os.path.isfile(produced):
+                os.utime(produced, (OLD_MTIME, OLD_MTIME))
+                before[output["path"]] = os.stat(produced).st_mtime_ns
 
         # 3. admission: memory first, then idle cores of the share; wait, never push in
         deadline = time.monotonic() + wait_seconds
@@ -203,8 +385,7 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
                                      f"machine share")
 
         # 4. run in the scratch copy (the runner counts the job in runs/_running while it lives)
-        argv = [python if part == "{python}" else part for part in task["command"]]
-        job_env = {**environment.get("env", {}), **task.get("env", {})}
+        argv = [python if part == "{python}" else part for part in command]
         run = limits.run_limited(
             argv, cpu_seconds=cost["cpu_seconds"], mem_bytes=cost["mem_bytes"], cores=cores, cwd=run_dir,
             env=job_env, resources=resources, wall_seconds=10 * cost["cpu_seconds"] + 60,
@@ -217,15 +398,20 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
 
     for output in task["outputs"]:
         record["outputs"][output["path"]] = _sha256_or_none(os.path.join(run_dir, output["path"]))
-        record["references"][output["path"]] = _sha256_or_none(os.path.join(references_dir, output["reference"]))
     if run["status"].startswith("KILLED"):
         return finish(run["status"], run=run, run_dir=run_dir)
     if run["returncode"] != task.get("expected_returncode", 0):
         return finish("FAILED", run=run, run_dir=run_dir)
 
     # 5. compare every declared output with its reference
-    comparisons = [_compare_output(output, os.path.join(references_dir, output["reference"]),
-                                   os.path.join(run_dir, output["path"])) for output in task["outputs"]]
+    comparisons = []
+    for output in task["outputs"]:
+        produced = os.path.join(run_dir, output["path"])
+        unchanged = output["path"] in before and os.stat(produced).st_mtime_ns == before[output["path"]]
+        comparison = _compare_output(output, reference_paths[output["path"]], produced, written=not unchanged)
+        if not os.path.isfile(produced):
+            comparison["written"] = False
+        comparisons.append(comparison)
     key = "exact" if task["check"]["type"] == "exact-to-reference" else "equal"
     return finish("EQUAL" if all(c[key] for c in comparisons) else "DIFFERENT", comparisons=comparisons, run=run,
                   run_dir=run_dir)

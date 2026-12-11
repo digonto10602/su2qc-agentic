@@ -42,6 +42,7 @@ TRACED_SEEDS = {
     "skqd.gate.CV_2x2_info": {(2030, "scripts/gate_CV.py:74"), (23, "scripts/gate_H0_2x2.py:50")},
     "skqd.gate.H0_dryrun": set(),
     "skqd.gate.H0_model": set(),
+    "skqd.gate.E1": set(),      # a long run, never traced (needs the owner's approval): no random call found statically
 }
 # Unseeded random sources seen in the trace; the task's notes must say so (METHODS 2.1 point 5).
 TRACED_UNSEEDED = {"skqd.gate.E3": ("src/skqd/exact.py:74", "src/skqd/exact.py:77")}
@@ -176,7 +177,7 @@ def required_seeds(task, library):
 
 
 def missing_seeds(task, library):
-    recorded = {(s["value"], s["where"]) for s in task["seeds"]}
+    recorded = {(v, s["where"]) for s in task["seeds"] for v in R.seed_values(s)}
     return {key: why for key, why in required_seeds(task, library).items() if key not in recorded}
 
 
@@ -218,7 +219,7 @@ class TestRegistrySeeds(unittest.TestCase):
     def test_every_traced_seed_source_is_recorded(self):
         self.assertEqual(set(self.reg), set(TRACED_SEEDS), "trace a new task's seeds before registering it")
         for name, task in sorted(self.reg.items()):
-            recorded = {(s["value"], s["where"]) for s in task["seeds"]}
+            recorded = {(v, s["where"]) for s in task["seeds"] for v in R.seed_values(s)}
             with self.subTest(task=name):
                 self.assertLessEqual(TRACED_SEEDS[name], recorded)
 
@@ -228,6 +229,9 @@ class TestRegistrySeeds(unittest.TestCase):
             self.assertIn("eigen-solver", self.reg[name]["notes"], name)
 
     def test_a_seed_range_states_its_range_and_first_value(self):
+        """A range is written ``{name, first, count, where}`` and must equal the source constant at ``where``:
+        ``first`` is its first element and ``count`` its length (stricter than the milestone-1 test, which only
+        looked at the first value and a convention in the name)."""
         ranges = 0
         for name, task in sorted(self.reg.items()):
             for seed in task["seeds"]:
@@ -236,9 +240,14 @@ class TestRegistrySeeds(unittest.TestCase):
                     ranges += 1
                     with self.subTest(task=name, seed=seed["name"]):
                         self.assertEqual(list(value), list(range(value[0], value[0] + len(value))),
-                                         "only consecutive ranges can be written as first..last")
-                        self.assertEqual(seed["value"], value[0])
-                        self.assertIn(f"_{value[0]}_to_{value[-1]}_", seed["name"])
+                                         "only consecutive ranges can be written as first and count")
+                        self.assertEqual(set(seed), {"name", "first", "count", "where"})
+                        self.assertEqual(seed["first"], value[0])
+                        self.assertEqual(seed["count"], len(value))
+                        self.assertEqual(R.seed_values(seed), list(value))
+                else:
+                    with self.subTest(task=name, seed=seed["name"]):
+                        self.assertIn("value", seed)          # a single value is not written as a range
         self.assertEqual(ranges, 2)          # CV: draw seeds 2030..2049 and baseline seeds 23..222
 
 

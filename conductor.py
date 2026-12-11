@@ -12,7 +12,7 @@ message on standard error):
     coverage [--out DIR]
     lookup REQUEST.json
     evidence [--ledger FILE] [--out DIR] [--anchor-seq N --anchor-hash H [--anchor-source TEXT]]
-    test2m [--start-dir DIR] [--cores N] ID...
+    test2m [--start-dir DIR] [--cores N] [--busy-retries N] ID...
 
 Implemented: ``test2m`` (step 1.2), ``compare`` (1.3), ``replay`` (1.8), ``coverage`` and ``lookup`` (1.9).
 ``lookup`` exits 0 when the request is covered, 1 for "not covered yet" (the answer is printed either way).
@@ -67,6 +67,8 @@ def build_parser():
     p.add_argument("--start-dir", default=os.path.join(ROOT, "tests", "acceptance", "m1"))
     p.add_argument("--cores", type=int, default=1, metavar="N",
                    help="idle cores of the machine share granted to each test (default 1)")
+    p.add_argument("--busy-retries", type=int, default=2, metavar="N",
+                   help="reruns of a test refused by the busy machine (default 2, at most 5)")
     p.add_argument("ids", nargs="+", metavar="ID")
     return parser
 
@@ -82,7 +84,8 @@ def command_compare(args):
 def command_test2m(args):
     """Run test ids through the 2-minute wrapper; exit 0 if every test passed, 1 otherwise."""
     from engine import testwrap
-    result = testwrap.run_tests(args.ids, start_dir=args.start_dir, n_cores=args.cores)
+    result = testwrap.run_tests(args.ids, start_dir=args.start_dir, n_cores=args.cores,
+                                busy_retries=args.busy_retries)
     print(json.dumps(result, indent=1))
     return 0 if result["ok"] else 1
 

@@ -1,5 +1,6 @@
 """Unit tests of engine/testwrap.py and of the conductor command ``test2m`` (step 1.2)."""
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -210,6 +211,151 @@ class TestAdmissionBeforeStart(WrapCase):
         self.assertTrue(r["ok"], r)
 
 
+BUSY_CASES = '''"""Throw-away cases for the busy-rerun tests."""
+import os
+import unittest
+
+STATE = os.environ["UNITWRAP_STATE"]
+WORDS = "MACHINE BUSY, NOT A CODE DEFECT"
+
+
+def attempt(name):
+    with open(os.path.join(STATE, name), "a") as fh:
+        fh.write("x\\n")
+    with open(os.path.join(STATE, name)) as fh:
+        return len(fh.readlines())
+
+
+class Busy(unittest.TestCase):
+    def test_busy_once(self):
+        if attempt("once") == 1:
+            self.fail(WORDS + ": first")
+
+    def test_always(self):
+        attempt("always")
+        self.fail(WORDS)
+
+    def test_plain(self):
+        attempt("plain")
+        self.fail("an ordinary defect")
+
+    def test_pass_that_prints_the_words(self):
+        attempt("printer")
+        print(WORDS)
+'''
+
+
+class TestBusyAndSample(unittest.TestCase):
+    def setUp(self):
+        mark_children(self)
+        self.dir = tmpdir(self)
+        (self.dir / "unitbusy_cases.py").write_text(BUSY_CASES)
+        (self.dir / "unitwrap_cases.py").write_text(CASES)
+        os.environ["UNITWRAP_STATE"] = str(self.dir)
+        self.addCleanup(os.environ.pop, "UNITWRAP_STATE", None)
+
+    def go(self, ids, **kw):
+        kw.setdefault("busy_pause_seconds", 0)
+        kw.setdefault("cpu_seconds", 5)
+        kw.setdefault("cores", project_share()[:1])
+        return W.run_tests(ids, start_dir=str(self.dir), **kw)
+
+    def count(self, name):
+        path = self.dir / name
+        return len(path.read_text().splitlines()) if path.exists() else 0
+
+    def test_busy_then_pass_keeps_the_first_refusal(self):
+        t = self.go(["unitbusy_cases.Busy.test_busy_once"])["tests"][0]
+        self.assertEqual((t["status"], t["attempts"], t["busy_attempts"]), ("PASS", 2, 1))
+        self.assertIn("first", t["busy_output_tail"])
+        self.assertNotIn("output_tail", t)
+
+    def test_always_busy_is_busy_with_the_output_kept(self):
+        r = self.go(["unitbusy_cases.Busy.test_always"], busy_retries=1)
+        t = r["tests"][0]
+        self.assertEqual((t["status"], t["attempts"], t["busy_attempts"]), ("BUSY", 2, 2))
+        self.assertIn(W.BUSY_MARKER, t["output_tail"])
+        self.assertFalse(r["ok"])
+        self.assertEqual(self.count("always"), 2)
+
+    def test_only_a_failure_with_the_words_is_rerun(self):
+        r = self.go(["unitbusy_cases.Busy.test_plain", "unitbusy_cases.Busy.test_pass_that_prints_the_words"])
+        plain, printer = r["tests"]
+        self.assertEqual((plain["status"], plain["attempts"]), ("FAIL", 1))
+        self.assertEqual((printer["status"], printer["attempts"], printer["busy_attempts"]), ("PASS", 1, 0))
+
+    def test_killed_test_is_not_rerun_even_with_the_words(self):
+        fake = {"status": "KILLED_CPU", "returncode": -9, "cpu_seconds": 5.5, "peak_rss_bytes": 1, "wall_seconds": 5.6,
+                "cores": [0]}
+        with mock.patch.object(L, "run_limited", return_value=fake) as run, \
+                mock.patch.object(W, "_tail", return_value=W.BUSY_MARKER):
+            t = self.go(["unitwrap_cases.Cases.test_pass"])["tests"][0]
+        self.assertEqual((t["status"], t["attempts"]), ("KILLED_CPU", 1))
+        self.assertEqual(run.call_count, 1)
+
+    def test_the_pause_is_taken_between_attempts_only(self):
+        with mock.patch.object(W, "_pause") as pause:
+            self.go(["unitbusy_cases.Busy.test_always"], busy_retries=2, busy_pause_seconds=7)
+        self.assertEqual([c.args for c in pause.call_args_list], [(7,), (7,)])      # after attempts 1 and 2, not 3
+
+    def test_bad_retry_and_pause_values_are_refused_before_any_test(self):
+        for kw in (dict(busy_retries=-1), dict(busy_retries=6), dict(busy_retries=1.0), dict(busy_retries=True),
+                   dict(busy_pause_seconds=-1), dict(busy_pause_seconds="1"), dict(busy_pause_seconds=True)):
+            with self.assertRaises(L.LimitError, msg=str(kw)):
+                self.go(["unitbusy_cases.Busy.test_always"], **kw)
+        self.assertEqual(self.count("always"), 0)
+
+    def sample_run(self, n_tests, fractions, **kw):
+        share = L.load_resources()["cores"]
+        calls = []
+
+        def sampler(seconds=0.5):
+            calls.append(seconds)
+            return fractions(len(calls), share)
+
+        with mock.patch.object(L, "core_busy_fractions", side_effect=sampler), mock.patch.object(W, "_pause"):
+            r = W.run_tests(["unitwrap_cases.Cases.test_pass"] * n_tests, start_dir=str(self.dir), cpu_seconds=5, **kw)
+        return r, calls
+
+    def test_one_sample_serves_the_following_tests_of_a_call(self):
+        r, calls = self.sample_run(4, lambda n, share: {c: 0.0 for c in share})
+        self.assertTrue(r["ok"])
+        self.assertEqual(len(calls), 1)
+        r, calls = self.sample_run(4, lambda n, share: {c: 0.0 for c in share}, n_cores=3)
+        self.assertEqual(len(calls), 1)                                  # a sample with three idle cores serves n_cores=3
+
+    def test_an_old_sample_is_replaced_and_a_busy_one_is_not_kept(self):
+        with mock.patch.object(W, "SAMPLE_MAX_AGE_SECONDS", 0.0):
+            _, calls = self.sample_run(3, lambda n, share: {c: 0.0 for c in share})
+        self.assertEqual(len(calls), 3)
+        _, calls = self.sample_run(2, lambda n, share: {c: (1.0 if n == 1 else 0.0) for c in share})
+        self.assertEqual(len(calls), 2)                                  # busy, then idle; the idle one serves test 2
+
+    def test_a_sample_with_too_few_idle_cores_is_not_reused_for_more_cores(self):
+        share = L.load_resources()["cores"]
+        _, calls = self.sample_run(2, lambda n, s: {c: (0.0 if c == s[0] else 1.0) for c in s} if n == 1
+                                   else {c: 0.0 for c in s}, n_cores=2)
+        self.assertEqual(len(calls), 2)
+        self.assertGreaterEqual(len(share), 2)
+
+    def test_explicit_cores_never_sample(self):
+        r, calls = self.sample_run(2, lambda n, share: {}, cores=project_share()[:1])
+        self.assertTrue(r["ok"])
+        self.assertEqual(calls, [])
+
+    def test_busy_rerun_forgets_the_sample(self):
+        share = L.load_resources()["cores"]
+        calls = []
+
+        def sampler(seconds=0.5):
+            calls.append(seconds)
+            return {c: 0.0 for c in share}
+
+        with mock.patch.object(L, "core_busy_fractions", side_effect=sampler), mock.patch.object(W, "_pause"):
+            W.run_tests(["unitbusy_cases.Busy.test_busy_once"], start_dir=str(self.dir), cpu_seconds=5)
+        self.assertEqual(len(calls), 2)                                   # fresh sample before the second attempt
+
+
 class TestConductorCommand(unittest.TestCase):
     FIX = ROOT / "tests" / "acceptance" / "m1" / "fixtures" / "wrap_cases"
 
@@ -231,6 +377,14 @@ class TestConductorCommand(unittest.TestCase):
         self.assertEqual(p.returncode, 2)
         self.assertIn("LimitError", p.stderr)
         self.assertEqual(p.stdout, "")
+
+    def test_busy_retries_option(self):
+        p = self.run_conductor("--start-dir", str(self.FIX), "--busy-retries", "9", "wrapfix_cases.Cases.test_quick_pass")
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("LimitError", p.stderr)
+        p = self.run_conductor("--start-dir", str(self.FIX), "--busy-retries", "0", "wrapfix_cases.Cases.test_quick_pass")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(json.loads(p.stdout)["tests"][0]["attempts"], 1)
 
     def test_cores_option(self):
         p = self.run_conductor("--start-dir", str(self.FIX), "--cores", "2", "wrapfix_cases.Cases.test_quick_pass")

@@ -152,7 +152,7 @@ class TestRunAndRecord(FakeProject):
         self.assertEqual(rec["limits"], {"cpu_seconds": 20, "mem_bytes": 256 * 2 ** 20, "cores": 1})
         self.assertEqual(rec["seeds"], make_task()["seeds"])
         self.assertEqual(rec["comparisons"], [{"output": "validation/out.json", "equal": True, "exact": False,
-                                               "byte_identical": False}])
+                                               "byte_identical": False, "written": True}])
         self.assertGreater(rec["run"]["cpu_seconds"], 0)
         self.assertEqual(self.last_seq(), out["ledger_seq"])
 
@@ -168,7 +168,7 @@ class TestRunAndRecord(FakeProject):
     def test_conductor_files_and_no_leftovers(self):
         out = self.replay()
         names = sorted(os.listdir(os.path.join(out["run_dir"], "_conductor")))
-        self.assertEqual(names, ["stderr.txt", "stdout.txt"])                         # the tar archive is gone
+        self.assertEqual(names, ["refs", "stderr.txt", "stdout.txt"])                 # the tar archive is gone
         self.assertEqual(len(self.run_dirs()), 1)
 
     def test_exact_check_demands_exact(self):
@@ -285,7 +285,7 @@ class TestRefusals(FakeProject):
 class TestBadInput(FakeProject):
     def test_missing_input_is_a_replay_error_and_leaves_no_copy(self):
         with self.assertRaises(replay.ReplayError):
-            self.replay(make_task(inputs=["src", "scripts/nowhere.py"]))
+            self.replay(make_task(inputs=["src", "scripts/gate.py", "scripts/nowhere.py"]))
         self.assertEqual(self.run_dirs(), [])
         self.assertEqual(ledger.Ledger(str(self.ledger_path)).entries(), [])
 
@@ -328,6 +328,138 @@ class TestConductorCommand(unittest.TestCase):
         self.assertEqual(args.wait_seconds, 600)
         self.assertTrue(args.ledger.endswith(os.path.join("ledger", "runs.jsonl")))
         self.assertTrue(args.runs_dir.endswith("runs"))
+
+
+class TestMilestone2Replay(FakeProject):
+    """Plan 002 step 2.0b on the fake project: references, input lists, parameters, provenance."""
+
+    def commit_file(self, relative, text):
+        (self.clone / relative).parent.mkdir(parents=True, exist_ok=True)
+        (self.clone / relative).write_text(text)
+        git(self.clone, "add", "-A")
+        git(self.clone, "commit", "-q", "-m", relative)
+
+    def test_untracked_and_project_inputs_are_copied_hashed_and_named(self):
+        (self.clone / "extra").mkdir()
+        (self.clone / "extra" / "table.txt").write_text("1 2 3\n")
+        (self.clone / "extra" / "__pycache__").mkdir()
+        (self.clone / "extra" / "__pycache__" / "x.pyc").write_bytes(b"\0")
+        (self.root / "projects" / "p").mkdir(parents=True)
+        (self.root / "projects" / "p" / "helper.py").write_text("H = 1\n")
+        out = self.replay(make_task(untracked_inputs=["extra"], project_inputs=["projects/p/helper.py"]))
+        self.assertEqual(out["status"], "EQUAL", out)
+        rec = self.last()
+        self.assertEqual(rec["untracked_inputs"], ["extra/table.txt"])
+        self.assertEqual(rec["inputs"]["extra/table.txt"], sha256(b"1 2 3\n"))
+        self.assertEqual(rec["project_inputs"], {"projects/p/helper.py": sha256(b"H = 1\n")})
+        self.assertNotIn("projects/p/helper.py", rec["inputs"])
+        self.assertTrue(os.path.isfile(os.path.join(out["run_dir"], "projects", "p", "helper.py")))
+        self.assertFalse(os.path.exists(os.path.join(out["run_dir"], "extra", "__pycache__")))
+        self.assertEqual(porcelain(self.clone), "?? extra/\n")                         # the replay left the clone alone
+
+    def test_a_missing_untracked_or_project_input_is_a_replay_error_without_a_copy(self):
+        for field, path in (("untracked_inputs", "extra/none.txt"), ("project_inputs", "projects/none.txt")):
+            with self.assertRaises(replay.ReplayError, msg=field):
+                self.replay(make_task(**{field: [path]}))
+        self.assertEqual(self.run_dirs(), [])
+
+    def test_the_script_can_be_a_project_input(self):
+        (self.root / "projects" / "p").mkdir(parents=True)
+        (self.root / "projects" / "p" / "gate.py").write_text(SCRIPT)
+        task = make_task(inputs=["src"], project_inputs=["projects/p/gate.py"],
+                         command=["{python}", "-I", "-B", "projects/p/gate.py"])
+        self.assertEqual(self.replay(task)["status"], "EQUAL")
+
+    def test_parameters_and_request_hash_are_bound_and_recorded(self):
+        task = make_task(parameters={"n": {"type": "integer", "min": 1, "max": 5}},
+                         command=["{python}", "-I", "-B", "scripts/gate.py", "{n}"])
+        out = self.replay(task, parameters={"n": 3}, request_sha256="ab" * 32)
+        self.assertEqual(out["status"], "EQUAL", out)
+        rec = self.last()
+        self.assertEqual((rec["parameters"], rec["request_sha256"]), ({"n": 3}, "ab" * 32))
+        before = len(ledger.Ledger(str(self.ledger_path)).entries())
+        for bad in (None, {"n": 9}, {"n": 1, "k": 2}):
+            with self.assertRaises(registry.RegistryError, msg=repr(bad)):
+                self.replay(task, parameters=bad)
+        self.assertEqual(len(ledger.Ledger(str(self.ledger_path)).entries()), before)      # nothing recorded
+        plain = self.replay()
+        self.assertNotIn("parameters", self.last())
+        self.assertNotIn("request_sha256", self.last())
+        self.assertEqual(plain["status"], "EQUAL")
+
+    def test_worktree_differs_lists_inputs_and_references(self):
+        (self.clone / "src" / "lib.py").write_text("VALUE = 2\n")
+        (self.clone / "validation" / "out.json").write_text(json.dumps(dict(REFERENCE, value=9)))
+        out = self.replay()
+        self.assertEqual(out["status"], "EQUAL", out)
+        self.assertEqual(out["worktree_differs"], ["src/lib.py", "validation/out.json"])
+        self.assertEqual(self.last()["worktree_differs"], ["src/lib.py", "validation/out.json"])
+        self.assertEqual(self.last()["references"]["validation/out.json"], sha256(json.dumps(REFERENCE).encode()))
+
+    def test_reference_missing_in_the_commit_is_a_difference_not_a_fallback_to_the_folder(self):
+        (self.clone / "validation" / "later.json").write_text(json.dumps(REFERENCE))        # present, not committed
+        task = make_task(outputs=[dict(make_task()["outputs"][0], reference="validation/later.json")])
+        out = self.replay(task)
+        self.assertEqual(out["status"], "DIFFERENT", out)
+        self.assertIn("FileNotFoundError", out["comparisons"][0]["error"])
+        self.assertIsNone(self.last()["references"]["validation/out.json"])
+
+    def test_directory_source_is_named(self):
+        refs = self.root / "refs"
+        (refs / "validation").mkdir(parents=True)
+        (refs / "validation" / "out.json").write_text(json.dumps(dict(REFERENCE, value=2)))
+        out = self.replay(references_dir=str(refs))
+        self.assertEqual((out["status"], out["reference_source"]), ("DIFFERENT", "directory"))
+        self.assertEqual(self.last()["references"]["validation/out.json"],
+                         sha256(json.dumps(dict(REFERENCE, value=2)).encode()))
+
+    def test_volatile_check_reads_jsonl_lines_and_refuses_before_any_copy(self):
+        self.commit_file("validation/rows.jsonl", '{"t": 1.0, "ok": true}\n{"t": 2.0, "ok": false}\n')
+        output = {"path": "validation/rows.jsonl", "compare": "jsonl", "volatile": ["/t", "/ok"],
+                  "reference": "validation/rows.jsonl"}
+        out = self.replay(make_task(outputs=[output]))
+        self.assertEqual((out["status"], out["refused_by"]), ("REFUSED", "volatile"), out)
+        self.assertIn("/0/ok", out["reason"])
+        self.assertIn("/1/ok", out["reason"])
+        self.assertEqual(self.run_dirs(), [])
+        harmless = dict(output, volatile=["/t"])
+        self.assertNotEqual(self.replay(make_task(outputs=[harmless]))["refused_by"], "volatile")
+
+    def test_an_unparsable_reference_is_left_to_the_comparison(self):
+        self.commit_file("validation/broken.json", "{not json")
+        output = dict(make_task()["outputs"][0], reference="validation/broken.json")
+        out = self.replay(make_task(outputs=[output]))
+        self.assertEqual(out["status"], "DIFFERENT", out)
+        self.assertIn("error", out["comparisons"][0])
+
+    def test_provenance_has_no_host_name_and_names_the_conductor(self):
+        import platform
+        self.replay()
+        rec = self.last()
+        self.assertEqual(sorted(rec["conductor"]), ["commit", "dirty"])
+        self.assertRegex(rec["conductor"]["commit"], r"^[0-9a-f]{40}$")
+        self.assertEqual(sorted(rec["machine"]), ["cpu_model", "mem_total_bytes", "n_cpus"])
+        self.assertEqual(sorted(rec["threads"]), sorted(limits.THREAD_ENV))
+        self.assertEqual(set(rec["threads"].values()), {"1"})
+        self.assertNotIn(platform.node(), self.ledger_path.read_text())
+
+    def test_output_that_is_an_input_is_aged_and_detected(self):
+        """An output that the command rewrites counts as written; one that it does not touch does not."""
+        task = make_task(inputs=["src", "scripts/gate.py", "validation/out.json"])
+        out = self.replay(task)
+        self.assertEqual((out["status"], out["comparisons"][0]["written"]), ("EQUAL", True))
+        self.commit_file("scripts/noop.py", "pass\n")
+        task = make_task(inputs=["src", "scripts/noop.py", "validation/out.json"],
+                         command=["{python}", "-I", "-B", "scripts/noop.py"])
+        out = self.replay(task)
+        self.assertEqual((out["status"], out["comparisons"][0]["written"]), ("DIFFERENT", False))
+        self.assertIn("did not write", out["comparisons"][0]["error"])
+
+    def test_missing_output_is_not_written(self):
+        self.commit_file("scripts/noop.py", "pass\n")
+        task = make_task(inputs=["src", "scripts/noop.py"], command=["{python}", "-I", "-B", "scripts/noop.py"])
+        out = self.replay(task)
+        self.assertEqual((out["status"], out["comparisons"][0]["written"]), ("DIFFERENT", False))
 
 
 if __name__ == "__main__":

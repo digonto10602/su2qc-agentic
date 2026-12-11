@@ -1,0 +1,22 @@
+{
+  "description": "Tasks registered in milestone 2 for su2qc-skqd, written against clone commit 33fed93d. Gate E1 is a long run (CPU limit above the 2-minute rule); it is registered only so that stage 6 can write its job file. It is never replayed here and the guard refuses it without a signed long-run approval.",
+  "tasks": [
+    {
+      "name": "skqd.gate.E1",
+      "stage": 7,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "scripts/gate_E1.py"],
+      "environment": "coding",
+      "inputs": ["src", "scripts/gate_E1.py"],
+      "outputs": [
+        {"path": "validation/E1.json", "compare": "json", "volatile": ["/runtime_s", "/environment"], "reference": "validation/E1.json"}
+      ],
+      "seeds": [],
+      "cost": {"kind": "none", "cpu_seconds": 900, "mem_bytes": 3221225472, "cores": 1},
+      "check": {"type": "equal-to-reference"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"},
+      "description": "Gate E1 of su2qc-skqd (Gauss's law, 82-dimensional kernel, sector split, agreement of two Hamiltonian builders at 2x2). Long run: needs a signed long-run approval; never run without it.",
+      "notes": "NEVER RUN WITHOUT APPROVAL: the stored result records runtime_s about 427 s (cloud machine); the CPU limit of 900 s and the 3 GiB memory limit are the planner's estimate (plan 002 step 2.0a), not a measurement - this task has never been replayed here. Inputs read from the script (static): src (all imports are skqd modules) and the script itself; the script reads no data file. Seeds: none found (no random-number call in scripts/gate_E1.py, src/skqd/fullspace.py, basis.py or hamiltonian.py by static search; not traced by a run). The gate also writes reports/E1_gauss_law_two_builders.md, which is not a declared output. Volatile: /runtime_s and /environment only; the first approved run may reveal more keys (then re-register with the keys found; the task hash changes and the approval with it)."
+    }
+  ]
+}

@@ -40,14 +40,14 @@
         {"path": "validation/CV_2x2_info.json", "compare": "json", "volatile": ["/runtime_s", "/environment"], "reference": "validation/CV_2x2_info.json"}
       ],
       "seeds": [
-        {"name": "draw_seeds_2030_to_2049_first", "value": 2030, "where": "scripts/gate_CV.py:74"},
-        {"name": "random_baseline_seeds_23_to_222_first", "value": 23, "where": "scripts/gate_H0_2x2.py:50"}
+        {"name": "draw_seeds", "first": 2030, "count": 20, "where": "scripts/gate_CV.py:74"},
+        {"name": "random_baseline_seeds", "first": 23, "count": 200, "where": "scripts/gate_H0_2x2.py:50"}
       ],
       "cost": {"kind": "none", "cpu_seconds": 30, "mem_bytes": 1073741824, "cores": 1},
       "check": {"type": "equal-to-reference"},
       "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"},
       "description": "Gate CV_2x2_info of su2qc-skqd (convergence curves on the recorded ibm_kingston counts; information only).",
-      "notes": "Nothing volatile beyond the runtime and the environment block: the stored file and the replay are Equal and Exact (measured 2026-12-10: 4.5 s CPU). The 20 draw seeds are the consecutive integers 2030..2049 (DRAW_SEEDS_2X2 = range(2030, 2050) at scripts/gate_CV.py:74, used as np.random.default_rng(int(ds)) at scripts/gate_CV.py:1339); the registry lists the first, since a seed entry holds one integer. The 200 random equal-size baselines use the consecutive seeds 23..222 (RANDOM_SEEDS = [23 + j for j in range(200)] at scripts/gate_H0_2x2.py:50, used as np.random.default_rng(int(s)) at scripts/gate_CV.py:195; the output records them as random_seeds \"23..222\"), listed the same way: the range in the name, the first value as the value (audit 001 N1). No other random numbers are drawn on this path (run traced, reports/fixes/001): the sparse eigen-solver at scripts/gate_CV.py:204 is given its start vector (v0 = ones), so its unseeded generator draws nothing, and the other seed constants of the script (SEEDS, GARBAGE_SEEDS, the 2x3 seed offset) are not reached. The script reads validation/H0_2x2.json and data/references.json as inputs and imports three further gate scripts for their constants."
+      "notes": "Nothing volatile beyond the runtime and the environment block: the stored file and the replay are Equal and Exact (measured 2026-12-10: 4.5 s CPU). The 20 draw seeds are the consecutive integers 2030..2049 (DRAW_SEEDS_2X2 = range(2030, 2050) at scripts/gate_CV.py:74, used as np.random.default_rng(int(ds)) at scripts/gate_CV.py:1339); the registry states them as the range {first 2030, count 20} (METHODS 2.1; before milestone 2 only the first value was listed). The 200 random equal-size baselines use the consecutive seeds 23..222 (RANDOM_SEEDS = [23 + j for j in range(200)] at scripts/gate_H0_2x2.py:50, used as np.random.default_rng(int(s)) at scripts/gate_CV.py:195; the output records them as random_seeds \"23..222\"), stated as the range {first 23, count 200} (audit 001 N1; METHODS 2.1). No other random numbers are drawn on this path (run traced, reports/fixes/001): the sparse eigen-solver at scripts/gate_CV.py:204 is given its start vector (v0 = ones), so its unseeded generator draws nothing, and the other seed constants of the script (SEEDS, GARBAGE_SEEDS, the 2x3 seed offset) are not reached. The script reads validation/H0_2x2.json and data/references.json as inputs and imports three further gate scripts for their constants."
     },
     {
       "name": "skqd.gate.H0_dryrun",

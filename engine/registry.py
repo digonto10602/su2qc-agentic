@@ -12,7 +12,17 @@ shell, no inline ``-c`` code for an interpreter; ``{python}`` stands for the int
 table), ``inputs`` (non-empty list of relative paths inside the clone), ``outputs`` (non-empty list of
 ``{path, compare, volatile, reference}``), ``seeds`` (list of ``{name, value, where}``, ``[]`` for none),
 ``cost`` (``{kind, cpu_seconds, mem_bytes, cores}`` and optionally ``max_spend``), ``check`` (``{type}``);
-optional: ``env`` (text to text), ``notes``, ``description``, ``expected_returncode`` (integer 0..255, default 0).
+optional: ``env`` (text to text), ``notes``, ``description``, ``expected_returncode`` (integer 0..255, default 0),
+``untracked_inputs`` (like ``inputs``, but files that are not part of the clone's commit; copied from its folder and
+marked as untracked in every record), ``project_inputs`` (relative paths under ``projects/`` of this project, copied
+from the project), ``parameters`` (``{name: {"type": "integer", "min": a, "max": b}}``; ``{name}`` in an argument of
+the command stands for the value given to a run).  Everything is part of the task's SHA-256.
+
+Command rule (METHODS 2.7): ``["{python}", option..., script, argument...]``; each option is one of ``-B -I -u -E -s``;
+the script is a relative ``.py`` path that is a declared input (``inputs``, ``untracked_inputs`` or
+``project_inputs``, or inside a declared folder); arguments after the script belong to the script.
+
+Seeds: ``{name, value, where}`` or, for consecutive seeds, ``{name, first, count, where}`` (``count`` >= 2).
 
 Volatile keys (JSON Pointers, ``*`` = one segment) are removed before two results are compared.  They may never
 hide a verdict: ``status``, ``gate``, ``criteria`` and ``passed`` are refused as any segment of a pointer, so are a
@@ -24,13 +34,20 @@ import os
 import re
 from pathlib import Path
 
+from .compare import _escape, _matches, _parse_volatile
 from .limits import MAX_CORES, MAX_TOTAL_MEM_BYTES, SECRET_NAME
 
 REQUIRED_TASK_FIELDS = ("name", "stage", "repo", "command", "environment", "inputs", "outputs", "seeds", "cost",
                         "check")
-OPTIONAL_TASK_FIELDS = ("env", "notes", "description", "expected_returncode")
+OPTIONAL_TASK_FIELDS = ("env", "notes", "description", "expected_returncode", "untracked_inputs", "project_inputs",
+                        "parameters")
 OUTPUT_FIELDS = ("path", "compare", "volatile", "reference")
 SEED_FIELDS = ("name", "value", "where")
+SEED_RANGE_FIELDS = ("name", "first", "count", "where")
+PARAMETER_FIELDS = ("type", "min", "max")
+PYTHON_OPTIONS = ("-B", "-I", "-u", "-E", "-s")          # interpreter options a command may carry (METHODS 2.7)
+PLACEHOLDER = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
+VERDICT_WORDS = frozenset({"PASS", "FAIL", "PASSED", "FAILED", "STOP"})
 COST_FIELDS = ("kind", "cpu_seconds", "mem_bytes", "cores")
 OPTIONAL_COST_FIELDS = ("max_spend",)
 COMPARE_KINDS = ("json", "jsonl", "bytes")
@@ -86,6 +103,55 @@ def check_volatile_pointer(pointer):
     return None
 
 
+def volatile_offenders(pointers, document):
+    """Sorted JSON Pointers of the places below the volatile ``pointers`` of ``document`` (a stored reference) that
+    would hide a verdict (METHODS 1.2): a flag (true/false; the integers 0 and 1 are not flags), a text that is a
+    verdict word as a whole (trimmed, any case: PASS, FAIL, PASSED, FAILED, STOP) or a key named ``status``,
+    ``gate``, ``criteria`` or ``passed``.  A pointer that matches nothing hides nothing."""
+    patterns = []
+    for pointer in pointers:
+        reason = check_volatile_pointer(pointer)
+        if reason:
+            raise RegistryError(f"volatile key {pointer!r}: {reason}")
+        patterns.append(_parse_volatile(pointer))
+    found = set()
+
+    def scan(value, path):
+        """Offenders inside the subtree at ``path`` (the node itself included)."""
+        if isinstance(value, bool):
+            found.add(path)
+        elif isinstance(value, str):
+            if value.strip().upper() in VERDICT_WORDS:
+                found.add(path)
+        elif isinstance(value, dict):
+            for key, child in value.items():
+                child_path = f"{path}/{_escape(key)}"
+                if key in VERDICT_SEGMENTS:
+                    found.add(child_path)
+                else:
+                    scan(child, child_path)
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                scan(child, f"{path}/{index}")
+
+    def walk(value, path, segments):
+        if segments and _matches(patterns, segments):
+            if segments[-1] in VERDICT_SEGMENTS:
+                found.add(path)
+            else:
+                scan(value, path)
+            return
+        if isinstance(value, dict):
+            for key, child in value.items():
+                walk(child, f"{path}/{_escape(key)}", segments + [key])
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                walk(child, f"{path}/{index}", segments + [str(index)])
+
+    walk(document, "", [])
+    return sorted(found)
+
+
 # ============================================================================= validation
 def validate_task(task, environments):
     """Raise ``RegistryError`` (naming the task and the problem) unless ``task`` is a complete, valid task.
@@ -113,10 +179,12 @@ def validate_task(task, environments):
         bad(f"stage must be an integer 0..{MAX_STAGE}")
     if not (isinstance(task["repo"], str) and NAME_PATTERN.fullmatch(task["repo"])):
         bad("repo must be the name of a repository (letters, digits, '_', '.', '-')")
-    _check_command(task["command"], bad)
     if not isinstance(task["environment"], str) or task["environment"] not in environments:
         bad(f"environment {task['environment']!r} is not in the environments table {sorted(environments)}")
     _check_inputs(task["inputs"], bad)
+    _check_extra_inputs(task, bad)
+    _check_parameters(task.get("parameters", {}), bad)
+    _check_command(task, bad)
     _check_outputs(task["outputs"], bad)
     _check_seeds(task["seeds"], bad)
     _check_cost(task["cost"], bad)
@@ -131,17 +199,92 @@ def validate_task(task, environments):
             bad(f"{field} must be text")
 
 
-def _check_command(command, bad):
+def _declared(script, task):
+    """True if ``script`` is a declared input: equal to an entry of ``inputs``, ``untracked_inputs`` or
+    ``project_inputs``, or inside a declared folder (compared by path components)."""
+    parts = script.split("/")
+    for entry in (*task["inputs"], *task.get("untracked_inputs", ()), *task.get("project_inputs", ())):
+        entry_parts = entry.split("/")
+        if parts[:len(entry_parts)] == entry_parts:
+            return True
+    return False
+
+
+def _check_command(task, bad):
+    """The positional command rule of METHODS 2.7: ``{python}``, options of a short list, a declared script, then
+    arguments that belong to the script (``{name}`` only for a declared parameter)."""
+    command = task["command"]
     if not isinstance(command, list) or not command or not all(isinstance(a, str) and "\x00" not in a for a in command):
         bad("command must be a non-empty list of text (an argument list, never one shell string)")
-    if not command[0]:
-        bad("command[0] must not be empty")
     for argument in command:
         if os.path.basename(argument) in SHELLS:
             bad(f"command may not go through a shell ({argument!r}); give the program and its arguments")
-    interpreter = os.path.basename(command[0])
-    if (command[0] == "{python}" or interpreter.startswith("python")) and "-c" in command[1:]:
-        bad("inline code ('-c') is refused: the code of a task lives in an input file, whose hash is recorded")
+    if command[0] != "{python}":
+        bad("command[0] must be '{python}' (the interpreter of the named environment); no other program, no 'env', "
+            "no shell")
+    index = 1
+    while index < len(command) and command[index] in PYTHON_OPTIONS:
+        index += 1
+    if index >= len(command):
+        bad(f"command has no script: after '{{python}}' come options from {list(PYTHON_OPTIONS)}, then a script "
+            f"that is a declared input (inline code, '-', '-m' and other options are not allowed)")
+    script = command[index]
+    if not (_relative_path(script) and script.endswith(".py") and len(script) > 3):
+        bad(f"{script!r} is not a script: expected a relative path ending in '.py' after at most the options "
+            f"{list(PYTHON_OPTIONS)} (inline code in any spelling, '-m', other options are refused)")
+    if not _declared(script, task):
+        bad(f"script {script!r} is not a declared input (inputs, untracked_inputs or project_inputs)")
+    parameters = task.get("parameters", {})
+    for argument in command[index + 1:]:
+        for name in PLACEHOLDER.findall(argument):
+            if name not in parameters:
+                bad(f"argument {argument!r} uses {{{name}}}, which is not a declared parameter")
+
+
+def _check_extra_inputs(task, bad):
+    seen = set(task["inputs"])
+    for field, prefix in (("untracked_inputs", None), ("project_inputs", "projects")):
+        if field not in task:
+            continue
+        paths = task[field]
+        if not isinstance(paths, list) or not paths:
+            bad(f"{field} must be a non-empty list of relative paths")
+        for path in paths:
+            if not _relative_path(path):
+                bad(f"{field} entry {path!r} must be a relative path (no '..', no leading '/', '~' or '-')")
+            if prefix and path.split("/")[0] != prefix:
+                bad(f"{field} entry {path!r} must lie under {prefix}/ of this project")
+            if path in seen:
+                bad(f"{field} entry {path!r} is listed twice (also in inputs or another input list)")
+            seen.add(path)
+
+
+def _check_parameters(parameters, bad):
+    if not isinstance(parameters, dict):
+        bad("parameters must map names to {type, min, max}")
+    for name, spec in parameters.items():
+        if not isinstance(name, str) or not ENV_NAME_PATTERN.fullmatch(name) or name == "python":
+            bad(f"parameter name {name!r} must be an identifier (not 'python')")
+        if (not isinstance(spec, dict) or set(spec) != set(PARAMETER_FIELDS) or spec["type"] != "integer"
+                or not _is_int(spec["min"]) or not _is_int(spec["max"])):
+            bad(f"parameter {name!r} must be exactly {{'type': 'integer', 'min': int, 'max': int}}, got {spec!r}")
+        if spec["min"] > spec["max"]:
+            bad(f"parameter {name!r}: min {spec['min']} is above max {spec['max']}")
+
+
+def bind_command(task, values):
+    """The command of ``task`` with ``{name}`` replaced by the integer ``values[name]`` (RegistryError if a declared
+    parameter is missing, not an integer, out of its bounds, or a value is given that is not declared)."""
+    parameters = task.get("parameters", {})
+    if set(values) != set(parameters):
+        raise RegistryError(f"task {task.get('name')!r}: parameters given {sorted(values)}, declared {sorted(parameters)}")
+    for name, spec in parameters.items():
+        value = values[name]
+        if not _is_int(value) or not spec["min"] <= value <= spec["max"]:
+            raise RegistryError(f"task {task.get('name')!r}: parameter {name} = {value!r} is not an integer in "
+                                f"[{spec['min']}, {spec['max']}]")
+    return [PLACEHOLDER.sub(lambda m: str(values[m.group(1)]) if m.group(1) in values else m.group(0), argument)
+            for argument in task["command"]]
 
 
 def _check_inputs(inputs, bad):
@@ -186,13 +329,30 @@ def _check_seeds(seeds, bad):
         bad("seeds must be a list (empty if the task uses no random numbers)")
     names = set()
     for seed in seeds:
-        if not isinstance(seed, dict) or set(seed) != set(SEED_FIELDS):
-            bad(f"each seed needs exactly the fields {list(SEED_FIELDS)}, got {seed!r}")
-        if not _is_text(seed["name"]) or not _is_int(seed["value"]) or not _is_text(seed["where"]):
-            bad(f"seed {seed!r}: name and where must be text, value an integer")
+        if not isinstance(seed, dict) or set(seed) not in (set(SEED_FIELDS), set(SEED_RANGE_FIELDS)):
+            bad(f"each seed needs exactly the fields {list(SEED_FIELDS)} or, for consecutive seeds, "
+                f"{list(SEED_RANGE_FIELDS)}, got {seed!r}")
+        if not _is_text(seed["name"]) or not _is_text(seed["where"]):
+            bad(f"seed {seed!r}: name and where must be text")
+        if "value" in seed:
+            if not _is_int(seed["value"]):
+                bad(f"seed {seed['name']!r}: value must be an integer")
+        elif not _is_int(seed["first"]) or not _is_int(seed["count"]) or seed["count"] < 2:
+            bad(f"seed {seed['name']!r}: first must be an integer and count an integer >= 2")
         if seed["name"] in names:
             bad(f"seed {seed['name']!r} is listed twice")
         names.add(seed["name"])
+
+
+def seed_values(seed):
+    """The integers a seed entry stands for: ``[value]`` or ``[first, first+1, ..., first+count-1]``."""
+    if isinstance(seed, dict) and "first" in seed and "count" in seed and "value" not in seed:
+        if not _is_int(seed["first"]) or not _is_int(seed["count"]) or seed["count"] < 2:
+            raise RegistryError(f"seed {seed!r}: first and count must be integers, count >= 2")
+        return list(range(seed["first"], seed["first"] + seed["count"]))
+    if isinstance(seed, dict) and "value" in seed and "first" not in seed and "count" not in seed and _is_int(seed["value"]):
+        return [seed["value"]]
+    raise RegistryError(f"seed {seed!r} has neither a value nor first and count")
 
 
 def _check_cost(cost, bad):

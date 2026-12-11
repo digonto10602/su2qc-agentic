@@ -137,14 +137,16 @@ class TestCommand(Case):
 
     def test_inline_interpreter_code_is_refused(self):
         self.refused(variant(command=["{python}", "-c", "print(1)"]), contains="inline")
-        self.refused(variant(command=["/usr/bin/python3", "-I", "-c", "print(1)"]), contains="inline")
+        self.refused(variant(command=["/usr/bin/python3", "-I", "-c", "print(1)"]), contains="{python}")
         self.ok(variant(command=["{python}", "-I", "-B", "scripts/gate.py", "--flag"]))
-        self.ok(variant(command=["make", "-c", "x"]))                       # only interpreters take code that way
+        self.ok(variant(command=["{python}", "scripts/gate.py", "-c", "cfg.json"]))     # the script's own option
+        self.refused(variant(command=["make", "-c", "x"]))                  # no program but the interpreter (METHODS 2.7)
 
     def test_shape(self):
         for bad in ("{python} x", [], [""], ["{python}", ""][:1] + [3], None, {"a": 1}, ("{python}",), ["a\x00b"]):
             self.refused(variant(command=bad), repr(bad))
-        self.ok(variant(command=["{python}", ""]))                           # an empty argument is allowed after argv[0]
+        self.ok(variant(command=["{python}", "scripts/gate.py", ""]))        # an empty argument is allowed after the script
+        self.refused(variant(command=["{python}", ""]))                      # but the script is not empty
 
 
 class TestPaths(Case):
@@ -155,7 +157,7 @@ class TestPaths(Case):
             self.refused(variant(outputs=[dict(GOOD["outputs"][0], path=path)]), f"output {path!r}")
             self.refused(variant(outputs=[dict(GOOD["outputs"][0], reference=path)]), f"reference {path!r}")
         for good in ("a", "a/b.json", "dir/sub/file.py", "x..y", ".hidden/f"):
-            self.ok(variant(inputs=[good]))
+            self.ok(variant(inputs=[good, "scripts/gate.py"]))
 
     def test_duplicates_and_empties(self):
         self.refused(variant(inputs=["a", "a"]))
@@ -282,6 +284,97 @@ class TestLoading(unittest.TestCase):
         with self.assertRaises(R.RegistryError) as caught:
             R.load_registry(folder, ENVS)
         self.assertIn("nowhere", str(caught.exception))
+
+
+class TestMilestone2Rules(Case):
+    """Unit tests of the milestone-2 additions of engine/registry.py (plan 002 step 2.0a)."""
+
+    def test_option_list_is_exact_and_ordered_before_the_script(self):
+        for options in (["-B"], ["-I", "-B"], ["-u", "-E", "-s"]):
+            self.ok(variant(command=["{python}", *options, "scripts/gate.py"]))
+        for bad in (["-Bu"], ["-X", "dev"], ["-W", "ignore"], ["--version"], ["-m", "pip"], ["-OO"]):
+            self.refused(variant(command=["{python}", *bad, "scripts/gate.py"]), repr(bad))
+        self.refused(variant(command=["{python}", "scripts/gate.py", "-B", "-c", "x"]) | {"inputs": ["src"]})  # script undeclared
+
+    def test_script_belongs_to_a_declared_input_by_path_components(self):
+        self.ok(variant(inputs=["scripts"], command=["{python}", "scripts/gate.py"]))
+        self.refused(variant(inputs=["scri"], command=["{python}", "scripts/gate.py"]))
+        self.refused(variant(inputs=["scripts/gate.py/x"], command=["{python}", "scripts/gate.py"]))
+        self.ok(variant(inputs=["src"], untracked_inputs=["scripts/gate.py"]))
+        self.ok(variant(inputs=["src"], project_inputs=["projects/p/gate.py"], command=["{python}", "projects/p/gate.py"]))
+        self.refused(variant(command=["{python}", "gate.py"]))                  # a bare name that is not declared
+        self.refused(variant(command=["{python}", ".py"]))
+
+    def test_placeholders_need_declared_parameters(self):
+        spec = {"type": "integer", "min": 1, "max": 3}
+        self.ok(variant(parameters={"n": spec}, command=["{python}", "scripts/gate.py", "--n={n}"]))
+        self.refused(variant(command=["{python}", "scripts/gate.py", "{n}"]))
+        self.refused(variant(parameters={"n": spec}, command=["{python}", "scripts/gate.py", "{m}"]))
+        self.refused(variant(command=["{python}", "scripts/gate.py", "{python}"]))
+        self.refused(variant(parameters={"python": spec}))
+        self.ok(variant(command=["{python}", "scripts/gate.py", "{\"a\": 1}"]))     # braces that are no placeholder
+
+    def test_parameters_and_input_lists_are_strict(self):
+        spec = {"type": "integer", "min": 1, "max": 3}
+        for bad in ({"n": dict(spec, extra=1)}, {"n": {"type": "integer"}}, {"n": dict(spec, min=1.0)},
+                    {"n": dict(spec, max=True)}, {"n": dict(spec, min=4)}, {"1n": spec}, [], {"n": "integer"}):
+            self.refused(variant(parameters=bad), repr(bad))
+        self.ok(variant(parameters={"n": dict(spec, min=2, max=2)}))
+        self.refused(variant(untracked_inputs=[]))
+        self.refused(variant(untracked_inputs=["src"]))                         # also an input
+        self.refused(variant(project_inputs=["projects/a", "projects/a"]))
+        self.refused(variant(project_inputs=["scripts/x.py"]))                  # not under projects/
+        self.refused(variant(project_inputs=["projectsx/a.py"]))
+
+    def test_bind_command(self):
+        task = variant(parameters={"n": {"type": "integer", "min": 1, "max": 3}},
+                       command=["{python}", "scripts/gate.py", "--n={n}", "{n}"])
+        self.assertEqual(R.bind_command(task, {"n": 2}), ["{python}", "scripts/gate.py", "--n=2", "2"])
+        for bad in ({}, {"n": 0}, {"n": 4}, {"n": 2.0}, {"n": True}, {"n": 2, "k": 1}):
+            with self.assertRaises(R.RegistryError, msg=repr(bad)):
+                R.bind_command(task, bad)
+
+    def test_new_fields_change_the_task_hash(self):
+        base = R.task_sha256(GOOD)
+        changes = [dict(untracked_inputs=["x"]), dict(project_inputs=["projects/x"]),
+                   dict(parameters={"n": {"type": "integer", "min": 1, "max": 3}})]
+        self.assertEqual(len({R.task_sha256(variant(**c)) for c in changes} | {base}), 4)
+
+    def test_seed_forms(self):
+        self.ok(variant(seeds=[{"name": "r", "first": -5, "count": 2, "where": "a:1"}]))
+        self.assertEqual(R.seed_values({"name": "r", "first": -1, "count": 3, "where": "a"}), [-1, 0, 1])
+        for bad in ({"name": "r", "value": True, "where": "a"}, {"name": "r", "value": 1.5, "where": "a"},
+                    {"name": "r", "first": 1, "count": 2, "where": ""}):
+            self.refused(variant(seeds=[bad]), repr(bad))
+        self.refused(variant(seeds=[{"name": "r", "value": 1, "where": "a"}, {"name": "r", "first": 3, "count": 2, "where": "b"}]))
+        for bad in ({"name": "r"}, {"name": "r", "first": 1, "count": 1, "where": "a"},
+                    {"name": "r", "value": 1, "first": 1, "count": 2, "where": "a"}, "7", None):
+            with self.assertRaises(R.RegistryError, msg=repr(bad)):
+                R.seed_values(bad)
+
+
+class TestVolatileOffenders(unittest.TestCase):
+    def test_escapes_and_lists(self):
+        doc = {"a/b": {"ok": True}, "c~d": ["PASS", 1, None], "s": {"x": 0, "y": 1.0}}
+        self.assertEqual(R.volatile_offenders(["/a~1b"], doc), ["/a~1b/ok"])
+        self.assertEqual(R.volatile_offenders(["/c~0d/*"], doc), ["/c~0d/0"])
+        self.assertEqual(R.volatile_offenders(["/c~0d/1", "/c~0d/2", "/s"], doc), [])
+        self.assertEqual(R.volatile_offenders([], doc), [])
+        self.assertEqual(R.volatile_offenders(["/c~0d/9", "/nothing/*"], doc), [])
+
+    def test_wildcard_that_lands_on_a_verdict_key(self):
+        doc = {"m": {"status": 3, "other": 2}}
+        self.assertEqual(R.volatile_offenders(["/m/*"], doc), ["/m/status"])
+
+    def test_whole_segment_matching(self):
+        doc = {"build_time_s": 1.0, "build": {"flag": True}}
+        self.assertEqual(R.volatile_offenders(["/build"], doc), ["/build/flag"])
+        self.assertEqual(R.volatile_offenders(["/build_time_s"], doc), [])
+
+    def test_a_pointer_that_is_itself_refused_raises(self):
+        for bad in ("/status", "/data", "*", "", "/a//b"):
+            with self.assertRaises(R.RegistryError, msg=bad):
+                R.volatile_offenders([bad], {"a": 1})
 
 
 if __name__ == "__main__":
