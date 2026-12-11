@@ -229,6 +229,8 @@ def _check_command(task, bad):
         bad(f"command has no script: after '{{python}}' come options from {list(PYTHON_OPTIONS)}, then a script "
             f"that is a declared input (inline code, '-', '-m' and other options are not allowed)")
     script = command[index]
+    if PLACEHOLDER.search(script):
+        bad(f"the script {script!r} must be a literal declared input, not a {{placeholder}}")
     if not (_relative_path(script) and script.endswith(".py") and len(script) > 3):
         bad(f"{script!r} is not a script: expected a relative path ending in '.py' after at most the options "
             f"{list(PYTHON_OPTIONS)} (inline code in any spelling, '-m', other options are refused)")
@@ -456,3 +458,16 @@ def load_registry(directory, environments):
             registry[task["name"]] = task
             origin[task["name"]] = path.name
     return registry
+
+
+def load_project_registries(project_root, environments):
+    """All tasks of every ``projects/*/registry`` folder under ``project_root`` as ``{name: task}``; a name that is
+    registered in two projects is an error."""
+    found = {}
+    projects = Path(project_root) / "projects"
+    for folder in sorted(projects.glob("*/registry")):
+        for name, task in load_registry(folder, environments).items():
+            if name in found:
+                raise RegistryError(f"task {name!r} is registered in two projects")
+            found[name] = task
+    return found

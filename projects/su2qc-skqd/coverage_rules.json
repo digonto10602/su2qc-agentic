@@ -5,6 +5,19 @@
  "never_evidence": [
   "*account_check*"
  ],
+ "families": {
+  "description": "Where the frozen compressed-circuit families live: the single source of the family files for the count table (engine/stages/counts.py, stage 5). The file patterns are those of the named evidence rules of ladder stage 3, so that the two never differ; 'also' adds files the count table lists but stage 3 does not offer as circuits to apply.",
+  "stage3_evidence": [
+   "frozen-families-study-folders",
+   "frozen-families-ladder-study"
+  ],
+  "also": [
+   {
+    "glob": "ladder_2x5_2x6_v1/families/*_operator.json.gz",
+    "why": "the four 2x5 and 2x6 operator families (class A and B) are frozen circuits too and are counted in the table of best known counts, but stage 3 applies only the class A or B circuits of the Hamiltonian terms (*_class[AB].json.gz), not the operator circuits"
+   }
+  ]
+ },
  "ladder": {
   "jmax": [
    0.5
@@ -104,6 +117,14 @@
      }
     ],
     "fallbacks": [
+     {
+      "when": {
+       "capability": "encoding-extrapolation"
+      },
+      "state": "runnable",
+      "basis": "extrapolated",
+      "why": "no gate-count file of the five-encodings study matches this ladder size; every measured size has the same best encoding, so the recommendation can be extrapolated (not measured)"
+     },
      {
       "state": "missing",
       "why": "no gate-count file of the five-encodings study matches this ladder size"
@@ -278,17 +299,45 @@
         }
        ]
       }
+     },
+     {
+      "id": "circuit-verifications",
+      "kind": "files",
+      "glob": "five_encodings_skqd_v1/results/verify/compressed_*_2x*.json",
+      "case": {
+       "from": "path",
+       "regex": "_2x(?P<Lx>\\d+)\\.json$"
+      },
+      "require": {
+       "pointer": "/summary/status",
+       "equals": "PASS"
+      },
+      "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read"
+     },
+     {
+      "id": "family-header-verifications",
+      "kind": "header-listed-files",
+      "glob": "*_compression_using_ai_v1/data/families/*.json.gz",
+      "gzip": true,
+      "list_pointer": "/verification_files",
+      "relative_to": "../..",
+      "case": {
+       "from": "header",
+       "pointer": "/lattice",
+       "regex": "^2x(?P<Lx>\\d+)$"
+      },
+      "params": {
+       "g2": [
+        "/g2"
+       ],
+       "m": [
+        "/m"
+       ]
+      },
+      "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)"
      }
     ],
     "fallbacks": [
-     {
-      "when": {
-       "max_Lx": 4,
-       "task_registered": "skqd.gate.E3"
-      },
-      "state": "runnable",
-      "why": "the registered small gates (skqd.gate.E2, skqd.gate.CS, skqd.gate.E3) cover 2x2 to 2x4 within the 2-minute limit"
-     },
      {
       "when": {
        "min_Lx": 5
@@ -298,7 +347,7 @@
      },
      {
       "state": "missing",
-      "why": "no stored full check and no registered task covers this ladder size"
+      "why": "no stored circuit verification and no stored full check for this ladder size"
      }
     ],
     "inherit_coupling_from": "3"
@@ -536,7 +585,19 @@
     "inherit_coupling_from": "3"
    }
   },
-  "beyond_stored_note": "ladders beyond the stored sizes are built from the 2x4 pieces in milestone 2 - not built yet."
+  "beyond_stored_note": "a ladder beyond the stored sizes exists only as a construction from the stored 2x4 and 2x3 pieces, at the coupling of those pieces (term map rule); at another coupling nothing is stored or constructed.",
+  "construction": {
+   "rule": "term-map-v1",
+   "min_Lx": 3,
+   "source_cases": ["ladder-2x4", "ladder-2x3"],
+   "pieces_stage": "3",
+   "local_check_max_Lx": 8,
+   "verified": "not verified by a full check",
+   "stages": {
+    "3": "the term map rule term-map-v1 places the stored 2x4 and 2x3 term circuits; the term map is not verified by a full check of the assembled circuits",
+    "5": "the class A two-qubit gate counts are summed over the term map from the stored per-term counts of the 2x4 and 2x3 pieces; not verified by a full check, and the sum over terms is neither a bound nor a final count"
+   }
+  }
  },
  "not_covered_other": {
   "lattice": "only open two-leg ladders and the single plaquette are covered; other lattices (square regions with more than two legs, cubes, periodic lattices) have no Hamiltonian, circuits or references in the repositories"

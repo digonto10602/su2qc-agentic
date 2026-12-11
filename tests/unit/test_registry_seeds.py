@@ -43,13 +43,16 @@ TRACED_SEEDS = {
     "skqd.gate.H0_dryrun": set(),
     "skqd.gate.H0_model": set(),
     "skqd.gate.E1": set(),      # a long run, never traced (needs the owner's approval): no random call found statically
+    "skqd.check.local_terms": set(),   # a project script (projects/...): no random numbers, none found by the lint
 }
 # Unseeded random sources seen in the trace; the task's notes must say so (METHODS 2.1 point 5).
 TRACED_UNSEEDED = {"skqd.gate.E3": ("src/skqd/exact.py:74", "src/skqd/exact.py:77")}
 
 
 def _parse(rel):
-    return ast.parse((CLONE / rel).read_text(encoding="utf-8"), rel)
+    """Parse a script of the clone, or a project script (``projects/...``, a task's ``project_inputs``)."""
+    base = ROOT if rel.startswith("projects/") else CLONE
+    return ast.parse((base / rel).read_text(encoding="utf-8"), rel)
 
 
 def _callee(call):

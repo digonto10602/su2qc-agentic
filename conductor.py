@@ -11,11 +11,15 @@ message on standard error):
     replay TASK [--runs-dir DIR] [--ledger FILE] [--wait-seconds S]
     coverage [--out DIR]
     lookup REQUEST.json
+    run REQUEST.json [--runs-dir D] [--ledger F] [--stop-after N] [--harness H] [--model M] [--wait-seconds S]
     evidence [--ledger FILE] [--out DIR] [--anchor-seq N --anchor-hash H [--anchor-source TEXT]]
     test2m [--start-dir DIR] [--cores N] [--busy-retries N] ID...
 
 Implemented: ``test2m`` (step 1.2), ``compare`` (1.3), ``replay`` (1.8), ``coverage`` and ``lookup`` (1.9).
 ``lookup`` exits 0 when the request is covered, 1 for "not covered yet" (the answer is printed either way).
+``run`` (2.1) runs the pipeline as far as the coverage table allows and prints the report: exit 0 = covered and no
+stage ``FAILED`` or ``WAIT``; 1 = "not covered yet"; 2 = error (``RequestError: ...`` on standard error, nothing on
+standard output); 3 = a stage ``FAILED`` or ``WAIT``.
 ``evidence`` (1.10) writes ``results/replay/m1-replay.{md,json}`` from the ledger; exit 0 only if the ledger chain
 verifies (against the external anchor ``--anchor-seq/--anchor-hash`` if given: a head recorded outside the ledger,
 the only way a cut tail is detected), the latest entry of every task is EQUAL and no earlier entry with the same
@@ -53,6 +57,15 @@ def build_parser():
 
     p = sub.add_parser("lookup", help="answer one request from the coverage table")
     p.add_argument("request")
+
+    p = sub.add_parser("run", help="run the pipeline for one request, as far as the coverage table allows")
+    p.add_argument("request")
+    p.add_argument("--runs-dir", default=os.path.join(ROOT, "runs"))
+    p.add_argument("--ledger", default=os.path.join(ROOT, "ledger", "runs.jsonl"))
+    p.add_argument("--stop-after", type=int, default=None, metavar="N", help="last stage to run (0..13)")
+    p.add_argument("--harness", default="none")
+    p.add_argument("--model", default="none")
+    p.add_argument("--wait-seconds", type=float, default=600)
 
     p = sub.add_parser("evidence", help="write the replay evidence report from the ledger")
     p.add_argument("--ledger", default=os.path.join(ROOT, "ledger", "runs.jsonl"))
@@ -137,6 +150,20 @@ def command_lookup(args):
     return 0 if answer["covered"] else 1
 
 
+def command_run(args):
+    """Run the pipeline for one request file; the report is printed.  Exit codes: 0 covered and no stage FAILED or
+    WAIT, 1 not covered yet, 3 a stage FAILED or WAIT (2, a malformed request or another error, comes from main)."""
+    from engine import pipeline, request
+    validated = request.load(args.request)            # a bad request is an error before anything is written
+    result = pipeline.run(validated, project_root=ROOT, runs_dir=args.runs_dir, ledger_path=args.ledger,
+                          stop_after=args.stop_after, harness=args.harness, model=args.model,
+                          wait_seconds=args.wait_seconds)
+    print(json.dumps(result, indent=1))
+    if not result["covered"]:
+        return 1
+    return 3 if any(s["status"] in ("FAILED", "WAIT") for s in result["stages"]) else 0
+
+
 def command_evidence(args):
     """Write the replay evidence report; exit 0 only if the ledger verifies (against the external anchor, if one is
     given), the latest row of every task is EQUAL and no same-definition replay was non-EQUAL."""
@@ -162,7 +189,8 @@ def command_evidence(args):
 
 
 COMMANDS = {"compare": command_compare, "test2m": command_test2m, "replay": command_replay,
-            "coverage": command_coverage, "lookup": command_lookup, "evidence": command_evidence}
+            "coverage": command_coverage, "lookup": command_lookup, "evidence": command_evidence,
+            "run": command_run}
 
 
 def main(argv=None):

@@ -307,6 +307,10 @@ class TestMilestone2Rules(Case):
 
     def test_placeholders_need_declared_parameters(self):
         spec = {"type": "integer", "min": 1, "max": 3}
+        for script in ("scripts/{n}.py", "{n}", "{n}/gate.py", "scripts/gate{n}.py"):          # report 017 R2a
+            self.refused(variant(parameters={"n": spec}, inputs=["src", "scripts"], command=["{python}", script]), script)
+        for options in (["{n}"], ["-B", "{n}"]):
+            self.refused(variant(parameters={"n": spec}, command=["{python}", *options, "scripts/gate.py"]))
         self.ok(variant(parameters={"n": spec}, command=["{python}", "scripts/gate.py", "--n={n}"]))
         self.refused(variant(command=["{python}", "scripts/gate.py", "{n}"]))
         self.refused(variant(parameters={"n": spec}, command=["{python}", "scripts/gate.py", "{m}"]))

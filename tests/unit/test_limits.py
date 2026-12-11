@@ -214,10 +214,14 @@ class TestRunningJobs(unittest.TestCase):
         out = d / "listing.txt"
         code = f"import os; open({str(out)!r}, 'w').write(__import__('json').dumps(os.listdir({str(d / 'jobs')!r})))"
         with mock.patch.object(L, "RUNNING_DIR", d / "jobs"):
-            r = L.run_limited(child(code), cpu_seconds=10, mem_bytes=64 * MIB, cores=project_share()[:1],
+            # The memory limit is not what this test is about, and it must not depend on the size of the calling
+            # process: the child is measured while it is still a fork of the runner, which in the full unit run is
+            # a large process (88 MB seen against 64 MiB, KILLED_MEMORY).
+            r = L.run_limited(child(code), cpu_seconds=10, mem_bytes=512 * MIB, cores=project_share()[:1],
                               wall_seconds=30)
-            self.assertEqual(r["status"], "OK")
-            self.assertEqual(len(json.loads(out.read_text())), 1)                # one record existed during the run
+            self.assertEqual(r["status"], "OK", r)
+            listing = json.loads(out.read_text())
+            self.assertEqual(len(listing), 1, listing)                       # one record existed during the run
             self.assertEqual(list((d / "jobs").glob("*")), [])             # and is gone afterwards
             self.assertEqual(L.running_job_bytes(), 0)
 

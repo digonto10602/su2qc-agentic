@@ -226,8 +226,18 @@ def compare_files(path_a, path_b, volatile=(), kind="json"):
         raise ValueError(f"kind must be one of {KINDS}, got {kind!r}")
     if isinstance(volatile, (str, bytes)):
         raise ValueError("volatile must be a list of JSON Pointers, not a single text")
+    return compare_raw(_read(path_a), _read(path_b), str(path_a), str(path_b), volatile=volatile, kind=kind)
+
+
+def compare_raw(raw_a, raw_b, label_a="a", label_b="b", volatile=(), kind="json"):
+    """``compare_files`` on the bytes of the two files (``label_a`` and ``label_b`` name them in error messages).
+    Used where one side is held in memory so that no job can change it."""
+    if kind not in KINDS:
+        raise ValueError(f"kind must be one of {KINDS}, got {kind!r}")
+    if isinstance(volatile, (str, bytes)):
+        raise ValueError("volatile must be a list of JSON Pointers, not a single text")
     volatile = list(volatile)
-    raw_a, raw_b = _read(path_a), _read(path_b)
+    path_a, path_b = label_a, label_b
     base = {"sha256_a": _sha256(raw_a), "sha256_b": _sha256(raw_b), "byte_identical": raw_a == raw_b, "kind": kind}
     if kind == "bytes":
         if volatile:

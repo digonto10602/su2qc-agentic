@@ -168,7 +168,7 @@ class TestRunAndRecord(FakeProject):
     def test_conductor_files_and_no_leftovers(self):
         out = self.replay()
         names = sorted(os.listdir(os.path.join(out["run_dir"], "_conductor")))
-        self.assertEqual(names, ["refs", "stderr.txt", "stdout.txt"])                 # the tar archive is gone
+        self.assertEqual(names, ["stderr.txt", "stdout.txt"])                         # the tar archive is gone, no reference copy
         self.assertEqual(len(self.run_dirs()), 1)
 
     def test_exact_check_demands_exact(self):
@@ -403,6 +403,54 @@ class TestMilestone2Replay(FakeProject):
         self.assertEqual(out["status"], "DIFFERENT", out)
         self.assertIn("FileNotFoundError", out["comparisons"][0]["error"])
         self.assertIsNone(self.last()["references"]["validation/out.json"])
+
+    def test_a_job_cannot_reach_the_reference_it_is_compared_with(self):
+        """Report 017 R1: the stored reference is held in memory.  A gate that writes its own output over every
+        place where a copy of the reference could lie in its folder still gets DIFFERENT."""
+        script = CHILD_GUARD + '''
+import json, os
+doc = {"value": 2, "x": 0.3, "stamp": 0, "from_environment": "env-level", "shared": "task"}
+for target in ("validation/out.json", "_conductor/refs/validation/out.json", "refs/validation/out.json"):
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    json.dump(doc, open(target, "w"))
+'''
+        self.commit_file("scripts/overwrite.py", script)
+        task = make_task(inputs=["src", "scripts/overwrite.py"], command=["{python}", "-I", "-B", "scripts/overwrite.py"])
+        out = self.replay(task)
+        self.assertEqual(out["status"], "DIFFERENT", out)
+        self.assertEqual([d["path"] for d in out["comparisons"][0]["differences"]], ["/value"])
+        self.assertEqual(self.last()["references"]["validation/out.json"], sha256(json.dumps(REFERENCE).encode()))
+
+    def test_dirty_counts_code_registry_and_rules_only(self):
+        repo = self.root / "conductor-repo"
+        for name in ("engine/a.py", "conductor.py", "projects/p/r.json", "notes/STATUS.md", "ledger/runs.jsonl",
+                     "scratch/x.txt", "reports/r.md", "results/o.json"):
+            (repo / name).parent.mkdir(parents=True, exist_ok=True)
+            (repo / name).write_text("0\n")
+        git(repo, "init", "-q")
+        git(repo, "add", "-A")
+        git(repo, "commit", "-q", "-m", "c")
+        with mock.patch.object(replay, "ENGINE_ROOT", str(repo)):
+            self.assertFalse(replay.conductor_provenance()["dirty"])
+            for name in ("notes/STATUS.md", "ledger/runs.jsonl", "scratch/x.txt", "reports/r.md", "results/o.json"):
+                (repo / name).write_text("changed\n")
+            (repo / "reports" / "new.md").write_text("new\n")
+            (repo / "scratch" / "new.py").write_text("new\n")
+            self.assertFalse(replay.conductor_provenance()["dirty"])
+            for name in ("engine/a.py", "conductor.py", "projects/p/r.json"):
+                with self.subTest(tracked=name):
+                    (repo / name).write_text("changed\n")
+                    self.assertTrue(replay.conductor_provenance()["dirty"])
+                    git(repo, "checkout", "--", name)
+                    self.assertFalse(replay.conductor_provenance()["dirty"])
+            for name in ("engine/new.py", "projects/p/new.json", "projects/q/deep/new.json"):
+                with self.subTest(untracked=name):
+                    (repo / name).parent.mkdir(parents=True, exist_ok=True)
+                    (repo / name).write_text("new\n")
+                    self.assertTrue(replay.conductor_provenance()["dirty"])
+                    (repo / name).unlink()
+            self.assertEqual(replay.conductor_provenance()["commit"], subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip())
 
     def test_directory_source_is_named(self):
         refs = self.root / "refs"

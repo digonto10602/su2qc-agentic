@@ -21,6 +21,9 @@
   "model_field": "model",
   "status_field": "status",
   "final_status": "final",
+  "theory_model_prefix": {
+   "kogut-susskind": "Kogut-Susskind"
+  },
   "not_covered": {
    "jmax": "the single plaquette has gate tables at the j_max values listed in the table only; no encoding, circuit or reference exists at another j_max",
    "quarks": "the single plaquette is pure gauge: no quarks and no static charges are built for it"

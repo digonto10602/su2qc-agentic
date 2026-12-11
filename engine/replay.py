@@ -36,7 +36,7 @@ GIT_TIMEOUT_SECONDS = 120
 PYTHON_PROBE_TIMEOUT_SECONDS = 60
 COMPARISON_KEYS = ("output", "equal", "exact", "byte_identical", "written", "error")   # what the ledger keeps
 OLD_MTIME = 946684800                        # 2000-01-01: an output that is also an input gets this time before the run
-REFERENCE_DIR = "refs"                       # committed references written below CONDUCTOR_DIR for the comparison
+CODE_PATHS = ("engine", "conductor.py", "projects")     # what "the conductor is dirty" refers to
 ENGINE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repository that holds engine/
 
 
@@ -183,12 +183,13 @@ def machine_description():
 
 def conductor_provenance():
     """``{"commit", "dirty"}`` of the repository that holds ``engine/`` (not of the clone): ``dirty`` is true if a
-    tracked file differs from the commit or an untracked file lies in ``engine/`` or is ``conductor.py``."""
+    tracked file differs from the commit or an untracked file exists under ``CODE_PATHS`` (the conductor's code, the
+    registry and the rules); notes, reports, results, scratch files and the ledger do not count."""
     code, head = _git_bytes(ENGINE_ROOT, "rev-parse", "HEAD")
     if code != 0:
         raise ReplayError(f"the conductor's own repository {ENGINE_ROOT} has no readable commit")
-    code, changed = _git_bytes(ENGINE_ROOT, "status", "--porcelain", "--untracked-files=no")
-    code2, new = _git_bytes(ENGINE_ROOT, "ls-files", "--others", "--exclude-standard", "--", "engine", "conductor.py")
+    code, changed = _git_bytes(ENGINE_ROOT, "status", "--porcelain", "--untracked-files=no", "--", *CODE_PATHS)
+    code2, new = _git_bytes(ENGINE_ROOT, "ls-files", "--others", "--exclude-standard", "--", *CODE_PATHS)
     if code != 0 or code2 != 0:
         raise ReplayError(f"git status of the conductor's own repository {ENGINE_ROOT} failed")
     return {"commit": head.decode("ascii").strip(), "dirty": bool(changed.strip() or new.strip())}
@@ -241,9 +242,10 @@ def _wait_for_cores(n_cores, deadline, resources):
         time.sleep(min(POLL_SECONDS, max(0.0, deadline - time.monotonic())))
 
 
-def _compare_output(output, reference_path, produced_path, written=True):
-    """``compare_files(reference, produced)`` as a dict; an unreadable file or malformed JSON is a not-Equal
-    comparison that says why (``error``), not an exception.  ``written`` is False if the command did not write the
+def _compare_output(output, reference, produced_path, written=True):
+    """``compare_raw(reference bytes, produced file)`` as a dict; ``reference`` is the stored reference held in
+    memory (None if there is none), so that the job cannot touch it.  An unreadable file or malformed JSON is a
+    not-Equal comparison that says why (``error``), not an exception.  ``written`` is False if the command did not write the
     output (METHODS 5.3): the comparison is then not made and the result is not Equal."""
     if not written:
         return {"output": output["path"], "reference": output["reference"], "equal": False, "exact": False,
@@ -252,8 +254,13 @@ def _compare_output(output, reference_path, produced_path, written=True):
                 "error": f"the command did not write {output['path']}: the file is the unchanged copy of a declared "
                          f"input"}
     try:
-        result = compare.compare_files(reference_path, produced_path, volatile=output["volatile"],
-                                       kind=output["compare"])
+        if reference is None:
+            raise FileNotFoundError(f"reference {output['reference']} does not exist (in the commit, or in the "
+                                    f"reference folder)")
+        with open(produced_path, "rb") as handle:
+            produced = handle.read()
+        result = compare.compare_raw(reference, produced, output["reference"], produced_path,
+                                     volatile=output["volatile"], kind=output["compare"])
     except (OSError, ValueError) as exc:
         result = {"equal": False, "exact": False, "byte_identical": False, "differences": [],
                   "volatile_removed": [], "n_values": 0, "sha256_a": None, "sha256_b": None,
@@ -330,9 +337,11 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
     guards.check_write(run_dir, project_root)
     os.makedirs(os.path.join(run_dir, CONDUCTOR_DIR))
     keep = False
-    reference_paths = {}
+    reference_data = {}                                      # the stored references, held in memory
     try:
-        # the references: committed files (or an explicit folder); a volatile key may not hide a verdict in them
+        # the references: committed files (or an explicit folder), kept in memory only (a gate that overwrote
+        # a copy in its own folder would otherwise be compared with itself); a volatile key may not hide a
+        # verdict in them
         for output in task["outputs"]:
             if reference_source == "HEAD":
                 data = _committed_bytes(clone, output["reference"])
@@ -343,14 +352,7 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
                     with open(path, "rb") as handle:
                         data = handle.read()
             record["references"][output["path"]] = None if data is None else hashlib.sha256(data).hexdigest()
-            reference_paths[output["path"]] = os.path.join(references_dir or "", output["reference"])
-            if reference_source == "HEAD":
-                reference_paths[output["path"]] = os.path.join(run_dir, CONDUCTOR_DIR, REFERENCE_DIR,
-                                                               output["reference"])
-                if data is not None:
-                    os.makedirs(os.path.dirname(reference_paths[output["path"]]), exist_ok=True)
-                    with open(reference_paths[output["path"]], "wb") as handle:
-                        handle.write(data)
+            reference_data[output["path"]] = data
             hits = _volatile_hits(output, data)
             if hits:
                 return finish("REFUSED", refused_by="volatile",
@@ -408,7 +410,7 @@ def replay(task, *, project_root, environments, runs_dir, ledger_path, harness="
     for output in task["outputs"]:
         produced = os.path.join(run_dir, output["path"])
         unchanged = output["path"] in before and os.stat(produced).st_mtime_ns == before[output["path"]]
-        comparison = _compare_output(output, reference_paths[output["path"]], produced, written=not unchanged)
+        comparison = _compare_output(output, reference_data[output["path"]], produced, written=not unchanged)
         if not os.path.isfile(produced):
             comparison["written"] = False
         comparisons.append(comparison)

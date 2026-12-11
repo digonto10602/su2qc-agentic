@@ -27,7 +27,7 @@ class TestShippedRegistry(unittest.TestCase):
             self.assertEqual(entry["env"]["PYTHONDONTWRITEBYTECODE"], "1")
 
     def test_tasks_present_and_stable_hashes(self):
-        self.assertEqual(sorted(self.reg), ["skqd.gate.CS", "skqd.gate.CV_2x2_info", "skqd.gate.E1", "skqd.gate.E2",
+        self.assertEqual(sorted(self.reg), ["skqd.check.local_terms", "skqd.gate.CS", "skqd.gate.CV_2x2_info", "skqd.gate.E1", "skqd.gate.E2",
                                             "skqd.gate.E3",
                                             "skqd.gate.H0_dryrun", "skqd.gate.H0_model", "skqd.gate.L2", "skqd.gate.L3"])
         for task in self.reg.values():
@@ -35,12 +35,15 @@ class TestShippedRegistry(unittest.TestCase):
 
     def test_inputs_and_references_exist_in_the_clone(self):
         for task in self.reg.values():
-            for rel in task["inputs"]:
+            for rel in (*task["inputs"], *task.get("untracked_inputs", ())):
                 self.assertTrue((CLONE / rel).exists(), f"{task['name']}: input {rel}")
-            for out in task["outputs"]:
-                self.assertTrue((CLONE / out["reference"]).is_file(), f"{task['name']}: {out['reference']}")
+            for rel in task.get("project_inputs", ()):
+                self.assertTrue((ROOT / rel).is_file(), f"{task['name']}: project input {rel}")
+            if task["check"]["type"] != "verifier":                  # a verifier has no stored reference
+                for out in task["outputs"]:
+                    self.assertTrue((CLONE / out["reference"]).is_file(), f"{task['name']}: {out['reference']}")
             script = task["command"][1]
-            self.assertIn(script, task["inputs"])
+            self.assertIn(script, [*task["inputs"], *task.get("project_inputs", ())])
 
     def test_seeds_match_the_source_lines(self):
         for task in self.reg.values():

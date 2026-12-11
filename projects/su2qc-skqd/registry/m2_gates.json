@@ -17,6 +17,26 @@
       "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"},
       "description": "Gate E1 of su2qc-skqd (Gauss's law, 82-dimensional kernel, sector split, agreement of two Hamiltonian builders at 2x2). Long run: needs a signed long-run approval; never run without it.",
       "notes": "NEVER RUN WITHOUT APPROVAL: the stored result records runtime_s about 427 s (cloud machine); the CPU limit of 900 s and the 3 GiB memory limit are the planner's estimate (plan 002 step 2.0a), not a measurement - this task has never been replayed here. Inputs read from the script (static): src (all imports are skqd modules) and the script itself; the script reads no data file. Seeds: none found (no random-number call in scripts/gate_E1.py, src/skqd/fullspace.py, basis.py or hamiltonian.py by static search; not traced by a run). The gate also writes reports/E1_gauss_law_two_builders.md, which is not a declared output. Volatile: /runtime_s and /environment only; the first approved run may reveal more keys (then re-register with the keys found; the task hash changes and the approval with it)."
+    },
+    {
+      "name": "skqd.check.local_terms",
+      "stage": 3,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "projects/su2qc-skqd/scripts/local_term_check.py", "--lx", "{Lx}"],
+      "environment": "coding",
+      "inputs": ["src/skqd"],
+      "untracked_inputs": ["ladder_2x5_2x6_v1/src/l56"],
+      "project_inputs": ["projects/su2qc-skqd/scripts/local_term_check.py"],
+      "parameters": {"Lx": {"type": "integer", "min": 3, "max": 8}},
+      "outputs": [
+        {"path": "local_term_check.json", "compare": "json", "volatile": [], "reference": "local_term_check.json"}
+      ],
+      "seeds": [],
+      "cost": {"kind": "none", "cpu_seconds": 60, "mem_bytes": 1073741824, "cores": 1},
+      "check": {"type": "verifier"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"},
+      "description": "Local term check of the term map of a ladder 2xLx (3 <= Lx <= 8; the geometry code keeps a code word in one 64-bit integer): for every non-diagonal term, the support size, the set of local code words and the local matrix equal those of the source term of the map (projected sweep, METHODS section 13). The map is written into the run folder as term_map.json by the conductor; the verdict is decided from the numbers in local_term_check.json.",
+      "notes": "A verifier: the output has no stored reference (the reference field only repeats the path and is not read). Not replayed by engine.replay (milestone 1 replay supports reference checks only); run by engine.localcheck. Inputs: src/skqd (tracked) and the geometry code ladder_2x5_2x6_v1/src/l56 (a study folder copied into the clone, not in its commit: marked untracked). Seeds: none (no random numbers). Cost measured 2026-12-11 by the planner prototype: 4.9 to 8.8 s CPU and at most 475 MiB for Lx = 5..8."
     }
   ]
 }

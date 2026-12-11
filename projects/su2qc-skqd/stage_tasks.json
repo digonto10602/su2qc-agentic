@@ -1,0 +1,23 @@
+{
+ "description": "Which registered tasks (projects/su2qc-skqd/registry/) the pipeline runs at stages 6 and 7 for a case (engine/stages/jobs.py, plan 002 step 2.6). 'stages' are replayed one after another, each as a task of the request; 'long' tasks exceed the 2-minute rule: only their job file is prepared (never submitted, never run without a signed long-run approval). Case ids are those of engine/stages/survey.case_id. A case that is not listed has no registered small gate at that stage.",
+ "stages": {
+  "6": {
+   "ladder-2x2": {
+    "tasks": ["skqd.gate.L2"],
+    "why": "Gate L2 checks the Qiskit circuits against the numpy reference at 2x2 on the CPU (30 s of CPU); the full check of the compressed circuits of larger ladders is step 2.8."
+   }
+  },
+  "7": {
+   "ladder-2x2": {
+    "tasks": ["skqd.gate.E2", "skqd.gate.CS", "skqd.gate.E3"],
+    "why": "Gates E2 (state counts, vertex tables, codewords, decoder), CS (circuit structure) and E3 (reference energies) are the correctness checks of the 2x2 study that fit in the 2-minute limit (30 s, 30 s and 60 s of CPU)."
+   }
+  }
+ },
+ "long": {
+  "ladder-2x2": {
+   "tasks": ["skqd.gate.E1"],
+   "why": "Gate E1 (Gauss's law, 82-dimensional kernel) is registered with a 900 s CPU limit; it needs a signed long-run approval, so the pipeline only writes its job file."
+  }
+ }
+}

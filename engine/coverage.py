@@ -64,11 +64,17 @@ import re
 import subprocess
 
 from . import compare
+from .stages import encoding
 
+GENERATOR_PATH = "engine/coverage.py"
 STAGES = [str(i) for i in range(14)]
 STATES = ("stored", "runnable", "needs-owner", "missing", "optional", "not-applicable")
 PASSING = ("stored", "runnable", "optional", "not-applicable")
-REQUEST_FIELDS = ("lattice", "jmax", "Lx", "g2", "m", "static_sites", "boundary", "Ly", "quarks")
+REQUEST_FIELDS = ("lattice", "jmax", "Lx", "g2", "m", "static_sites", "boundary", "Ly", "quarks", "theory",
+                  "observable", "stop_after")
+DEFAULT_THEORY = "kogut-susskind"        # the only theory with stored circuits and gates in milestone 2
+DEFAULT_OBSERVABLE = "ground_state_energy"
+MAX_STAGE_NUMBER = 13
 MAX_SIZE = 1000                         # a request with Lx or Ly above this is malformed, not out of scope
 MD_EVIDENCE_SHOWN = 3                   # evidence paths printed per stage in coverage.md (coverage.json lists all)
 _MISSING = object()
@@ -124,10 +130,14 @@ def _clone_commit(clone):
     return head.stdout.strip() if head.returncode == 0 else None
 
 
-def _applicable(when, Lx, registered):
-    """Does the ``when`` clause of a fallback hold?  An unknown ``Lx`` never satisfies ``max_Lx``."""
+def _applicable(when, Lx, registered, capabilities=()):
+    """Does the ``when`` clause of a fallback hold?  An unknown ``Lx`` never satisfies ``max_Lx``.  ``capability``
+    names something the generator found to be possible (``encoding-extrapolation``: the count tables of all measured
+    ladder sizes have one common best encoding)."""
     if not when:
         return True
+    if "capability" in when and when["capability"] not in capabilities:
+        return False
     if "max_Lx" in when and (Lx is None or Lx > when["max_Lx"]):
         return False
     if "min_Lx" in when and Lx is not None and Lx < when["min_Lx"]:
@@ -155,6 +165,19 @@ class _Reader:
     def __init__(self, root, clones, never):
         self.root, self.clones, self.never = root, clones, never
         self.docs, self.hashes = {}, {}
+        self._tracked = None
+
+    def is_tracked(self, path):
+        """Is ``path`` part of the commit of the clone?  (False where the clone is not a git repository of its own:
+        nothing there belongs to a commit.)  One ``git ls-files`` per clone."""
+        if self._tracked is None:
+            self._tracked = set()
+            if _clone_commit(self.clones) is not None:
+                listing = subprocess.run(["git", "-C", self.clones, "ls-files", "-z"], capture_output=True, text=True,
+                                         env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
+                if listing.returncode == 0:
+                    self._tracked = {name for name in listing.stdout.split("\0") if name}
+        return os.path.relpath(path, self.clones) in self._tracked
 
     def doc(self, path, gzipped, keep=True):
         if not keep:
@@ -177,6 +200,7 @@ class _Reader:
             self.hashes[path] = _sha256(path)
         entry = {"path": os.path.relpath(path, self.root), "sha256": self.hashes[path]}
         entry.update({k: v for k, v in extra.items() if v})
+        entry["tracked"] = self.is_tracked(path)
         return entry
 
     def files(self, clone, pattern):
@@ -215,6 +239,10 @@ def _collect(reader, clone, rule, subst):
         for path in reader.files(clone, pattern):
             rel = os.path.relpath(path, clone)
             case = rule["case"]
+            if rule.get("require"):                  # the file counts only if it says so (e.g. a passed verification)
+                need = rule["require"]
+                if _pointer(reader.doc(path, rule.get("gzip", False), keep=False), need["pointer"]) != need["equals"]:
+                    continue
             if case == "any":
                 Lx, static, doc = None, None, None
             else:
@@ -233,6 +261,26 @@ def _collect(reader, clone, rule, subst):
                 doc = reader.doc(path, rule.get("gzip", False))
             params = reader.params(clone, doc, rule.get("params"), Lx) if rule.get("params") else {}
             hits.append((Lx, static, reader.evidence(path, params=params, rule=rule["id"], note=rule.get("note"))))
+    elif rule["kind"] == "header-listed-files":
+        # files named in the header of each matching file (``list_pointer``, paths relative to the folder
+        # ``relative_to`` of the matching file); the named files that exist are the evidence, and the coupling is
+        # read from the header that names them
+        for path in reader.files(clone, pattern):
+            doc = reader.doc(path, rule.get("gzip", False))
+            label = _pointer(doc, rule["case"]["pointer"])
+            names = _pointer(doc, rule["list_pointer"])
+            match = re.search(rule["case"]["regex"], label) if isinstance(label, str) else None
+            if not match or not isinstance(names, list):
+                continue
+            Lx = int(match.group("Lx"))
+            base = os.path.normpath(os.path.join(os.path.dirname(path), rule["relative_to"]))
+            params = reader.params(clone, doc, rule.get("params"), Lx) if rule.get("params") else {}
+            for name in names:
+                target = os.path.normpath(os.path.join(base, name)) if isinstance(name, str) else None
+                if target and os.path.isfile(target) and os.path.commonpath([clone, target]) == clone \
+                        and not any(fnmatch.fnmatch(os.path.relpath(target, clone), b) for b in reader.never):
+                    hits.append((Lx, False, reader.evidence(target, params=params, rule=rule["id"],
+                                                            note=rule.get("note"))))
     elif rule["kind"] == "json-keys":
         for path in reader.files(clone, pattern):
             table = _pointer(reader.doc(path, False), rule["object"])
@@ -276,9 +324,16 @@ def _collect(reader, clone, rule, subst):
     return hits
 
 
-def _stage_entry(spec, hits, Lx, registered, blocked=None, keep_fallbacks=False):
+def _case_specific(spec):
+    """False if every file the stage's rule points at is shared by all cases (``case: "any"`` and no placeholder in
+    the glob, e.g. the compression manual of stage 2), else True."""
+    rules = spec.get("evidence", [])
+    return not (rules and all(r.get("case") == "any" and "{" not in r["glob"] for r in rules))
+
+
+def _stage_entry(spec, hits, Lx, registered, blocked=None, keep_fallbacks=False, capabilities=()):
     """The entry of one stage of one case from its evidence ``hits`` (a list of evidence entries)."""
-    entry = {"coupling": bool(spec.get("coupling", False))}
+    entry = {"coupling": bool(spec.get("coupling", False)), "case_specific": _case_specific(spec)}
     if spec.get("inherit_coupling_from"):
         entry["inherit_coupling_from"] = spec["inherit_coupling_from"]
     fallbacks = spec.get("fallbacks", [])
@@ -293,10 +348,12 @@ def _stage_entry(spec, hits, Lx, registered, blocked=None, keep_fallbacks=False)
         if notes:
             entry["note"] = " ".join(notes)
     else:
-        chosen = next((f for f in fallbacks if _applicable(f.get("when"), Lx, registered)), None)
+        chosen = next((f for f in fallbacks if _applicable(f.get("when"), Lx, registered, capabilities)), None)
         if chosen is None:
             raise RulesError(f"stage {spec.get('title')!r}: no applicable fallback for Lx={Lx}")
         entry.update(state=chosen["state"], evidence=[], why=chosen["why"])
+        if chosen.get("basis"):
+            entry["basis"] = chosen["basis"]
     entry["n_files"] = len(entry["evidence"])
     if entry["state"] != "stored" and not entry.get("why"):
         raise RulesError(f"stage {spec.get('title')!r}: a stage that is not stored needs a reason")
@@ -322,11 +379,13 @@ def _gap_info(stages, furthest):
 def _finish_case(case):
     case["furthest_stage"], case["stopped_because"] = _furthest(case["stages"])
     case["highest_stored_stage"], case["stored_beyond_gap"], _ = _gap_info(case["stages"], case["furthest_stage"])
+    specific = [int(n) for n in STAGES if case["stages"][n]["state"] == "stored" and case["stages"][n]["case_specific"]]
+    case["highest_case_specific_stored_stage"] = max(specific) if specific else None
     case["couplings"] = _couplings(case["stages"])
     return case
 
 
-def _ladder_cases(reader, clone, section, registered):
+def _ladder_cases(reader, clone, section, registered, capabilities=()):
     """(cases, generic rows) of one ladder section."""
     stage_rules = section["stages"]
     static_rule = section["static"]
@@ -349,7 +408,8 @@ def _ladder_cases(reader, clone, section, registered):
             if static and number not in static_rule["allowed_stages"]:
                 blocked = {"state": static_rule["default"]["state"],
                            "why": static_rule["why"].get(number, static_rule["default"]["why"])}
-            stages[number] = _stage_entry(spec, mine, Lx, registered, blocked, keep_fallbacks=generic)
+            stages[number] = _stage_entry(spec, mine, Lx, registered, blocked, keep_fallbacks=generic,
+                                          capabilities=capabilities)
         return stages
 
     base = {"jmax": section["jmax"][0]}
@@ -409,9 +469,12 @@ def _plaquette_cases(reader, clone, section):
         if not isinstance(rows, list):
             raise RulesError(f"{table_path}: {section['rows']} is not a list")
         final, other = [], []
+        prefix = section.get("theory_model_prefix", {}).get(DEFAULT_THEORY)
         folders_field = section.get("archive_folders_field")
         for row in rows:
-            item = {"name": row[section["name_field"]], "model": row.get(section["model_field"])}
+            item = {"name": row[section["name_field"]], "model": row.get(section["model_field"]),
+                    "block": row.get("block"), "comparable_with": row.get("comparable_with"),
+                    "same_theory": None if prefix is None else str(row.get(section["model_field"]) or "").startswith(prefix)}
             mapping = row.get(folders_field) if folders_field else None
             item["archive_folders"] = sorted(mapping) if isinstance(mapping, dict) and mapping else [item["name"]]
             if row.get(section["status_field"]) == section["final_status"]:
@@ -450,6 +513,19 @@ def _registered_tasks(root):
     return sorted(names)
 
 
+def _construction(spec, cases):
+    """The construction rule of the ladder rules with the couplings at which the pieces exist: the ``(g2, m)`` pairs
+    found in the pieces' stage of *every* source case (a ladder is placed from the pieces of all of them)."""
+    pairs = None
+    for case_id in spec["source_cases"]:
+        case = next((c for c in cases if c["id"] == case_id), None)
+        found = {(e["params"].get("g2"), e["params"].get("m"))
+                 for e in (case["stages"][spec["pieces_stage"]]["evidence"] if case else []) if e.get("params")}
+        pairs = found if pairs is None else pairs & found
+    ordered = sorted(pairs or (), key=lambda p: (p[0] or 0, p[1] or 0))
+    return {**spec, "couplings": [{"g2": g, **({} if m is None else {"m": m})} for g, m in ordered]}
+
+
 def generate(project_root, clones=None):
     """The coverage table computed from the rules of every project and the files of the clones.
 
@@ -462,7 +538,7 @@ def generate(project_root, clones=None):
         raise RulesError(f"no projects/*/coverage_rules.json under {root}")
     registered = _registered_tasks(root)
     sources, ladder_cases, plaquette_cases = {}, [], []
-    generic = {"registered_tasks": registered, "scope": {}}
+    generic = {"registered_tasks": registered, "capabilities": [], "scope": {}}
     for rule_file in rule_files:
         with open(rule_file, encoding="utf-8") as fh:
             rules = json.load(fh)
@@ -471,12 +547,18 @@ def generate(project_root, clones=None):
         repo = rules["repo"]
         clone = os.path.abspath(str((clones or {}).get(repo, os.path.join(root, "work", repo))))
         sources[repo] = {"path": os.path.relpath(clone, root), "commit": _clone_commit(clone),
-                         "rules": os.path.relpath(rule_file, root)}
+                         "rules": os.path.relpath(rule_file, root), "rules_sha256": _sha256(rule_file)}
         reader = _Reader(root, clone, rules.get("never_evidence", []))
         if "ladder" in rules:
-            cases, rows = _ladder_cases(reader, clone, rules["ladder"], registered)
+            capabilities = []
+            if encoding.can_extrapolate(clone, rules["ladder"], root):
+                capabilities.append("encoding-extrapolation")
+            generic["capabilities"] = sorted(set(generic.get("capabilities", [])) | set(capabilities))
+            cases, rows = _ladder_cases(reader, clone, rules["ladder"], registered, capabilities)
             ladder_cases += cases
             generic.update(rows)
+            if "construction" in rules["ladder"]:
+                generic["construction"] = _construction(rules["ladder"]["construction"], cases)
         if "plaquette" in rules:
             plaquette_cases += _plaquette_cases(reader, clone, rules["plaquette"])
             generic["plaquette"] = {"scope": {"not_covered": rules["plaquette"]["not_covered"]}}
@@ -484,7 +566,8 @@ def generate(project_root, clones=None):
             generic["scope"].update(rules["not_covered_other"])
     ladder_cases.sort(key=lambda c: (c["Lx"], c["static"]))
     plaquette_cases.sort(key=lambda c: c["jmax"])
-    return {"schema": 1, "sources": sources, "cases": ladder_cases + plaquette_cases, "generic": generic}
+    return {"schema": 1, "sources": sources, "generator": {"path": GENERATOR_PATH, "sha256": _sha256(__file__)},
+            "cases": ladder_cases + plaquette_cases, "generic": generic}
 
 
 # ------------------------------------------------------------------------------------------------- lookup
@@ -514,6 +597,11 @@ def _validate(request):
         raise RequestError("field 'boundary' must be text")
     if "quarks" in request and not isinstance(request["quarks"], bool):
         raise RequestError("field 'quarks' must be true or false")
+    for name in ("theory", "observable"):
+        if name in request and not (isinstance(request[name], str) and request[name]):
+            raise RequestError(f"field {name!r} must be text")
+    if "stop_after" in request and not (_is_int(request["stop_after"]) and 0 <= request["stop_after"] <= MAX_STAGE_NUMBER):
+        raise RequestError(f"field 'stop_after' must be an integer 0..{MAX_STAGE_NUMBER}, got {request['stop_after']!r}")
     if "static_sites" in request:
         sites = request["static_sites"]
         if not isinstance(sites, list) or not all(_is_int(s) for s in sites) or len(set(sites)) != len(sites):
@@ -607,17 +695,28 @@ def _filter_placement(stages, sites, case, row):
         entry["why"] = f"{entry.get('why', '')} ({shown})"
 
 
-def _generic_stages(row, Lx, registered):
+def _generic_stages(row, Lx, registered, capabilities=()):
     stages = {}
     for number, entry in row["stages"].items():
         entry = json.loads(json.dumps(entry))
         fallbacks = entry.pop("fallbacks", None)
         if fallbacks and entry["state"] != "stored":
-            chosen = next((f for f in fallbacks if _applicable(f.get("when"), Lx, registered)), None)
+            chosen = next((f for f in fallbacks if _applicable(f.get("when"), Lx, registered, capabilities)), None)
             if chosen is not None:
                 entry.update(state=chosen["state"], why=chosen["why"])
+                if chosen.get("basis"):
+                    entry["basis"] = chosen["basis"]
         stages[number] = entry
     return stages
+
+
+def _constructed(rule, Lx, request):
+    """The construction facts if a ladder of length ``Lx`` without stored case is built by the term map rule at the
+    requested coupling (the one of the stored pieces), else None."""
+    if not rule or Lx < rule["min_Lx"] or not any(_matches(c, request) for c in rule["couplings"]):
+        return None
+    return {"rule": rule["rule"], "verified": rule["verified"], "stage_text": rule["stages"],
+            "local_check": "available" if Lx <= rule["local_check_max_Lx"] else "not available"}
 
 
 def lookup(table, request):
@@ -631,6 +730,12 @@ def lookup(table, request):
     if request.get("boundary", "open") != "open":
         scope = (generic.get("ladder") or generic.get("plaquette"))["scope"]["not_covered"]
         return _not_covered(scope.get("boundary", "only open boundaries are covered"))
+    if request.get("theory", DEFAULT_THEORY) != DEFAULT_THEORY:
+        return _not_covered(f"theory {request['theory']!r} is not covered yet: only {DEFAULT_THEORY!r} has stored "
+                            f"circuits, gates and counts in milestone 2")
+    if request.get("observable", DEFAULT_OBSERVABLE) != DEFAULT_OBSERVABLE:
+        return _not_covered(f"observable {request['observable']!r} is not covered yet: only {DEFAULT_OBSERVABLE!r} "
+                            f"is computed by the pipeline in milestone 2")
     if lattice == "ladder":
         scope = generic["ladder"]["scope"]
         Lx = request["Lx"]
@@ -649,12 +754,24 @@ def lookup(table, request):
         case = next((c for c in table["cases"] if c["lattice"] == "ladder" and c["Lx"] == Lx
                      and c["static"] == static), None)
         row = generic["ladder-static" if static else "ladder"]
-        stages = case["stages"] if case is not None else _generic_stages(row, Lx, generic["registered_tasks"])
+        stages = case["stages"] if case is not None else _generic_stages(row, Lx, generic["registered_tasks"], generic.get("capabilities", ()))
         stages = _filter_coupling(stages, request)
         if static:
             _filter_placement(stages, sites, case, row)
-        extra = {}
+        extra = {"ignored_fields": []}
         prefix = "" if (case is not None or static) else scope.get("beyond_stored_note", "") + " "
+        built = None if (case is not None or static) else _constructed(generic.get("construction"), Lx, request)
+        if built is not None:
+            for number, text in built["stage_text"].items():
+                entry = stages[number]
+                entry.update(state="runnable", basis="constructed", evidence=[], n_files=0,
+                             why=f"{text} (2x{Lx})")
+                entry.pop("note", None)
+            stages["3"]["local_check"] = built["local_check"]
+            stages["3"]["why"] += f"; local term check: {built['local_check']}"
+            extra["constructed"] = {"rule": built["rule"], "verified": built["verified"],
+                                    "local_check": built["local_check"]}
+            prefix = ""
     elif lattice == "plaquette":
         scope = generic["plaquette"]["scope"]["not_covered"]
         if request.get("quarks") or request.get("static_sites"):
@@ -664,7 +781,8 @@ def lookup(table, request):
             have = sorted(c["jmax"] for c in table["cases"] if c["lattice"] == "plaquette")
             return _not_covered(f"{scope['jmax']} (j_max = {jmax} requested; stored: {have})")
         stages = json.loads(json.dumps(case["stages"]))
-        extra = {"encodings": case["encodings"], "other_rows": case["other_rows"]}
+        extra = {"encodings": case["encodings"], "other_rows": case["other_rows"],
+                 "ignored_fields": ["g2"] if "g2" in request else []}
     else:
         return _not_covered(f"lattice {lattice!r}: {generic['scope']['lattice']}")
     if lattice == "plaquette":
@@ -721,7 +839,10 @@ def render_markdown(table):
            "limits), `O` needs the owner (longer run, money or signature), `-` missing, `opt` optional.", "",
            "## Sources", ""]
     for repo, src in sorted(table["sources"].items()):
-        out.append(f"- `{repo}`: `{src['path']}` at commit `{src['commit']}`; rules `{src['rules']}`")
+        out.append(f"- `{repo}`: `{src['path']}` at commit `{src['commit']}`; rules `{src['rules']}` "
+                   f"(SHA-256 `{src['rules_sha256'][:12]}`)")
+    if table.get("generator"):
+        out.append(f"- generator: `{table['generator']['path']}` (SHA-256 `{table['generator']['sha256'][:12]}`)")
     out += ["", "Registered tasks used for `runnable`: " + (", ".join(f"`{t}`" for t in table["generic"]["registered_tasks"])
                                                            or "none"), "", "## Overview", "",
             "| case | " + " | ".join(STAGES) + " | furthest | highest stored | couplings found in the files |",

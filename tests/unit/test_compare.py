@@ -271,5 +271,28 @@ class TestConductorCompare(unittest.TestCase):
             self.assertTrue(p.stderr.strip(), args)
 
 
+class TestRaw(unittest.TestCase):
+    """``compare_raw`` (bytes in memory) gives what ``compare_files`` gives for the same bytes."""
+
+    def test_same_result_as_files(self):
+        d = tmpdir(self)
+        a, b = b'{"x": 1.0, "t": 5}', b'{"x": 1.0000000001, "t": 6}'
+        (d / "a.json").write_bytes(a)
+        (d / "b.json").write_bytes(b)
+        for volatile in ([], ["/t"]):
+            self.assertEqual(C.compare_raw(a, b, "a", "b", volatile=volatile),
+                             C.compare_files(d / "a.json", d / "b.json", volatile=volatile))
+
+    def test_errors_and_kinds(self):
+        with self.assertRaises(ValueError):
+            C.compare_raw(b"{", b"{}", "left", "right")
+        with self.assertRaises(ValueError):
+            C.compare_raw(b"{}", b"{}", kind="xml")
+        with self.assertRaises(ValueError):
+            C.compare_raw(b"{}", b"{}", volatile="/t")
+        self.assertTrue(C.compare_raw(b'{"a":1}\n{"a":2}\n', b'{"a":1}\n{"a":2}', kind="jsonl")["equal"])
+        self.assertFalse(C.compare_raw(b"ab", b"ac", kind="bytes")["equal"])
+
+
 if __name__ == "__main__":
     unittest.main()
