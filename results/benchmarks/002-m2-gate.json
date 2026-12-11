@@ -1,0 +1,6853 @@
+{
+ "benchmark": "milestone 2 gate (step 3)",
+ "git_commit": "64ccacc",
+ "working_tree": "clean (git status empty at start and end)",
+ "prompt": "prompts/002-m2-plan.md section 5 row 2.9",
+ "seed": "none (no stochastic input; replays use registered task seeds)",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF",
+  "affinity": "cores 7-9 (nice -n 10 taskset -c 7-9), nproc 3",
+  "gpu": "not used",
+  "shared_with": "two other sessions; load average counts all",
+  "python_conductor": "/usr/bin/python3 3.14.10 (standard library only)",
+  "tasks": "environment coding, read-only"
+ },
+ "commands": {
+  "suite": "nice -n 10 taskset -c 7-9 /usr/bin/python3 -I -B conductor.py test2m --start-dir tests/acceptance/<m1|m2> --cores 3 <ids of one file>  (one call per file, 2 repetitions, order m1 rep1, m2 rep1, m1 rep2, m2 rep2)",
+  "requests": "conductor.py run <request> --runs-dir scratch/tester/bench2/runs_<tag>/runs --ledger scratch/tester/bench2/runs_<tag>/ledger.jsonl --wait-seconds 120 [--stop-after N]; fresh scratch ledger per run",
+  "local_check": "engine.localcheck.local_term_check(Lx, ...) with scratch ledger, Lx = 3..8, one run each",
+  "coverage_evidence": "conductor.py coverage --out ...; conductor.py evidence --out ... --anchor-seq 12 --anchor-hash d0d3e1da...  (3 repetitions each)"
+ },
+ "excluded_tests": [
+  "test_m1_limits.TestRunLimited.test_memory_limit_kills",
+  "test_m1_limits.TestRunLimited.test_memory_limit_counts_the_whole_process_tree"
+ ],
+ "suite_summary": {
+  "m1": {
+   "files": {
+    "test_m1_compare": {
+     "n": 39,
+     "wall": [
+      15.876696825027466,
+      6.886573791503906
+     ],
+     "cpu": [
+      2.262603,
+      2.306695
+     ],
+     "wall_med": 11.381635308265686,
+     "cpu_med": 2.284649,
+     "counts": [
+      {
+       "PASS": 39
+      },
+      {
+       "PASS": 39
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 21.44140625
+    },
+    "test_m1_coverage": {
+     "n": 15,
+     "wall": [
+      51.75221657752991,
+      51.1348614692688
+     ],
+     "cpu": [
+      46.806298,
+      44.680946
+     ],
+     "wall_med": 51.44353902339935,
+     "cpu_med": 45.743622,
+     "counts": [
+      {
+       "PASS": 15
+      },
+      {
+       "PASS": 15
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 782.49609375
+    },
+    "test_m1_guards": {
+     "n": 23,
+     "wall": [
+      3.925077438354492,
+      5.445078134536743
+     ],
+     "cpu": [
+      1.548513,
+      1.501677
+     ],
+     "wall_med": 4.685077786445618,
+     "cpu_med": 1.5250949999999999,
+     "counts": [
+      {
+       "PASS": 23
+      },
+      {
+       "PASS": 23
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 21.515625
+    },
+    "test_m1_ledger": {
+     "n": 14,
+     "wall": [
+      2.9235379695892334,
+      4.5849268436431885
+     ],
+     "cpu": [
+      0.942248,
+      0.958089
+     ],
+     "wall_med": 3.754232406616211,
+     "cpu_med": 0.9501685,
+     "counts": [
+      {
+       "PASS": 14
+      },
+      {
+       "PASS": 14
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 53.42578125
+    },
+    "test_m1_limits": {
+     "n": 24,
+     "wall": [
+      23.749825716018677,
+      22.14018726348877
+     ],
+     "cpu": [
+      13.060229,
+      13.14775
+     ],
+     "wall_med": 22.945006489753723,
+     "cpu_med": 13.1039895,
+     "counts": [
+      {
+       "PASS": 24
+      },
+      {
+       "PASS": 24
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 59.984375
+    },
+    "test_m1_registry": {
+     "n": 15,
+     "wall": [
+      4.249435186386108,
+      10.219740390777588
+     ],
+     "cpu": [
+      0.850718,
+      0.7581509999999999
+     ],
+     "wall_med": 7.234587788581848,
+     "cpu_med": 0.8044344999999999,
+     "counts": [
+      {
+       "PASS": 15
+      },
+      {
+       "PASS": 15
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 21.1953125
+    },
+    "test_m1_replay": {
+     "n": 13,
+     "wall": [
+      113.63600063323975,
+      84.67043995857239
+     ],
+     "cpu": [
+      78.90177,
+      75.060019
+     ],
+     "wall_med": 99.15322029590607,
+     "cpu_med": 76.9808945,
+     "counts": [
+      {
+       "PASS": 13
+      },
+      {
+       "PASS": 13
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 627.09375
+    }
+   },
+   "total_wall": [
+    216.11279034614563,
+    185.08180785179138
+   ],
+   "total_cpu": [
+    144.372379,
+    138.413327
+   ],
+   "wall_med": 200.5972990989685,
+   "cpu_med": 141.392853,
+   "n": 143,
+   "meta": [
+    {
+     "start": {
+      "time": "2026-12-11T12:51:55",
+      "loadavg": [
+       "8.82",
+       "8.73",
+       "8.68"
+      ],
+      "mem_available_gib": 16.15
+     },
+     "end": {
+      "time": "2026-12-11T12:55:31",
+      "loadavg": [
+       "10.64",
+       "9.70",
+       "9.08"
+      ],
+      "mem_available_gib": 14.91
+     },
+     "commit": "4796913"
+    },
+    {
+     "start": {
+      "time": "2026-12-11T13:01:52",
+      "loadavg": [
+       "8.85",
+       "9.35",
+       "9.17"
+      ],
+      "mem_available_gib": 15.27
+     },
+     "end": {
+      "time": "2026-12-11T13:04:57",
+      "loadavg": [
+       "9.17",
+       "9.20",
+       "9.14"
+      ],
+      "mem_available_gib": 15.16
+     },
+     "commit": "4796913"
+    }
+   ],
+   "worst": [
+    [
+     16.901285,
+     16.222349566000048,
+     "test_m1_replay.TestReplayEqual.test_e3_and_its_side_output"
+    ],
+    [
+     15.777905,
+     15.174790427001426,
+     "test_m1_replay.TestReplayEqual.test_e3_and_its_side_output"
+    ],
+    [
+     11.640761,
+     9.324224714000593,
+     "test_m1_replay.TestReplayEqual.test_l3_expected_fail_is_still_equal"
+    ],
+    [
+     11.62606,
+     9.187250222996227,
+     "test_m1_replay.TestReplayEqual.test_unexpected_exit_code_is_failed_not_equal"
+    ],
+    [
+     10.248659,
+     8.708160835012677,
+     "test_m1_replay.TestReplayEqual.test_unexpected_exit_code_is_failed_not_equal"
+    ]
+   ],
+   "all_pass": true,
+   "sum_test_wall": [
+    155.45880418604065,
+    149.91301406003186
+   ]
+  },
+  "m2": {
+   "files": {
+    "test_m2_counts": {
+     "n": 10,
+     "wall": [
+      52.00522232055664,
+      42.09400200843811
+     ],
+     "cpu": [
+      36.275636,
+      35.424039
+     ],
+     "wall_med": 47.049612164497375,
+     "cpu_med": 35.8498375,
+     "counts": [
+      {
+       "PASS": 10
+      },
+      {
+       "PASS": 10
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 782.328125
+    },
+    "test_m2_encoding": {
+     "n": 9,
+     "wall": [
+      6.200831651687622,
+      6.21677041053772
+     ],
+     "cpu": [
+      4.996999,
+      4.939807
+     ],
+     "wall_med": 6.208801031112671,
+     "cpu_med": 4.968403,
+     "counts": [
+      {
+       "PASS": 9
+      },
+      {
+       "PASS": 9
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 775.8671875
+    },
+    "test_m2_families": {
+     "n": 14,
+     "wall": [
+      94.45797514915466,
+      88.39437961578369
+     ],
+     "cpu": [
+      71.337885,
+      74.324231
+     ],
+     "wall_med": 91.42617738246918,
+     "cpu_med": 72.831058,
+     "counts": [
+      {
+       "PASS": 14
+      },
+      {
+       "PASS": 14
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 849.71875
+    },
+    "test_m2_ladder": {
+     "n": 17,
+     "wall": [
+      51.84368872642517,
+      73.81976962089539
+     ],
+     "cpu": [
+      44.078154,
+      45.836126
+     ],
+     "wall_med": 62.83172917366028,
+     "cpu_med": 44.957139999999995,
+     "counts": [
+      {
+       "PASS": 17
+      },
+      {
+       "PASS": 17
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 776.01953125
+    },
+    "test_m2_localcheck": {
+     "n": 7,
+     "wall": [
+      45.03242826461792,
+      52.19964051246643
+     ],
+     "cpu": [
+      40.272311,
+      41.3325
+     ],
+     "wall_med": 48.616034388542175,
+     "cpu_med": 40.802405500000006,
+     "counts": [
+      {
+       "PASS": 7
+      },
+      {
+       "PASS": 7
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 476.62109375
+    },
+    "test_m2_registry": {
+     "n": 14,
+     "wall": [
+      11.562257766723633,
+      2.571141481399536
+     ],
+     "cpu": [
+      0.761286,
+      0.8147789999999999
+     ],
+     "wall_med": 7.0666996240615845,
+     "cpu_med": 0.7880324999999999,
+     "counts": [
+      {
+       "PASS": 14
+      },
+      {
+       "PASS": 14
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 23.08984375
+    },
+    "test_m2_replay_fixes": {
+     "n": 10,
+     "wall": [
+      14.59958028793335,
+      14.27001404762268
+     ],
+     "cpu": [
+      6.622857000000001,
+      6.558419
+     ],
+     "wall_med": 14.434797167778015,
+     "cpu_med": 6.590638,
+     "counts": [
+      {
+       "PASS": 10
+      },
+      {
+       "PASS": 10
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 144.0078125
+    },
+    "test_m2_request": {
+     "n": 13,
+     "wall": [
+      53.63045001029968,
+      95.43641710281372
+     ],
+     "cpu": [
+      41.184126,
+      41.103448
+     ],
+     "wall_med": 74.5334335565567,
+     "cpu_med": 41.143787,
+     "counts": [
+      {
+       "PASS": 13
+      },
+      {
+       "PASS": 13
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 802.078125
+    },
+    "test_m2_stage67": {
+     "n": 4,
+     "wall": [
+      38.309279441833496,
+      37.76943349838257
+     ],
+     "cpu": [
+      33.043889,
+      34.561332
+     ],
+     "wall_med": 38.03935647010803,
+     "cpu_med": 33.8026105,
+     "counts": [
+      {
+       "PASS": 4
+      },
+      {
+       "PASS": 4
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 776.828125
+    },
+    "test_m2_survey": {
+     "n": 11,
+     "wall": [
+      3.660102605819702,
+      2.1886038780212402
+     ],
+     "cpu": [
+      0.587976,
+      0.621159
+     ],
+     "wall_med": 2.924353241920471,
+     "cpu_med": 0.6045675,
+     "counts": [
+      {
+       "PASS": 11
+      },
+      {
+       "PASS": 11
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 21.8125
+    },
+    "test_m2_testwrap": {
+     "n": 9,
+     "wall": [
+      9.875617504119873,
+      9.8077974319458
+     ],
+     "cpu": [
+      2.7008449999999997,
+      2.658316
+     ],
+     "wall_med": 9.841707468032837,
+     "cpu_med": 2.6795805,
+     "counts": [
+      {
+       "PASS": 9
+      },
+      {
+       "PASS": 9
+      }
+     ],
+     "busy": [
+      0,
+      0
+     ],
+     "peak_mib": 38.1796875
+    }
+   },
+   "total_wall": [
+    381.17743372917175,
+    424.7679696083069
+   ],
+   "total_cpu": [
+    281.861964,
+    288.174156
+   ],
+   "wall_med": 402.9727016687393,
+   "cpu_med": 285.01806,
+   "n": 118,
+   "meta": [
+    {
+     "start": {
+      "time": "2026-12-11T12:55:31",
+      "loadavg": [
+       "10.64",
+       "9.70",
+       "9.08"
+      ],
+      "mem_available_gib": 14.92
+     },
+     "end": {
+      "time": "2026-12-11T13:01:52",
+      "loadavg": [
+       "8.85",
+       "9.35",
+       "9.17"
+      ],
+      "mem_available_gib": 15.27
+     },
+     "commit": "4796913"
+    },
+    {
+     "start": {
+      "time": "2026-12-11T13:04:57",
+      "loadavg": [
+       "9.17",
+       "9.20",
+       "9.14"
+      ],
+      "mem_available_gib": 15.17
+     },
+     "end": {
+      "time": "2026-12-11T13:12:02",
+      "loadavg": [
+       "8.50",
+       "8.97",
+       "9.09"
+      ],
+      "mem_available_gib": 15.91
+     },
+     "commit": "4796913"
+    }
+   ],
+   "worst": [
+    [
+     34.373055,
+     35.237391635993845,
+     "test_m2_stage67.TestPipelineThroughStage7.test_2x2_request_runs_its_gates_and_prepares_job_files"
+    ],
+    [
+     32.874846,
+     34.310719182001776,
+     "test_m2_stage67.TestPipelineThroughStage7.test_2x2_request_runs_its_gates_and_prepares_job_files"
+    ],
+    [
+     26.986503,
+     27.07367043499835,
+     "test_m2_families.TestFetch.test_fetch_copies_the_verified_family_into_the_run_folder"
+    ],
+    [
+     25.975024,
+     26.10240429500118,
+     "test_m2_families.TestFetch.test_fetch_copies_the_verified_family_into_the_run_folder"
+    ],
+    [
+     12.296156,
+     12.571397449006326,
+     "test_m2_localcheck.TestWrongMapFails.test_source_with_the_opposite_sign_fails"
+    ]
+   ],
+   "all_pass": true,
+   "sum_test_wall": [
+    308.20871789009834,
+    313.732032087908
+   ]
+  }
+ },
+ "suite_raw": {
+  "m1_rep1": {
+   "suite": "m1",
+   "rep": "1",
+   "commit": "4796913",
+   "start": {
+    "time": "2026-12-11T12:51:55",
+    "loadavg": [
+     "8.82",
+     "8.73",
+     "8.68"
+    ],
+    "mem_available_gib": 16.15
+   },
+   "files": {
+    "test_m1_compare": {
+     "n_ids": 39,
+     "counts": {
+      "PASS": 39
+     },
+     "rc": 0,
+     "wall": 15.876696825027466,
+     "cpu": 2.262603,
+     "sum_test_wall": 5.768597096976009,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 21.40234375,
+     "load_start": [
+      "8.82",
+      "8.73",
+      "8.68"
+     ],
+     "mem_start": 16.15,
+     "tests": [
+      {
+       "id": "test_m1_compare.TestCommandLine.test_exit_codes_and_json_output",
+       "status": "PASS",
+       "cpu_seconds": 0.190732,
+       "wall_seconds": 0.25883252700441517,
+       "peak_rss_bytes": 22228992,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_absolute_boundary",
+       "status": "PASS",
+       "cpu_seconds": 0.053037999999999995,
+       "wall_seconds": 0.15722458600066602,
+       "peak_rss_bytes": 21827584,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_constants",
+       "status": "PASS",
+       "cpu_seconds": 0.049893999999999994,
+       "wall_seconds": 0.145941994007444,
+       "peak_rss_bytes": 21843968,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_either_rule_is_enough",
+       "status": "PASS",
+       "cpu_seconds": 0.05090599999999999,
+       "wall_seconds": 0.1532811110082548,
+       "peak_rss_bytes": 22118400,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_nan_and_infinity",
+       "status": "PASS",
+       "cpu_seconds": 0.052105,
+       "wall_seconds": 0.14713664499868173,
+       "peak_rss_bytes": 21696512,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_relative_boundary",
+       "status": "PASS",
+       "cpu_seconds": 0.05839199999999999,
+       "wall_seconds": 0.16005569499975536,
+       "peak_rss_bytes": 22122496,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_symmetric",
+       "status": "PASS",
+       "cpu_seconds": 0.048759,
+       "wall_seconds": 0.14419157399970572,
+       "peak_rss_bytes": 21880832,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_bytes_kind",
+       "status": "PASS",
+       "cpu_seconds": 0.074351,
+       "wall_seconds": 0.1420694660046138,
+       "peak_rss_bytes": 22032384,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_cs_is_equal_but_not_exact",
+       "status": "PASS",
+       "cpu_seconds": 0.064455,
+       "wall_seconds": 0.1473581030004425,
+       "peak_rss_bytes": 22200320,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_e2_is_exact_but_not_byte_identical",
+       "status": "PASS",
+       "cpu_seconds": 0.067576,
+       "wall_seconds": 0.144501427988871,
+       "peak_rss_bytes": 22278144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_e3_needs_its_nested_timing_key_declared",
+       "status": "PASS",
+       "cpu_seconds": 0.059364,
+       "wall_seconds": 0.14627826899231877,
+       "peak_rss_bytes": 22433792,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_file_against_itself",
+       "status": "PASS",
+       "cpu_seconds": 0.054319,
+       "wall_seconds": 0.15342570100619923,
+       "peak_rss_bytes": 22441984,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_float_perturbation_on_a_stored_reference",
+       "status": "PASS",
+       "cpu_seconds": 0.054084999999999994,
+       "wall_seconds": 0.14447159400151577,
+       "peak_rss_bytes": 22249472,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_jsonl_kind",
+       "status": "PASS",
+       "cpu_seconds": 0.055465,
+       "wall_seconds": 0.15110010499483906,
+       "peak_rss_bytes": 22093824,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_l5_other_engine_is_not_equal",
+       "status": "PASS",
+       "cpu_seconds": 0.052562,
+       "wall_seconds": 0.14446649300225545,
+       "peak_rss_bytes": 22147072,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_one_flipped_pass_flag_is_found",
+       "status": "PASS",
+       "cpu_seconds": 0.062449000000000005,
+       "wall_seconds": 0.1384865009895293,
+       "peak_rss_bytes": 22405120,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_one_integer_off_by_one_is_found",
+       "status": "PASS",
+       "cpu_seconds": 0.05040499999999999,
+       "wall_seconds": 0.14283960300963372,
+       "peak_rss_bytes": 22110208,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_references_file_equal_not_exact",
+       "status": "PASS",
+       "cpu_seconds": 0.054903999999999994,
+       "wall_seconds": 0.13739894799073227,
+       "peak_rss_bytes": 22192128,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_reformatted_copy_is_exact_not_byte_identical",
+       "status": "PASS",
+       "cpu_seconds": 0.053004,
+       "wall_seconds": 0.14078993699513376,
+       "peak_rss_bytes": 22147072,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_status_change_is_found",
+       "status": "PASS",
+       "cpu_seconds": 0.052281,
+       "wall_seconds": 0.1414389240089804,
+       "peak_rss_bytes": 21872640,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_unreadable_inputs_raise",
+       "status": "PASS",
+       "cpu_seconds": 0.053327,
+       "wall_seconds": 0.142905189000885,
+       "peak_rss_bytes": 22228992,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_bool_is_not_an_integer",
+       "status": "PASS",
+       "cpu_seconds": 0.056677,
+       "wall_seconds": 0.14762108400464058,
+       "peak_rss_bytes": 22061056,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_exact_implies_equal_and_identity",
+       "status": "PASS",
+       "cpu_seconds": 0.053173,
+       "wall_seconds": 0.14267839399690274,
+       "peak_rss_bytes": 21999616,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_floats_inside_structures",
+       "status": "PASS",
+       "cpu_seconds": 0.048950999999999995,
+       "wall_seconds": 0.14103188099397812,
+       "peak_rss_bytes": 21827584,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_identical_integers",
+       "status": "PASS",
+       "cpu_seconds": 0.051254999999999995,
+       "wall_seconds": 0.14378915399720427,
+       "peak_rss_bytes": 21897216,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_integer_is_not_a_float",
+       "status": "PASS",
+       "cpu_seconds": 0.053731,
+       "wall_seconds": 0.15165060400613584,
+       "peak_rss_bytes": 22212608,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_integers_get_no_tolerance",
+       "status": "PASS",
+       "cpu_seconds": 0.059364999999999994,
+       "wall_seconds": 0.1415858069958631,
+       "peak_rss_bytes": 21843968,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_key_order_is_not_a_difference",
+       "status": "PASS",
+       "cpu_seconds": 0.053205999999999996,
+       "wall_seconds": 0.14602741399721708,
+       "peak_rss_bytes": 21921792,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_list_order_and_length_are_differences",
+       "status": "PASS",
+       "cpu_seconds": 0.056963999999999994,
+       "wall_seconds": 0.1418247959954897,
+       "peak_rss_bytes": 21856256,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_missing_and_extra_keys",
+       "status": "PASS",
+       "cpu_seconds": 0.051243,
+       "wall_seconds": 0.14136368899198715,
+       "peak_rss_bytes": 22122496,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_null",
+       "status": "PASS",
+       "cpu_seconds": 0.05013,
+       "wall_seconds": 0.13732060899201315,
+       "peak_rss_bytes": 22081536,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_pointer_escaping",
+       "status": "PASS",
+       "cpu_seconds": 0.052113999999999994,
+       "wall_seconds": 0.14198612599284388,
+       "peak_rss_bytes": 22048768,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_text_identical_only",
+       "status": "PASS",
+       "cpu_seconds": 0.051606,
+       "wall_seconds": 0.1529768129985314,
+       "peak_rss_bytes": 22040576,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_text_is_not_a_number",
+       "status": "PASS",
+       "cpu_seconds": 0.073049,
+       "wall_seconds": 0.1440954980062088,
+       "peak_rss_bytes": 21798912,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestVolatile.test_absent_volatile_key_is_harmless",
+       "status": "PASS",
+       "cpu_seconds": 0.05153,
+       "wall_seconds": 0.15407499199500307,
+       "peak_rss_bytes": 21815296,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestVolatile.test_volatile_cannot_rescue_other_keys",
+       "status": "PASS",
+       "cpu_seconds": 0.048107,
+       "wall_seconds": 0.14047449501231313,
+       "peak_rss_bytes": 22036480,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestVolatile.test_volatile_keys_are_removed_and_listed",
+       "status": "PASS",
+       "cpu_seconds": 0.04881099999999999,
+       "wall_seconds": 0.14278210900374688,
+       "peak_rss_bytes": 22126592,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestVolatile.test_volatile_matches_whole_segments_only",
+       "status": "PASS",
+       "cpu_seconds": 0.04178,
+       "wall_seconds": 0.13514984599896707,
+       "peak_rss_bytes": 22208512,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestVolatile.test_wildcard_is_one_segment",
+       "status": "PASS",
+       "cpu_seconds": 0.048538,
+       "wall_seconds": 0.13796939299209043,
+       "peak_rss_bytes": 22204416,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_coverage": {
+     "n_ids": 15,
+     "counts": {
+      "PASS": 15
+     },
+     "rc": 0,
+     "wall": 51.75221657752991,
+     "cpu": 46.806298,
+     "sum_test_wall": 48.171719215999474,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 782.31640625,
+     "load_start": [
+      "9.01",
+      "8.78",
+      "8.70"
+     ],
+     "mem_start": 16.28,
+     "tests": [
+      {
+       "id": "test_m1_coverage.TestGeneratedFromFiles.test_evidence_hashes",
+       "status": "PASS",
+       "cpu_seconds": 2.22668,
+       "wall_seconds": 2.3269467990030535,
+       "peak_rss_bytes": 813477888,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestGeneratedFromFiles.test_generation_is_deterministic",
+       "status": "PASS",
+       "cpu_seconds": 4.582951,
+       "wall_seconds": 4.716363954008557,
+       "peak_rss_bytes": 820318208,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestGeneratedFromFiles.test_made_up_clone_gives_a_different_table",
+       "status": "PASS",
+       "cpu_seconds": 2.1681690000000002,
+       "wall_seconds": 2.240205962007167,
+       "peak_rss_bytes": 813539328,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestGeneratedFromFiles.test_shape_and_evidence",
+       "status": "PASS",
+       "cpu_seconds": 2.154175,
+       "wall_seconds": 2.209735397991608,
+       "peak_rss_bytes": 813498368,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestGeneratedFromFiles.test_sources_are_the_clone_commits",
+       "status": "PASS",
+       "cpu_seconds": 2.4189350000000003,
+       "wall_seconds": 2.490090737992432,
+       "peak_rss_bytes": 813248512,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_2x2_reaches_the_analysis_of_hardware_counts",
+       "status": "PASS",
+       "cpu_seconds": 5.591822,
+       "wall_seconds": 5.753767220987356,
+       "peak_rss_bytes": 817745920,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_compressed_circuit_evidence_matches_the_family_files",
+       "status": "PASS",
+       "cpu_seconds": 5.783829,
+       "wall_seconds": 5.836301948002074,
+       "peak_rss_bytes": 817356800,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_ladder_sizes_come_from_the_reference_files",
+       "status": "PASS",
+       "cpu_seconds": 2.361658,
+       "wall_seconds": 2.428611280003679,
+       "peak_rss_bytes": 813334528,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_long_ladder_has_no_stored_or_quick_exact_reference",
+       "status": "PASS",
+       "cpu_seconds": 2.283793,
+       "wall_seconds": 2.345701536993147,
+       "peak_rss_bytes": 813293568,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_other_coupling_has_no_stored_circuits",
+       "status": "PASS",
+       "cpu_seconds": 5.910914,
+       "wall_seconds": 6.033612986007938,
+       "peak_rss_bytes": 817479680,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_static_charges_stop_before_the_circuits",
+       "status": "PASS",
+       "cpu_seconds": 2.289938,
+       "wall_seconds": 2.3317804649996106,
+       "peak_rss_bytes": 813211648,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestNotCovered.test_malformed_request_is_an_error_not_a_guess",
+       "status": "PASS",
+       "cpu_seconds": 2.4320039999999996,
+       "wall_seconds": 2.549027193992515,
+       "peak_rss_bytes": 813363200,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestNotCovered.test_not_covered_requests_say_so_and_name_what_is_missing",
+       "status": "PASS",
+       "cpu_seconds": 2.2091209999999997,
+       "wall_seconds": 2.3450597810006,
+       "peak_rss_bytes": 813219840,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestPlaquette.test_encodings_come_from_the_gate_tables",
+       "status": "PASS",
+       "cpu_seconds": 2.164922,
+       "wall_seconds": 2.2130602990073385,
+       "peak_rss_bytes": 813273088,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestPlaquette.test_plaquette_has_gate_counts_but_no_vendor_circuits",
+       "status": "PASS",
+       "cpu_seconds": 2.227387,
+       "wall_seconds": 2.3514536540023983,
+       "peak_rss_bytes": 813162496,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_guards": {
+     "n_ids": 23,
+     "counts": {
+      "PASS": 23
+     },
+     "rc": 0,
+     "wall": 3.925077438354492,
+     "cpu": 1.548513,
+     "sum_test_wall": 3.3413632239680737,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 21.37109375,
+     "load_start": [
+      "9.66",
+      "9.00",
+      "8.78"
+     ],
+     "mem_start": 16.19,
+     "tests": [
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_error_classes",
+       "status": "PASS",
+       "cpu_seconds": 0.071285,
+       "wall_seconds": 0.14805167300801259,
+       "peak_rss_bytes": 22261760,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_free_short_task_passes",
+       "status": "PASS",
+       "cpu_seconds": 0.067723,
+       "wall_seconds": 0.14323355999658816,
+       "peak_rss_bytes": 22081536,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_paid_task_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.060832,
+       "wall_seconds": 0.14559034199919552,
+       "peak_rss_bytes": 22286336,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_paid_task_with_owner_signature_passes",
+       "status": "PASS",
+       "cpu_seconds": 0.08219699999999999,
+       "wall_seconds": 0.14346944099816028,
+       "peak_rss_bytes": 22249472,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_run_over_two_minutes_needs_a_signature",
+       "status": "PASS",
+       "cpu_seconds": 0.080013,
+       "wall_seconds": 0.15051933198992629,
+       "peak_rss_bytes": 22188032,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_task_without_a_cost_statement_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.060041,
+       "wall_seconds": 0.13906757399672642,
+       "peak_rss_bytes": 22093824,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_changeset_check_names_the_offender",
+       "status": "PASS",
+       "cpu_seconds": 0.076226,
+       "wall_seconds": 0.15311641999869607,
+       "peak_rss_bytes": 22278144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_ordinary_project_paths_are_allowed",
+       "status": "PASS",
+       "cpu_seconds": 0.060906,
+       "wall_seconds": 0.14876608199847396,
+       "peak_rss_bytes": 22196224,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_outside_the_project_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.06606799999999999,
+       "wall_seconds": 0.16266408500086982,
+       "peak_rss_bytes": 22401024,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_protected_places_inside_the_project_are_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.069318,
+       "wall_seconds": 0.1465398160071345,
+       "peak_rss_bytes": 22196224,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_real_project_spot_check",
+       "status": "PASS",
+       "cpu_seconds": 0.056613,
+       "wall_seconds": 0.1549557120015379,
+       "peak_rss_bytes": 21966848,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_symlink_out_of_the_project_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.066338,
+       "wall_seconds": 0.14323214298929088,
+       "peak_rss_bytes": 22192128,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestSignature.test_missing_tool_fails_closed",
+       "status": "PASS",
+       "cpu_seconds": 0.057204,
+       "wall_seconds": 0.14605607300472911,
+       "peak_rss_bytes": 22245376,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestSignature.test_verify",
+       "status": "PASS",
+       "cpu_seconds": 0.08518799999999999,
+       "wall_seconds": 0.144320996987517,
+       "peak_rss_bytes": 22188032,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestSignature.test_wrong_namespace_and_empty_signers",
+       "status": "PASS",
+       "cpu_seconds": 0.08011099999999999,
+       "wall_seconds": 0.1465124569949694,
+       "peak_rss_bytes": 22016000,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_changed_threshold_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.063676,
+       "wall_seconds": 0.1446024979959475,
+       "peak_rss_bytes": 22118400,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_owner_signature_for_other_content_is_not_enough",
+       "status": "PASS",
+       "cpu_seconds": 0.06645999999999999,
+       "wall_seconds": 0.138891345995944,
+       "peak_rss_bytes": 22253568,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_owner_signature_for_this_content_passes",
+       "status": "PASS",
+       "cpu_seconds": 0.057872,
+       "wall_seconds": 0.13753023200843018,
+       "peak_rss_bytes": 22257664,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_removed_file_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.063527,
+       "wall_seconds": 0.1392657709948253,
+       "peak_rss_bytes": 22114304,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_second_change_needs_a_second_signature",
+       "status": "PASS",
+       "cpu_seconds": 0.068305,
+       "wall_seconds": 0.1408506340085296,
+       "peak_rss_bytes": 22343680,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_strangers_signature_is_not_enough",
+       "status": "PASS",
+       "cpu_seconds": 0.06345999999999999,
+       "wall_seconds": 0.13916331999644171,
+       "peak_rss_bytes": 22409216,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_unchanged_files_pass",
+       "status": "PASS",
+       "cpu_seconds": 0.058685999999999995,
+       "wall_seconds": 0.1401172059995588,
+       "peak_rss_bytes": 22372352,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_unsigned_approval_is_not_enough",
+       "status": "PASS",
+       "cpu_seconds": 0.066464,
+       "wall_seconds": 0.14484650999656878,
+       "peak_rss_bytes": 22290432,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_ledger": {
+     "n_ids": 14,
+     "counts": {
+      "PASS": 14
+     },
+     "rc": 0,
+     "wall": 2.9235379695892334,
+     "cpu": 0.942248,
+     "sum_test_wall": 2.3425427810434485,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 53.42578125,
+     "load_start": [
+      "9.66",
+      "9.00",
+      "8.78"
+     ],
+     "mem_start": 16.13,
+     "tests": [
+      {
+       "id": "test_m1_ledger.TestLedger.test_append_and_read_back",
+       "status": "PASS",
+       "cpu_seconds": 0.054905999999999996,
+       "wall_seconds": 0.14230276001035236,
+       "peak_rss_bytes": 22114304,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_cut_tail_is_detected_with_an_anchor",
+       "status": "PASS",
+       "cpu_seconds": 0.055312,
+       "wall_seconds": 0.13870149399735965,
+       "peak_rss_bytes": 22302720,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_earlier_bytes_never_change",
+       "status": "PASS",
+       "cpu_seconds": 0.055765,
+       "wall_seconds": 0.1448613210086478,
+       "peak_rss_bytes": 22241280,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_edited_entry_is_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.071643,
+       "wall_seconds": 0.14616283599752933,
+       "peak_rss_bytes": 22290432,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_forged_line_is_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.05397199999999999,
+       "wall_seconds": 0.14265419100411236,
+       "peak_rss_bytes": 22433792,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_no_append_onto_a_broken_ledger",
+       "status": "PASS",
+       "cpu_seconds": 0.052998,
+       "wall_seconds": 0.1415015480015427,
+       "peak_rss_bytes": 22396928,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_no_method_changes_an_entry",
+       "status": "PASS",
+       "cpu_seconds": 0.055417999999999995,
+       "wall_seconds": 0.1442287509999005,
+       "peak_rss_bytes": 22085632,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_removed_first_entry_is_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.05744,
+       "wall_seconds": 0.14218865500879474,
+       "peak_rss_bytes": 22102016,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_removed_middle_entry_is_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.058046999999999994,
+       "wall_seconds": 0.14284642499114852,
+       "peak_rss_bytes": 22257664,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_replaced_entry_with_a_valid_hash_is_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.066616,
+       "wall_seconds": 0.14711132101365365,
+       "peak_rss_bytes": 22274048,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_required_fields",
+       "status": "PASS",
+       "cpu_seconds": 0.064328,
+       "wall_seconds": 0.1449006629991345,
+       "peak_rss_bytes": 21905408,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_secret_values_are_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.058115999999999994,
+       "wall_seconds": 0.14582958900427911,
+       "peak_rss_bytes": 22237184,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_swapped_entries_are_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.065957,
+       "wall_seconds": 0.14373607499874197,
+       "peak_rss_bytes": 22110208,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_two_writers_at_once",
+       "status": "PASS",
+       "cpu_seconds": 0.17173,
+       "wall_seconds": 0.4755171520082513,
+       "peak_rss_bytes": 56020992,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_limits": {
+     "n_ids": 24,
+     "counts": {
+      "PASS": 24
+     },
+     "rc": 0,
+     "wall": 23.749825716018677,
+     "cpu": 13.060229,
+     "sum_test_wall": 16.14768023903889,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 59.984375,
+     "load_start": [
+      "9.68",
+      "9.02",
+      "8.79"
+     ],
+     "mem_start": 16.26,
+     "tests": [
+      {
+       "id": "test_m1_limits.TestMachineShare.test_admission_rule",
+       "status": "PASS",
+       "cpu_seconds": 0.07510499999999999,
+       "wall_seconds": 0.14693328298744746,
+       "peak_rss_bytes": 22396928,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_core_outside_the_configured_set_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.107583,
+       "wall_seconds": 0.3584442970022792,
+       "peak_rss_bytes": 22601728,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_cores_18_and_19_are_refused_even_if_the_file_lists_them",
+       "status": "PASS",
+       "cpu_seconds": 0.055399000000000004,
+       "wall_seconds": 0.1385144640080398,
+       "peak_rss_bytes": 22417408,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_idle_cores_are_chosen_inside_the_configured_set_only",
+       "status": "PASS",
+       "cpu_seconds": 0.053683999999999996,
+       "wall_seconds": 0.1435850450070575,
+       "peak_rss_bytes": 22192128,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_kickoff_ceilings_are_constants",
+       "status": "PASS",
+       "cpu_seconds": 0.06307499999999999,
+       "wall_seconds": 0.1399155859980965,
+       "peak_rss_bytes": 22384640,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_measured_core_load",
+       "status": "PASS",
+       "cpu_seconds": 0.082652,
+       "wall_seconds": 0.374264559999574,
+       "peak_rss_bytes": 22409216,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_memory_cap_comes_from_the_file_and_can_only_tighten",
+       "status": "PASS",
+       "cpu_seconds": 0.059907999999999996,
+       "wall_seconds": 0.14528702800453175,
+       "peak_rss_bytes": 22319104,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_more_than_four_cores_is_refused_whatever_the_file_says",
+       "status": "PASS",
+       "cpu_seconds": 0.063919,
+       "wall_seconds": 0.14590881300682668,
+       "peak_rss_bytes": 22388736,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_niceness_comes_from_the_file",
+       "status": "PASS",
+       "cpu_seconds": 0.072835,
+       "wall_seconds": 0.1490254350064788,
+       "peak_rss_bytes": 22163456,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_project_file_is_the_default",
+       "status": "PASS",
+       "cpu_seconds": 0.07374,
+       "wall_seconds": 0.16444858300383203,
+       "peak_rss_bytes": 22347776,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_unreadable_share_refuses_everything",
+       "status": "PASS",
+       "cpu_seconds": 0.075416,
+       "wall_seconds": 0.16158010400249623,
+       "peak_rss_bytes": 22384640,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_child_environment",
+       "status": "PASS",
+       "cpu_seconds": 0.185248,
+       "wall_seconds": 0.4897041479998734,
+       "peak_rss_bytes": 31698944,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_child_runs_on_the_given_cores_at_the_configured_niceness",
+       "status": "PASS",
+       "cpu_seconds": 0.12388999999999999,
+       "wall_seconds": 0.3634439029992791,
+       "peak_rss_bytes": 22515712,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_cpu_limit_counts_children_that_already_exited",
+       "status": "PASS",
+       "cpu_seconds": 3.360441,
+       "wall_seconds": 3.2866702789906412,
+       "peak_rss_bytes": 44675072,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_cpu_limit_counts_the_whole_process_tree",
+       "status": "PASS",
+       "cpu_seconds": 2.75,
+       "wall_seconds": 1.3275242620002246,
+       "peak_rss_bytes": 49217536,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_cpu_limit_kills",
+       "status": "PASS",
+       "cpu_seconds": 2.389423,
+       "wall_seconds": 2.35142177400121,
+       "peak_rss_bytes": 33001472,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_memory_under_the_limit_is_untouched",
+       "status": "PASS",
+       "cpu_seconds": 0.128161,
+       "wall_seconds": 0.2503795770026045,
+       "peak_rss_bytes": 62898176,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_nonzero_exit_is_failed",
+       "status": "PASS",
+       "cpu_seconds": 0.11748600000000001,
+       "wall_seconds": 0.36771311500342563,
+       "peak_rss_bytes": 22777856,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_normal_completion",
+       "status": "PASS",
+       "cpu_seconds": 0.108428,
+       "wall_seconds": 0.25122058000124525,
+       "peak_rss_bytes": 22757376,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_refused_requests",
+       "status": "PASS",
+       "cpu_seconds": 0.06767999999999999,
+       "wall_seconds": 0.15080329700140283,
+       "peak_rss_bytes": 22380544,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_wall_limit_kills_a_sleeper",
+       "status": "PASS",
+       "cpu_seconds": 0.19404,
+       "wall_seconds": 1.335117855007411,
+       "peak_rss_bytes": 33124352,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestTwoMinuteWrapper.test_default_cores_come_from_the_machine_share",
+       "status": "PASS",
+       "cpu_seconds": 0.14329499999999998,
+       "wall_seconds": 0.7824545629991917,
+       "peak_rss_bytes": 23183360,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestTwoMinuteWrapper.test_default_limit_is_two_minutes_and_cannot_be_raised",
+       "status": "PASS",
+       "cpu_seconds": 0.147979,
+       "wall_seconds": 0.365557423006976,
+       "peak_rss_bytes": 23089152,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestTwoMinuteWrapper.test_each_test_is_limited_and_reported",
+       "status": "PASS",
+       "cpu_seconds": 2.560842,
+       "wall_seconds": 2.757762264998746,
+       "peak_rss_bytes": 39522304,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_registry": {
+     "n_ids": 15,
+     "counts": {
+      "PASS": 15
+     },
+     "rc": 0,
+     "wall": 4.249435186386108,
+     "cpu": 0.850718,
+     "sum_test_wall": 2.168411766993813,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 21.1953125,
+     "load_start": [
+      "10.03",
+      "9.16",
+      "8.84"
+     ],
+     "mem_start": 15.96,
+     "tests": [
+      {
+       "id": "test_m1_registry.TestLoading.test_load_directory_and_duplicates",
+       "status": "PASS",
+       "cpu_seconds": 0.054156,
+       "wall_seconds": 0.1444427300011739,
+       "peak_rss_bytes": 22056960,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestLoading.test_one_bad_task_refuses_the_whole_registry",
+       "status": "PASS",
+       "cpu_seconds": 0.055174999999999995,
+       "wall_seconds": 0.1435654110100586,
+       "peak_rss_bytes": 22028288,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestProjectRegistry.test_m1_replay_tasks_exist_and_point_at_real_files",
+       "status": "PASS",
+       "cpu_seconds": 0.053745999999999995,
+       "wall_seconds": 0.1437542989879148,
+       "peak_rss_bytes": 22224896,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_command_is_an_argument_list",
+       "status": "PASS",
+       "cpu_seconds": 0.05633,
+       "wall_seconds": 0.14318182099668775,
+       "peak_rss_bytes": 21929984,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_complete_task_is_accepted",
+       "status": "PASS",
+       "cpu_seconds": 0.05331,
+       "wall_seconds": 0.14051024099171627,
+       "peak_rss_bytes": 21979136,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_cost_statement",
+       "status": "PASS",
+       "cpu_seconds": 0.057045,
+       "wall_seconds": 0.14350329599983525,
+       "peak_rss_bytes": 21774336,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_environment_must_be_known",
+       "status": "PASS",
+       "cpu_seconds": 0.059341,
+       "wall_seconds": 0.14607435000652913,
+       "peak_rss_bytes": 21893120,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_every_required_field",
+       "status": "PASS",
+       "cpu_seconds": 0.056121000000000004,
+       "wall_seconds": 0.14263366800150834,
+       "peak_rss_bytes": 22020096,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_inputs",
+       "status": "PASS",
+       "cpu_seconds": 0.061951,
+       "wall_seconds": 0.14665980100107845,
+       "peak_rss_bytes": 21983232,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_outputs_and_check",
+       "status": "PASS",
+       "cpu_seconds": 0.05904499999999999,
+       "wall_seconds": 0.1461700009967899,
+       "peak_rss_bytes": 22061056,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_seeds",
+       "status": "PASS",
+       "cpu_seconds": 0.063142,
+       "wall_seconds": 0.14702091399522033,
+       "peak_rss_bytes": 22020096,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_stage_is_one_of_the_fourteen",
+       "status": "PASS",
+       "cpu_seconds": 0.055688,
+       "wall_seconds": 0.14278656399983447,
+       "peak_rss_bytes": 22048768,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_task_hash",
+       "status": "PASS",
+       "cpu_seconds": 0.057552,
+       "wall_seconds": 0.14935461200366262,
+       "peak_rss_bytes": 22003712,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_unknown_field_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.057021999999999996,
+       "wall_seconds": 0.14587141999800224,
+       "peak_rss_bytes": 21921792,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_volatile_keys_cannot_hide_a_verdict",
+       "status": "PASS",
+       "cpu_seconds": 0.051094,
+       "wall_seconds": 0.14288263900380116,
+       "peak_rss_bytes": 21975040,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_replay": {
+     "n_ids": 13,
+     "counts": {
+      "PASS": 13
+     },
+     "rc": 0,
+     "wall": 113.63600063323975,
+     "cpu": 78.90177,
+     "sum_test_wall": 77.51848986202094,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 627.09375,
+     "load_start": [
+      "10.03",
+      "9.18",
+      "8.85"
+     ],
+     "mem_start": 15.96,
+     "tests": [
+      {
+       "id": "test_m1_replay.TestReplayCommandLine.test_one_command_replays_a_gate",
+       "status": "PASS",
+       "cpu_seconds": 3.314549,
+       "wall_seconds": 3.7643323819938814,
+       "peak_rss_bytes": 657555456,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayEqual.test_cs",
+       "status": "PASS",
+       "cpu_seconds": 3.4143209999999997,
+       "wall_seconds": 3.8885182660014834,
+       "peak_rss_bytes": 636395520,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayEqual.test_e2",
+       "status": "PASS",
+       "cpu_seconds": 5.7982119999999995,
+       "wall_seconds": 6.086291751998942,
+       "peak_rss_bytes": 150818816,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayEqual.test_e3_and_its_side_output",
+       "status": "PASS",
+       "cpu_seconds": 16.901285,
+       "wall_seconds": 16.222349566000048,
+       "peak_rss_bytes": 237690880,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayEqual.test_l3_expected_fail_is_still_equal",
+       "status": "PASS",
+       "cpu_seconds": 11.640761,
+       "wall_seconds": 9.324224714000593,
+       "peak_rss_bytes": 573046784,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayEqual.test_unexpected_exit_code_is_failed_not_equal",
+       "status": "PASS",
+       "cpu_seconds": 10.248659,
+       "wall_seconds": 8.708160835012677,
+       "peak_rss_bytes": 562991104,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayNegative.test_cpu_limit_is_enforced_on_the_gate",
+       "status": "PASS",
+       "cpu_seconds": 2.468997,
+       "wall_seconds": 2.964696537994314,
+       "peak_rss_bytes": 121769984,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayNegative.test_flipped_pass_flag_in_the_reference_is_reported",
+       "status": "PASS",
+       "cpu_seconds": 5.424516000000001,
+       "wall_seconds": 5.683238975994755,
+       "peak_rss_bytes": 151068672,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayNegative.test_long_run_is_refused_without_signature",
+       "status": "PASS",
+       "cpu_seconds": 0.109827,
+       "wall_seconds": 0.1557041900086915,
+       "peak_rss_bytes": 23547904,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayNegative.test_missing_reference_is_not_equal",
+       "status": "PASS",
+       "cpu_seconds": 5.159683,
+       "wall_seconds": 5.4711894760112045,
+       "peak_rss_bytes": 151052288,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayNegative.test_undeclared_volatile_key_is_reported",
+       "status": "PASS",
+       "cpu_seconds": 5.34917,
+       "wall_seconds": 5.563286074000644,
+       "peak_rss_bytes": 151048192,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayRecord.test_harness_and_model_are_recorded",
+       "status": "PASS",
+       "cpu_seconds": 3.666483,
+       "wall_seconds": 4.044574408006156,
+       "peak_rss_bytes": 635666432,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayRecord.test_ledger_entry",
+       "status": "PASS",
+       "cpu_seconds": 5.405307,
+       "wall_seconds": 5.641922684997553,
+       "peak_rss_bytes": 151162880,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    }
+   },
+   "total_wall": 216.12568187713623,
+   "end": {
+    "time": "2026-12-11T12:55:31",
+    "loadavg": [
+     "10.64",
+     "9.70",
+     "9.08"
+    ],
+    "mem_available_gib": 14.91
+   }
+  },
+  "m1_rep2": {
+   "suite": "m1",
+   "rep": "2",
+   "commit": "4796913",
+   "start": {
+    "time": "2026-12-11T13:01:52",
+    "loadavg": [
+     "8.85",
+     "9.35",
+     "9.17"
+    ],
+    "mem_available_gib": 15.27
+   },
+   "files": {
+    "test_m1_compare": {
+     "n_ids": 39,
+     "counts": {
+      "PASS": 39
+     },
+     "rc": 0,
+     "wall": 6.886573791503906,
+     "cpu": 2.306695,
+     "sum_test_wall": 5.771548909979174,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 21.44140625,
+     "load_start": [
+      "8.85",
+      "9.35",
+      "9.17"
+     ],
+     "mem_start": 15.27,
+     "tests": [
+      {
+       "id": "test_m1_compare.TestCommandLine.test_exit_codes_and_json_output",
+       "status": "PASS",
+       "cpu_seconds": 0.183963,
+       "wall_seconds": 0.25853077200008556,
+       "peak_rss_bytes": 21987328,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_absolute_boundary",
+       "status": "PASS",
+       "cpu_seconds": 0.053144,
+       "wall_seconds": 0.1418688010016922,
+       "peak_rss_bytes": 22028288,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_constants",
+       "status": "PASS",
+       "cpu_seconds": 0.055812,
+       "wall_seconds": 0.14373178299865685,
+       "peak_rss_bytes": 21880832,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_either_rule_is_enough",
+       "status": "PASS",
+       "cpu_seconds": 0.058189,
+       "wall_seconds": 0.14424969800165854,
+       "peak_rss_bytes": 21700608,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_nan_and_infinity",
+       "status": "PASS",
+       "cpu_seconds": 0.063161,
+       "wall_seconds": 0.15089402900775895,
+       "peak_rss_bytes": 21671936,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_relative_boundary",
+       "status": "PASS",
+       "cpu_seconds": 0.060973,
+       "wall_seconds": 0.15019483599462546,
+       "peak_rss_bytes": 21643264,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestNumbers.test_symmetric",
+       "status": "PASS",
+       "cpu_seconds": 0.06312,
+       "wall_seconds": 0.14804262800316792,
+       "peak_rss_bytes": 21864448,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_bytes_kind",
+       "status": "PASS",
+       "cpu_seconds": 0.059614,
+       "wall_seconds": 0.14306708698859438,
+       "peak_rss_bytes": 22228992,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_cs_is_equal_but_not_exact",
+       "status": "PASS",
+       "cpu_seconds": 0.078513,
+       "wall_seconds": 0.14520432299468666,
+       "peak_rss_bytes": 21962752,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_e2_is_exact_but_not_byte_identical",
+       "status": "PASS",
+       "cpu_seconds": 0.055583999999999995,
+       "wall_seconds": 0.14411203800409567,
+       "peak_rss_bytes": 22278144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_e3_needs_its_nested_timing_key_declared",
+       "status": "PASS",
+       "cpu_seconds": 0.06361699999999999,
+       "wall_seconds": 0.1480990429990925,
+       "peak_rss_bytes": 22208512,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_file_against_itself",
+       "status": "PASS",
+       "cpu_seconds": 0.055868999999999995,
+       "wall_seconds": 0.14851410800474696,
+       "peak_rss_bytes": 22482944,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_float_perturbation_on_a_stored_reference",
+       "status": "PASS",
+       "cpu_seconds": 0.057287,
+       "wall_seconds": 0.14288211599341594,
+       "peak_rss_bytes": 22171648,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_jsonl_kind",
+       "status": "PASS",
+       "cpu_seconds": 0.054721,
+       "wall_seconds": 0.14499160200648475,
+       "peak_rss_bytes": 22274048,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_l5_other_engine_is_not_equal",
+       "status": "PASS",
+       "cpu_seconds": 0.053565999999999996,
+       "wall_seconds": 0.1436172620014986,
+       "peak_rss_bytes": 22253568,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_one_flipped_pass_flag_is_found",
+       "status": "PASS",
+       "cpu_seconds": 0.057393,
+       "wall_seconds": 0.13893177300633397,
+       "peak_rss_bytes": 22364160,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_one_integer_off_by_one_is_found",
+       "status": "PASS",
+       "cpu_seconds": 0.045857999999999996,
+       "wall_seconds": 0.1367666169971926,
+       "peak_rss_bytes": 22274048,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_references_file_equal_not_exact",
+       "status": "PASS",
+       "cpu_seconds": 0.051380999999999996,
+       "wall_seconds": 0.15262345199880656,
+       "peak_rss_bytes": 22278144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_reformatted_copy_is_exact_not_byte_identical",
+       "status": "PASS",
+       "cpu_seconds": 0.058684,
+       "wall_seconds": 0.14968319900799543,
+       "peak_rss_bytes": 22118400,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_status_change_is_found",
+       "status": "PASS",
+       "cpu_seconds": 0.057259,
+       "wall_seconds": 0.14644663500075694,
+       "peak_rss_bytes": 21917696,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestStoredResultFiles.test_unreadable_inputs_raise",
+       "status": "PASS",
+       "cpu_seconds": 0.048307,
+       "wall_seconds": 0.13790880799933802,
+       "peak_rss_bytes": 22269952,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_bool_is_not_an_integer",
+       "status": "PASS",
+       "cpu_seconds": 0.062287,
+       "wall_seconds": 0.14450721099274233,
+       "peak_rss_bytes": 21909504,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_exact_implies_equal_and_identity",
+       "status": "PASS",
+       "cpu_seconds": 0.052330999999999996,
+       "wall_seconds": 0.14470879000145942,
+       "peak_rss_bytes": 22040576,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_floats_inside_structures",
+       "status": "PASS",
+       "cpu_seconds": 0.050677,
+       "wall_seconds": 0.1399545509921154,
+       "peak_rss_bytes": 22204416,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_identical_integers",
+       "status": "PASS",
+       "cpu_seconds": 0.054973,
+       "wall_seconds": 0.13986807299079373,
+       "peak_rss_bytes": 21921792,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_integer_is_not_a_float",
+       "status": "PASS",
+       "cpu_seconds": 0.052308999999999994,
+       "wall_seconds": 0.14210816299600992,
+       "peak_rss_bytes": 22081536,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_integers_get_no_tolerance",
+       "status": "PASS",
+       "cpu_seconds": 0.053991,
+       "wall_seconds": 0.15714820599532686,
+       "peak_rss_bytes": 22077440,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_key_order_is_not_a_difference",
+       "status": "PASS",
+       "cpu_seconds": 0.05415299999999999,
+       "wall_seconds": 0.14262071000121068,
+       "peak_rss_bytes": 21868544,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_list_order_and_length_are_differences",
+       "status": "PASS",
+       "cpu_seconds": 0.052016999999999994,
+       "wall_seconds": 0.14988510699186008,
+       "peak_rss_bytes": 21917696,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_missing_and_extra_keys",
+       "status": "PASS",
+       "cpu_seconds": 0.056019,
+       "wall_seconds": 0.1437762970017502,
+       "peak_rss_bytes": 21741568,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_null",
+       "status": "PASS",
+       "cpu_seconds": 0.060818,
+       "wall_seconds": 0.14501263698912226,
+       "peak_rss_bytes": 22110208,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_pointer_escaping",
+       "status": "PASS",
+       "cpu_seconds": 0.055437,
+       "wall_seconds": 0.1424403290002374,
+       "peak_rss_bytes": 22106112,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_text_identical_only",
+       "status": "PASS",
+       "cpu_seconds": 0.051278,
+       "wall_seconds": 0.14569412601122167,
+       "peak_rss_bytes": 22056960,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestTypes.test_text_is_not_a_number",
+       "status": "PASS",
+       "cpu_seconds": 0.046234,
+       "wall_seconds": 0.14193362400692422,
+       "peak_rss_bytes": 21962752,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestVolatile.test_absent_volatile_key_is_harmless",
+       "status": "PASS",
+       "cpu_seconds": 0.04758999999999999,
+       "wall_seconds": 0.13936945601017214,
+       "peak_rss_bytes": 22212608,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestVolatile.test_volatile_cannot_rescue_other_keys",
+       "status": "PASS",
+       "cpu_seconds": 0.053291,
+       "wall_seconds": 0.15396724198944867,
+       "peak_rss_bytes": 21909504,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestVolatile.test_volatile_keys_are_removed_and_listed",
+       "status": "PASS",
+       "cpu_seconds": 0.061144000000000004,
+       "wall_seconds": 0.1496505370014347,
+       "peak_rss_bytes": 22077440,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestVolatile.test_volatile_matches_whole_segments_only",
+       "status": "PASS",
+       "cpu_seconds": 0.057117999999999995,
+       "wall_seconds": 0.1472620019922033,
+       "peak_rss_bytes": 22233088,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_compare.TestVolatile.test_wildcard_is_one_segment",
+       "status": "PASS",
+       "cpu_seconds": 0.049012999999999994,
+       "wall_seconds": 0.14128123900445644,
+       "peak_rss_bytes": 22265856,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_coverage": {
+     "n_ids": 15,
+     "counts": {
+      "PASS": 15
+     },
+     "rc": 0,
+     "wall": 51.1348614692688,
+     "cpu": 44.680946,
+     "sum_test_wall": 46.053336327982834,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 782.49609375,
+     "load_start": [
+      "8.70",
+      "9.31",
+      "9.16"
+     ],
+     "mem_start": 15.59,
+     "tests": [
+      {
+       "id": "test_m1_coverage.TestGeneratedFromFiles.test_evidence_hashes",
+       "status": "PASS",
+       "cpu_seconds": 2.138712,
+       "wall_seconds": 2.3360776219924446,
+       "peak_rss_bytes": 813363200,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestGeneratedFromFiles.test_generation_is_deterministic",
+       "status": "PASS",
+       "cpu_seconds": 4.5484599999999995,
+       "wall_seconds": 4.71830265999597,
+       "peak_rss_bytes": 820506624,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestGeneratedFromFiles.test_made_up_clone_gives_a_different_table",
+       "status": "PASS",
+       "cpu_seconds": 2.1587169999999998,
+       "wall_seconds": 2.1936017900006846,
+       "peak_rss_bytes": 813223936,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestGeneratedFromFiles.test_shape_and_evidence",
+       "status": "PASS",
+       "cpu_seconds": 2.281567,
+       "wall_seconds": 2.41089075000491,
+       "peak_rss_bytes": 813404160,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestGeneratedFromFiles.test_sources_are_the_clone_commits",
+       "status": "PASS",
+       "cpu_seconds": 2.152098,
+       "wall_seconds": 2.1856788260047324,
+       "peak_rss_bytes": 813314048,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_2x2_reaches_the_analysis_of_hardware_counts",
+       "status": "PASS",
+       "cpu_seconds": 5.446648,
+       "wall_seconds": 5.528412379004294,
+       "peak_rss_bytes": 817614848,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_compressed_circuit_evidence_matches_the_family_files",
+       "status": "PASS",
+       "cpu_seconds": 5.1148880000000005,
+       "wall_seconds": 5.2094554509967566,
+       "peak_rss_bytes": 817614848,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_ladder_sizes_come_from_the_reference_files",
+       "status": "PASS",
+       "cpu_seconds": 2.253521,
+       "wall_seconds": 2.309812150997459,
+       "peak_rss_bytes": 813207552,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_long_ladder_has_no_stored_or_quick_exact_reference",
+       "status": "PASS",
+       "cpu_seconds": 1.9950249999999998,
+       "wall_seconds": 2.0824295609927503,
+       "peak_rss_bytes": 813494272,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_other_coupling_has_no_stored_circuits",
+       "status": "PASS",
+       "cpu_seconds": 5.728598,
+       "wall_seconds": 5.801149291990441,
+       "peak_rss_bytes": 817311744,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestLadders.test_static_charges_stop_before_the_circuits",
+       "status": "PASS",
+       "cpu_seconds": 2.3016389999999998,
+       "wall_seconds": 2.4226028410048457,
+       "peak_rss_bytes": 813236224,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestNotCovered.test_malformed_request_is_an_error_not_a_guess",
+       "status": "PASS",
+       "cpu_seconds": 2.120462,
+       "wall_seconds": 2.21142950799549,
+       "peak_rss_bytes": 813420544,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestNotCovered.test_not_covered_requests_say_so_and_name_what_is_missing",
+       "status": "PASS",
+       "cpu_seconds": 2.081035,
+       "wall_seconds": 2.20714271000179,
+       "peak_rss_bytes": 813096960,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestPlaquette.test_encodings_come_from_the_gate_tables",
+       "status": "PASS",
+       "cpu_seconds": 2.195203,
+       "wall_seconds": 2.2318969379994087,
+       "peak_rss_bytes": 813543424,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_coverage.TestPlaquette.test_plaquette_has_gate_counts_but_no_vendor_circuits",
+       "status": "PASS",
+       "cpu_seconds": 2.164373,
+       "wall_seconds": 2.2044538490008563,
+       "peak_rss_bytes": 813113344,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_guards": {
+     "n_ids": 23,
+     "counts": {
+      "PASS": 23
+     },
+     "rc": 0,
+     "wall": 5.445078134536743,
+     "cpu": 1.501677,
+     "sum_test_wall": 3.341634303011233,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 21.515625,
+     "load_start": [
+      "8.71",
+      "9.21",
+      "9.14"
+     ],
+     "mem_start": 16.15,
+     "tests": [
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_error_classes",
+       "status": "PASS",
+       "cpu_seconds": 0.070337,
+       "wall_seconds": 0.15371702700213064,
+       "peak_rss_bytes": 22126592,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_free_short_task_passes",
+       "status": "PASS",
+       "cpu_seconds": 0.060846,
+       "wall_seconds": 0.1420989530015504,
+       "peak_rss_bytes": 22278144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_paid_task_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.058217,
+       "wall_seconds": 0.14467587698891293,
+       "peak_rss_bytes": 22388736,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_paid_task_with_owner_signature_passes",
+       "status": "PASS",
+       "cpu_seconds": 0.070243,
+       "wall_seconds": 0.13820478499110322,
+       "peak_rss_bytes": 22417408,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_run_over_two_minutes_needs_a_signature",
+       "status": "PASS",
+       "cpu_seconds": 0.06640599999999999,
+       "wall_seconds": 0.14968191499065142,
+       "peak_rss_bytes": 22151168,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestPaidAndLongTasks.test_task_without_a_cost_statement_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.052363999999999994,
+       "wall_seconds": 0.13919402001192793,
+       "peak_rss_bytes": 22224896,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_changeset_check_names_the_offender",
+       "status": "PASS",
+       "cpu_seconds": 0.05074,
+       "wall_seconds": 0.14004281800589524,
+       "peak_rss_bytes": 22228992,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_ordinary_project_paths_are_allowed",
+       "status": "PASS",
+       "cpu_seconds": 0.054611,
+       "wall_seconds": 0.15092531900154427,
+       "peak_rss_bytes": 22196224,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_outside_the_project_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.059398,
+       "wall_seconds": 0.142360035009915,
+       "peak_rss_bytes": 22421504,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_protected_places_inside_the_project_are_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.051753999999999994,
+       "wall_seconds": 0.1422005269996589,
+       "peak_rss_bytes": 22028288,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_real_project_spot_check",
+       "status": "PASS",
+       "cpu_seconds": 0.049706,
+       "wall_seconds": 0.13863149199460167,
+       "peak_rss_bytes": 22052864,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestProtectedPaths.test_symlink_out_of_the_project_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.04851,
+       "wall_seconds": 0.13924672499706503,
+       "peak_rss_bytes": 22224896,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestSignature.test_missing_tool_fails_closed",
+       "status": "PASS",
+       "cpu_seconds": 0.059691999999999995,
+       "wall_seconds": 0.13849908798874822,
+       "peak_rss_bytes": 22118400,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestSignature.test_verify",
+       "status": "PASS",
+       "cpu_seconds": 0.071042,
+       "wall_seconds": 0.13663263100897893,
+       "peak_rss_bytes": 22274048,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestSignature.test_wrong_namespace_and_empty_signers",
+       "status": "PASS",
+       "cpu_seconds": 0.06956799999999999,
+       "wall_seconds": 0.13944482400256675,
+       "peak_rss_bytes": 22110208,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_changed_threshold_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.062945,
+       "wall_seconds": 0.14495876600267366,
+       "peak_rss_bytes": 22097920,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_owner_signature_for_other_content_is_not_enough",
+       "status": "PASS",
+       "cpu_seconds": 0.09322,
+       "wall_seconds": 0.15123193399631418,
+       "peak_rss_bytes": 22200320,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_owner_signature_for_this_content_passes",
+       "status": "PASS",
+       "cpu_seconds": 0.07849199999999999,
+       "wall_seconds": 0.14798502100165933,
+       "peak_rss_bytes": 22560768,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_removed_file_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.069854,
+       "wall_seconds": 0.15848564999760129,
+       "peak_rss_bytes": 22392832,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_second_change_needs_a_second_signature",
+       "status": "PASS",
+       "cpu_seconds": 0.079681,
+       "wall_seconds": 0.15000873401004355,
+       "peak_rss_bytes": 22560768,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_strangers_signature_is_not_enough",
+       "status": "PASS",
+       "cpu_seconds": 0.079924,
+       "wall_seconds": 0.15231381500780117,
+       "peak_rss_bytes": 22536192,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_unchanged_files_pass",
+       "status": "PASS",
+       "cpu_seconds": 0.071466,
+       "wall_seconds": 0.14899878700089175,
+       "peak_rss_bytes": 22327296,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_guards.TestThresholds.test_unsigned_approval_is_not_enough",
+       "status": "PASS",
+       "cpu_seconds": 0.072661,
+       "wall_seconds": 0.1520955599989975,
+       "peak_rss_bytes": 22437888,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_ledger": {
+     "n_ids": 14,
+     "counts": {
+      "PASS": 14
+     },
+     "rc": 0,
+     "wall": 4.5849268436431885,
+     "cpu": 0.958089,
+     "sum_test_wall": 2.487887106020935,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 52.15234375,
+     "load_start": [
+      "8.58",
+      "9.18",
+      "9.12"
+     ],
+     "mem_start": 16.17,
+     "tests": [
+      {
+       "id": "test_m1_ledger.TestLedger.test_append_and_read_back",
+       "status": "PASS",
+       "cpu_seconds": 0.060254,
+       "wall_seconds": 0.14458584100066219,
+       "peak_rss_bytes": 22478848,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_cut_tail_is_detected_with_an_anchor",
+       "status": "PASS",
+       "cpu_seconds": 0.055772999999999996,
+       "wall_seconds": 0.15209025901276618,
+       "peak_rss_bytes": 22458368,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_earlier_bytes_never_change",
+       "status": "PASS",
+       "cpu_seconds": 0.053551999999999995,
+       "wall_seconds": 0.14426034700591117,
+       "peak_rss_bytes": 22102016,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_edited_entry_is_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.06659899999999999,
+       "wall_seconds": 0.16136106199701317,
+       "peak_rss_bytes": 22257664,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_forged_line_is_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.067923,
+       "wall_seconds": 0.14865194300364237,
+       "peak_rss_bytes": 22245376,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_no_append_onto_a_broken_ledger",
+       "status": "PASS",
+       "cpu_seconds": 0.06454199999999999,
+       "wall_seconds": 0.14979945600498468,
+       "peak_rss_bytes": 22097920,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_no_method_changes_an_entry",
+       "status": "PASS",
+       "cpu_seconds": 0.057127,
+       "wall_seconds": 0.14126049300830346,
+       "peak_rss_bytes": 22294528,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_removed_first_entry_is_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.059958,
+       "wall_seconds": 0.14296443499915767,
+       "peak_rss_bytes": 22081536,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_removed_middle_entry_is_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.07064999999999999,
+       "wall_seconds": 0.14233560000138823,
+       "peak_rss_bytes": 22179840,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_replaced_entry_with_a_valid_hash_is_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.061006,
+       "wall_seconds": 0.1461715479963459,
+       "peak_rss_bytes": 22298624,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_required_fields",
+       "status": "PASS",
+       "cpu_seconds": 0.052738999999999994,
+       "wall_seconds": 0.14090934600972105,
+       "peak_rss_bytes": 21749760,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_secret_values_are_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.050575999999999996,
+       "wall_seconds": 0.13920184299058747,
+       "peak_rss_bytes": 22179840,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_swapped_entries_are_detected",
+       "status": "PASS",
+       "cpu_seconds": 0.060632,
+       "wall_seconds": 0.14701934199547395,
+       "peak_rss_bytes": 22102016,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_ledger.TestLedger.test_two_writers_at_once",
+       "status": "PASS",
+       "cpu_seconds": 0.176758,
+       "wall_seconds": 0.5872755909949774,
+       "peak_rss_bytes": 54685696,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_limits": {
+     "n_ids": 24,
+     "counts": {
+      "PASS": 24
+     },
+     "rc": 0,
+     "wall": 22.14018726348877,
+     "cpu": 13.14775,
+     "sum_test_wall": 16.05361583599006,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 59.921875,
+     "load_start": [
+      "8.77",
+      "9.21",
+      "9.13"
+     ],
+     "mem_start": 16.01,
+     "tests": [
+      {
+       "id": "test_m1_limits.TestMachineShare.test_admission_rule",
+       "status": "PASS",
+       "cpu_seconds": 0.060996,
+       "wall_seconds": 0.14448382498812862,
+       "peak_rss_bytes": 22351872,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_core_outside_the_configured_set_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.108869,
+       "wall_seconds": 0.25083211000310257,
+       "peak_rss_bytes": 22941696,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_cores_18_and_19_are_refused_even_if_the_file_lists_them",
+       "status": "PASS",
+       "cpu_seconds": 0.059670999999999995,
+       "wall_seconds": 0.1432020070060389,
+       "peak_rss_bytes": 22360064,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_idle_cores_are_chosen_inside_the_configured_set_only",
+       "status": "PASS",
+       "cpu_seconds": 0.06547599999999999,
+       "wall_seconds": 0.14758644699759316,
+       "peak_rss_bytes": 22355968,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_kickoff_ceilings_are_constants",
+       "status": "PASS",
+       "cpu_seconds": 0.064785,
+       "wall_seconds": 0.15026722400216386,
+       "peak_rss_bytes": 22396928,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_measured_core_load",
+       "status": "PASS",
+       "cpu_seconds": 0.073988,
+       "wall_seconds": 0.35950383699673694,
+       "peak_rss_bytes": 22360064,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_memory_cap_comes_from_the_file_and_can_only_tighten",
+       "status": "PASS",
+       "cpu_seconds": 0.066136,
+       "wall_seconds": 0.1574500389979221,
+       "peak_rss_bytes": 22425600,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_more_than_four_cores_is_refused_whatever_the_file_says",
+       "status": "PASS",
+       "cpu_seconds": 0.064678,
+       "wall_seconds": 0.1476494420057861,
+       "peak_rss_bytes": 22515712,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_niceness_comes_from_the_file",
+       "status": "PASS",
+       "cpu_seconds": 0.056624999999999995,
+       "wall_seconds": 0.14995412100688554,
+       "peak_rss_bytes": 22200320,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_project_file_is_the_default",
+       "status": "PASS",
+       "cpu_seconds": 0.061631,
+       "wall_seconds": 0.14017631199385505,
+       "peak_rss_bytes": 22384640,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestMachineShare.test_unreadable_share_refuses_everything",
+       "status": "PASS",
+       "cpu_seconds": 0.06415,
+       "wall_seconds": 0.15468783599499147,
+       "peak_rss_bytes": 22544384,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_child_environment",
+       "status": "PASS",
+       "cpu_seconds": 0.176149,
+       "wall_seconds": 0.4756183309946209,
+       "peak_rss_bytes": 22691840,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_child_runs_on_the_given_cores_at_the_configured_niceness",
+       "status": "PASS",
+       "cpu_seconds": 0.12240299999999998,
+       "wall_seconds": 0.3612732780020451,
+       "peak_rss_bytes": 22626304,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_cpu_limit_counts_children_that_already_exited",
+       "status": "PASS",
+       "cpu_seconds": 3.378225,
+       "wall_seconds": 3.2981888039939804,
+       "peak_rss_bytes": 44843008,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_cpu_limit_counts_the_whole_process_tree",
+       "status": "PASS",
+       "cpu_seconds": 2.8899999999999997,
+       "wall_seconds": 1.1876113040052587,
+       "peak_rss_bytes": 49213440,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_cpu_limit_kills",
+       "status": "PASS",
+       "cpu_seconds": 2.284126,
+       "wall_seconds": 2.2960892240080284,
+       "peak_rss_bytes": 33128448,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_memory_under_the_limit_is_untouched",
+       "status": "PASS",
+       "cpu_seconds": 0.15071299999999999,
+       "wall_seconds": 0.3653476770123234,
+       "peak_rss_bytes": 62832640,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_nonzero_exit_is_failed",
+       "status": "PASS",
+       "cpu_seconds": 0.10206599999999999,
+       "wall_seconds": 0.3587018149992218,
+       "peak_rss_bytes": 22609920,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_normal_completion",
+       "status": "PASS",
+       "cpu_seconds": 0.11838099999999999,
+       "wall_seconds": 0.35830460699799005,
+       "peak_rss_bytes": 22609920,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_refused_requests",
+       "status": "PASS",
+       "cpu_seconds": 0.056968,
+       "wall_seconds": 0.14254703700134996,
+       "peak_rss_bytes": 22388736,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestRunLimited.test_wall_limit_kills_a_sleeper",
+       "status": "PASS",
+       "cpu_seconds": 0.18801299999999999,
+       "wall_seconds": 1.3337098129995866,
+       "peak_rss_bytes": 33169408,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestTwoMinuteWrapper.test_default_cores_come_from_the_machine_share",
+       "status": "PASS",
+       "cpu_seconds": 0.17259999999999998,
+       "wall_seconds": 0.8049837299913634,
+       "peak_rss_bytes": 24141824,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestTwoMinuteWrapper.test_default_limit_is_two_minutes_and_cannot_be_raised",
+       "status": "PASS",
+       "cpu_seconds": 0.18120799999999998,
+       "wall_seconds": 0.3755048729944974,
+       "peak_rss_bytes": 36929536,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_limits.TestTwoMinuteWrapper.test_each_test_is_limited_and_reported",
+       "status": "PASS",
+       "cpu_seconds": 2.579893,
+       "wall_seconds": 2.749942142996588,
+       "peak_rss_bytes": 39677952,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_registry": {
+     "n_ids": 15,
+     "counts": {
+      "PASS": 15
+     },
+     "rc": 0,
+     "wall": 10.219740390777588,
+     "cpu": 0.7581509999999999,
+     "sum_test_wall": 2.118480064033065,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 21.19140625,
+     "load_start": [
+      "8.94",
+      "9.21",
+      "9.14"
+     ],
+     "mem_start": 15.1,
+     "tests": [
+      {
+       "id": "test_m1_registry.TestLoading.test_load_directory_and_duplicates",
+       "status": "PASS",
+       "cpu_seconds": 0.054941,
+       "wall_seconds": 0.14444455799821299,
+       "peak_rss_bytes": 22220800,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestLoading.test_one_bad_task_refuses_the_whole_registry",
+       "status": "PASS",
+       "cpu_seconds": 0.05128099999999999,
+       "wall_seconds": 0.1437002710008528,
+       "peak_rss_bytes": 22036480,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestProjectRegistry.test_m1_replay_tasks_exist_and_point_at_real_files",
+       "status": "PASS",
+       "cpu_seconds": 0.050621,
+       "wall_seconds": 0.1425191219896078,
+       "peak_rss_bytes": 22093824,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_command_is_an_argument_list",
+       "status": "PASS",
+       "cpu_seconds": 0.05420699999999999,
+       "wall_seconds": 0.1380188250041101,
+       "peak_rss_bytes": 22020096,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_complete_task_is_accepted",
+       "status": "PASS",
+       "cpu_seconds": 0.043810999999999996,
+       "wall_seconds": 0.1374555360089289,
+       "peak_rss_bytes": 22016000,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_cost_statement",
+       "status": "PASS",
+       "cpu_seconds": 0.051461,
+       "wall_seconds": 0.14011392500833608,
+       "peak_rss_bytes": 21934080,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_environment_must_be_known",
+       "status": "PASS",
+       "cpu_seconds": 0.060776,
+       "wall_seconds": 0.14356440400297288,
+       "peak_rss_bytes": 22020096,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_every_required_field",
+       "status": "PASS",
+       "cpu_seconds": 0.045633999999999994,
+       "wall_seconds": 0.13983535500301514,
+       "peak_rss_bytes": 21979136,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_inputs",
+       "status": "PASS",
+       "cpu_seconds": 0.047595,
+       "wall_seconds": 0.14053582900669426,
+       "peak_rss_bytes": 21958656,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_outputs_and_check",
+       "status": "PASS",
+       "cpu_seconds": 0.05497,
+       "wall_seconds": 0.14251530999899842,
+       "peak_rss_bytes": 21929984,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_seeds",
+       "status": "PASS",
+       "cpu_seconds": 0.05263399999999999,
+       "wall_seconds": 0.14248477699584328,
+       "peak_rss_bytes": 21897216,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_stage_is_one_of_the_fourteen",
+       "status": "PASS",
+       "cpu_seconds": 0.044646,
+       "wall_seconds": 0.14100447700184304,
+       "peak_rss_bytes": 21954560,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_task_hash",
+       "status": "PASS",
+       "cpu_seconds": 0.044416,
+       "wall_seconds": 0.13754289200005587,
+       "peak_rss_bytes": 22040576,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_unknown_field_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.049793,
+       "wall_seconds": 0.1397210880095372,
+       "peak_rss_bytes": 21901312,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_registry.TestValidation.test_volatile_keys_cannot_hide_a_verdict",
+       "status": "PASS",
+       "cpu_seconds": 0.051365,
+       "wall_seconds": 0.1450236950040562,
+       "peak_rss_bytes": 21991424,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m1_replay": {
+     "n_ids": 13,
+     "counts": {
+      "PASS": 13
+     },
+     "rc": 0,
+     "wall": 84.67043995857239,
+     "cpu": 75.060019,
+     "sum_test_wall": 74.08651151301456,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 626.4375,
+     "load_start": [
+      "8.73",
+      "9.15",
+      "9.12"
+     ],
+     "mem_start": 14.91,
+     "tests": [
+      {
+       "id": "test_m1_replay.TestReplayCommandLine.test_one_command_replays_a_gate",
+       "status": "PASS",
+       "cpu_seconds": 3.384502,
+       "wall_seconds": 3.733716615999583,
+       "peak_rss_bytes": 656867328,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayEqual.test_cs",
+       "status": "PASS",
+       "cpu_seconds": 3.168516,
+       "wall_seconds": 3.5809454580012243,
+       "peak_rss_bytes": 636264448,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayEqual.test_e2",
+       "status": "PASS",
+       "cpu_seconds": 5.115291,
+       "wall_seconds": 5.365414093001164,
+       "peak_rss_bytes": 151093248,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayEqual.test_e3_and_its_side_output",
+       "status": "PASS",
+       "cpu_seconds": 15.777905,
+       "wall_seconds": 15.174790427001426,
+       "peak_rss_bytes": 236978176,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayEqual.test_l3_expected_fail_is_still_equal",
+       "status": "PASS",
+       "cpu_seconds": 9.610911,
+       "wall_seconds": 8.177812449997873,
+       "peak_rss_bytes": 582868992,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayEqual.test_unexpected_exit_code_is_failed_not_equal",
+       "status": "PASS",
+       "cpu_seconds": 11.62606,
+       "wall_seconds": 9.187250222996227,
+       "peak_rss_bytes": 582721536,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayNegative.test_cpu_limit_is_enforced_on_the_gate",
+       "status": "PASS",
+       "cpu_seconds": 2.437216,
+       "wall_seconds": 2.938152031012578,
+       "peak_rss_bytes": 121049088,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayNegative.test_flipped_pass_flag_in_the_reference_is_reported",
+       "status": "PASS",
+       "cpu_seconds": 5.224888,
+       "wall_seconds": 5.505502906991751,
+       "peak_rss_bytes": 151044096,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayNegative.test_long_run_is_refused_without_signature",
+       "status": "PASS",
+       "cpu_seconds": 0.10489599999999999,
+       "wall_seconds": 0.24806455199723132,
+       "peak_rss_bytes": 23252992,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayNegative.test_missing_reference_is_not_equal",
+       "status": "PASS",
+       "cpu_seconds": 5.106704,
+       "wall_seconds": 5.489070809009718,
+       "peak_rss_bytes": 167043072,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayNegative.test_undeclared_volatile_key_is_reported",
+       "status": "PASS",
+       "cpu_seconds": 5.4696419999999994,
+       "wall_seconds": 5.78330665800604,
+       "peak_rss_bytes": 151203840,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayRecord.test_harness_and_model_are_recorded",
+       "status": "PASS",
+       "cpu_seconds": 2.9901679999999997,
+       "wall_seconds": 3.472946914000204,
+       "peak_rss_bytes": 620335104,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m1_replay.TestReplayRecord.test_ledger_entry",
+       "status": "PASS",
+       "cpu_seconds": 5.04332,
+       "wall_seconds": 5.429538374999538,
+       "peak_rss_bytes": 151240704,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    }
+   },
+   "total_wall": 185.0950539112091,
+   "end": {
+    "time": "2026-12-11T13:04:57",
+    "loadavg": [
+     "9.17",
+     "9.20",
+     "9.14"
+    ],
+    "mem_available_gib": 15.16
+   }
+  },
+  "m2_rep1": {
+   "suite": "m2",
+   "rep": "1",
+   "commit": "4796913",
+   "start": {
+    "time": "2026-12-11T12:55:31",
+    "loadavg": [
+     "10.64",
+     "9.70",
+     "9.08"
+    ],
+    "mem_available_gib": 14.92
+   },
+   "files": {
+    "test_m2_counts": {
+     "n_ids": 10,
+     "counts": {
+      "PASS": 10
+     },
+     "rc": 0,
+     "wall": 52.00522232055664,
+     "cpu": 36.275636,
+     "sum_test_wall": 37.42191435302084,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 782.265625,
+     "load_start": [
+      "10.64",
+      "9.70",
+      "9.08"
+     ],
+     "mem_start": 14.92,
+     "tests": [
+      {
+       "id": "test_m2_counts.TestBest.test_best_known_per_case_is_the_smallest_row",
+       "status": "PASS",
+       "cpu_seconds": 2.054723,
+       "wall_seconds": 2.10733726300532,
+       "peak_rss_bytes": 252162048,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestBest.test_plaquette_best_stays_inside_one_theory",
+       "status": "PASS",
+       "cpu_seconds": 2.216881,
+       "wall_seconds": 2.356752530002268,
+       "peak_rss_bytes": 251981824,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestBest.test_request_counts_against_the_best_known",
+       "status": "PASS",
+       "cpu_seconds": 7.989223,
+       "wall_seconds": 8.099965523986612,
+       "peak_rss_bytes": 820264960,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestBest.test_written_table",
+       "status": "PASS",
+       "cpu_seconds": 2.1915999999999998,
+       "wall_seconds": 2.2564320570090786,
+       "peak_rss_bytes": 252080128,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_cases_are_those_of_the_coverage_table",
+       "status": "PASS",
+       "cpu_seconds": 4.220527,
+       "wall_seconds": 4.318364833001397,
+       "peak_rss_bytes": 813248512,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_encoding_step_rows_equal_the_count_files",
+       "status": "PASS",
+       "cpu_seconds": 2.073718,
+       "wall_seconds": 2.2071674860053463,
+       "peak_rss_bytes": 251904000,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_family_counts_equal_the_stored_tables_of_the_compression_study",
+       "status": "PASS",
+       "cpu_seconds": 5.662116,
+       "wall_seconds": 5.823234944007709,
+       "peak_rss_bytes": 272752640,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_family_rows_are_recounted_from_the_gate_lists",
+       "status": "PASS",
+       "cpu_seconds": 5.631093,
+       "wall_seconds": 5.772772704993258,
+       "peak_rss_bytes": 272871424,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_ladder_study_counts_equal_its_stored_results",
+       "status": "PASS",
+       "cpu_seconds": 2.126929,
+       "wall_seconds": 2.2587360580073437,
+       "peak_rss_bytes": 251846656,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_plaquette_rows_equal_the_gate_tables",
+       "status": "PASS",
+       "cpu_seconds": 2.108826,
+       "wall_seconds": 2.221150953002507,
+       "peak_rss_bytes": 251764736,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_encoding": {
+     "n_ids": 9,
+     "counts": {
+      "PASS": 9
+     },
+     "rc": 0,
+     "wall": 6.200831651687622,
+     "cpu": 4.996999,
+     "sum_test_wall": 5.627994579001097,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 775.8671875,
+     "load_start": [
+      "10.49",
+      "9.87",
+      "9.18"
+     ],
+     "mem_start": 15.18,
+     "tests": [
+      {
+       "id": "test_m2_encoding.TestLadder.test_every_candidate_names_its_file",
+       "status": "PASS",
+       "cpu_seconds": 0.077406,
+       "wall_seconds": 0.14014050699188374,
+       "peak_rss_bytes": 27213824,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestLadder.test_made_up_tables_give_another_answer",
+       "status": "PASS",
+       "cpu_seconds": 0.091802,
+       "wall_seconds": 0.14173661600216292,
+       "peak_rss_bytes": 26963968,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestLadder.test_no_extrapolation_when_the_measured_sizes_disagree",
+       "status": "PASS",
+       "cpu_seconds": 0.06354599999999999,
+       "wall_seconds": 0.14058945199940354,
+       "peak_rss_bytes": 27103232,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestLadder.test_recommendation_is_recomputed_from_the_count_files",
+       "status": "PASS",
+       "cpu_seconds": 0.078042,
+       "wall_seconds": 0.14103246000013314,
+       "peak_rss_bytes": 27205632,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestLadder.test_size_without_a_table_is_marked_extrapolated",
+       "status": "PASS",
+       "cpu_seconds": 0.080369,
+       "wall_seconds": 0.1421638400061056,
+       "peak_rss_bytes": 27148288,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestPlaquette.test_lookup_says_which_rows_share_the_theory_and_that_g2_is_not_used",
+       "status": "PASS",
+       "cpu_seconds": 2.282926,
+       "wall_seconds": 2.3267517979984405,
+       "peak_rss_bytes": 813555712,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestPlaquette.test_other_theories_are_listed_apart_and_never_compared",
+       "status": "PASS",
+       "cpu_seconds": 0.05591499999999999,
+       "wall_seconds": 0.14236503500433173,
+       "peak_rss_bytes": 23842816,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestPlaquette.test_recommendation_among_the_kogut_susskind_rows",
+       "status": "PASS",
+       "cpu_seconds": 0.05119699999999999,
+       "wall_seconds": 0.14190856300410815,
+       "peak_rss_bytes": 23752704,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestPlaquette.test_requests_for_another_theory_are_not_covered_yet",
+       "status": "PASS",
+       "cpu_seconds": 2.215796,
+       "wall_seconds": 2.3113063079945277,
+       "peak_rss_bytes": 813391872,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_families": {
+     "n_ids": 14,
+     "counts": {
+      "PASS": 14
+     },
+     "rc": 0,
+     "wall": 94.45797514915466,
+     "cpu": 71.337885,
+     "sum_test_wall": 72.85014215002593,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 849.7109375,
+     "load_start": [
+      "10.77",
+      "9.93",
+      "9.20"
+     ],
+     "mem_start": 15.26,
+     "tests": [
+      {
+       "id": "test_m2_families.TestFetch.test_fetch_copies_the_verified_family_into_the_run_folder",
+       "status": "PASS",
+       "cpu_seconds": 25.975024,
+       "wall_seconds": 26.10240429500118,
+       "peak_rss_bytes": 890986496,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestFetch.test_no_family_for_a_size_without_a_file",
+       "status": "PASS",
+       "cpu_seconds": 4.747899,
+       "wall_seconds": 4.855792611997458,
+       "peak_rss_bytes": 819748864,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestFetch.test_the_newer_cheaper_2x4_family_is_chosen_by_rule",
+       "status": "PASS",
+       "cpu_seconds": 10.491231,
+       "wall_seconds": 10.582187066000188,
+       "peak_rss_bytes": 831078400,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_contents_are_verified_not_copied_from_headers",
+       "status": "PASS",
+       "cpu_seconds": 6.493320000000001,
+       "wall_seconds": 6.690975385994534,
+       "peak_rss_bytes": 297361408,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_every_family_file_is_listed_with_its_hash",
+       "status": "PASS",
+       "cpu_seconds": 3.172712,
+       "wall_seconds": 3.307421471006819,
+       "peak_rss_bytes": 276779008,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_file_hashes_are_those_of_the_family_note",
+       "status": "PASS",
+       "cpu_seconds": 3.446263,
+       "wall_seconds": 3.523906494010589,
+       "peak_rss_bytes": 276529152,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_ladder_study_families_match_their_build_results",
+       "status": "PASS",
+       "cpu_seconds": 3.1708689999999997,
+       "wall_seconds": 3.3032273019925924,
+       "peak_rss_bytes": 272994304,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_listing_is_deterministic",
+       "status": "PASS",
+       "cpu_seconds": 6.565767,
+       "wall_seconds": 6.674134319007862,
+       "peak_rss_bytes": 293167104,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_rules_documents_and_plaquette_archives_are_listed",
+       "status": "PASS",
+       "cpu_seconds": 3.324336,
+       "wall_seconds": 3.4381753080087947,
+       "peak_rss_bytes": 273022976,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_untracked_copies_are_marked",
+       "status": "PASS",
+       "cpu_seconds": 3.225414,
+       "wall_seconds": 3.3176313820003998,
+       "peak_rss_bytes": 273309696,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestVerify.test_count_that_disagrees_with_the_gates_is_found",
+       "status": "PASS",
+       "cpu_seconds": 0.16650299999999998,
+       "wall_seconds": 0.26659705500060227,
+       "peak_rss_bytes": 29020160,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestVerify.test_one_changed_gate_is_found",
+       "status": "PASS",
+       "cpu_seconds": 0.329608,
+       "wall_seconds": 0.36787473600998055,
+       "peak_rss_bytes": 30126080,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestVerify.test_sound_family_passes",
+       "status": "PASS",
+       "cpu_seconds": 0.167872,
+       "wall_seconds": 0.2632939670002088,
+       "peak_rss_bytes": 30097408,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestVerify.test_unreadable_family_is_an_error",
+       "status": "PASS",
+       "cpu_seconds": 0.061066999999999996,
+       "wall_seconds": 0.15652075699472334,
+       "peak_rss_bytes": 23535616,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_ladder": {
+     "n_ids": 17,
+     "counts": {
+      "PASS": 17
+     },
+     "rc": 0,
+     "wall": 51.84368872642517,
+     "cpu": 44.078154,
+     "sum_test_wall": 45.74850969601539,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 775.89453125,
+     "load_start": [
+      "10.05",
+      "9.92",
+      "9.27"
+     ],
+     "mem_start": 15.17,
+     "tests": [
+      {
+       "id": "test_m2_ladder.TestCounts.test_every_added_column_costs_the_same",
+       "status": "PASS",
+       "cpu_seconds": 1.990841,
+       "wall_seconds": 2.1156070840079337,
+       "peak_rss_bytes": 270839808,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCounts.test_observed_savings_of_the_clean_up_pass_are_read_from_the_files",
+       "status": "PASS",
+       "cpu_seconds": 5.128105000000001,
+       "wall_seconds": 5.25780576300167,
+       "peak_rss_bytes": 270888960,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCounts.test_sources_and_honest_labels",
+       "status": "PASS",
+       "cpu_seconds": 2.4109599999999998,
+       "wall_seconds": 2.469186250003986,
+       "peak_rss_bytes": 250310656,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCounts.test_totals_equal_the_stored_sums",
+       "status": "PASS",
+       "cpu_seconds": 2.336154,
+       "wall_seconds": 2.397835498995846,
+       "peak_rss_bytes": 249913344,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_beyond_the_existing_geometry_code_only_the_rule_remains",
+       "status": "PASS",
+       "cpu_seconds": 2.193205,
+       "wall_seconds": 2.3240216900012456,
+       "peak_rss_bytes": 813502464,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_highest_stored_stage_that_belongs_to_the_case",
+       "status": "PASS",
+       "cpu_seconds": 2.22513,
+       "wall_seconds": 2.3389846280042548,
+       "peak_rss_bytes": 813342720,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_long_ladder_is_constructed_and_says_so",
+       "status": "PASS",
+       "cpu_seconds": 2.074972,
+       "wall_seconds": 2.129992535992642,
+       "peak_rss_bytes": 813584384,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_other_coupling_is_not_constructed_either",
+       "status": "PASS",
+       "cpu_seconds": 2.282634,
+       "wall_seconds": 2.432722678000573,
+       "peak_rss_bytes": 813350912,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_provenance_of_the_table",
+       "status": "PASS",
+       "cpu_seconds": 2.757074,
+       "wall_seconds": 2.8637114640005166,
+       "peak_rss_bytes": 813228032,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_stage_6_of_the_small_ladders_rests_on_stored_circuit_verifications",
+       "status": "PASS",
+       "cpu_seconds": 11.484744,
+       "wall_seconds": 11.601302656999906,
+       "peak_rss_bytes": 813105152,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_stored_sizes_are_not_called_constructed",
+       "status": "PASS",
+       "cpu_seconds": 2.102635,
+       "wall_seconds": 2.2028624049999053,
+       "peak_rss_bytes": 813338624,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestGeometry.test_bad_lengths",
+       "status": "PASS",
+       "cpu_seconds": 0.053424,
+       "wall_seconds": 0.14002608800365124,
+       "peak_rss_bytes": 23261184,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestGeometry.test_counts_of_sites_links_plaquettes_qubits",
+       "status": "PASS",
+       "cpu_seconds": 3.310416,
+       "wall_seconds": 3.416919227995095,
+       "peak_rss_bytes": 250146816,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestTermMap.test_2x4_maps_onto_itself",
+       "status": "PASS",
+       "cpu_seconds": 0.06106399999999999,
+       "wall_seconds": 0.1512696640129434,
+       "peak_rss_bytes": 22994944,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestTermMap.test_rule_reproduces_the_stored_maps_exactly",
+       "status": "PASS",
+       "cpu_seconds": 0.065304,
+       "wall_seconds": 0.15054959600092843,
+       "peak_rss_bytes": 23302144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestTermMap.test_rule_reproduces_the_term_sources_written_in_the_families",
+       "status": "PASS",
+       "cpu_seconds": 3.495954,
+       "wall_seconds": 3.6007725079980446,
+       "peak_rss_bytes": 250245120,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestTermMap.test_structure_for_any_length",
+       "status": "PASS",
+       "cpu_seconds": 0.10553799999999999,
+       "wall_seconds": 0.15493995799624827,
+       "peak_rss_bytes": 23355392,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_localcheck": {
+     "n_ids": 7,
+     "counts": {
+      "PASS": 7
+     },
+     "rc": 0,
+     "wall": 45.03242826461792,
+     "cpu": 40.272311,
+     "sum_test_wall": 40.93168611500005,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 476.62109375,
+     "load_start": [
+      "9.42",
+      "9.77",
+      "9.25"
+     ],
+     "mem_start": 15.07,
+     "tests": [
+      {
+       "id": "test_m2_localcheck.TestAgainstStoredIdentity.test_2x5",
+       "status": "PASS",
+       "cpu_seconds": 6.0870999999999995,
+       "wall_seconds": 6.211364258007961,
+       "peak_rss_bytes": 490225664,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestAgainstStoredIdentity.test_2x6",
+       "status": "PASS",
+       "cpu_seconds": 7.027415,
+       "wall_seconds": 7.122955479993834,
+       "peak_rss_bytes": 482455552,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestBeyondTheStoredSizes.test_2x7_passes_and_is_recorded",
+       "status": "PASS",
+       "cpu_seconds": 8.586803999999999,
+       "wall_seconds": 8.61352093500318,
+       "peak_rss_bytes": 499773440,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestBeyondTheStoredSizes.test_lengths_beyond_the_geometry_code_are_not_available",
+       "status": "PASS",
+       "cpu_seconds": 0.127497,
+       "wall_seconds": 0.1518262350000441,
+       "peak_rss_bytes": 24305664,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestWrongMapFails.test_incomplete_or_malformed_map_is_refused_before_anything_runs",
+       "status": "PASS",
+       "cpu_seconds": 0.103,
+       "wall_seconds": 0.14663771299819928,
+       "peak_rss_bytes": 24100864,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestWrongMapFails.test_source_with_another_support_fails",
+       "status": "PASS",
+       "cpu_seconds": 6.077027,
+       "wall_seconds": 6.20983950298978,
+       "peak_rss_bytes": 463622144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestWrongMapFails.test_source_with_the_opposite_sign_fails",
+       "status": "PASS",
+       "cpu_seconds": 12.263468,
+       "wall_seconds": 12.475541991007049,
+       "peak_rss_bytes": 494297088,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_registry": {
+     "n_ids": 14,
+     "counts": {
+      "PASS": 14
+     },
+     "rc": 0,
+     "wall": 11.562257766723633,
+     "cpu": 0.761286,
+     "sum_test_wall": 1.9797304080275353,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 23.08984375,
+     "load_start": [
+      "9.02",
+      "9.61",
+      "9.22"
+     ],
+     "mem_start": 14.78,
+     "tests": [
+      {
+       "id": "test_m2_registry.TestCommandRule.test_inline_code_in_any_spelling_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.051809999999999995,
+       "wall_seconds": 0.14787472099123988,
+       "peak_rss_bytes": 22204416,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestCommandRule.test_registered_tasks_still_load",
+       "status": "PASS",
+       "cpu_seconds": 0.053232999999999996,
+       "wall_seconds": 0.14101340700290166,
+       "peak_rss_bytes": 22253568,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestCommandRule.test_script_options_belong_to_the_script",
+       "status": "PASS",
+       "cpu_seconds": 0.048693,
+       "wall_seconds": 0.142277153005125,
+       "peak_rss_bytes": 22278144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestCommandRule.test_the_script_must_be_a_declared_input",
+       "status": "PASS",
+       "cpu_seconds": 0.049604,
+       "wall_seconds": 0.1387177989963675,
+       "peak_rss_bytes": 22097920,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestNewTaskFields.test_local_term_check_task_is_registered",
+       "status": "PASS",
+       "cpu_seconds": 0.056551,
+       "wall_seconds": 0.14056484600587282,
+       "peak_rss_bytes": 22302720,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestNewTaskFields.test_task_hash_covers_the_new_fields",
+       "status": "PASS",
+       "cpu_seconds": 0.049720999999999994,
+       "wall_seconds": 0.1410372349928366,
+       "peak_rss_bytes": 22220800,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestNewTaskFields.test_untracked_and_project_inputs_and_parameters",
+       "status": "PASS",
+       "cpu_seconds": 0.051066,
+       "wall_seconds": 0.14208042400423437,
+       "peak_rss_bytes": 22282240,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestSeedRanges.test_cv_task_states_its_two_seed_ranges_as_ranges",
+       "status": "PASS",
+       "cpu_seconds": 0.060411,
+       "wall_seconds": 0.1408553670044057,
+       "peak_rss_bytes": 23797760,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestSeedRanges.test_expand",
+       "status": "PASS",
+       "cpu_seconds": 0.046876999999999995,
+       "wall_seconds": 0.1403538589947857,
+       "peak_rss_bytes": 22020096,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestSeedRanges.test_range_form",
+       "status": "PASS",
+       "cpu_seconds": 0.053326,
+       "wall_seconds": 0.13651975500397384,
+       "peak_rss_bytes": 22097920,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestVolatileAgainstReference.test_flags_words_and_verdict_keys_are_found_at_any_depth",
+       "status": "PASS",
+       "cpu_seconds": 0.047388,
+       "wall_seconds": 0.13876603600510862,
+       "peak_rss_bytes": 22089728,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestVolatileAgainstReference.test_integers_are_not_flags",
+       "status": "PASS",
+       "cpu_seconds": 0.046113,
+       "wall_seconds": 0.1396988550113747,
+       "peak_rss_bytes": 22097920,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestVolatileAgainstReference.test_registered_tasks_hide_nothing",
+       "status": "PASS",
+       "cpu_seconds": 0.093107,
+       "wall_seconds": 0.1434431490051793,
+       "peak_rss_bytes": 24211456,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestVolatileAgainstReference.test_run_metadata_may_be_volatile",
+       "status": "PASS",
+       "cpu_seconds": 0.053385999999999996,
+       "wall_seconds": 0.14652780200412963,
+       "peak_rss_bytes": 22118400,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_replay_fixes": {
+     "n_ids": 10,
+     "counts": {
+      "PASS": 10
+     },
+     "rc": 0,
+     "wall": 14.59958028793335,
+     "cpu": 6.622857000000001,
+     "sum_test_wall": 13.00881363604276,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 144.0078125,
+     "load_start": [
+      "8.79",
+      "9.53",
+      "9.20"
+     ],
+     "mem_start": 14.65,
+     "tests": [
+      {
+       "id": "test_m2_replay_fixes.TestOutputThatIsAlsoAnInput.test_output_not_written_by_the_command_is_not_equal",
+       "status": "PASS",
+       "cpu_seconds": 0.15918,
+       "wall_seconds": 0.9093384120060364,
+       "peak_rss_bytes": 24207360,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestOutputThatIsAlsoAnInput.test_output_rewritten_with_the_same_content_is_equal",
+       "status": "PASS",
+       "cpu_seconds": 0.169989,
+       "wall_seconds": 0.9100935800088337,
+       "peak_rss_bytes": 23822336,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestRecordProvenance.test_real_gate_record",
+       "status": "PASS",
+       "cpu_seconds": 5.298138000000001,
+       "wall_seconds": 5.542902422006591,
+       "peak_rss_bytes": 151003136,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestRecordProvenance.test_tiny_record_names_conductor_threads_and_machine",
+       "status": "PASS",
+       "cpu_seconds": 0.13736399999999999,
+       "wall_seconds": 0.8918583420017967,
+       "peak_rss_bytes": 24559616,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_clean_clone_reports_nothing_unusual",
+       "status": "PASS",
+       "cpu_seconds": 0.147332,
+       "wall_seconds": 0.8921353120094864,
+       "peak_rss_bytes": 24150016,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_edited_reference_in_the_folder_is_not_used",
+       "status": "PASS",
+       "cpu_seconds": 0.15248499999999998,
+       "wall_seconds": 0.9024782729975414,
+       "peak_rss_bytes": 23793664,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_explicit_reference_folder_is_named_as_such",
+       "status": "PASS",
+       "cpu_seconds": 0.15248299999999998,
+       "wall_seconds": 0.9023434650007403,
+       "peak_rss_bytes": 23842816,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_reference_overwritten_by_the_gate_itself_cannot_make_it_pass",
+       "status": "PASS",
+       "cpu_seconds": 0.156503,
+       "wall_seconds": 0.8918709129939089,
+       "peak_rss_bytes": 23990272,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestVolatileAgainstTheReference.test_harmless_volatile_keys_still_pass",
+       "status": "PASS",
+       "cpu_seconds": 0.15159599999999998,
+       "wall_seconds": 0.9020051090046763,
+       "peak_rss_bytes": 23822336,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestVolatileAgainstTheReference.test_pointer_whose_subtree_holds_a_flag_is_refused_before_the_run",
+       "status": "PASS",
+       "cpu_seconds": 0.097787,
+       "wall_seconds": 0.2637878080131486,
+       "peak_rss_bytes": 23482368,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_request": {
+     "n_ids": 13,
+     "counts": {
+      "PASS": 13
+     },
+     "rc": 0,
+     "wall": 53.63045001029968,
+     "cpu": 41.184126,
+     "sum_test_wall": 45.548312913946575,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 802.078125,
+     "load_start": [
+      "8.88",
+      "9.53",
+      "9.21"
+     ],
+     "mem_start": 14.33,
+     "tests": [
+      {
+       "id": "test_m2_request.TestCommandLine.test_exit_codes",
+       "status": "PASS",
+       "cpu_seconds": 1.991041,
+       "wall_seconds": 2.1048315270018065,
+       "peak_rss_bytes": 839086080,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestCommandLine.test_one_command_runs_a_request",
+       "status": "PASS",
+       "cpu_seconds": 6.09521,
+       "wall_seconds": 6.731443373995717,
+       "peak_rss_bytes": 841039872,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_ladder_at_jmax_one_is_not_covered_yet",
+       "status": "PASS",
+       "cpu_seconds": 5.18853,
+       "wall_seconds": 5.319504127997789,
+       "peak_rss_bytes": 820641792,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_round_trip_on_2x2",
+       "status": "PASS",
+       "cpu_seconds": 5.358326999999999,
+       "wall_seconds": 5.921976682991954,
+       "peak_rss_bytes": 814624768,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_static_charges_stop_where_the_table_says",
+       "status": "PASS",
+       "cpu_seconds": 4.502867999999999,
+       "wall_seconds": 5.0710681669879705,
+       "peak_rss_bytes": 820658176,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_stop_after_in_the_request_and_as_an_argument",
+       "status": "PASS",
+       "cpu_seconds": 4.397626,
+       "wall_seconds": 5.453112320989021,
+       "peak_rss_bytes": 821129216,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_the_coverage_table_decides_how_far_a_request_goes",
+       "status": "PASS",
+       "cpu_seconds": 10.917804,
+       "wall_seconds": 11.619171726997592,
+       "peak_rss_bytes": 821112832,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_unknown_observable_is_not_covered_yet",
+       "status": "PASS",
+       "cpu_seconds": 2.437339,
+       "wall_seconds": 2.5949035410012584,
+       "peak_rss_bytes": 814669824,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestSchema.test_defaults_are_filled_and_stated",
+       "status": "PASS",
+       "cpu_seconds": 0.059858999999999996,
+       "wall_seconds": 0.14358484899275936,
+       "peak_rss_bytes": 23310336,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestSchema.test_error_class_is_shared_with_coverage",
+       "status": "PASS",
+       "cpu_seconds": 0.061453999999999995,
+       "wall_seconds": 0.14727311799651943,
+       "peak_rss_bytes": 23236608,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestSchema.test_malformed_request_is_an_error_not_a_guess",
+       "status": "PASS",
+       "cpu_seconds": 0.058691999999999994,
+       "wall_seconds": 0.1485947689943714,
+       "peak_rss_bytes": 23330816,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestSchema.test_request_file_must_be_clean_json",
+       "status": "PASS",
+       "cpu_seconds": 0.06090999999999999,
+       "wall_seconds": 0.1429627019970212,
+       "peak_rss_bytes": 23457792,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestSchema.test_request_hash_is_canonical",
+       "status": "PASS",
+       "cpu_seconds": 0.054466,
+       "wall_seconds": 0.14988600800279528,
+       "peak_rss_bytes": 23511040,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_stage67": {
+     "n_ids": 4,
+     "counts": {
+      "PASS": 4
+     },
+     "rc": 0,
+     "wall": 38.309279441833496,
+     "cpu": 33.043889,
+     "sum_test_wall": 34.73834836301103,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 776.6953125,
+     "load_start": [
+      "9.02",
+      "9.46",
+      "9.20"
+     ],
+     "mem_start": 15.31,
+     "tests": [
+      {
+       "id": "test_m2_stage67.TestJobFiles.test_job_file_text",
+       "status": "PASS",
+       "cpu_seconds": 0.056604999999999996,
+       "wall_seconds": 0.1434668230067473,
+       "peak_rss_bytes": 23154688,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_stage67.TestJobFiles.test_prepare_writes_text_files_and_submits_nothing",
+       "status": "PASS",
+       "cpu_seconds": 0.057470999999999994,
+       "wall_seconds": 0.14058764900255483,
+       "peak_rss_bytes": 23949312,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_stage67.TestJobFiles.test_time_format",
+       "status": "PASS",
+       "cpu_seconds": 0.054967,
+       "wall_seconds": 0.1435747089999495,
+       "peak_rss_bytes": 22876160,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_stage67.TestPipelineThroughStage7.test_2x2_request_runs_its_gates_and_prepares_job_files",
+       "status": "PASS",
+       "cpu_seconds": 32.874846,
+       "wall_seconds": 34.310719182001776,
+       "peak_rss_bytes": 814424064,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_survey": {
+     "n_ids": 11,
+     "counts": {
+      "PASS": 11
+     },
+     "rc": 0,
+     "wall": 3.660102605819702,
+     "cpu": 0.587976,
+     "sum_test_wall": 1.5672917280171532,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 21.6796875,
+     "load_start": [
+      "8.99",
+      "9.40",
+      "9.19"
+     ],
+     "mem_start": 14.84,
+     "tests": [
+      {
+       "id": "test_m2_survey.TestJobPlan.test_a_job_that_can_never_run_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.057906,
+       "wall_seconds": 0.14672772500489373,
+       "peak_rss_bytes": 22556672,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestJobPlan.test_number_of_waves_against_the_optimum",
+       "status": "PASS",
+       "cpu_seconds": 0.05252,
+       "wall_seconds": 0.14121677899674978,
+       "peak_rss_bytes": 22503424,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestJobPlan.test_plan_is_first_fit_decreasing",
+       "status": "PASS",
+       "cpu_seconds": 0.051907,
+       "wall_seconds": 0.13784247200237587,
+       "peak_rss_bytes": 22478848,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestJobPlan.test_plan_never_exceeds_the_cap_or_the_cores",
+       "status": "PASS",
+       "cpu_seconds": 0.054924,
+       "wall_seconds": 0.1412929730140604,
+       "peak_rss_bytes": 22466560,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_busy_cores_are_not_planned_on",
+       "status": "PASS",
+       "cpu_seconds": 0.054759,
+       "wall_seconds": 0.1416937699978007,
+       "peak_rss_bytes": 22663168,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_job_too_large_for_the_share_is_refused_not_planned",
+       "status": "PASS",
+       "cpu_seconds": 0.053377,
+       "wall_seconds": 0.15371613000752404,
+       "peak_rss_bytes": 22724608,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_jobs_already_running_take_their_part_of_the_cap",
+       "status": "PASS",
+       "cpu_seconds": 0.051872,
+       "wall_seconds": 0.14363240299280733,
+       "peak_rss_bytes": 22691840,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_plan_on_an_idle_share",
+       "status": "PASS",
+       "cpu_seconds": 0.051675,
+       "wall_seconds": 0.13854986400110647,
+       "peak_rss_bytes": 22687744,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_refuses_on_a_busy_share",
+       "status": "PASS",
+       "cpu_seconds": 0.050219,
+       "wall_seconds": 0.1401498380000703,
+       "peak_rss_bytes": 22327296,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_the_cap_and_the_cores_come_from_the_file",
+       "status": "PASS",
+       "cpu_seconds": 0.053855,
+       "wall_seconds": 0.13925742500578053,
+       "peak_rss_bytes": 22732800,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_unreadable_share_refuses",
+       "status": "PASS",
+       "cpu_seconds": 0.054962,
+       "wall_seconds": 0.14321234899398405,
+       "peak_rss_bytes": 22487040,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_testwrap": {
+     "n_ids": 9,
+     "counts": {
+      "PASS": 9
+     },
+     "rc": 0,
+     "wall": 9.875617504119873,
+     "cpu": 2.7008449999999997,
+     "sum_test_wall": 8.785973947989987,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 37.62109375,
+     "load_start": [
+      "8.83",
+      "9.36",
+      "9.17"
+     ],
+     "mem_start": 14.78,
+     "tests": [
+      {
+       "id": "test_m2_testwrap.TestLoadSample.test_a_busy_sample_is_never_reused",
+       "status": "PASS",
+       "cpu_seconds": 0.198946,
+       "wall_seconds": 0.46254910400602967,
+       "peak_rss_bytes": 39407616,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestLoadSample.test_an_old_sample_is_not_used",
+       "status": "PASS",
+       "cpu_seconds": 0.499397,
+       "wall_seconds": 1.005870856999536,
+       "peak_rss_bytes": 36679680,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestLoadSample.test_every_call_starts_with_a_fresh_sample",
+       "status": "PASS",
+       "cpu_seconds": 0.202453,
+       "wall_seconds": 0.46942177099117544,
+       "peak_rss_bytes": 38281216,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestLoadSample.test_one_sample_serves_the_tests_that_follow_quickly",
+       "status": "PASS",
+       "cpu_seconds": 0.555769,
+       "wall_seconds": 1.020902948002913,
+       "peak_rss_bytes": 35078144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestLoadSample.test_still_refuses_when_the_share_stays_busy",
+       "status": "PASS",
+       "cpu_seconds": 0.25225299999999995,
+       "wall_seconds": 0.36780743800045457,
+       "peak_rss_bytes": 22814720,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestMachineBusy.test_busy_test_is_run_again_and_reported",
+       "status": "PASS",
+       "cpu_seconds": 0.229545,
+       "wall_seconds": 1.4545315090072108,
+       "peak_rss_bytes": 23326720,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestMachineBusy.test_ordinary_failure_is_final_at_once",
+       "status": "PASS",
+       "cpu_seconds": 0.324866,
+       "wall_seconds": 1.130154243990546,
+       "peak_rss_bytes": 39448576,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestMachineBusy.test_retry_count_is_bounded",
+       "status": "PASS",
+       "cpu_seconds": 0.065593,
+       "wall_seconds": 0.14825355100037996,
+       "peak_rss_bytes": 22589440,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestMachineBusy.test_test_that_stays_busy_is_busy_not_pass",
+       "status": "PASS",
+       "cpu_seconds": 0.372023,
+       "wall_seconds": 2.7264825259917416,
+       "peak_rss_bytes": 28164096,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    }
+   },
+   "total_wall": 381.19387006759644,
+   "end": {
+    "time": "2026-12-11T13:01:52",
+    "loadavg": [
+     "8.85",
+     "9.35",
+     "9.17"
+    ],
+    "mem_available_gib": 15.27
+   }
+  },
+  "m2_rep2": {
+   "suite": "m2",
+   "rep": "2",
+   "commit": "4796913",
+   "start": {
+    "time": "2026-12-11T13:04:57",
+    "loadavg": [
+     "9.17",
+     "9.20",
+     "9.14"
+    ],
+    "mem_available_gib": 15.17
+   },
+   "files": {
+    "test_m2_counts": {
+     "n_ids": 10,
+     "counts": {
+      "PASS": 10
+     },
+     "rc": 0,
+     "wall": 42.09400200843811,
+     "cpu": 35.424039,
+     "sum_test_wall": 36.50145046801481,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 782.328125,
+     "load_start": [
+      "9.17",
+      "9.20",
+      "9.14"
+     ],
+     "mem_start": 15.17,
+     "tests": [
+      {
+       "id": "test_m2_counts.TestBest.test_best_known_per_case_is_the_smallest_row",
+       "status": "PASS",
+       "cpu_seconds": 2.034927,
+       "wall_seconds": 2.088526207007817,
+       "peak_rss_bytes": 252055552,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestBest.test_plaquette_best_stays_inside_one_theory",
+       "status": "PASS",
+       "cpu_seconds": 2.106007,
+       "wall_seconds": 2.2106771059916355,
+       "peak_rss_bytes": 251965440,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestBest.test_request_counts_against_the_best_known",
+       "status": "PASS",
+       "cpu_seconds": 7.568977,
+       "wall_seconds": 7.694756200013217,
+       "peak_rss_bytes": 820330496,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestBest.test_written_table",
+       "status": "PASS",
+       "cpu_seconds": 2.383816,
+       "wall_seconds": 2.432400513003813,
+       "peak_rss_bytes": 251887616,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_cases_are_those_of_the_coverage_table",
+       "status": "PASS",
+       "cpu_seconds": 3.97613,
+       "wall_seconds": 4.064986534009222,
+       "peak_rss_bytes": 813502464,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_encoding_step_rows_equal_the_count_files",
+       "status": "PASS",
+       "cpu_seconds": 2.344741,
+       "wall_seconds": 2.465394330007257,
+       "peak_rss_bytes": 252035072,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_family_counts_equal_the_stored_tables_of_the_compression_study",
+       "status": "PASS",
+       "cpu_seconds": 5.336676000000001,
+       "wall_seconds": 5.45206012899871,
+       "peak_rss_bytes": 272965632,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_family_rows_are_recounted_from_the_gate_lists",
+       "status": "PASS",
+       "cpu_seconds": 5.398397999999999,
+       "wall_seconds": 5.562483932997566,
+       "peak_rss_bytes": 272748544,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_ladder_study_counts_equal_its_stored_results",
+       "status": "PASS",
+       "cpu_seconds": 2.205515,
+       "wall_seconds": 2.324609358998714,
+       "peak_rss_bytes": 251813888,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_counts.TestRows.test_plaquette_rows_equal_the_gate_tables",
+       "status": "PASS",
+       "cpu_seconds": 2.0688519999999997,
+       "wall_seconds": 2.2055561569868587,
+       "peak_rss_bytes": 251899904,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_encoding": {
+     "n_ids": 9,
+     "counts": {
+      "PASS": 9
+     },
+     "rc": 0,
+     "wall": 6.21677041053772,
+     "cpu": 4.939807,
+     "sum_test_wall": 5.646821165981237,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 775.70703125,
+     "load_start": [
+      "9.30",
+      "9.22",
+      "9.15"
+     ],
+     "mem_start": 15.04,
+     "tests": [
+      {
+       "id": "test_m2_encoding.TestLadder.test_every_candidate_names_its_file",
+       "status": "PASS",
+       "cpu_seconds": 0.084373,
+       "wall_seconds": 0.14817673699872103,
+       "peak_rss_bytes": 27176960,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestLadder.test_made_up_tables_give_another_answer",
+       "status": "PASS",
+       "cpu_seconds": 0.085129,
+       "wall_seconds": 0.14876941600232385,
+       "peak_rss_bytes": 27365376,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestLadder.test_no_extrapolation_when_the_measured_sizes_disagree",
+       "status": "PASS",
+       "cpu_seconds": 0.089088,
+       "wall_seconds": 0.152828270001919,
+       "peak_rss_bytes": 27172864,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestLadder.test_recommendation_is_recomputed_from_the_count_files",
+       "status": "PASS",
+       "cpu_seconds": 0.10923599999999999,
+       "wall_seconds": 0.25722976599354297,
+       "peak_rss_bytes": 27205632,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestLadder.test_size_without_a_table_is_marked_extrapolated",
+       "status": "PASS",
+       "cpu_seconds": 0.094181,
+       "wall_seconds": 0.15254186298989225,
+       "peak_rss_bytes": 27242496,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestPlaquette.test_lookup_says_which_rows_share_the_theory_and_that_g2_is_not_used",
+       "status": "PASS",
+       "cpu_seconds": 2.008235,
+       "wall_seconds": 2.0855972839926835,
+       "peak_rss_bytes": 813387776,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestPlaquette.test_other_theories_are_listed_apart_and_never_compared",
+       "status": "PASS",
+       "cpu_seconds": 0.058001,
+       "wall_seconds": 0.14273213599517476,
+       "peak_rss_bytes": 23826432,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestPlaquette.test_recommendation_among_the_kogut_susskind_rows",
+       "status": "PASS",
+       "cpu_seconds": 0.064539,
+       "wall_seconds": 0.14289120299508795,
+       "peak_rss_bytes": 23814144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_encoding.TestPlaquette.test_requests_for_another_theory_are_not_covered_yet",
+       "status": "PASS",
+       "cpu_seconds": 2.347025,
+       "wall_seconds": 2.4160544910118915,
+       "peak_rss_bytes": 812982272,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_families": {
+     "n_ids": 14,
+     "counts": {
+      "PASS": 14
+     },
+     "rc": 0,
+     "wall": 88.39437961578369,
+     "cpu": 74.324231,
+     "sum_test_wall": 75.79935732101148,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 849.71875,
+     "load_start": [
+      "9.52",
+      "9.27",
+      "9.16"
+     ],
+     "mem_start": 15.22,
+     "tests": [
+      {
+       "id": "test_m2_families.TestFetch.test_fetch_copies_the_verified_family_into_the_run_folder",
+       "status": "PASS",
+       "cpu_seconds": 26.986503,
+       "wall_seconds": 27.07367043499835,
+       "peak_rss_bytes": 890994688,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestFetch.test_no_family_for_a_size_without_a_file",
+       "status": "PASS",
+       "cpu_seconds": 4.734556,
+       "wall_seconds": 4.867675179993967,
+       "peak_rss_bytes": 820367360,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestFetch.test_the_newer_cheaper_2x4_family_is_chosen_by_rule",
+       "status": "PASS",
+       "cpu_seconds": 10.990329,
+       "wall_seconds": 11.11915665899869,
+       "peak_rss_bytes": 830947328,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_contents_are_verified_not_copied_from_headers",
+       "status": "PASS",
+       "cpu_seconds": 6.565893,
+       "wall_seconds": 6.73717770499934,
+       "peak_rss_bytes": 294879232,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_every_family_file_is_listed_with_its_hash",
+       "status": "PASS",
+       "cpu_seconds": 3.41336,
+       "wall_seconds": 3.530503027999657,
+       "peak_rss_bytes": 273281024,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_file_hashes_are_those_of_the_family_note",
+       "status": "PASS",
+       "cpu_seconds": 3.361857,
+       "wall_seconds": 3.4099738410004647,
+       "peak_rss_bytes": 273326080,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_ladder_study_families_match_their_build_results",
+       "status": "PASS",
+       "cpu_seconds": 3.471411,
+       "wall_seconds": 3.542506711994065,
+       "peak_rss_bytes": 276881408,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_listing_is_deterministic",
+       "status": "PASS",
+       "cpu_seconds": 7.261926,
+       "wall_seconds": 7.359086734999437,
+       "peak_rss_bytes": 293072896,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_rules_documents_and_plaquette_archives_are_listed",
+       "status": "PASS",
+       "cpu_seconds": 3.450627,
+       "wall_seconds": 3.5925822940043872,
+       "peak_rss_bytes": 273305600,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestList.test_untracked_copies_are_marked",
+       "status": "PASS",
+       "cpu_seconds": 3.4214480000000003,
+       "wall_seconds": 3.532650155000738,
+       "peak_rss_bytes": 273158144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestVerify.test_count_that_disagrees_with_the_gates_is_found",
+       "status": "PASS",
+       "cpu_seconds": 0.14506199999999997,
+       "wall_seconds": 0.2554316490131896,
+       "peak_rss_bytes": 29335552,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestVerify.test_one_changed_gate_is_found",
+       "status": "PASS",
+       "cpu_seconds": 0.281794,
+       "wall_seconds": 0.36178377601027023,
+       "peak_rss_bytes": 30089216,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestVerify.test_sound_family_passes",
+       "status": "PASS",
+       "cpu_seconds": 0.167414,
+       "wall_seconds": 0.2607367809978314,
+       "peak_rss_bytes": 30105600,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_families.TestVerify.test_unreadable_family_is_an_error",
+       "status": "PASS",
+       "cpu_seconds": 0.072051,
+       "wall_seconds": 0.15642237100109924,
+       "peak_rss_bytes": 23707648,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_ladder": {
+     "n_ids": 17,
+     "counts": {
+      "PASS": 17
+     },
+     "rc": 0,
+     "wall": 73.81976962089539,
+     "cpu": 45.836126,
+     "sum_test_wall": 47.693189972953405,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 776.01953125,
+     "load_start": [
+      "9.85",
+      "9.43",
+      "9.23"
+     ],
+     "mem_start": 15.13,
+     "tests": [
+      {
+       "id": "test_m2_ladder.TestCounts.test_every_added_column_costs_the_same",
+       "status": "PASS",
+       "cpu_seconds": 2.227244,
+       "wall_seconds": 2.340890665000188,
+       "peak_rss_bytes": 250032128,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCounts.test_observed_savings_of_the_clean_up_pass_are_read_from_the_files",
+       "status": "PASS",
+       "cpu_seconds": 5.421004,
+       "wall_seconds": 5.541031881002709,
+       "peak_rss_bytes": 270962688,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCounts.test_sources_and_honest_labels",
+       "status": "PASS",
+       "cpu_seconds": 2.169976,
+       "wall_seconds": 2.2185287259926554,
+       "peak_rss_bytes": 249892864,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCounts.test_totals_equal_the_stored_sums",
+       "status": "PASS",
+       "cpu_seconds": 2.100894,
+       "wall_seconds": 2.216839219996473,
+       "peak_rss_bytes": 250417152,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_beyond_the_existing_geometry_code_only_the_rule_remains",
+       "status": "PASS",
+       "cpu_seconds": 2.2138539999999995,
+       "wall_seconds": 2.341439582000021,
+       "peak_rss_bytes": 813408256,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_highest_stored_stage_that_belongs_to_the_case",
+       "status": "PASS",
+       "cpu_seconds": 2.559328,
+       "wall_seconds": 2.687829435992171,
+       "peak_rss_bytes": 813293568,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_long_ladder_is_constructed_and_says_so",
+       "status": "PASS",
+       "cpu_seconds": 2.51955,
+       "wall_seconds": 2.5966820100002224,
+       "peak_rss_bytes": 813314048,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_other_coupling_is_not_constructed_either",
+       "status": "PASS",
+       "cpu_seconds": 2.4865769999999996,
+       "wall_seconds": 2.6182833759958157,
+       "peak_rss_bytes": 813715456,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_provenance_of_the_table",
+       "status": "PASS",
+       "cpu_seconds": 2.869658,
+       "wall_seconds": 2.951051516996813,
+       "peak_rss_bytes": 813518848,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_stage_6_of_the_small_ladders_rests_on_stored_circuit_verifications",
+       "status": "PASS",
+       "cpu_seconds": 11.922041,
+       "wall_seconds": 12.084474571005558,
+       "peak_rss_bytes": 813338624,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestCoverageOfConstructedLadders.test_stored_sizes_are_not_called_constructed",
+       "status": "PASS",
+       "cpu_seconds": 2.2055,
+       "wall_seconds": 2.3464521909918403,
+       "peak_rss_bytes": 813375488,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestGeometry.test_bad_lengths",
+       "status": "PASS",
+       "cpu_seconds": 0.08168199999999999,
+       "wall_seconds": 0.14968418299395125,
+       "peak_rss_bytes": 22945792,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestGeometry.test_counts_of_sites_links_plaquettes_qubits",
+       "status": "PASS",
+       "cpu_seconds": 3.3965569999999996,
+       "wall_seconds": 3.5494730890059145,
+       "peak_rss_bytes": 250159104,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestTermMap.test_2x4_maps_onto_itself",
+       "status": "PASS",
+       "cpu_seconds": 0.059505999999999996,
+       "wall_seconds": 0.1432469909923384,
+       "peak_rss_bytes": 23101440,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestTermMap.test_rule_reproduces_the_stored_maps_exactly",
+       "status": "PASS",
+       "cpu_seconds": 0.05764,
+       "wall_seconds": 0.14314990199636668,
+       "peak_rss_bytes": 23289856,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestTermMap.test_rule_reproduces_the_term_sources_written_in_the_families",
+       "status": "PASS",
+       "cpu_seconds": 3.479508,
+       "wall_seconds": 3.615535380988149,
+       "peak_rss_bytes": 250052608,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_ladder.TestTermMap.test_structure_for_any_length",
+       "status": "PASS",
+       "cpu_seconds": 0.065607,
+       "wall_seconds": 0.14859725200221874,
+       "peak_rss_bytes": 23240704,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_localcheck": {
+     "n_ids": 7,
+     "counts": {
+      "PASS": 7
+     },
+     "rc": 0,
+     "wall": 52.19964051246643,
+     "cpu": 41.3325,
+     "sum_test_wall": 42.12054149599862,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 476.484375,
+     "load_start": [
+      "9.00",
+      "9.31",
+      "9.21"
+     ],
+     "mem_start": 14.64,
+     "tests": [
+      {
+       "id": "test_m2_localcheck.TestAgainstStoredIdentity.test_2x5",
+       "status": "PASS",
+       "cpu_seconds": 5.834675,
+       "wall_seconds": 6.141924702009419,
+       "peak_rss_bytes": 494288896,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestAgainstStoredIdentity.test_2x6",
+       "status": "PASS",
+       "cpu_seconds": 7.4517180000000005,
+       "wall_seconds": 7.4520950820005964,
+       "peak_rss_bytes": 484495360,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestBeyondTheStoredSizes.test_2x7_passes_and_is_recorded",
+       "status": "PASS",
+       "cpu_seconds": 9.593537,
+       "wall_seconds": 9.41018909799459,
+       "peak_rss_bytes": 499630080,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestBeyondTheStoredSizes.test_lengths_beyond_the_geometry_code_are_not_available",
+       "status": "PASS",
+       "cpu_seconds": 0.128039,
+       "wall_seconds": 0.14395155599049758,
+       "peak_rss_bytes": 24424448,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestWrongMapFails.test_incomplete_or_malformed_map_is_refused_before_anything_runs",
+       "status": "PASS",
+       "cpu_seconds": 0.096033,
+       "wall_seconds": 0.14071160599996801,
+       "peak_rss_bytes": 23957504,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestWrongMapFails.test_source_with_another_support_fails",
+       "status": "PASS",
+       "cpu_seconds": 5.932342,
+       "wall_seconds": 6.260272002997226,
+       "peak_rss_bytes": 465641472,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_localcheck.TestWrongMapFails.test_source_with_the_opposite_sign_fails",
+       "status": "PASS",
+       "cpu_seconds": 12.296156,
+       "wall_seconds": 12.571397449006326,
+       "peak_rss_bytes": 491839488,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_registry": {
+     "n_ids": 14,
+     "counts": {
+      "PASS": 14
+     },
+     "rc": 0,
+     "wall": 2.571141481399536,
+     "cpu": 0.8147789999999999,
+     "sum_test_wall": 1.9937531849718653,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 23.0234375,
+     "load_start": [
+      "9.63",
+      "9.41",
+      "9.24"
+     ],
+     "mem_start": 14.21,
+     "tests": [
+      {
+       "id": "test_m2_registry.TestCommandRule.test_inline_code_in_any_spelling_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.059039999999999995,
+       "wall_seconds": 0.14448970499506686,
+       "peak_rss_bytes": 22278144,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestCommandRule.test_registered_tasks_still_load",
+       "status": "PASS",
+       "cpu_seconds": 0.062418999999999995,
+       "wall_seconds": 0.14235021399508696,
+       "peak_rss_bytes": 22110208,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestCommandRule.test_script_options_belong_to_the_script",
+       "status": "PASS",
+       "cpu_seconds": 0.055772,
+       "wall_seconds": 0.14495247299782932,
+       "peak_rss_bytes": 22106112,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestCommandRule.test_the_script_must_be_a_declared_input",
+       "status": "PASS",
+       "cpu_seconds": 0.053966999999999994,
+       "wall_seconds": 0.14405391398759093,
+       "peak_rss_bytes": 22241280,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestNewTaskFields.test_local_term_check_task_is_registered",
+       "status": "PASS",
+       "cpu_seconds": 0.05834999999999999,
+       "wall_seconds": 0.14484170700598042,
+       "peak_rss_bytes": 22294528,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestNewTaskFields.test_task_hash_covers_the_new_fields",
+       "status": "PASS",
+       "cpu_seconds": 0.055209999999999995,
+       "wall_seconds": 0.14350978498987388,
+       "peak_rss_bytes": 22159360,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestNewTaskFields.test_untracked_and_project_inputs_and_parameters",
+       "status": "PASS",
+       "cpu_seconds": 0.055318,
+       "wall_seconds": 0.14151508199574891,
+       "peak_rss_bytes": 22208512,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestSeedRanges.test_cv_task_states_its_two_seed_ranges_as_ranges",
+       "status": "PASS",
+       "cpu_seconds": 0.062384999999999996,
+       "wall_seconds": 0.1411561450076988,
+       "peak_rss_bytes": 23875584,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestSeedRanges.test_expand",
+       "status": "PASS",
+       "cpu_seconds": 0.053961,
+       "wall_seconds": 0.13968465599464253,
+       "peak_rss_bytes": 22118400,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestSeedRanges.test_range_form",
+       "status": "PASS",
+       "cpu_seconds": 0.047582,
+       "wall_seconds": 0.1415073800017126,
+       "peak_rss_bytes": 22269952,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestVolatileAgainstReference.test_flags_words_and_verdict_keys_are_found_at_any_depth",
+       "status": "PASS",
+       "cpu_seconds": 0.058986,
+       "wall_seconds": 0.14352573599899188,
+       "peak_rss_bytes": 22114304,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestVolatileAgainstReference.test_integers_are_not_flags",
+       "status": "PASS",
+       "cpu_seconds": 0.052792,
+       "wall_seconds": 0.14318281700252555,
+       "peak_rss_bytes": 22102016,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestVolatileAgainstReference.test_registered_tasks_hide_nothing",
+       "status": "PASS",
+       "cpu_seconds": 0.080666,
+       "wall_seconds": 0.13841745498939417,
+       "peak_rss_bytes": 24141824,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_registry.TestVolatileAgainstReference.test_run_metadata_may_be_volatile",
+       "status": "PASS",
+       "cpu_seconds": 0.058330999999999994,
+       "wall_seconds": 0.14056611600972246,
+       "peak_rss_bytes": 21999616,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_replay_fixes": {
+     "n_ids": 10,
+     "counts": {
+      "PASS": 10
+     },
+     "rc": 0,
+     "wall": 14.27001404762268,
+     "cpu": 6.558419,
+     "sum_test_wall": 12.673106957998243,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 143.89453125,
+     "load_start": [
+      "9.42",
+      "9.37",
+      "9.23"
+     ],
+     "mem_start": 13.83,
+     "tests": [
+      {
+       "id": "test_m2_replay_fixes.TestOutputThatIsAlsoAnInput.test_output_not_written_by_the_command_is_not_equal",
+       "status": "PASS",
+       "cpu_seconds": 0.130728,
+       "wall_seconds": 0.7875097849901067,
+       "peak_rss_bytes": 23920640,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestOutputThatIsAlsoAnInput.test_output_rewritten_with_the_same_content_is_equal",
+       "status": "PASS",
+       "cpu_seconds": 0.15846899999999997,
+       "wall_seconds": 0.9074906460009515,
+       "peak_rss_bytes": 23822336,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestRecordProvenance.test_real_gate_record",
+       "status": "PASS",
+       "cpu_seconds": 5.213806,
+       "wall_seconds": 5.533089705000748,
+       "peak_rss_bytes": 150884352,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestRecordProvenance.test_tiny_record_names_conductor_threads_and_machine",
+       "status": "PASS",
+       "cpu_seconds": 0.15062199999999998,
+       "wall_seconds": 0.7943177220004145,
+       "peak_rss_bytes": 24330240,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_clean_clone_reports_nothing_unusual",
+       "status": "PASS",
+       "cpu_seconds": 0.178803,
+       "wall_seconds": 0.9049666630016873,
+       "peak_rss_bytes": 24014848,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_edited_reference_in_the_folder_is_not_used",
+       "status": "PASS",
+       "cpu_seconds": 0.14765999999999999,
+       "wall_seconds": 0.8930352970055537,
+       "peak_rss_bytes": 23818240,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_explicit_reference_folder_is_named_as_such",
+       "status": "PASS",
+       "cpu_seconds": 0.16511399999999998,
+       "wall_seconds": 0.8964138709998224,
+       "peak_rss_bytes": 23830528,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestReferenceIsTheCommittedFile.test_reference_overwritten_by_the_gate_itself_cannot_make_it_pass",
+       "status": "PASS",
+       "cpu_seconds": 0.159214,
+       "wall_seconds": 0.8954918149975128,
+       "peak_rss_bytes": 23855104,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestVolatileAgainstTheReference.test_harmless_volatile_keys_still_pass",
+       "status": "PASS",
+       "cpu_seconds": 0.163101,
+       "wall_seconds": 0.9045432470011292,
+       "peak_rss_bytes": 24010752,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_replay_fixes.TestVolatileAgainstTheReference.test_pointer_whose_subtree_holds_a_flag_is_refused_before_the_run",
+       "status": "PASS",
+       "cpu_seconds": 0.090902,
+       "wall_seconds": 0.15624820700031705,
+       "peak_rss_bytes": 23670784,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_request": {
+     "n_ids": 13,
+     "counts": {
+      "PASS": 13
+     },
+     "rc": 0,
+     "wall": 95.43641710281372,
+     "cpu": 41.103448,
+     "sum_test_wall": 45.298488405998796,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 801.7578125,
+     "load_start": [
+      "9.25",
+      "9.33",
+      "9.22"
+     ],
+     "mem_start": 14.44,
+     "tests": [
+      {
+       "id": "test_m2_request.TestCommandLine.test_exit_codes",
+       "status": "PASS",
+       "cpu_seconds": 2.1120900000000002,
+       "wall_seconds": 2.2038960499921814,
+       "peak_rss_bytes": 839221248,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestCommandLine.test_one_command_runs_a_request",
+       "status": "PASS",
+       "cpu_seconds": 5.743822,
+       "wall_seconds": 6.3192061000008835,
+       "peak_rss_bytes": 840704000,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_ladder_at_jmax_one_is_not_covered_yet",
+       "status": "PASS",
+       "cpu_seconds": 4.997976,
+       "wall_seconds": 5.143119492000551,
+       "peak_rss_bytes": 820801536,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_round_trip_on_2x2",
+       "status": "PASS",
+       "cpu_seconds": 5.768981,
+       "wall_seconds": 6.3416544959909515,
+       "peak_rss_bytes": 814415872,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_static_charges_stop_where_the_table_says",
+       "status": "PASS",
+       "cpu_seconds": 4.690049,
+       "wall_seconds": 5.255865964005352,
+       "peak_rss_bytes": 820641792,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_stop_after_in_the_request_and_as_an_argument",
+       "status": "PASS",
+       "cpu_seconds": 4.812742999999999,
+       "wall_seconds": 5.9355688640062,
+       "peak_rss_bytes": 821342208,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_the_coverage_table_decides_how_far_a_request_goes",
+       "status": "PASS",
+       "cpu_seconds": 10.355703,
+       "wall_seconds": 10.97384062698984,
+       "peak_rss_bytes": 820932608,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestRun.test_unknown_observable_is_not_covered_yet",
+       "status": "PASS",
+       "cpu_seconds": 2.325792,
+       "wall_seconds": 2.421612660997198,
+       "peak_rss_bytes": 814653440,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestSchema.test_defaults_are_filled_and_stated",
+       "status": "PASS",
+       "cpu_seconds": 0.052676,
+       "wall_seconds": 0.1407030889968155,
+       "peak_rss_bytes": 23191552,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestSchema.test_error_class_is_shared_with_coverage",
+       "status": "PASS",
+       "cpu_seconds": 0.056794,
+       "wall_seconds": 0.13637450699752662,
+       "peak_rss_bytes": 23187456,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestSchema.test_malformed_request_is_an_error_not_a_guess",
+       "status": "PASS",
+       "cpu_seconds": 0.058473,
+       "wall_seconds": 0.1436337790073594,
+       "peak_rss_bytes": 23339008,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestSchema.test_request_file_must_be_clean_json",
+       "status": "PASS",
+       "cpu_seconds": 0.06052,
+       "wall_seconds": 0.14195198500237893,
+       "peak_rss_bytes": 23527424,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_request.TestSchema.test_request_hash_is_canonical",
+       "status": "PASS",
+       "cpu_seconds": 0.067829,
+       "wall_seconds": 0.14106079201155808,
+       "peak_rss_bytes": 23511040,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_stage67": {
+     "n_ids": 4,
+     "counts": {
+      "PASS": 4
+     },
+     "rc": 0,
+     "wall": 37.76943349838257,
+     "cpu": 34.561332,
+     "sum_test_wall": 35.6861299299926,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 776.828125,
+     "load_start": [
+      "8.60",
+      "9.06",
+      "9.13"
+     ],
+     "mem_start": 15.54,
+     "tests": [
+      {
+       "id": "test_m2_stage67.TestJobFiles.test_job_file_text",
+       "status": "PASS",
+       "cpu_seconds": 0.062618,
+       "wall_seconds": 0.15170555500662886,
+       "peak_rss_bytes": 22970368,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_stage67.TestJobFiles.test_prepare_writes_text_files_and_submits_nothing",
+       "status": "PASS",
+       "cpu_seconds": 0.06250599999999999,
+       "wall_seconds": 0.14230766899709124,
+       "peak_rss_bytes": 24125440,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_stage67.TestJobFiles.test_time_format",
+       "status": "PASS",
+       "cpu_seconds": 0.063153,
+       "wall_seconds": 0.1547250699950382,
+       "peak_rss_bytes": 22941696,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_stage67.TestPipelineThroughStage7.test_2x2_request_runs_its_gates_and_prepares_job_files",
+       "status": "PASS",
+       "cpu_seconds": 34.373055,
+       "wall_seconds": 35.237391635993845,
+       "peak_rss_bytes": 814563328,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_survey": {
+     "n_ids": 11,
+     "counts": {
+      "PASS": 11
+     },
+     "rc": 0,
+     "wall": 2.1886038780212402,
+     "cpu": 0.621159,
+     "sum_test_wall": 1.59950082396972,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 21.8125,
+     "load_start": [
+      "8.67",
+      "9.02",
+      "9.11"
+     ],
+     "mem_start": 16.15,
+     "tests": [
+      {
+       "id": "test_m2_survey.TestJobPlan.test_a_job_that_can_never_run_is_refused",
+       "status": "PASS",
+       "cpu_seconds": 0.056366,
+       "wall_seconds": 0.14302351999504026,
+       "peak_rss_bytes": 22347776,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestJobPlan.test_number_of_waves_against_the_optimum",
+       "status": "PASS",
+       "cpu_seconds": 0.055719,
+       "wall_seconds": 0.14348347400664352,
+       "peak_rss_bytes": 22421504,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestJobPlan.test_plan_is_first_fit_decreasing",
+       "status": "PASS",
+       "cpu_seconds": 0.056956,
+       "wall_seconds": 0.1558804410015,
+       "peak_rss_bytes": 22597632,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestJobPlan.test_plan_never_exceeds_the_cap_or_the_cores",
+       "status": "PASS",
+       "cpu_seconds": 0.058438,
+       "wall_seconds": 0.14789434999693185,
+       "peak_rss_bytes": 22511616,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_busy_cores_are_not_planned_on",
+       "status": "PASS",
+       "cpu_seconds": 0.05277,
+       "wall_seconds": 0.15145595799549483,
+       "peak_rss_bytes": 22872064,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_job_too_large_for_the_share_is_refused_not_planned",
+       "status": "PASS",
+       "cpu_seconds": 0.04951,
+       "wall_seconds": 0.1401014809962362,
+       "peak_rss_bytes": 22638592,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_jobs_already_running_take_their_part_of_the_cap",
+       "status": "PASS",
+       "cpu_seconds": 0.067788,
+       "wall_seconds": 0.1526272410119418,
+       "peak_rss_bytes": 22691840,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_plan_on_an_idle_share",
+       "status": "PASS",
+       "cpu_seconds": 0.058714999999999996,
+       "wall_seconds": 0.1451750389969675,
+       "peak_rss_bytes": 22638592,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_refuses_on_a_busy_share",
+       "status": "PASS",
+       "cpu_seconds": 0.056354,
+       "wall_seconds": 0.1409627689863555,
+       "peak_rss_bytes": 22634496,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_the_cap_and_the_cores_come_from_the_file",
+       "status": "PASS",
+       "cpu_seconds": 0.051259,
+       "wall_seconds": 0.13971077899623197,
+       "peak_rss_bytes": 22679552,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_survey.TestStageZero.test_unreadable_share_refuses",
+       "status": "PASS",
+       "cpu_seconds": 0.057284,
+       "wall_seconds": 0.1391857719863765,
+       "peak_rss_bytes": 22454272,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    },
+    "test_m2_testwrap": {
+     "n_ids": 9,
+     "counts": {
+      "PASS": 9
+     },
+     "rc": 0,
+     "wall": 9.8077974319458,
+     "cpu": 2.658316,
+     "sum_test_wall": 8.719692361017223,
+     "busy_attempts": 0,
+     "attempts_extra": 0,
+     "peak_rss_mib": 38.1796875,
+     "load_start": [
+      "8.78",
+      "9.04",
+      "9.12"
+     ],
+     "mem_start": 16.14,
+     "tests": [
+      {
+       "id": "test_m2_testwrap.TestLoadSample.test_a_busy_sample_is_never_reused",
+       "status": "PASS",
+       "cpu_seconds": 0.20324,
+       "wall_seconds": 0.4655035760079045,
+       "peak_rss_bytes": 37797888,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestLoadSample.test_an_old_sample_is_not_used",
+       "status": "PASS",
+       "cpu_seconds": 0.533876,
+       "wall_seconds": 1.0030767459975323,
+       "peak_rss_bytes": 40034304,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestLoadSample.test_every_call_starts_with_a_fresh_sample",
+       "status": "PASS",
+       "cpu_seconds": 0.206638,
+       "wall_seconds": 0.4678146390069742,
+       "peak_rss_bytes": 36855808,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestLoadSample.test_one_sample_serves_the_tests_that_follow_quickly",
+       "status": "PASS",
+       "cpu_seconds": 0.518411,
+       "wall_seconds": 1.0091436090006027,
+       "peak_rss_bytes": 36679680,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestLoadSample.test_still_refuses_when_the_share_stays_busy",
+       "status": "PASS",
+       "cpu_seconds": 0.257133,
+       "wall_seconds": 0.3626144080044469,
+       "peak_rss_bytes": 22614016,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestMachineBusy.test_busy_test_is_run_again_and_reported",
+       "status": "PASS",
+       "cpu_seconds": 0.216776,
+       "wall_seconds": 1.4310439639957622,
+       "peak_rss_bytes": 28225536,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestMachineBusy.test_ordinary_failure_is_final_at_once",
+       "status": "PASS",
+       "cpu_seconds": 0.288107,
+       "wall_seconds": 1.1073871690023225,
+       "peak_rss_bytes": 39747584,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestMachineBusy.test_retry_count_is_bounded",
+       "status": "PASS",
+       "cpu_seconds": 0.059809999999999995,
+       "wall_seconds": 0.14742838199890684,
+       "peak_rss_bytes": 22577152,
+       "attempts": 1,
+       "busy_attempts": 0
+      },
+      {
+       "id": "test_m2_testwrap.TestMachineBusy.test_test_that_stays_busy_is_busy_not_pass",
+       "status": "PASS",
+       "cpu_seconds": 0.374325,
+       "wall_seconds": 2.7256798680027714,
+       "peak_rss_bytes": 28291072,
+       "attempts": 1,
+       "busy_attempts": 0
+      }
+     ],
+     "non_pass": []
+    }
+   },
+   "total_wall": 424.78565216064453,
+   "end": {
+    "time": "2026-12-11T13:12:02",
+    "loadavg": [
+     "8.50",
+     "8.97",
+     "9.09"
+    ],
+    "mem_available_gib": 15.91
+   }
+  }
+ },
+ "requests": {
+  "requests": {
+   "2x2 (stop 7)": {
+    "rc": [
+     0,
+     0
+    ],
+    "wall": [
+     35.292144536972046,
+     33.34297561645508
+    ],
+    "cpu": [
+     34.549507,
+     32.282133
+    ],
+    "peak_proc_mib": 776.31640625,
+    "furthest": 7,
+    "stopped": "stop_after = 7: stage 8 was not asked for",
+    "load": [
+     [
+      "8.51",
+      "8.84",
+      "9.03"
+     ],
+     [
+      "9.43",
+      "9.01",
+      "9.07"
+     ]
+    ],
+    "mem": [
+     15.76,
+     15.64
+    ],
+    "end_load": [
+     [
+      "8.94",
+      "8.91",
+      "9.04"
+     ],
+     [
+      "9.28",
+      "9.03",
+      "9.08"
+     ]
+    ],
+    "end_mem": [
+     15.74,
+     15.4
+    ],
+    "jobs": [
+     [
+      [
+       "skqd.gate.L2",
+       "EQUAL",
+       3.45,
+       3.6,
+       194
+      ],
+      [
+       "skqd.gate.E2",
+       "EQUAL",
+       4.37,
+       4.48,
+       153
+      ],
+      [
+       "skqd.gate.CS",
+       "EQUAL",
+       2.55,
+       2.59,
+       583
+      ],
+      [
+       "skqd.gate.E3",
+       "EQUAL",
+       13.87,
+       13.98,
+       215
+      ]
+     ],
+     [
+      [
+       "skqd.gate.L2",
+       "EQUAL",
+       2.77,
+       2.84,
+       194
+      ],
+      [
+       "skqd.gate.E2",
+       "EQUAL",
+       4.52,
+       4.6,
+       154
+      ],
+      [
+       "skqd.gate.CS",
+       "EQUAL",
+       2.91,
+       2.98,
+       583
+      ],
+      [
+       "skqd.gate.E3",
+       "EQUAL",
+       12.86,
+       12.97,
+       217
+      ]
+     ]
+    ]
+   },
+   "2x5 (stop 7)": {
+    "rc": [
+     3,
+     3
+    ],
+    "wall": [
+     9.13286805152893,
+     8.730639219284058
+    ],
+    "cpu": [
+     8.591143,
+     8.186511999999999
+    ],
+    "peak_proc_mib": 776.359375,
+    "furthest": 5,
+    "stopped": "stage 6 FAILED: no registered task is listed for ladder-2x5 at stage 6 in stage_tasks.json",
+    "load": [
+     [
+      "8.94",
+      "8.91",
+      "9.04"
+     ],
+     [
+      "9.28",
+      "9.03",
+      "9.08"
+     ]
+    ],
+    "mem": [
+     15.74,
+     15.37
+    ],
+    "end_load": [
+     [
+      "8.88",
+      "8.89",
+      "9.04"
+     ],
+     [
+      "9.24",
+      "9.02",
+      "9.08"
+     ]
+    ],
+    "end_mem": [
+     15.82,
+     15.45
+    ],
+    "jobs": [
+     [],
+     []
+    ]
+   },
+   "2x7 (stop 5)": {
+    "rc": [
+     0,
+     0
+    ],
+    "wall": [
+     17.05949640274048,
+     17.288143157958984
+    ],
+    "cpu": [
+     16.605596,
+     16.679738
+    ],
+    "peak_proc_mib": 776.046875,
+    "furthest": 5,
+    "stopped": "stop_after = 5: stage 6 was not asked for",
+    "load": [
+     [
+      "8.88",
+      "8.89",
+      "9.04"
+     ],
+     [
+      "9.24",
+      "9.02",
+      "9.08"
+     ]
+    ],
+    "mem": [
+     15.82,
+     15.46
+    ],
+    "end_load": [
+     [
+      "9.43",
+      "9.01",
+      "9.07"
+     ],
+     [
+      "9.42",
+      "9.07",
+      "9.09"
+     ]
+    ],
+    "end_mem": [
+     15.64,
+     15.51
+    ],
+    "jobs": [
+     [
+      [
+       "skqd.check.local_terms",
+       "PASS",
+       8.24,
+       8.4,
+       475
+      ]
+     ],
+     [
+      [
+       "skqd.check.local_terms",
+       "PASS",
+       8.01,
+       8.18,
+       473
+      ]
+     ]
+    ]
+   },
+   "plaquette 1/2": {
+    "rc": [
+     3,
+     3
+    ],
+    "wall": [
+     6.223883867263794,
+     5.780167102813721
+    ],
+    "cpu": [
+     5.690023999999999,
+     5.235071
+    ],
+    "peak_proc_mib": 776.3515625,
+    "furthest": 2,
+    "stopped": "stage 3 FAILED: FamilyError: no compressed-circuit family for a 'plaquette' request (ladders only)",
+    "load": [
+     [
+      "8.47",
+      "8.85",
+      "9.04"
+     ],
+     [
+      "9.42",
+      "9.07",
+      "9.09"
+     ]
+    ],
+    "mem": [
+     16.05,
+     15.52
+    ],
+    "end_load": [
+     [
+      "8.59",
+      "8.87",
+      "9.04"
+     ],
+     [
+      "9.39",
+      "9.07",
+      "9.09"
+     ]
+    ],
+    "end_mem": [
+     15.85,
+     15.86
+    ],
+    "jobs": [
+     [],
+     []
+    ]
+   }
+  },
+  "stages": {
+   "2x2": {
+    "wall": {
+     "0": 2.936945676803589,
+     "1": 2.578152656555176,
+     "2": 6.087591052055359,
+     "3": 6.062752366065979,
+     "5": 7.640714168548584,
+     "6": 11.310874581336975,
+     "full": 34.31756007671356
+    },
+    "cpu": {
+     "0": 2.409909,
+     "1": 2.0534805,
+     "2": 5.5521425,
+     "3": 5.527008,
+     "5": 7.0966325,
+     "6": 10.349065,
+     "full": 33.41582
+    }
+   },
+   "2x5": {
+    "wall": {
+     "0": 2.9485355615615845,
+     "1": 2.6818090677261353,
+     "2": 6.052263140678406,
+     "3": 7.469495892524719,
+     "5": 9.34542989730835,
+     "full": 8.931753635406494
+    },
+    "cpu": {
+     "0": 2.425542,
+     "1": 2.1576845,
+     "2": 5.5197845,
+     "3": 6.925052,
+     "5": 8.7685845,
+     "full": 8.3888275
+    }
+   },
+   "2x7": {
+    "wall": {
+     "0": 2.722729206085205,
+     "1": 2.958330750465393,
+     "2": 5.8774493932724,
+     "3": 15.407235264778137,
+     "full": 17.17381978034973
+    },
+    "cpu": {
+     "0": 2.2017059999999997,
+     "1": 2.4340145,
+     "2": 5.3455285,
+     "3": 14.93408,
+     "full": 16.642667
+    }
+   }
+  }
+ },
+ "local_check": {
+  "commit": "4796913",
+  "start": {
+   "time": "2026-12-11T13:12:27",
+   "loadavg": [
+    "8.41",
+    "8.91",
+    "9.07"
+   ],
+   "mem_available_gib": 15.92
+  },
+  "rows": [
+   {
+    "Lx": 3,
+    "status": "PASS",
+    "n_qubits": 20,
+    "n_terms": 9,
+    "n_pass": 9,
+    "cpu_s": 2.669385,
+    "job_wall_s": 2.781530207998003,
+    "outer_wall_s": 3.418076276779175,
+    "peak_rss_mib": 240.296875,
+    "load_start": [
+     "8.41",
+     "8.91",
+     "9.07"
+    ],
+    "mem_start_gib": 15.92,
+    "max_diff": 0.0
+   },
+   {
+    "Lx": 4,
+    "status": "PASS",
+    "n_qubits": 28,
+    "n_terms": 13,
+    "n_pass": 13,
+    "cpu_s": 3.5062230000000003,
+    "job_wall_s": 3.6308547939988784,
+    "outer_wall_s": 4.185669898986816,
+    "peak_rss_mib": 408.26953125,
+    "load_start": [
+     "8.41",
+     "8.91",
+     "9.07"
+    ],
+    "mem_start_gib": 15.87,
+    "max_diff": 0.0
+   },
+   {
+    "Lx": 5,
+    "status": "PASS",
+    "n_qubits": 36,
+    "n_terms": 17,
+    "n_pass": 17,
+    "cpu_s": 5.3371580000000005,
+    "job_wall_s": 5.4440962100052275,
+    "outer_wall_s": 6.002878189086914,
+    "peak_rss_mib": 471.09375,
+    "load_start": [
+     "8.62",
+     "8.94",
+     "9.08"
+    ],
+    "mem_start_gib": 15.63,
+    "max_diff": 0.0
+   },
+   {
+    "Lx": 6,
+    "status": "PASS",
+    "n_qubits": 44,
+    "n_terms": 21,
+    "n_pass": 21,
+    "cpu_s": 6.152115,
+    "job_wall_s": 6.266966071008937,
+    "outer_wall_s": 6.81988000869751,
+    "peak_rss_mib": 460.44140625,
+    "load_start": [
+     "8.81",
+     "8.98",
+     "9.09"
+    ],
+    "mem_start_gib": 15.45,
+    "max_diff": 0.0
+   },
+   {
+    "Lx": 7,
+    "status": "PASS",
+    "n_qubits": 52,
+    "n_terms": 25,
+    "n_pass": 25,
+    "cpu_s": 7.932002,
+    "job_wall_s": 7.990038994001225,
+    "outer_wall_s": 8.546289920806885,
+    "peak_rss_mib": 474.875,
+    "load_start": [
+     "8.76",
+     "8.96",
+     "9.08"
+    ],
+    "mem_start_gib": 15.55,
+    "max_diff": 0.0
+   },
+   {
+    "Lx": 8,
+    "status": "PASS",
+    "n_qubits": 60,
+    "n_terms": 29,
+    "n_pass": 29,
+    "cpu_s": 9.758498,
+    "job_wall_s": 9.924864036991494,
+    "outer_wall_s": 10.479206800460815,
+    "peak_rss_mib": 465.92578125,
+    "load_start": [
+     "8.70",
+     "8.94",
+     "9.08"
+    ],
+    "mem_start_gib": 15.81,
+    "max_diff": 0.0
+   }
+  ],
+  "end": {
+   "time": "2026-12-11T13:13:07",
+   "loadavg": [
+    "8.66",
+    "8.93",
+    "9.07"
+   ],
+   "mem_available_gib": 15.6
+  }
+ },
+ "coverage_evidence": {
+  "commit": "4796913",
+  "start": {
+   "time": "2026-12-11T13:13:09",
+   "loadavg": [
+    "8.53",
+    "8.90",
+    "9.06"
+   ],
+   "mem_available_gib": 15.6
+  },
+  "coverage": [
+   {
+    "rc": 0,
+    "wall": 2.4808130264282227,
+    "cpu": 2.472554,
+    "maxrss_kib": 793072,
+    "stderr": "",
+    "load_start": [
+     "8.53",
+     "8.90",
+     "9.06"
+    ]
+   },
+   {
+    "rc": 0,
+    "wall": 2.6412642002105713,
+    "cpu": 2.630827,
+    "maxrss_kib": 793280,
+    "stderr": "",
+    "load_start": [
+     "8.53",
+     "8.90",
+     "9.06"
+    ]
+   },
+   {
+    "rc": 0,
+    "wall": 2.5014021396636963,
+    "cpu": 2.491361,
+    "maxrss_kib": 793220,
+    "stderr": "",
+    "load_start": [
+     "8.65",
+     "8.92",
+     "9.07"
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "rc": 0,
+    "wall": 0.04360604286193848,
+    "cpu": 0.043129999999999995,
+    "maxrss_kib": 21048,
+    "stderr": "",
+    "load_start": [
+     "8.65",
+     "8.92",
+     "9.07"
+    ]
+   },
+   {
+    "rc": 0,
+    "wall": 0.05108785629272461,
+    "cpu": 0.050255,
+    "maxrss_kib": 21084,
+    "stderr": "",
+    "load_start": [
+     "8.65",
+     "8.92",
+     "9.07"
+    ]
+   },
+   {
+    "rc": 0,
+    "wall": 0.0420842170715332,
+    "cpu": 0.041666,
+    "maxrss_kib": 21092,
+    "stderr": "",
+    "load_start": [
+     "8.65",
+     "8.92",
+     "9.07"
+    ]
+   }
+  ],
+  "end": {
+   "time": "2026-12-11T13:13:17",
+   "loadavg": [
+    "8.65",
+    "8.92",
+    "9.07"
+   ],
+   "mem_available_gib": 15.8
+  }
+ },
+ "state": {
+  "real_ledger_md5_before_after": "94330d3abb96eefc0cab9f87f07f566d (unchanged)",
+  "kernel_oom_kill_lines": "134 before, 134 after",
+  "acceptance_check": "PASS: tests/acceptance matches acceptance-v2"
+ },
+ "baseline_compared": "results/benchmarks/001-m1-baseline.json"
+}
