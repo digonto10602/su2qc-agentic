@@ -1,7 +1,7 @@
 # METHODS — su2qc-agentic
 
 Every method the conductor uses, with its definition, conventions and source. Updated by the planner only.
-Last change: 2026-12-14, with `prompts/003-m3-plan.md` (milestone 3: additions to §2, §7, §8, §10, §13; new §14–§20; numbers from `reports/research/004-m3-plan.md`). Before: 2026-12-11, with `prompts/002-m2-plan.md` (milestone 2: additions to §1, §2, §3, §5, §7; new §8–§13). Before: 2026-12-10, with `prompts/001-v1-build-plan.md` (milestone 1). Checked numbers in this file come from `reports/research/002-survey-existing-pipeline-coverage.md` §3.
+Last change: 2026-12-14, amendment A1 of `prompts/003-m3-plan.md` (owner decision: sources that were not read directly, §15 and one paragraph of §19). Before: 2026-12-14, with `prompts/003-m3-plan.md` (milestone 3: additions to §2, §7, §8, §10, §13; new §14–§20; numbers from `reports/research/004-m3-plan.md`). Before: 2026-12-11, with `prompts/002-m2-plan.md` (milestone 2: additions to §1, §2, §3, §5, §7; new §8–§13). Before: 2026-12-10, with `prompts/001-v1-build-plan.md` (milestone 1). Checked numbers in this file come from `reports/research/002-survey-existing-pipeline-coverage.md` §3.
 
 Words: the **conductor** is the plain-Python program (standard library only, no model inside) that runs the pipeline. A **task** is one registered command with its environment, inputs, outputs, seeds, cost and check. A **gate** is a script of the source repositories that writes a result file `validation/<name>.json`. A **clone** is the read-only copy of a source repository under `work/`. A **JSON Pointer** is the standard way to name one place inside a JSON document, e.g. `/criteria/3/passed` (RFC 6901, https://www.rfc-editor.org/rfc/rfc6901).
 
@@ -292,6 +292,12 @@ The stage copies; it never fetches. File name `noise_<vendor>_<YYYYMMDD>.json`, 
 $$\mathrm{freeze}(\text{clone},v)\ \text{twice}\ \Rightarrow\ \text{the same bytes}.$$
 Refused (`NoiseError`, nothing written): no `sources`, no `access_date`, no `model_inputs`, a source without a web address starting `https://` or without `accessed`, an entry naming a source that is not listed.
 
+**Sources that were not read directly (amendment A1 of plan 003, owner decision of 2026-12-14).** The first version of this section took `accessed` to be a date and nothing else. Two real sources say more: IBM `gambetta2025` has `"2026-10-21 (via search-engine snippet; the post itself was not fetched)"` and IonQ `aq64_news` has `"2026-10-21 (search result; not fetched)"` (clone at `33fed93d`). The rule is therefore:
+$$\texttt{accessed}=\texttt{YYYY-MM-DD}\ \big[\ \text{white space}\ +\ \text{remark}\ \big],\qquad \text{remark}(s)=\mathrm{strip}\big(\texttt{accessed}_s[10{:}]\big),$$
+$$\texttt{not\_fetched}=\mathrm{sorted}\,\{\,k\ :\ \text{remark}(\texttt{sources}[k])\neq\text{empty}\,\}.$$
+"Remark" is this project's own word for the text after the date. The table of sources is copied word for word, remark included; `not_fetched` is a new field of the frozen file (an empty list when no source has a remark; today `["gambetta2025"]` for IBM, `["aq64_news"]` for IonQ, `[]` for Quantinuum). It is worked out from `accessed` alone — not from source names, not from particular words. Also refused now: an `accessed` that is not a text or does not start with a date (no date, date not at the very start, another order of day–month–year, empty, or the ten characters run into a further digit). `access_date` of the file stays a plain date.
+What this does and does not say: a listed source was, by the source project's own note, not opened; the numbers that cite it were taken from a search result. The stage does not judge those numbers and does not fetch the page (it never uses the network); it makes the fact visible in the file and, through §19, on the page. Any remark puts a source on the list, so the list can be too long but not too short.
+
 ## 16. Noisy simulation (stage 10): seed, call size, and what is repeatable
 
 Source: `scripts/gate_H0_model.py` of the clone (`chunk_seed`: the seed of chunk $i$ is `seed_base` $+\,i\times$ shots per chunk; stored samples `data/hardware/H0_model/aer_echo_chunk{i}_seed{11+2000i}_2000shots.json`). Modules: `engine/stages/simulate.py`, project script `projects/su2qc-skqd/scripts/aer_split.py`. Tests: `test_m3_sim.py`. Simulator: Qiskit Aer 0.17.2, CPU, one thread; noise from the stored calibration record `data/hardware/H0_ibm_fez/calibration_20260922T1400Z.json`.
@@ -335,6 +341,7 @@ $$T=\begin{cases}\texttt{str}(v) & v \text{ a whole number, no format}\\ \texttt
 2. A text copied from a result file is written as `<span class="t" data-src data-ptr>` and equals it.
 3. Outside these elements the page holds no decimal number and no free-standing whole number, except inside names: code, links, headings, table headers, summaries and `<time>`.
 4. The explanations are prose without numbers of their own.
+5. (Amendment A1, 2026-12-14.) When the run froze a noise file (stage 9), the section of stage 9 names every source of its `not_fetched` list (§15) by rule 2: the key as a copied text with pointer `/not_fetched/<i>`, and beside it the `accessed` text of that source with pointer `/sources/<key>/accessed`, both read from the noise file of the run; a sentence in words says these sources were not read directly. No other source is shown under a `/not_fetched/` pointer. The page can be written from the report of any run, also one that ends before stage 13.
 
 `page.verify` re-reads every $F[P]$ and compares texts; a page that fails is not reported as done. The format `.0f` is refused because it would hide every digit after the point. The rule makes a hand-typed or stale number impossible to show without the verifier noticing; it does not make the *source file* right — that is the job of stages 6–12.
 

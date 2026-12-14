@@ -7,6 +7,15 @@ source file (the day the numbers were read), never today's date - so freezing tw
 number is a copy of the source file; every entry of the device table names its source by a key; every source has
 a web address and the date it was read; entries whose source is null are listed under `unsourced`.  A source
 file without sources, or naming a source it does not list, is refused.
+
+Amended 2026-12-14 (owner decision, prompts/003-m3-plan.md section 3.2, locked again as acceptance-v4).  The first
+version required `accessed` of every source to be a date and nothing else.  Two real sources of the clone carry a
+remark after the date (IBM `gambetta2025`: "... (via search-engine snippet; the post itself was not fetched)";
+IonQ `aq64_news`: "... (search result; not fetched)"), so a verbatim copy could not pass.  Rule now: `accessed`
+STARTS with the date YYYY-MM-DD; a remark after it is kept word for word; the frozen file lists the keys of the
+sources that carry a remark, sorted, under `not_fetched`, so a reader sees which sources were not read directly.
+A source whose `accessed` does not start with a date is refused.  The expected list is worked out here from the
+source file; no source key is typed in this file.
 """
 import copy
 import re
@@ -20,6 +29,20 @@ SPEC_REL = "2x4_compression_using_ai_v1/noise/data/"
 
 def devices_of(spec):
     return {k: v for k, v in spec["model_inputs"].items() if not k.startswith("_") and isinstance(v, dict)}
+
+
+DATE_FIRST = re.compile(r"^\d{4}-\d{2}-\d{2}")
+DATE_ONLY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def remark_of(accessed):
+    """The text after the date of `accessed` (the date is its first ten characters), without outer blanks."""
+    return accessed[10:].strip()
+
+
+def with_a_remark(sources):
+    """Sorted keys of the sources whose `accessed` holds more than the date: the expected `not_fetched`."""
+    return sorted(key for key, source in sources.items() if remark_of(source["accessed"]))
 
 
 def source_references(node, pointer=""):
@@ -46,6 +69,7 @@ def source_references(node, pointer=""):
 class TestFreeze(unittest.TestCase):
     def test_file_is_a_dated_copy_with_sources(self):
         N = api("stages.noise")
+        remarked = {}
         for vendor, name in VENDOR_OF_SPEC.items():
             spec = load(NOISE_SPECS / name)
             out = N.freeze(str(CLONE_SKQD), vendor, str(tmpdir(self)))
@@ -61,12 +85,53 @@ class TestFreeze(unittest.TestCase):
             self.assertEqual(doc["sources"], spec["sources"])
             for key, source in doc["sources"].items():
                 self.assertRegex(source["url"], r"^https://", (vendor, key))
-                self.assertRegex(source["accessed"], r"^\d{4}-\d{2}-\d{2}$", (vendor, key))
+                self.assertRegex(source["accessed"], DATE_FIRST, (vendor, key))      # date first; a remark may follow
+                self.assertEqual(source["accessed"], spec["sources"][key]["accessed"])  # the remark, word for word
+            want = with_a_remark(spec["sources"])
+            self.assertEqual(doc["not_fetched"], want, vendor)               # said, not hidden; sorted
+            plain = sorted(k for k, s in spec["sources"].items() if DATE_ONLY.match(s["accessed"]))
+            self.assertTrue(plain, f"premise: {vendor} has a source that was read on a plain date")
+            self.assertEqual(sorted(plain + want), sorted(spec["sources"]), "premise: date, or date and remark")
+            for key in plain:
+                self.assertNotIn(key, doc["not_fetched"], (vendor, key))
+            remarked[vendor] = want
             named, unsourced = source_references(spec["devices"])
             self.assertTrue(named)
             self.assertLessEqual(named, set(spec["sources"]), "premise: every named source exists")
             self.assertEqual(sorted(doc["unsourced"]), sorted(unsourced))    # said, not hidden
             self.assertNotIn(u.HOME_PREFIX, open(out["path"]).read())
+        self.assertTrue([v for v, keys in remarked.items() if keys], "premise: a real source carries a remark")
+        self.assertTrue([v for v, keys in remarked.items() if not keys], "premise: a real file has no remark at all")
+
+    def test_not_fetched_follows_the_remarks_of_the_source_file(self):
+        """Made-up source files: the list is worked out from `accessed`, not from the names of today's sources."""
+        N = api("stages.noise")
+
+        def frozen(vendor, spec):
+            fake = u.link_clone(self, replace={SPEC_REL + VENDOR_OF_SPEC[vendor]: u.as_bytes(spec)})
+            return load(N.freeze(fake["su2qc-skqd"], vendor, str(tmpdir(self)))["path"])
+
+        stripped = 0
+        for vendor, name in VENDOR_OF_SPEC.items():
+            spec = load(NOISE_SPECS / name)
+            keys = sorted(spec["sources"])
+            # (a) every remark removed: nothing is listed
+            bare = copy.deepcopy(spec)
+            for key in keys:
+                stripped += bare["sources"][key]["accessed"] != bare["sources"][key]["accessed"][:10]
+                bare["sources"][key]["accessed"] = bare["sources"][key]["accessed"][:10]
+            doc = frozen(vendor, bare)
+            self.assertEqual((doc["not_fetched"], doc["sources"]), ([], bare["sources"]), vendor)
+            # (b) a remark added to two sources that had none, the last key first: both listed, sorted, word for word
+            chosen = [keys[-1], keys[0]]
+            self.assertEqual(len(set(chosen)), 2, f"premise: {vendor} lists two sources")
+            more = copy.deepcopy(bare)
+            for i, key in enumerate(chosen):
+                more["sources"][key]["accessed"] += f" (made-up remark {'ab'[i]} of this test)"
+            doc = frozen(vendor, more)
+            self.assertEqual(doc["not_fetched"], sorted(chosen), vendor)
+            self.assertEqual(doc["sources"], more["sources"], vendor)
+        self.assertGreater(stripped, 0, "premise: a real remark was removed in (a)")
 
     def test_freezing_twice_gives_the_same_bytes(self):
         N = api("stages.noise")
@@ -105,6 +170,18 @@ class TestFreeze(unittest.TestCase):
         cases["a source that is named but not listed"] = copy.deepcopy(spec)
         used = sorted(source_references(spec["devices"])[0])[0]
         del cases["a source that is named but not listed"]["sources"][used]
+        day = spec["sources"][first]["accessed"]
+        self.assertRegex(day, DATE_ONLY, "premise: the source changed below is read on a plain date")
+        year, month, dd = day.split("-")
+        for label, accessed in (("access text without a date", "search result; not fetched"),
+                                ("access date not at the start", f"(search result; not fetched) {day}"),
+                                ("access date after a blank", f" {day}"),
+                                ("access date in another order", f"{dd}-{month}-{year} (not fetched)"),
+                                ("access date run into a longer number", f"{day}1"),
+                                ("access date that is not a text", int(year + month + dd)),
+                                ("empty access text", "")):
+            cases[label] = copy.deepcopy(spec)
+            cases[label]["sources"][first]["accessed"] = accessed
         for label, doc in cases.items():
             fake = u.link_clone(self, replace={SPEC_REL + name: u.as_bytes(doc)})
             target = tmpdir(self)

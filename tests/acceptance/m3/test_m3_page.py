@@ -14,6 +14,11 @@ The checker of this file (_m3util.check_page) is the tests' own, written with ht
 library; it does not call the production verifier, whose verdict is compared with it.
 Stage 12 before it NEEDS THE PHYSICS ENVIRONMENT `coding` (about 7 s of CPU); the page itself is standard
 library only.
+
+Added 2026-12-14 (owner decision, prompts/003-m3-plan.md section 3.2, locked as acceptance-v4): the page of a run
+that froze a noise file (stage 9) names every source of `not_fetched` - the sources that were not read directly -
+and quotes what the source file says about it.  Both are copied texts of the rule above (<span class="t">), so
+nothing of the rule changes; no other test of this file is changed.
 """
 import re
 import unittest
@@ -81,6 +86,41 @@ class TestPage(unittest.TestCase):
         again = tmpdir(self) / "again.html"
         made = P.write(out["report_path"], str(again), project_root=str(ROOT))
         self.assertEqual((made["sha256"], sha256_file(again)), (sha256_file(path), sha256_file(path)))
+
+
+class TestNoiseSourcesOnThePage(unittest.TestCase):
+    """Stage 9 and the page writer only: standard library, no physics environment, a few seconds."""
+
+    def test_sources_that_were_not_read_directly_are_named(self):
+        P = api("stages.page")
+        out, _ = u.run_pipeline(self, vendor_request("ibm"), first_stage=9, stop_after=9)
+        stage = out["stages"][-1]
+        self.assertEqual((stage["stage"], stage["status"]), (9, "DONE"), stage["why"])
+        noise = u.load(stage["result"]["path"])
+        listed = noise["not_fetched"]
+        self.assertTrue(listed, "premise: the IBM noise file has a source that was not read directly")
+        path = tmpdir(self) / "report.html"
+        P.write(out["report_path"], str(path), project_root=str(ROOT))
+        page, problems = u.check_page(path)
+        self.assertEqual(problems, [])
+        verdict = P.verify(str(path), project_root=str(ROOT))
+        self.assertEqual((verdict["ok"], verdict["problems"]), (True, []))
+        self.assertIn("stage-9", page.ids)
+        quoted = {(q["src"], q["ptr"]): q["text"] for q in page.quotes}
+        src = rel(stage["result"]["path"])
+        prefix = "/" + "not_fetched" + "/"
+
+        def token(key):                                              # RFC 6901
+            return key.replace("~", "~0").replace("/", "~1")
+
+        for i, key in enumerate(listed):
+            self.assertEqual(quoted.get((src, f"{prefix}{i}")), key, "a source that was not read is not named")
+            remark = noise["sources"][key]["accessed"]
+            self.assertNotRegex(remark, r"^\d{4}-\d{2}-\d{2}$", "premise: a listed source carries a remark")
+            self.assertEqual(quoted.get((src, f"/sources/{token(key)}/accessed")), remark, key)
+        for (q_src, ptr), text in quoted.items():                    # and no other source is called not fetched
+            if q_src == src and ptr.startswith(prefix):
+                self.assertIn(text, listed)
 
 
 class TestVerifier(unittest.TestCase):

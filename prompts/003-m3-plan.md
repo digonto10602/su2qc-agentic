@@ -6,7 +6,8 @@
 - Trigger: the owner said "build M3 now" (`notes/STATUS.md`, commit `32faf4f`). Milestone 2 is done (tag `milestone-2`). Nothing was escalated; this is a scheduled planner run that also resolves the notes of `reports/audits/003-m2-milestone-audit.md` (N1–N13), `reports/tests/020-m2-steps-2-4-2-6-2-7-2-8-followups.md` (N3, N4), `reports/tests/021-m2-gate-full.md` (N-a) and `reports/benchmarks/002-m2-gate.md` §5 (coverage cache).
 - Scope: **amends `prompts/001-v1-build-plan.md` for milestone 3 only** (rows 3.1–3.7). Plan 001 stays in force for milestones 4–6 with the changes of §11 below. `prompts/000-kickoff.md` wins over everything.
 - Read with: `docs/METHODS.md` (new §14–§20; additions to §2, §7, §8, §10, §13), `reports/research/004-m3-plan.md` (what was read in the clones, every probe number used here).
-- Locked tests written with this plan: `tests/acceptance/m3/` (71 tests in 9 files, appendix A). The 145 tests of `m1/` and the 118 of `m2/` are unchanged and stay locked.
+- Locked tests written with this plan: `tests/acceptance/m3/` (71 tests in 9 files as first locked, `acceptance-v3`; **73 after amendment A1**, appendix A). The 145 tests of `m1/` and the 118 of `m2/` are unchanged and stay locked.
+- **Amendment A1, 2026-12-14 (owner decision; to be locked as `acceptance-v4`).** Reason: the locked test `test_m3_noise.py::TestFreeze::test_file_is_a_dated_copy_with_sources` asked for two things that the real files cannot both give: `sources` copied word for word, and every `accessed` being a date and nothing else. Two real sources carry a remark after the date: IBM `gambetta2025` (`"2026-10-21 (via search-engine snippet; the post itself was not fetched)"`) and IonQ `aq64_news` (`"2026-10-21 (search result; not fetched)"`), both in `work/su2qc-skqd/2x4_compression_using_ai_v1/noise/data/device_specs_{ibm,ionq}.json`. This was a planner error in the test (the premise was not checked against all three files), found by Builder B at step 3.2 and reported in `notes/STATUS.md`. Owner's decision, quoted: "Planner amends the locked test: 'accessed' must START with a date; any remark is kept verbatim, and the noise file additionally lists such sources under 'not_fetched' so the HTML report shows they were not read directly. Re-lock as acceptance-v4." Changed by A1: §3.2, §3.5 (one sentence), §4 (two lines), §5 (rows 3.2, 3.2b, 3.6 and the gate total), §6 (three rows), §9 (two entries), appendix A (two new ids); tests `test_m3_noise.py` (one test changed, one added, seven refusals added) and `test_m3_page.py` (one test added, none changed); METHODS §15 and §19. No tolerance is loosened: the only relaxed assertion is the form of `accessed`, and it is paid for by a new field that makes the remark visible. Nothing else of the plan changes.
 
 Words. **Stage**: one of the 14 steps (0–13) of the kickoff's pipeline. **Vendor**: the company whose quantum computer a circuit is compiled for (IBM, Quantinuum, IonQ). **Compile** (also "transpile"): rewrite a circuit into the gates a device has. **Manifest**: the small JSON file stored beside each compiled circuit that lists its gate counts, qubits and hashes. **Shot**: one run of a circuit ending in one measured bit string; **counts**: how many shots gave each bit string. **Aer**: the simulator of the Qiskit library. **Seed**: the starting number of a pseudo-random generator. **Calibration record**: a stored file with the measured error rates of a device on one day. **Dry run**: everything is prepared and checked, nothing is sent. **Clone**: the read-only copy of a source repository under `work/`. **Equal / Exact**: the comparison rules of METHODS §1 ($|a-b|\le10^{-12}$ or $\le10^{-9}\max(|a|,|b|)$; Exact adds: every whole number and text equal). **PREPARED**: a new stage status of this plan, defined in §3.4.
 
@@ -65,6 +66,17 @@ The task records `seed_transpiler`, `optimization_level` and the thread count (`
 
 `noise_<vendor>_<YYYYMMDD>.json` in the run folder, the date being `access_date` of `2x4_compression_using_ai_v1/noise/data/device_specs_<vendor>.json`. Content: `schema`, `vendor`, `date`, `frozen_from: [{path, sha256}]`, `model_inputs` (the device entries, copied), `devices` (the table with `value` and `source` per entry, copied), `sources` (copied; each needs `url` starting `https://` and `accessed`), `unsourced` (JSON pointers of entries whose source is null), and for IBM `simulation_records: [{path, sha256}]` (the calibration record stage 10 reads). Canonical JSON text, so two freezes are byte-identical. `NoiseError` and no file when `sources`, `access_date` or `model_inputs` is missing, a source lacks `url`/`accessed`, or an entry names a source that is not listed.
 
+**Amendment A1 (2026-12-14, owner decision quoted in the header).** The field `accessed` of a source is a text of the form
+$$\texttt{accessed}=\underbrace{\texttt{YYYY-MM-DD}}_{\text{first ten characters}}\ \big[\ \text{white space}\ +\ \text{remark}\ \big],$$
+that is: the date, and then either nothing or a remark. The **remark** of a source is `accessed[10:]` with the outer blanks removed (the word "remark" is this plan's own label). Rules:
+
+1. `sources` is still copied word for word, remark included; the stage never shortens or rewrites `accessed`.
+2. The frozen file gains one field, `not_fetched`: the sorted list (Python's order of text) of the keys of the sources whose remark is not empty; `[]` when there is none. With the clone at `33fed93d` this gives `["gambetta2025"]` for IBM, `["aq64_news"]` for IonQ and `[]` for Quantinuum; the tests work the list out from the source file and never type a key. The list is derived from `accessed` only, never from the names of today's sources and never from particular words of the remark.
+3. New refusal (`NoiseError`, nothing written): an `accessed` that is not a text or does not start with a date — no date at all, a date that is not at the very start, another order of day, month and year, the empty text, or ten date characters run straight into a further digit (`2026-10-211` is a longer number, not a date). The earlier refusals (no `accessed`, no `url`, a `url` not starting `https://`, a source named but not listed, no `sources`, no `access_date`, no `model_inputs`) are unchanged. `access_date` of the file itself stays a plain date (it makes the file name).
+4. What the name promises: every source with a remark is listed as "not read directly". Both real remarks say exactly that. A future remark that says something else would also be listed; the list is then too long, never too short, and the page quotes the remark itself beside the key (§3.5), so the reader sees what it says.
+
+Planner probe of A1 (`scratch/planner/m3_not_fetched_probe.py`, this machine, 2026-12-14; `freeze` wrapped in memory, `engine/` untouched): with the rule above all 6 tests of `TestFreeze` pass; six deliberately wrong versions (the two keys typed in; reverse order; listing by the words "not fetched" instead of any remark; every source; always empty; right list but remark cut off) each fail at least one test — 6 of 6 caught.
+
 ### 3.3 Stage 10: noisy simulation
 
 Replay `skqd.gate.H0_model` (Equal to `validation/H0_model.json`), then one verifier task that calls the sampling path of `scripts/gate_H0_model.py` three times on the canary circuit `B0_ref06_k1_rep1` with the stored calibration record, on the CPU with one thread: $(s,N)$, $(s,N/2)$, $(s+N/2,N/2)$, default $s=11$ (the stored `seed_base`), $N$ even, $2\le N\le$ `MAX_SHOTS`.
@@ -89,6 +101,8 @@ A registered task with `cost = {"kind": "qpu-seconds", "max_spend": <cap_s of da
 Stage 12 replays `skqd.gate.CV_2x2_info` (counts of the device run `data/hardware/H0_2x2_ibm_kingston/counts`, 30 files) and `skqd.gate.H0_dryrun`; both must be Equal and Exact to the stored files. The result names the counts (`counts_source`) and gives `headlines: [{label, file, pointer}]`.
 
 Stage 13 writes `<run_dir>/report.html` from `report.json`, the ledger and the result files (the pipeline writes `report.json` first, then the page, verifies it, and records the hashes of both in the `pipeline.run` ledger record; the same report always gives the same page bytes). Rule: a number appears only as `<span class="n" data-src data-ptr [data-fmt]>`; its text is `str` of a whole number, `repr` of a decimal number, or `format(value, fmt)` with `fmt` matching `^\.([1-9]|1\d)[efg]$`; a copied text appears as `<span class="t" data-src data-ptr>`; elsewhere no decimal number and no free-standing whole number outside names (code, links, headings, table headers, summaries, `<time>`). One file, inline script and style only. `page.verify` re-reads every source; a page that fails is not written as `DONE`.
+
+Amendment A1 (2026-12-14): when the report has a stage-9 result, the page shows, in the section of stage 9, every key of `not_fetched` of the frozen noise file as a copied text (`<span class="t">` with `data-src` = the noise file and `data-ptr="/not_fetched/<i>"`) and beside it the `accessed` text of that source, also copied (`data-ptr="/sources/<key>/accessed"`, key escaped as RFC 6901 asks), with a sentence in words saying that these sources were not read directly. No key outside the list is shown under a `/not_fetched/` pointer. `page.write` accepts the report of any run of `pipeline.run`, also one that ends before stage 13 (the new test writes the page of a run of stage 9 alone, so it needs no physics environment).
 
 ### 3.6 Coverage cache
 
@@ -124,6 +138,8 @@ engine/stages/vendor.py  VendorError
                          stage 8 result: {"vendor","stored","rebuild","source_circuits","is_family_of_stage_3"}
 engine/stages/noise.py   NoiseError; freeze(clone, vendor, out_dir) -> {"path","sha256","vendor","date"}
                          stage 9 result: the same dictionary
+                         frozen file (A1): + "not_fetched": [source key, ...] sorted; "sources" copied with remarks;
+                                   NoiseError also for an "accessed" that does not start with YYYY-MM-DD
 engine/stages/simulate.py MAX_SHOTS; split_identity(whole, parts) -> {"holds","distance"}
                          sample_check(*, shots, seed=None, project_root, environments, runs_dir, ledger_path, ...)
                            -> {"task","status","shots","seed","identity","output","run_dir","ledger_seq","refused_by","reason"}
@@ -139,6 +155,8 @@ engine/stages/analysis.py stage 12 result: {"tasks":[...],"counts_source":{"kind
                                "headlines":[{"label","file","pointer"}]}
 engine/stages/page.py    write(report_path, out_path, *, project_root) -> {"path","sha256","n_numbers","sources"}
                          verify(page_path, *, project_root) -> {"ok","n_numbers","problems"}
+                         (A1) write() takes the report of any run, also one ending before stage 13; a stage-9
+                                   result puts the "not_fetched" keys and their "accessed" texts on the page
                          stage 13 result: {"path", ...}; the page hash is in the outputs of the pipeline.run record
 projects/su2qc-skqd/     scripts/vendor_rebuild.py, aer_split.py, hardware_dryrun.py; registry/m3_*.json;
                          stage_tasks.json (stages 10, 12); coverage_rules.json (vendor tags, stage 13)
@@ -157,14 +175,15 @@ Every step: builder → tester (mode `step`) → commit. "Unit" = unit tests the
 | 3.0d | N1 `encodings` (fetched/counted read from the family header `conventions` by a rule in `coverage_rules.json`); N5 stage-6 verdicts, both path bases, unresolved names listed; N6 margins and per-column slopes in the extrapolated answer; N7 `FamilyError` on a gate with more than two qubits; N8 stage 0 plans the local check; N9 increment computed as $N(L_x+1)-N(L_x)$; N12 generator hash includes `encoding.py`, `G2` in the ledger `parameters`; R2b code-path variables refused in a task `env` | `test_m3_fixes.TestReportNamesWhatWasUsed.test_encoding_recommended_fetched_and_counted`, `.TestStage6Verdicts` (2), `.TestSmallRepairs.test_a_task_may_not_change_where_python_finds_code`; unit tests for N6, N7, N8, N9, N12 | 40 s (gate L2 once) |
 | 3.0e | Median check (§7 P1): `recommend()` reports `median_check {n_checked, n_consistent, inconsistent}`; pipeline stage 1 is `FAILED` when a real count file is inconsistent | unit tests; all 118 m2 tests still green | 60 s |
 | 3.1 | Stage 8 (§3.1) | `test_m3_vendor` (14) | 2 min total; slowest test 70 s; 230 MiB |
-| 3.2 | Stage 9 (§3.2) | `test_m3_noise` (6) | 10 s |
+| 3.2 | Stage 9 (§3.2) | `test_m3_noise` (6 as first locked; built by Builder B before A1) | 10 s |
+| 3.2b | **A1**: `engine/stages/noise.py` writes `not_fetched` (§3.2 rules 1–4); the module text and `tests/unit/test_noise.py` say the same | `test_m3_noise` (7): the two red ones are `TestFreeze.test_file_is_a_dated_copy_with_sources` and `.test_not_fetched_follows_the_remarks_of_the_source_file`; the other five stay green | under 5 s of CPU, 40 MiB (measured: 0.07–0.9 s per test) |
 | 3.3 | Stage 10 (§3.3) | `test_m3_sim` (8) | 2 min total; slowest test 31 s; child 815 MiB |
 | 3.4 | Stage 11 (§3.4) | `test_m3_dryrun.TestWithoutSignature` (4), `.TestWithATestSignature` (1) | 20 s |
 | 3.5 | Stage 12 (§3.5) | `test_m3_analysis` (4), `test_m3_dryrun.TestAfterStage11` (1) | 40 s / 130 MiB |
-| 3.6 | Stage 13 (§3.5), coverage stage 13 `runnable` | `test_m3_page.TestPage` (4), `.TestVerifier` (1); `.TestOwnChecker` (2) is green already | 45 s |
+| 3.6 | Stage 13 (§3.5), coverage stage 13 `runnable` | `test_m3_page.TestPage` (4), `.TestVerifier` (1), **A1**: `.TestNoiseSourcesOnThePage` (1; needs 3.2b); `.TestOwnChecker` (2) is green already | 45 s (the A1 test runs stage 9 and the page writer only; stage 9 alone measured 0.9 s of CPU, the page writer is not built yet) |
 | 3.7 | Whole pipeline, command line; then the milestone gate | `test_m3_pipeline.TestWholePipeline` (4) | 80 s; slowest test 70 s |
 
-Deliberately slow tests (still inside the 2-minute, 1 GiB rule; run at every step that touches them and at the gate): `test_m3_vendor.TestRebuild.test_ibm_route_reproduces_all_28_stored_circuits` (64 s measured) and `test_m3_pipeline.TestWholePipeline.test_ibm_request_from_stage_0_to_13` (70 s estimated). No memory-kill test is added in M3. Gate order as in the global rules: tester `full` (m1 + m2 + m3 = 334 acceptance tests, unit tests, `acceptance-check`) → auditor → benchmark → tag `milestone-3`.
+Deliberately slow tests (still inside the 2-minute, 1 GiB rule; run at every step that touches them and at the gate): `test_m3_vendor.TestRebuild.test_ibm_route_reproduces_all_28_stored_circuits` (64 s measured) and `test_m3_pipeline.TestWholePipeline.test_ibm_request_from_stage_0_to_13` (70 s estimated). No memory-kill test is added in M3. Gate order as in the global rules: tester `full` (m1 + m2 + m3 = 336 acceptance tests after A1; 334 before, unit tests, `acceptance-check`) → auditor → benchmark → tag `milestone-3`.
 
 ## 6. Acceptance tests and tolerances
 
@@ -180,9 +199,13 @@ Deliberately slow tests (still inside the 2-minute, 1 GiB rule; run at every ste
 | Caller's peak memory with the cache | $<256$ MiB | 790 MiB when built in the caller, about 100 MiB after, tens of MiB when only read: a factor 3 from one side, more than 2 from the other |
 | Analysis re-run | Equal and Exact | measured in m1 (ledger seq 5–7, 9–12) |
 | Noise file | byte-identical on repeat | canonical JSON, date from the source |
+| Noise file, `sources` (A1) | every text equal to the source file, remark included | a copy; the stage has no reason to change a character |
+| Noise file, `accessed` (A1; was: a date and nothing else) | starts with `YYYY-MM-DD`; refused otherwise | owner decision of 2026-12-14: two real sources carry a remark after the date, so "date only" and "copied word for word" could not both hold. This is the only assertion of M3 that became less strict, and the remark it now lets through is listed (next row) |
+| Noise file, `not_fetched` (A1) | list equal to the sorted keys with a non-empty remark, worked out by the test from the source file; equal also on made-up files (all remarks removed → `[]`; remarks added to two other sources → those two) | whole texts, no rounding; the made-up files exclude a list typed in for today's two sources (probe: 6 of 6 wrong versions caught) |
+| Page, sources not read directly (A1) | text equality of the quoted key and of the quoted `accessed` | the copied-text rule of the page, unchanged |
 | Page numbers | text equality with `repr` / stated format | no rounding without a stated format; `.0f` is refused because it hides every digit |
 
-No tolerance of m1 or m2 is changed.
+No tolerance of m1 or m2 is changed. Amendment A1 changes no number; it replaces one text pattern of m3 (`accessed`) as the rows above state.
 
 ## 7. Open notes: resolved or deferred
 
@@ -222,6 +245,9 @@ No tolerance of m1 or m2 is changed.
 - Building the coverage table inside a process that also starts the Aer child (790 + 815 MiB).
 - Making `m` required for ladder requests (breaks locked m2 request tests); record the mass instead.
 - Changing the locked `made_up_clone` fixture.
+- (A1) "Cleaning" a source on the way into the noise file: cutting the remark off `accessed`, or rewriting it. The copy is word for word; the remark is what tells the reader the source was not read.
+- (A1) Typing the keys `gambetta2025` / `aq64_news`, or matching the words "not fetched", to fill `not_fetched`: the list follows from "any text after the date" (a locked test uses made-up remarks without those words).
+- (A1) Fetching the two pages now to "repair" the sources: stage 9 never uses the network (kickoff rule 6), and the clone is read-only.
 - Submitting a job file of milestone 2 as it is (N11).
 
 ## 10. Risks and stop conditions
@@ -231,7 +257,8 @@ No tolerance of m1 or m2 is changed.
 - If the IBM rebuild is `DIFFERENT` for a circuit, the builder names the field; if the cause is not found in one attempt, escalate to the fixer (physics check rule).
 - If the whole-pipeline test exceeds 2 minutes of CPU on an idle machine, report the per-stage times; the planner will split it, the limit is not raised.
 - Any agent that finds itself about to contact a vendor, read an `account_check*` file, write outside the project or touch `~/.ssh`: stop.
-- Stop and ask when any locked test seems wrong; never edit `tests/acceptance/`.
+- Stop and ask when any locked test seems wrong; never edit `tests/acceptance/`. (This is how amendment A1 came about: builder → coordinator → owner → planner.)
+- (A1) If a later refresh of the clone brings a source whose `accessed` has another form (for example a date followed directly by a comma), stage 9 refuses it loudly. Do not relax the pattern in the code: ask the planner.
 
 ## 11. Changes to plan 001 for later milestones
 
@@ -248,9 +275,9 @@ No tolerance of m1 or m2 is changed.
 ```
 All on the cores of `config/resources.json`, nice 10. Before the first step the coordinator runs `~/.claude/bin/acceptance-lock "prompts/003-m3-plan.md"`.
 
-## Appendix A — acceptance test ids of milestone 3 (71)
+## Appendix A — acceptance test ids of milestone 3 (73 after amendment A1; 71 as first locked)
 
-Written as `file::Class::method`; with the wrapper the id is `module.Class.method`. Generated from `pytest --collect-only` on 2026-12-14.
+Written as `file::Class::method`; with the wrapper the id is `module.Class.method`. Generated from `pytest --collect-only` on 2026-12-14; the two ids marked (A1) were added the same day by amendment A1.
 
 **`tests/acceptance/m3/test_m3_analysis.py`** (4)
 
@@ -296,21 +323,23 @@ Written as `file::Class::method`; with the wrapper the id is `module.Class.metho
 - `tests/acceptance/m3/test_m3_fixes.py::TestSmallRepairs::test_lookup_reads_a_table_whose_stage_has_no_evidence_list`
 - `tests/acceptance/m3/test_m3_fixes.py::TestSmallRepairs::test_no_empty_run_folder_after_a_request_error_in_a_stage`
 
-**`tests/acceptance/m3/test_m3_noise.py`** (6)
+**`tests/acceptance/m3/test_m3_noise.py`** (7)
 
 - `tests/acceptance/m3/test_m3_noise.py::TestFreeze::test_a_file_without_sources_is_refused`
 - `tests/acceptance/m3/test_m3_noise.py::TestFreeze::test_file_is_a_dated_copy_with_sources`
 - `tests/acceptance/m3/test_m3_noise.py::TestFreeze::test_freezing_twice_gives_the_same_bytes`
 - `tests/acceptance/m3/test_m3_noise.py::TestFreeze::test_ibm_file_names_the_calibration_record_of_the_simulation`
+- `tests/acceptance/m3/test_m3_noise.py::TestFreeze::test_not_fetched_follows_the_remarks_of_the_source_file` (A1)
 - `tests/acceptance/m3/test_m3_noise.py::TestFreeze::test_the_stage_cannot_reach_the_network`
 - `tests/acceptance/m3/test_m3_noise.py::TestStage9::test_noise_file_of_the_request_is_frozen_and_recorded`
 
-**`tests/acceptance/m3/test_m3_page.py`** (7)
+**`tests/acceptance/m3/test_m3_page.py`** (8)
 
 - `tests/acceptance/m3/test_m3_page.py::TestPage::test_every_number_is_found_in_the_file_named_beside_it`
 - `tests/acceptance/m3/test_m3_page.py::TestPage::test_headlines_of_the_analysis_are_on_the_page`
 - `tests/acceptance/m3/test_m3_page.py::TestPage::test_page_is_one_file_that_can_be_explored`
 - `tests/acceptance/m3/test_m3_page.py::TestPage::test_same_run_same_page`
+- `tests/acceptance/m3/test_m3_page.py::TestNoiseSourcesOnThePage::test_sources_that_were_not_read_directly_are_named` (A1)
 - `tests/acceptance/m3/test_m3_page.py::TestVerifier::test_bad_pages_are_refused`
 - `tests/acceptance/m3/test_m3_page.py::TestOwnChecker::test_format_rule`
 - `tests/acceptance/m3/test_m3_page.py::TestOwnChecker::test_good_and_bad_pages`
