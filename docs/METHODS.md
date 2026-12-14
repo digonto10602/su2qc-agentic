@@ -1,7 +1,7 @@
 # METHODS — su2qc-agentic
 
 Every method the conductor uses, with its definition, conventions and source. Updated by the planner only.
-Last change: 2026-12-11, with `prompts/002-m2-plan.md` (milestone 2: additions to §1, §2, §3, §5, §7; new §8–§13). Before: 2026-12-10, with `prompts/001-v1-build-plan.md` (milestone 1). Checked numbers in this file come from `reports/research/002-survey-existing-pipeline-coverage.md` §3.
+Last change: 2026-12-14, with `prompts/003-m3-plan.md` (milestone 3: additions to §2, §7, §8, §10, §13; new §14–§20; numbers from `reports/research/004-m3-plan.md`). Before: 2026-12-11, with `prompts/002-m2-plan.md` (milestone 2: additions to §1, §2, §3, §5, §7; new §8–§13). Before: 2026-12-10, with `prompts/001-v1-build-plan.md` (milestone 1). Checked numbers in this file come from `reports/research/002-survey-existing-pipeline-coverage.md` §3.
 
 Words: the **conductor** is the plain-Python program (standard library only, no model inside) that runs the pipeline. A **task** is one registered command with its environment, inputs, outputs, seeds, cost and check. A **gate** is a script of the source repositories that writes a result file `validation/<name>.json`. A **clone** is the read-only copy of a source repository under `work/`. A **JSON Pointer** is the standard way to name one place inside a JSON document, e.g. `/criteria/3/passed` (RFC 6901, https://www.rfc-editor.org/rfc/rfc6901).
 
@@ -75,6 +75,8 @@ Policy (sources: kickoff parts A and B "fixed seeds"; inventory `work/su2qc-skqd
 6. The compression search (stage 4) is the one place where different models may give different results; there the check is exact verification of every adopted circuit, not equality of the search path (kickoff E.6).
 7. **Command rule** (added 2026-12-11; replaces the literal test for `-c` of milestone 1, tester report 006 R1/R2). A task command is a list `[ "{python}", option…, script, argument… ]`: the first element is the placeholder of the named environment's interpreter; then zero or more options, each exactly one of `-B`, `-I`, `-u`, `-E`, `-s`; then the script: a relative path without `..`, ending in `.py`, that is a declared input (equal to an entry of `inputs`, `untracked_inputs` or `project_inputs`, or inside a declared input folder, compared by path components). Everything after the script belongs to the script and is not interpreted (a script may have its own `-c`). Consequences: inline code cannot be written in any spelling (`-c`, `-Ic`, `-cCODE`, `-`, `-m module`, another program such as `env`, `perl`, `node`, `uv`, a shell), and the code that runs always has a recorded hash. `{name}` inside an argument is replaced by the value of a declared integer parameter.
 8. **Flaky-replay rule** (planner's rule, 2026-12-11; from the owner's rule "never special-case a test to make it pass"). A replay is never repeated until it comes out right. Every replay is in the ledger. `REFUSED` because the machine was busy is not a verdict and may be repeated. If two replays of the same task hash, clone commit and input hashes give different verdicts (`EQUAL` and `DIFFERENT`), the task is **unstable**: the reported verdict is the worse one, the differences are kept, and the cause (an unseeded source of randomness, threads, an engine) is found before the task is used as evidence. In milestone 2 this is a procedure for the tester and the coordinator; no code enforces it yet.
+
+**Additions of milestone 3.** The compiler seed, the optimisation level and the compiler's thread count are task parameters of stage 8 (§14); the simulator seed and the call size are task parameters of stage 10 (§16). A simulator result is repeatable only for a fixed pair (seed, call size), and only on one machine.
 
 ## 3. Running a task under limits
 
@@ -159,6 +161,8 @@ Added 2026-12-11 (plan 002; tests `tests/acceptance/m2/test_m2_ladder.py`, `test
 - **Basis of a stage.** `basis: "extrapolated"`: stage 1 of a ladder size without a count table, when the rule of §10 can extrapolate. `basis: "constructed"`: stages 3 and 5 of a ladder with $L_x\ge7$ at the coupling of the stored pieces, obtained from the term map rule (§12); the answer then carries `constructed: {rule, verified: "not verified by a full check", local_check}`. Such a ladder stops before stage 6: its full circuit check is a long run that needs the owner. These states are `runnable`, never `stored`.
 - **Theory.** A request names its theory (default `kogut-susskind`); the plaquette tables also hold a quantum link model (rishon) and a fuzzy gauge theory, which have no $j_{\max}$ and state `comparable_with: []`. Every encoding of a plaquette answer says `same_theory`; requests for the other theories answer "not covered yet" in milestone 2. A coupling in a plaquette request is listed under `ignored_fields`: the plaquette gate tables do not depend on it.
 
+**Additions of milestone 3.** Evidence rules of stages 8, 10, 11 and 12 carry a `vendor` tag. A request that names a vendor keeps only that vendor's evidence (and untagged evidence); a stage left without evidence is `missing` with the words "not covered yet". A request without a vendor is answered as before. The lookup states the mass it used, `mass = {value, source}` with source `request` or `stored` (the single mass of the evidence at the requested coupling); if several stored masses fit, the request is not covered until it names one. The extrapolated stage-1 answer exists only at a coupling at which measured count tables exist. Stage 13 is `stored` where a stored page exists and `runnable` otherwise (§19). The table may be read from a cache (§20).
+
 ## 8. Requests and the pipeline
 
 Source: kickoff parts A–C. Modules: `engine/request.py`, `engine/pipeline.py`. Tests: `tests/acceptance/m2/test_m2_request.py`, `test_m2_stage67.py`.
@@ -172,6 +176,14 @@ The theory named `kogut-susskind` is the Hamiltonian lattice gauge theory of Kog
 The **pipeline** runs stage $n$ only if (a) the coverage lookup (§7) allows every stage $0..n$, (b) stage $n$ has code (milestone 2: 0, 1, 2, 3, 5, 6, 7; stage 4 is optional and reported as skipped), (c) $n\le$ `stop_after`. It stops at the first stage that fails one of these and says which. A request that the table does not cover runs nothing and answers "not covered yet" with what is missing. The report file is the returned result; one ledger record binds the request hash to the report's hash. Every task run for a request carries the request hash in its own ledger record.
 
 Stage 7 runs the registered small physics gates of the case (2x2: E2, CS, E3), stage 6 the local circuit test (2x2: L2) and prepares job files (§9). Which task belongs to which stage and case is data (`projects/su2qc-skqd/stage_tasks.json`). The method checked downstream of these stages is sample-based Krylov diagonalisation (Yu et al., "Quantum-Centric Algorithm for Sample-Based Krylov Diagonalization", arXiv:2501.09702); nothing of it is computed in milestone 2.
+
+**Additions of milestone 3.**
+
+- *Field `vendor`* (optional, no default): `ibm`, `quantinuum`, `ionq`, or other lower-case text (answered "not covered yet"). One vendor per request. Stages 8–13 run only for a request that names one; a request without it ends before stage 8 and says which field to add.
+- *Numbers.* `jmax`, `g2`, `m` are stored as decimal numbers and $-0.0$ as $0.0$, so $1$ and $1.0$ give the same `request_sha256`. Errors (exit code 2): $L_x\le0$, $g^2\le0$, $j_{\max}$ not a positive multiple of $\tfrac12$. A well-formed request the table does not cover (for example $L_x=1$) is not an error (exit code 1).
+- *Statuses.* `DONE`; `SKIPPED` (stage 4); `PREPARED` (§17: ready, waiting for the owner's signature; the pipeline goes on); `STOPPED` (the table does not allow the stage, or it allows it but no code or registered task exists for the case: "not built for this case", added to `missing`); `WAIT` (machine busy); `FAILED` (a check ran and disagreed, or a stage crashed). Exit code 3 only for `FAILED` or `WAIT`.
+- *Partial runs.* `first_stage = n` starts at stage $n$; the report then says `partial: true` and lists the stages not run. A partial run is a tool for re-doing the vendor part; it is never reported as a full run.
+- *What was used.* The report names the encoding recommended (stage 1), fetched (stage 3) and counted (stage 5) and says when they differ; the ledger record of the run carries the mass used.
 
 ## 9. Machine survey, job plan and job files (stages 0 and 6)
 
@@ -200,6 +212,8 @@ An **encoding** is a way of writing the gauge-field states into qubits. Rule: am
 - **A ladder size without a table.** If every measured size has the same winner, that winner is recommended with `basis: "extrapolated"` and the list of measured sizes; otherwise nothing is recommended (`basis: "none"`). This is an extrapolation, not a measurement; the owner may reject it (plan 002 §8 B).
 
 State of the files on 2026-12-11 (clone `33fed93d`): the spin-network encoding has the fewest CZ gates at 2x2, 2x3 and 2x4 in each of the three variants; the answer is computed from the files at every call and changes with them (the tests use made-up tables with another winner).
+
+**Additions of milestone 3.** (i) *Median check*: for every count file read, the stated median, minimum and maximum of the two-qubit gate count are recomputed from the per-seed values; `recommend()` reports `median_check = {n_checked, n_consistent, inconsistent}` and the pipeline fails stage 1 if a file is inconsistent. (ii) *Margins*: an extrapolated answer shows, for each measured size, the gap between the recommended encoding and the next one and the growth per added column of each, so the reader can judge the trend (measured today: gaps 294, 291, 284 two-qubit gates at $L_x=2,3,4$; slopes $+358,+362$ against $+355,+355$; numbers from audit report 003 N6, source `five_encodings_skqd_v1/results/counts/`).
 
 ## 11. Compression rules, families and gate counts (stages 2, 3, 5)
 
@@ -251,3 +265,82 @@ Two partial words that agree on the kept bits have the same continuations and th
 **Verification of the method itself** (planner prototype, 2026-12-11, clone `33fed93d`, $g^2=4$): at 2x5 the sweep's local code words equal the projection of the full code-word list for all 17 terms; supports, numbers of local code words and source supports equal the stored results at 2x5 and 2x6; CPU time 4.9, 5.9, 7.1, 8.8 s and peak memory 475 MiB at most for $L_x=5,6,7,8$ (the stored full check at 2x6: 92 s, 2.2 GiB).
 
 **Limits.** The source geometry code holds a code word in one 64-bit integer (62 qubits at most), so the check exists for $3\le L_x\le8$; beyond that the answer is `NOT_AVAILABLE`. The check shows that the pieces placed by the rule are the right pieces; it does not run the assembled circuit. A full check of a ladder with $L_x\ge7$ stays a long run for the owner (plan 001 §8).
+
+**Additions of milestone 3 to §13 (audit 003 N10).** The check compares local tables only; the source study's full check also assembled every term over all code words and checked closure. The local check is sufficient under two premises, both true for what the conductor constructs: (1) *locality by construction* — `local_term` uses only the bits of the support; a hopping term touches only its link and the two vertices at its ends; (2) *the parity identity of the fermion ordering* — "$n_z$ is odd iff the number of $j=\tfrac12$ fluxes at $z$ is odd", which holds for $j_{\max}=\tfrac12$ at non-static sites and fails at static sites, which are never constructed. The statement "a wrong source differs by $2\max|h|\approx1.41$" holds for hopping terms; for plaquette terms the difference is $0.5$, still far above $10^{-12}$.
+
+## 14. Vendor circuits (stage 8): stored files, rebuild, compiler seed and threads
+
+Source: plan 003 §3.1; scripts of the clone `scripts/h0_2x2_circuits.py`, `h0_ddtest_circuits.py`, `h0_compare_prep.py` (IBM route) and `scripts/quantinuum_build_circuits.py` (Quantinuum route). Modules: `engine/stages/vendor.py`, project script `projects/su2qc-skqd/scripts/vendor_rebuild.py`. Tests: `tests/acceptance/m3/test_m3_vendor.py`. Numbers: research report 004 §3.
+
+**Request field.** Stages 8–13 belong to one vendor, named by the request field `vendor` (§8). The reference of "correct" is the stored circuit set of the clone: `data/hardware/H0_2x2_prep/` (IBM) and `data/quantinuum/circuits_2x2/` (Quantinuum).
+
+**Check 1, stored files.** For every circuit $c$ of the set, with $h(\cdot)$ the SHA-256 of a file:
+$$h(\text{file}_c)=h_c^{\rm manifest}=h_c^{\rm index},$$
+and for the Quantinuum QASM text (one statement per line) the numbers of lines starting with `RZZ`, `U1q(`, `rz(`, `measure` equal `n_zz`, `n_phasedx`, `n_rz`, `n_meas` of the manifest.
+
+**Check 2, rebuild.** The circuits are compiled again in a scratch copy with the stored settings and compared with the manifests: whole numbers, gate-count tables, qubit lists and maps exactly; the two durations `T_s` and `scheduled_duration_s` by the Equal rule of §1. Settings: IBM — family seed 2, schedule `seed_transpiler` 7, as stored in each manifest; Quantinuum — `basis_gates = [rz, rx, ry, rzz]`, `coupling_map = None`, `optimization_level = 3`, `seed_transpiler = 7`, as stored in the index. The Quantinuum compiler step that follows (pytket) is not re-run; the result says so under `not_checked`.
+
+**Seed and threads.** The compiler seed, the optimisation level and the thread count (`RAYON_NUM_THREADS`) are parameters of the task and are written to the ledger (§2). Qiskit states that for a fixed seed the output of the preset pipelines must not depend on the number of threads: the same number of layout and routing trials is run whatever the thread count (Qiskit transpiler reference, section "Reproducibility of the preset pipelines", https://quantum.cloud.ibm.com/docs/en/api/qiskit/transpiler ; thread variables: https://quantum.cloud.ibm.com/docs/en/guides/configure-qiskit-local). Measured here (2026-12-14, Qiskit 2.5.2): all 28 circuits equal to the stored manifests at 1, 2 and 3 threads on the Quantinuum route and at 1 and 2 threads on the IBM route; the Quantinuum route also equal at seeds 8 and 123 (all-to-all connectivity leaves nothing for the seeded routing to choose); different at `optimization_level` 1 and 2. The negative control of the acceptance tests is therefore the optimisation level. The thread count stays recorded because the guarantee is the library's, not ours (plan 001 row 3.1 names a thread effect, "the L3 effect", seen in the source project; it was not reproduced at this size).
+
+**What these circuits are.** The stored vendor sets hold the *structured* circuits of the device run of 2026-10-02 (manifest field `circuit_family`), not the compressed family fetched at stage 3. The stage result quotes that field and sets `is_family_of_stage_3: false`.
+
+## 15. The frozen noise file (stage 9)
+
+Source: kickoff B.9; the device files of the noise study `2x4_compression_using_ai_v1/noise/data/device_specs_{ibm,quantinuum,ionq}.json` (public numbers read from the vendors' pages on the stated dates, each with its web address). Module: `engine/stages/noise.py`. Tests: `test_m3_noise.py`.
+
+The stage copies; it never fetches. File name `noise_<vendor>_<YYYYMMDD>.json`, where the date is the `access_date` of the source file (the day the numbers were read), never the day of the run. Content: the hash of the source file (`frozen_from`), the model inputs (`p1`, `p2`, readout and coherence numbers, as named in the source), the device table in which every entry is `{value, source}`, the table of sources (`url`, `accessed`), the list `unsourced` of entries whose source is null, and for IBM the calibration record that stage 10 reads (`simulation_records`, path and hash). The text is canonical JSON (§1.3), so
+$$\mathrm{freeze}(\text{clone},v)\ \text{twice}\ \Rightarrow\ \text{the same bytes}.$$
+Refused (`NoiseError`, nothing written): no `sources`, no `access_date`, no `model_inputs`, a source without a web address starting `https://` or without `accessed`, an entry naming a source that is not listed.
+
+## 16. Noisy simulation (stage 10): seed, call size, and what is repeatable
+
+Source: `scripts/gate_H0_model.py` of the clone (`chunk_seed`: the seed of chunk $i$ is `seed_base` $+\,i\times$ shots per chunk; stored samples `data/hardware/H0_model/aer_echo_chunk{i}_seed{11+2000i}_2000shots.json`). Modules: `engine/stages/simulate.py`, project script `projects/su2qc-skqd/scripts/aer_split.py`. Tests: `test_m3_sim.py`. Simulator: Qiskit Aer 0.17.2, CPU, one thread; noise from the stored calibration record `data/hardware/H0_ibm_fez/calibration_20260922T1400Z.json`.
+
+Let $c(s,N)$ be the table of counts (bit string → number of shots) of one simulator call with seed $s$ and $N$ shots. **Observed** on this machine (the planner's search of 2026-12-14 found no statement of it in Aer's documentation; it is therefore tested in every run, never assumed): shot $j$ of a call uses the seed $s+j$, so
+$$c(s,N)=c(s,N_1)+c(s+N_1,\,N-N_1),\qquad \sum_k\big|c_k(s+1,N)-c_k(s,N)\big|\le2 .$$
+Consequences: (i) a result depends on the pair (seed, call size) and both are written to the ledger; (ii) cutting a sample into calls is harmless only with the seed rule of the source script; (iii) seeds that differ by less than $N$ give overlapping samples, so independent samples need seeds at least $N$ apart. The stage runs three calls, $(s,N)$, $(s,N/2)$, $(s+N/2,N/2)$, and the conductor checks the first identity on whole numbers (`split_identity`; distance $=\sum_k|c_k^{\rm whole}-\sum_{\rm parts}c_k|$ must be 0).
+
+**Repeatability.** Same machine, same seed, same call size: every count equal (measured). Across machines the counts are *not* bit-identical: against the stored laptop sample, 8 of 200, 15 of 400 and 2 of 60 shots differ on the desktop (fraction $e\approx0.04$). The cross-machine check is therefore statistical: with $n_{\rm shared}=\sum_k\min(c_k,c_k^{\rm stored})$, require $n_{\rm shared}\ge0.8N$ at $N=200$ — 11 standard deviations ($\sqrt{Ne(1-e)}=2.8$) below the expectation 192 for the same simulation, and 4 standard deviations (about 7) above the largest value measured against independent samples (115, 117, 132). The settings (`record_fingerprint`, `backend_from_record`, `seed_transpiler`, circuit, schedule) are compared exactly.
+
+Cost measured: $5.5\,\mathrm{s}+0.065\,\mathrm{s}\times$(shots) of CPU, 815 MiB peak for any shot number. Not used as a repeatable task: `scripts/laptop_L4_aer_noise.py` (its shot number adapts to the timing).
+
+## 17. Hardware dry run and the status PREPARED (stage 11)
+
+Source: kickoff rules 6 and 7; §6 (signatures and guards); OpenSSH `ssh-keygen(1)`, options `-Y sign`, `-Y verify`. Module: `engine/stages/hardware.py`, project script `projects/su2qc-skqd/scripts/hardware_dryrun.py` (standard library). Tests: `test_m3_dryrun.py`.
+
+The stage writes a package into the run folder — the circuit list with the stored hashes, the shot plan and the cost estimate copied from `data/hardware/H0_2x2_prep/shot_plan.json`, the text of the command the owner would run, the words `PREPARED, NOT SUBMITTED` — and registers the job as a paid task (`cost.kind = "qpu-seconds"`, `max_spend` = the stored cap `cap_s`). The guard of §6 decides:
+
+| Owner signature for exactly this task | Ledger | Stage status | What ran |
+|---|---|---|---|
+| none or not valid | `REFUSED`, `refused_by: guard` | `PREPARED` | nothing |
+| valid | the dry-run record | `DONE` | the standard-library dry-run script: checks the package, writes `submitted: false` |
+
+`PREPARED` means "ready, waiting for the owner"; it is not a failure and does not end the pipeline. The report lists the stage under `prepared_not_run`, and later stages work on stored counts and say so. No code path of the conductor imports a vendor client or a network module, and the vendor submission scripts of the clone are never a task command. Account files (`account_check*`) are never read.
+
+## 18. Analysis re-run (stage 12)
+
+Source: plan 001 row 3.5; gates `scripts/gate_CV.py` and `scripts/gate_H0.py` of the clone. Module: `engine/stages/analysis.py`. Tests: `test_m3_analysis.py`.
+
+The counts are stored files (`data/hardware/H0_2x2_ibm_kingston/counts/`, 30 files of the device run of 2026-10-02, and the dry-run counts of `data/hardware/H0_dryrun/`). The registered tasks `skqd.gate.CV_2x2_info` and `skqd.gate.H0_dryrun` are replayed in a scratch copy with their recorded seeds (§5); the outputs must be Equal and Exact (§1) to `validation/CV_2x2_info.json` and `validation/H0_dryrun.json`. The method inside those gates is the source project's (sample-based Krylov diagonalisation, §8); the conductor adds nothing to it and re-derives nothing. The result names where the counts came from (`counts_source.kind = "stored"`) and lists the headline numbers as (file, JSON Pointer) pairs — never as values.
+
+## 19. The generated page (stage 13): every number is found in a named result file
+
+Source: kickoff B.13. Module: `engine/stages/page.py`. Tests: `test_m3_page.py` (with an independent checker in `_m3util.py`).
+
+One HTML file per run, self-contained (inline script and style; nothing loaded from anywhere), with sections that open and close and tables that sort and filter. Rule:
+
+1. A number is written only as `<span class="n" data-src="F" data-ptr="P" [data-fmt="f"]>T</span>`: $F$ a JSON or JSON-lines file inside the project (path relative to the project folder), $P$ a JSON Pointer (RFC 6901), and
+$$T=\begin{cases}\texttt{str}(v) & v \text{ a whole number, no format}\\ \texttt{repr}(v) & v \text{ a decimal number, no format}\\ \texttt{format}(v,f) & \text{a format } f \text{ is stated}\end{cases}\qquad v=F[P].$$
+   `repr` gives the shortest text that reads back to the same double. An allowed format is a point, 1 to 19 digits, and one of `e`, `f`, `g` (for example `.3e`).
+2. A text copied from a result file is written as `<span class="t" data-src data-ptr>` and equals it.
+3. Outside these elements the page holds no decimal number and no free-standing whole number, except inside names: code, links, headings, table headers, summaries and `<time>`.
+4. The explanations are prose without numbers of their own.
+
+`page.verify` re-reads every $F[P]$ and compares texts; a page that fails is not reported as done. The format `.0f` is refused because it would hide every digit after the point. The rule makes a hand-typed or stale number impossible to show without the verifier noticing; it does not make the *source file* right — that is the job of stages 6–12.
+
+## 20. The coverage cache
+
+Source: benchmark report 002 §5; plan 003 §3.6. Module: `engine/coverage.py` (`cache_key`, `cached`). Tests: `test_m3_cache.py`.
+
+$$\text{key}=\mathrm{SHA256}\Big(\text{rule files}\ \Vert\ \text{generator sources}\ \Vert\ \text{clone commits}\ \Vert\ \big\{(\text{path},\mathrm{SHA256}(\text{file}))\big\}_{\text{every file the rules read}}\Big).$$
+The file `coverage-<key>.json` holds `{key, table_sha256, table}`; it is written under a temporary name and renamed, so concurrent callers never read a half-written file. A hit needs the key and the table hash to match; otherwise the table is built again. The build runs in a child process (peak 790 MiB, 2.4 s of CPU, measured) and the caller reads the result (0.3 MB), so the caller's own peak stays far below the build's. `coverage.generate` never reads the cache: it stays the definition, the cache is only a copy with a proof of freshness.
