@@ -65,14 +65,16 @@ STAGE_TEXT = {
         "This stage prepares the job files of the long registered computations. A job file is plain text and is "
         "never submitted from here."),
     8: ("Vendor circuits",
-        "This stage checks the stored circuits of the hardware vendor against their hashes and rebuilds them in a "
-        "scratch copy to see whether the same compiler settings give the same circuits."),
+        "This stage checks every stored circuit file of the hardware vendor against its hash. It then compiles a "
+        "selection of the step circuits again in a scratch copy and asks whether the same compiler settings give the "
+        "same circuits. The selection is named below."),
     9: ("Noise numbers",
         "This stage freezes the dated noise numbers of the vendor into one file of the run. Sources that were not "
         "read directly are named in their own list below."),
     10: ("Noisy simulation",
-         "This stage draws a small seeded sample from the noisy simulator and compares it with the stored sample. "
-         "Splitting one seeded call into two shorter calls must give the same counts."),
+         "This stage draws a small seeded sample from the noisy simulator in three calls: one whole call and its two "
+         "halves. It checks that the whole equals the halves added together and that the settings are the stored "
+         "ones. It does not compare the counts with the stored sample."),
     11: ("Hardware dry run",
          "This stage writes the package that the owner would submit and asks the guard whether a valid signature "
          "exists. Nothing is submitted and no device is contacted."),
@@ -262,6 +264,14 @@ class _Writer:
         if n == 11 and isinstance(result, dict):
             if "status_text" in result:
                 out.append(f"<p>Package state: {self.text(rep, base + '/status_text')}</p>")
+        if n == 8 and isinstance(result, dict) and isinstance(result.get("selection"), dict):
+            sel = base + "/selection"
+            out.append(f"<p>Circuits compiled again: rule {self.text(rep, sel + '/rule')}, "
+                       f"{self.num(rep, sel + '/n_selected')} of {self.num(rep, sel + '/n_available')} "
+                       f"step circuits.</p>")
+        if n == 10 and isinstance(result, dict) and isinstance(result.get("sample"), dict) \
+                and "shots" in result["sample"]:
+            out.append(f"<p>Call size of the sample: {self.num(rep, base + '/sample/shots')} shots.</p>")
         if n == 12 and isinstance(result, dict):
             out.append(self.headline_table(i, result))
         return "".join(out)
@@ -343,6 +353,12 @@ class _Writer:
             f"<p>Furthest stage done: {furthest}. Request covered: {self.flag(rep, '/covered')}. "
             f"Partial run: {self.flag(rep, '/partial')}.</p>",
         ]
+        checks = report.get("checks")
+        if isinstance(checks, dict) and "rebuild" in checks and "sim_shots" in checks:
+            head.append("<p>Two options of the run say how much the costly checks do. Rule for the circuits compiled "
+                        f"again in stage eight: {self.text(rep, '/checks/rebuild')}. Call size of the simulator "
+                        f"sample in stage ten: {self.num(rep, '/checks/sim_shots')} shots. The default compiles two "
+                        "circuits again; asking for the rule all compiles every step circuit again.</p>")
         prepared = report.get("prepared_not_run") or []
         if prepared:
             head.append("<p>Stages prepared but not run: "

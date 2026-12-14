@@ -2,6 +2,7 @@
 (test_m3_sim.py)."""
 import json
 import unittest
+from unittest import mock
 
 from _util import ROOT, tmpdir
 from engine import registry
@@ -95,6 +96,37 @@ class TestHandlerStops(unittest.TestCase):
         self.assertEqual(out["status"], "STOPPED")
         self.assertIn("needs stage 9", out["why"])
         self.assertEqual(S.handler_stage10(self.context(None))["status"], "FAILED")
+
+
+class TestPipelineShots(unittest.TestCase):
+    def run10(self, checks):
+        tmp = tmpdir(self)
+        seen = {}
+
+        def fake_sample(**kw):
+            seen.update(kw)
+            return {"task": "t", "status": "EQUAL", "shots": kw["shots"], "seed": 11, "ledger_seq": 1,
+                    "refused_by": None, "reason": "", "identity": {"holds": True, "distance": 0}}
+
+        context = {"request": {"vendor": "ibm", "Lx": 2}, "results": {9: {"path": "x", "sha256": "y"}},
+                   "project_root": str(ROOT), "run_dir": str(tmp), "ledger_path": str(tmp / "l.jsonl"),
+                   "environments": None, "resources": None, "wait_seconds": 0, "harness": "none", "model": "none",
+                   "request_sha256": "0" * 64, "clones": None, "coverage": None}
+        if checks is not None:
+            context["checks"] = checks
+        with mock.patch.object(S, "sample_check", fake_sample), \
+                mock.patch("engine.stages.jobs._run_tasks", lambda c, n: ("DONE", "", [])):
+            return S.handler_stage10(context), seen
+
+    def test_the_call_size_is_the_option_of_the_run(self):
+        self.assertEqual(S.PIPELINE_SHOTS, 20)
+        self.assertFalse(hasattr(S, "DEFAULT_SHOTS"))
+        for checks, shots in (({"rebuild": "first_last", "sim_shots": 60}, 60), (None, S.PIPELINE_SHOTS),
+                              ({"rebuild": "all", "sim_shots": S.PIPELINE_SHOTS}, S.PIPELINE_SHOTS)):
+            out, seen = self.run10(checks)
+            self.assertEqual(out["status"], "DONE", out["why"])
+            self.assertEqual(seen["shots"], shots)
+            self.assertEqual(out["result"]["sample"]["shots"], shots)
 
 
 class TestStageTasksFile(unittest.TestCase):

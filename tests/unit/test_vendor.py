@@ -5,6 +5,7 @@ import hashlib
 import json
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from _util import ROOT, tmpdir
 from engine import registry
@@ -198,3 +199,76 @@ class TestOutputProblem(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSelectIds(unittest.TestCase):
+    def test_rules_on_made_up_names(self):
+        self.assertEqual(V.select_ids(["a", "b", "c", "d"], "first_last"), ["a", "d"])
+        self.assertEqual(V.select_ids(["d", "c", "b", "a"], "first_last"), ["d", "a"])
+        self.assertEqual(V.select_ids(["a", "b"], "first_last"), ["a", "b"])
+        self.assertEqual(V.select_ids(["a"], "first_last"), ["a"])
+        self.assertEqual(V.select_ids(["b", "c", "a"], "all"), ["b", "c", "a"])
+        self.assertEqual(V.select_ids(("b", "a"), "all"), ["b", "a"])
+
+    def test_the_input_is_not_changed(self):
+        names = ["c", "a", "b"]
+        V.select_ids(names, "first_last")
+        self.assertEqual(names, ["c", "a", "b"])
+
+    def test_empty_lists_and_other_rules_are_errors(self):
+        for ids, rule in (([], "first_last"), ([], "all"), (["a", "b"], "last"), (["a", "b"], None), (["a"], "")):
+            with self.assertRaises(V.VendorError, msg=repr((ids, rule))):
+                V.select_ids(ids, rule)
+
+    def test_the_default_rule_is_the_first_of_the_rules(self):
+        self.assertEqual((V.DEFAULT_RULE, V.RULES), ("first_last", ("first_last", "all")))
+
+
+class TestStage8Selection(unittest.TestCase):
+    """handler_stage8 on the stored Quantinuum set with the compiler run replaced by a fake: what is asked for and what
+    the result and the reason say."""
+
+    def run8(self, checks, status="EQUAL"):
+        tmp = tmpdir(self)
+        seen = {}
+
+        def fake(vendor, Lx, **kw):
+            seen.update(kw)
+            ids = kw["ids"]
+            return {"task": "t", "status": status, "ids": ids, "n_compared": len(ids), "n_equal": len(ids),
+                    "differences": [], "ledger_seq": 1, "refused_by": None, "reason": ""}
+
+        context = {"request": {"vendor": "quantinuum", "Lx": 2}, "project_root": str(ROOT), "run_dir": str(tmp),
+                   "ledger_path": str(tmp / "l.jsonl"), "environments": None, "resources": None, "wait_seconds": 0,
+                   "harness": "none", "model": "none", "request_sha256": "0" * 64, "clones": None}
+        if checks is not None:
+            context["checks"] = checks
+        with mock.patch.object(V, "rebuild_check", fake):
+            return V.handler_stage8(context), seen
+
+    def index(self):
+        folder = ROOT / "work" / "su2qc-skqd" / "data" / "quantinuum" / "circuits_2x2"
+        return list(json.loads((folder / "index.json").read_text())["circuits"])
+
+    def test_default_and_all(self):
+        steps = self.index()
+        for checks, rule, ids in (({"rebuild": "first_last", "sim_shots": 20}, "first_last", [steps[0], steps[-1]]),
+                                  ({"rebuild": "all", "sim_shots": 20}, "all", steps), (None, "first_last",
+                                                                                         [steps[0], steps[-1]])):
+            out, seen = self.run8(checks)
+            self.assertEqual(out["status"], "DONE", out["why"])
+            self.assertEqual(seen["ids"], ids)
+            self.assertEqual(out["result"]["selection"],
+                             {"rule": rule, "n_selected": len(ids), "n_available": len(steps)})
+            self.assertIn(rule, out["why"])
+            self.assertIn(f"{len(ids)} of {len(steps)} step circuits", out["why"])
+
+    def test_the_reason_of_a_failure_names_the_rule(self):
+        out, _ = self.run8({"rebuild": "first_last", "sim_shots": 20}, status="DIFFERENT")
+        self.assertEqual(out["status"], "FAILED")
+        self.assertIn("first_last", out["why"])
+
+    def test_a_rule_that_does_not_exist_stops_the_stage(self):
+        out, seen = self.run8({"rebuild": "some", "sim_shots": 20})
+        self.assertEqual(out["status"], "STOPPED")
+        self.assertNotIn("ids", seen)

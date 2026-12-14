@@ -193,7 +193,7 @@ class TestCommandExitCodes(Base):
         path.write_text(json.dumps(request))
         args = SimpleNamespace(request=str(path), runs_dir=str(self.tmp / "runs"), ledger=str(self.tmp / "ledger.jsonl"),
                                stop_after=more.get("stop_after"), first_stage=more.get("first_stage", 0), harness="none",
-                               model="none", wait_seconds=0)
+                               model="none", wait_seconds=0, rebuild="first_last", sim_shots=None)
         buffer = io.StringIO()
         with redirect_stdout(buffer):
             code = conductor.command_run(args)
@@ -212,7 +212,8 @@ class TestCommandExitCodes(Base):
         path = self.tmp / "bad.json"
         path.write_text(json.dumps(dict(ladder(2), surprise=1)))
         args = SimpleNamespace(request=str(path), runs_dir=str(self.tmp / "runs"), ledger=str(self.tmp / "ledger.jsonl"),
-                               stop_after=None, first_stage=0, harness="none", model="none", wait_seconds=0)
+                               stop_after=None, first_stage=0, harness="none", model="none", wait_seconds=0,
+                               rebuild="first_last", sim_shots=None)
         buffer = io.StringIO()
         with redirect_stdout(buffer), self.assertRaises(R.RequestError):
             conductor.command_run(args)

@@ -126,6 +126,42 @@ class TestWriteVerify(unittest.TestCase):
         self.assertFalse((self.run / "report.html").exists())
 
 
+class TestChecksOnThePage(unittest.TestCase):
+    def make(self, checks=True):
+        root = tmpdir(self)
+        run = make_project(root, stages=[
+            {"stage": 8, "status": "DONE", "why": "rule first_last",
+             "result": {"selection": {"rule": "first_last", "n_selected": 2, "n_available": 28}}},
+            {"stage": 10, "status": "DONE", "why": "identity holds", "result": {"sample": {"shots": 20}}}])
+        report = json.loads((run / "report.json").read_text())
+        if checks:
+            report["checks"] = {"rebuild": "first_last", "sim_shots": 20}
+        (run / "report.json").write_text(json.dumps(report, sort_keys=True))
+        out = run / "p.html"
+        made = P.write(str(run / "report.json"), str(out), project_root=str(root))
+        return made, out.read_text(encoding="utf-8"), root
+
+    def test_head_stage_8_and_stage_10_show_the_options_as_traced_elements(self):
+        made, text, root = self.make()
+        self.assertTrue(P.verify(str(root / "runs" / "r1" / "p.html"), project_root=str(root))["ok"])
+        src = "runs/r1/report.json"
+        for needle in (f'<span class="t" data-src="{src}" data-ptr="/checks/rebuild">first_last</span>',
+                       f'<span class="n" data-src="{src}" data-ptr="/checks/sim_shots">20</span>',
+                       f'data-ptr="/stages/0/result/selection/n_selected">2</span>',
+                       f'data-ptr="/stages/0/result/selection/n_available">28</span>',
+                       f'data-ptr="/stages/1/result/sample/shots">20</span>'):
+            self.assertIn(needle, text)
+
+    def test_no_head_sentence_without_checks_in_the_report(self):
+        _, text, _ = self.make(checks=False)
+        self.assertNotIn("/checks/", text)
+
+    def test_stage_ten_does_not_claim_a_comparison_with_the_stored_sample(self):
+        prose = P.STAGE_TEXT[10][1]
+        self.assertIn("does not compare", prose)
+        self.assertNotIn("compares it with the stored sample", prose)
+
+
 class TestVerifierCatches(unittest.TestCase):
     def setUp(self):
         self.root = tmpdir(self)

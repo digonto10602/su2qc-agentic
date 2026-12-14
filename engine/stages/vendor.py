@@ -43,6 +43,8 @@ NOT_CHECKED = {
             "scheduled_duration_s."),
 }
 MAX_THREADS = limits.MAX_CORES
+RULES = ("first_last", "all")                    # which step circuits the pipeline's stage 8 compiles again (plan 003 A2)
+DEFAULT_RULE = "first_last"
 
 
 class VendorError(Exception):
@@ -259,6 +261,22 @@ def _step_ids(vendor, folder):
     return list(index.get("circuits", [])), index
 
 
+def select_ids(step_ids, rule):
+    """The step circuits a pipeline run compiles again (plan 003 section 3.0, amendment A2).
+
+    ``step_ids`` in the order of the index file of the stored set (never sorted).  ``"all"``: every one;
+    ``"first_last"``: the first and the last, or the one when there is only one.  An empty list or another rule is a
+    ``VendorError``.  One rule for every vendor; no name is typed here."""
+    if rule not in RULES:
+        raise VendorError(f"unknown rule {rule!r} for the circuits to compile again; the rules are {list(RULES)}")
+    ids = list(step_ids)
+    if not ids:
+        raise VendorError("the stored set has no step circuit to compile again")
+    if rule == "all" or len(ids) == 1:
+        return ids
+    return [ids[0], ids[-1]]
+
+
 def _threads(threads):
     if isinstance(threads, bool) or not isinstance(threads, int) or not 1 <= threads <= MAX_THREADS:
         raise VendorError(f"threads must be a whole number 1..{MAX_THREADS}, got {threads!r}")
@@ -472,23 +490,30 @@ def handler_stage8(context):
                                             f"their manifest or index: {bad[:5]}",
                 "result": {"vendor": vendor, "stored": stored, "rebuild": None, "source_circuits": None,
                            "is_family_of_stage_3": False}}
+    rule = (context.get("checks") or {}).get("rebuild", DEFAULT_RULE)
     try:
+        _relative, folder = _set_folder(clone, vendor, Lx)
+        available, _index = _step_ids(vendor, folder)
+        selected = select_ids(available, rule)
         rebuild = rebuild_check(
             vendor, Lx, project_root=context["project_root"], environments=pipeline.environments_of(context),
-            runs_dir=os.path.join(context["run_dir"], "stage8"), ledger_path=context["ledger_path"],
+            runs_dir=os.path.join(context["run_dir"], "stage8"), ledger_path=context["ledger_path"], ids=selected,
             resources=context["resources"], wait_seconds=context["wait_seconds"], harness=context["harness"],
             model=context["model"], request_sha256=context["request_sha256"], clones=context.get("clones"))
     except VendorError as exc:
         return {"status": "STOPPED", "why": f"{pipeline.NOT_BUILT}: {exc}", "result": None}
+    selection = {"rule": rule, "n_selected": len(selected), "n_available": len(available)}
     family = _circuit_family(clone, vendor, Lx, rebuild["ids"])
-    result = {"vendor": vendor, "stored": stored, "rebuild": rebuild, "source_circuits": family,
-              "is_family_of_stage_3": False}
+    result = {"vendor": vendor, "stored": stored, "rebuild": rebuild, "selection": selection,
+              "source_circuits": family, "is_family_of_stage_3": False}
+    named = (f"rule {rule}: {selection['n_selected']} of {selection['n_available']} step circuits compiled again")
     if rebuild["status"] == "EQUAL":
         return {"status": "DONE", "why": (f"{stored['n_ok']} of {stored['n_circuits']} stored files match their "
-                                          f"hashes; {rebuild['n_equal']} of {rebuild['n_compared']} circuits "
+                                          f"hashes; {named}; {rebuild['n_equal']} of {rebuild['n_compared']} "
                                           f"rebuilt equal to the stored manifests"), "result": result}
     busy = rebuild["status"] == "REFUSED" and rebuild["refused_by"] in ("memory", "cores")
-    why = f"the rebuild ended {rebuild['status']}: {rebuild['reason'] or str(len(rebuild['differences'])) + ' stored number(s) differ'}"
+    why = (f"the rebuild ({named}) ended {rebuild['status']}: "
+           f"{rebuild['reason'] or str(len(rebuild['differences'])) + ' stored number(s) differ'}")
     return {"status": "WAIT" if busy else "FAILED", "why": why, "result": result}
 
 

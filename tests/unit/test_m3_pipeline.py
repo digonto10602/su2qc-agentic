@@ -123,7 +123,8 @@ class TestCleanStop(Base):
         path.write_text(json.dumps(request))
         args = SimpleNamespace(request=str(path), runs_dir=str(self.tmp / "runs"), ledger=str(self.tmp / "ledger.jsonl"),
                                stop_after=more.get("stop_after"), first_stage=more.get("first_stage", 0),
-                               harness="none", model="none", wait_seconds=0)
+                               harness="none", model="none", wait_seconds=0,
+                               rebuild=more.get("rebuild", "first_last"), sim_shots=more.get("sim_shots"))
         buffer = io.StringIO()
         with redirect_stdout(buffer):
             code = conductor.command_run(args)
@@ -261,6 +262,98 @@ class TestLedgerRecord(Base):
     def test_the_report_hash_uses_the_public_helper(self):
         out, record = self.record(ladder())
         self.assertEqual(record["outputs"], {"report.json": replay.sha256_file(out["report_path"])})
+
+
+class TestCheckOptions(Base):
+    """Amendment A2 (plan 003 section 3.0): ``rebuild`` and ``sim_shots`` are options of the run, checked first."""
+
+    call = TestCleanStop.call
+
+    def capture(self):
+        seen = []
+        pipeline.HANDLERS[0] = lambda context: seen.append(dict(context["checks"])) or handler(0)(context)
+        return seen
+
+    def test_the_defaults_are_recorded_in_the_context_the_report_and_the_ledger(self):
+        seen = self.capture()
+        out = self.run_pipeline(ladder(), stop_after=0)
+        expected = {"rebuild": "first_last", "sim_shots": pipeline._simulate.PIPELINE_SHOTS}
+        self.assertEqual(pipeline.REBUILD_RULES, ("first_last", "all"))
+        self.assertEqual((out["checks"], seen), (expected, [expected]))
+        self.assertEqual(json.loads(open(out["report_path"]).read())["checks"], expected)
+        led = ledger.Ledger(str(self.tmp / "ledger.jsonl"))
+        record = {e["seq"]: e["record"] for e in led.entries()}[out["ledger_seq"]]
+        self.assertEqual(record["parameters"], expected)
+
+    def test_asked_values_are_used_and_do_not_change_the_request_hash(self):
+        base = self.run_pipeline(ladder(), stop_after=0)
+        more = self.run_pipeline(ladder(), stop_after=0, rebuild="all", sim_shots=60)
+        self.assertEqual(more["checks"], {"rebuild": "all", "sim_shots": 60})
+        self.assertEqual(base["request_sha256"], more["request_sha256"])
+        self.assertNotIn("checks", more["request"])
+        top = pipeline._simulate.MAX_SHOTS
+        self.assertEqual(self.run_pipeline(ladder(), stop_after=0, sim_shots=top)["checks"]["sim_shots"], top)
+        self.assertEqual(self.run_pipeline(ladder(), stop_after=0, sim_shots=2)["checks"]["sim_shots"], 2)
+
+    def test_bad_values_are_request_errors_before_the_cache_the_folder_or_the_ledger(self):
+        top = pipeline._simulate.MAX_SHOTS
+        for bad in ("ALL", "", "last", "first_last ", None, 1, True, ["all"]):
+            with self.assertRaises(R.RequestError, msg=repr(bad)):
+                self.run_pipeline(ladder(vendor="ibm"), rebuild=bad, stop_after=0)
+        for bad in (0, 1, 21, -2, 2.0, "20", True, top + 2, top + 1, [20]):
+            with self.assertRaises(R.RequestError, msg=repr(bad)):
+                self.run_pipeline(ladder(vendor="ibm"), sim_shots=bad, stop_after=0)
+        self.assertEqual(self.cached_calls, [])
+        self.assertFalse((self.tmp / "runs").exists())
+        self.assertFalse((self.tmp / "ledger.jsonl").exists())
+
+    def test_the_options_are_checked_even_when_their_stage_is_not_asked_for(self):
+        with self.assertRaises(R.RequestError):
+            self.run_pipeline(ladder(vendor="ibm"), sim_shots=3, first_stage=9, stop_after=9)
+        self.assertEqual(self.cached_calls, [])
+
+    def test_the_command_line_passes_the_options_on(self):
+        seen = self.capture()
+        code, report = self.call(ladder(), stop_after=0, rebuild="all", sim_shots=60)
+        self.assertEqual((code, report["checks"], seen), (0, {"rebuild": "all", "sim_shots": 60}, [report["checks"]]))
+
+    def test_the_parser_has_the_flags_and_their_defaults(self):
+        args = conductor.build_parser().parse_args(["run", "r.json"])
+        self.assertEqual((args.rebuild, args.sim_shots), ("first_last", None))
+        args = conductor.build_parser().parse_args(["run", "r.json", "--rebuild", "all", "--sim-shots", "60"])
+        self.assertEqual((args.rebuild, args.sim_shots), ("all", 60))
+
+
+class TestEncodingWords(unittest.TestCase):
+    def test_an_encoding_a_source_does_not_state_is_said_to_be_not_stated(self):
+        stated = "not stated in the family header"
+        out = pipeline._encodings({1: {"recommended": "spinnet"}, 3: {"encoding": stated}, 5: {"encoding": stated}})
+        self.assertEqual(out["kind"], "unstated")
+        self.assertIn(stated, out["note"])
+        self.assertIn("is not stated for the circuits fetched at stage 3 and for the gates counted at stage 5",
+                      out["note"])
+        self.assertNotIn("different", out["note"])
+        self.assertNotIn("are in not stated", out["note"])
+        one = pipeline._encodings({1: {"recommended": "a"}, 3: {"encoding": "b"}, 5: {"encoding": "not stated"}})
+        self.assertIn("is not stated for the gates counted at stage 5, so", one["note"])
+        self.assertEqual(pipeline._encodings({1: {"recommended": "a"}, 3: {"encoding": "b"},
+                                              5: {"encoding": "c"}})["kind"], "differ")
+        self.assertEqual(pipeline._encodings({1: {"recommended": "a"}, 3: {"encoding": "a"},
+                                              5: {"encoding": "a"}})["kind"], "same")
+        self.assertEqual(pipeline._encodings({1: {"recommended": "a"}})["kind"], "incomplete")
+
+
+
+class TestEncodingAnswer(Base):
+    def test_the_answer_says_not_stated_when_the_header_does_not_state_the_encoding(self):
+        pipeline.HANDLERS[1] = lambda c: {"status": "DONE", "why": "x", "result": {"recommended": "spinnet"}}
+        pipeline.HANDLERS[3] = lambda c: {"status": "DONE", "why": "x", "result": {"encoding": "not stated in the family header"}}
+        pipeline.HANDLERS[5] = lambda c: {"status": "DONE", "why": "x", "result": {"encoding": "not stated"}}
+        out = self.run_pipeline(ladder(), stop_after=5)
+        self.assertEqual(out["encodings"]["kind"], "unstated")
+        self.assertIn(out["encodings"]["note"], out["answer"])
+        self.assertIn("not stated", out["answer"])
+        self.assertNotIn("different", out["answer"])
 
 
 if __name__ == "__main__":

@@ -612,7 +612,9 @@ def generate(project_root, clones=None):
 
 # ------------------------------------------------------------------------------------------------- the cache
 CACHE_PREFIX = "coverage-"
-_GENERATOR_SOURCES = ("engine/coverage.py", "engine/stages/encoding.py")      # the code the table is computed with
+# the code the table is computed with: this file and every engine module it imports (also the one imported inside a
+# function, ``stages.jobs``); a change in any of them changes the cache key and ``generator_sources`` (audit N-T1)
+_GENERATOR_SOURCES = ("engine/coverage.py", "engine/compare.py", "engine/stages/encoding.py", "engine/stages/jobs.py")
 _WHOLE_FOLDER_KINDS = ("header-listed-files", "json-items")      # these rules read files named inside other files
 _PLACEHOLDER = re.compile(r"\{[A-Za-z_]+\}")
 

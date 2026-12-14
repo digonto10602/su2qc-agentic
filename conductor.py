@@ -11,8 +11,8 @@ message on standard error):
     replay TASK [--runs-dir DIR] [--ledger FILE] [--wait-seconds S]
     coverage [--out DIR]
     lookup REQUEST.json
-    run REQUEST.json [--runs-dir D] [--ledger F] [--stop-after N] [--first-stage N] [--harness H] [--model M]
-        [--wait-seconds S]
+    run REQUEST.json [--runs-dir D] [--ledger F] [--stop-after N] [--first-stage N] [--rebuild first_last|all]
+        [--sim-shots N] [--harness H] [--model M] [--wait-seconds S]
     evidence [--ledger FILE] [--out DIR] [--anchor-seq N --anchor-hash H [--anchor-source TEXT]]
     test2m [--start-dir DIR] [--cores N] [--busy-retries N] ID...
 
@@ -22,8 +22,11 @@ Implemented: ``test2m`` (step 1.2), ``compare`` (1.3), ``replay`` (1.8), ``cover
 stage ``FAILED`` or ``WAIT`` (a clean ``STOPPED``, for a stage the table allows but nothing is built for, is 0);
 1 = "not covered yet"; 2 = error (``RequestError: ...`` on standard error, nothing on standard output; for example
 ``Lx`` not above 0, ``g2`` not above 0, ``jmax`` not a positive multiple of 1/2); 3 = a stage ``FAILED`` or ``WAIT``.
-``--first-stage N`` starts at stage N (a partial run, said in the report).  ``lookup`` and ``run`` keep the coverage
-table in a cache (``runs/_cache`` for ``lookup``, ``<runs-dir>/_cache`` for ``run``); ``coverage`` always builds it.
+``--first-stage N`` starts at stage N (a partial run, said in the report).  ``--rebuild`` (which step circuits
+stage 8 compiles again: the first and the last, or all) and ``--sim-shots`` (the call size of the three seeded calls
+of stage 10) are options of the run, not of the request; the report's ``checks`` and the ledger record's
+``parameters`` say what was used; a value outside the table is an error (exit code 2) before anything is written.
+``lookup`` and ``run`` keep the coverage table in a cache (``runs/_cache`` for ``lookup``, ``<runs-dir>/_cache`` for ``run``); ``coverage`` always builds it.
 ``evidence`` (1.10) writes ``results/replay/m1-replay.{md,json}`` from the ledger; exit 0 only if the ledger chain
 verifies (against the external anchor ``--anchor-seq/--anchor-hash`` if given: a head recorded outside the ledger,
 the only way a cut tail is detected), the latest entry of every task is EQUAL and no earlier entry with the same
@@ -69,6 +72,10 @@ def build_parser():
     p.add_argument("--stop-after", type=int, default=None, metavar="N", help="last stage to run (0..13)")
     p.add_argument("--first-stage", type=int, default=0, metavar="N",
                    help="stage to start at (0..13, not 4); the report then says partial")
+    p.add_argument("--rebuild", default="first_last", metavar="RULE",
+                   help="which step circuits stage 8 compiles again: first_last (default) or all")
+    p.add_argument("--sim-shots", type=int, default=None, metavar="N",
+                   help="call size of the three seeded simulator calls of stage 10 (even; default 20)")
     p.add_argument("--harness", default="none")
     p.add_argument("--model", default="none")
     p.add_argument("--wait-seconds", type=float, default=600)
@@ -165,7 +172,8 @@ def command_run(args):
     validated = request.load(args.request)            # a bad request is an error before anything is written
     result = pipeline.run(validated, project_root=ROOT, runs_dir=args.runs_dir, ledger_path=args.ledger,
                           stop_after=args.stop_after, first_stage=args.first_stage, harness=args.harness,
-                          model=args.model, wait_seconds=args.wait_seconds)
+                          model=args.model, wait_seconds=args.wait_seconds, rebuild=args.rebuild,
+                          sim_shots=args.sim_shots)
     print(json.dumps(result, indent=1))
     if not result["covered"]:
         return 1

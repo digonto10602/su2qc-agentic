@@ -201,10 +201,57 @@ class TestN12Provenance(unittest.TestCase):
     def test_the_table_names_every_source_file_of_the_generator(self):
         import hashlib
         table = coverage.cached(str(ROOT), cache_dir=str(ROOT / "scratch" / "unit-tests" / "_cache"))["table"]
-        self.assertEqual({s["path"] for s in table["generator_sources"]}, {"engine/coverage.py", "engine/stages/encoding.py"})
+        self.assertEqual({s["path"] for s in table["generator_sources"]}, set(coverage._GENERATOR_SOURCES))
         for source in table["generator_sources"]:
             self.assertEqual(source["sha256"], hashlib.sha256((ROOT / source["path"]).read_bytes()).hexdigest())
         self.assertEqual(table["generator"]["path"], "engine/coverage.py")           # unchanged (locked in m2)
+
+    def test_the_cache_key_follows_every_engine_module_the_generator_imports(self):
+        """Audit N-T1: the key must change when ``engine/stages/jobs.py`` (imported inside ``coverage._verdict``) or any
+        other module of the build path changes; checked on a scratch copy of ``engine/``, never on the real files."""
+        import ast
+        import os
+        import shutil
+        import subprocess
+        import sys
+        listed = set(coverage._GENERATOR_SOURCES)
+        tree = ast.parse((ROOT / "engine" / "coverage.py").read_text())
+        wanted = set()
+        for node in ast.walk(tree):                           # every relative import of coverage.py, also inside functions
+            if isinstance(node, ast.ImportFrom) and node.level == 1:
+                for alias in node.names:
+                    base = ("engine/" + node.module.replace(".", "/") + "/") if node.module else "engine/"
+                    wanted.add(base + alias.name + ".py")
+        self.assertEqual(wanted - listed, set())
+        self.assertIn("engine/stages/jobs.py", listed)
+        self.assertEqual(coverage._GENERATOR_SOURCES[0], "engine/coverage.py")
+
+        project = tmpdir(self)
+        (project / "projects" / "x" / "registry").mkdir(parents=True)
+        (project / "projects" / "x" / "coverage_rules.json").write_text(json.dumps({"schema": 1, "repo": "x"}))
+        copy = tmpdir(self) / "copy"
+        shutil.copytree(ROOT / "engine", copy / "engine", ignore=shutil.ignore_patterns("__pycache__"))
+        code = ("import sys; sys.path.insert(0, sys.argv[1]); from engine import coverage; "
+                "print(coverage.cache_key(sys.argv[2]))")
+
+        def key():
+            done = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(copy), str(project)],
+                                  capture_output=True, text=True, env={"PATH": os.environ.get("PATH", "")})
+            self.assertEqual(done.returncode, 0, done.stderr[-400:])
+            return done.stdout.strip()
+
+        base = key()
+        self.assertEqual(key(), base)
+        for relative in sorted(listed):
+            path = copy.joinpath(*relative.split("/"))
+            original = path.read_text()
+            path.write_text(original + "\n# edited\n")
+            self.assertNotEqual(key(), base, relative)
+            path.write_text(original)
+            self.assertEqual(key(), base, relative)
+        other = copy / "engine" / "limits.py"                 # a module the build path does not import: no effect
+        other.write_text(other.read_text() + "\n# edited\n")
+        self.assertEqual(key(), base)
 
     def test_a_script_constant_is_read_from_the_script_text(self):
         root = tmpdir(self)

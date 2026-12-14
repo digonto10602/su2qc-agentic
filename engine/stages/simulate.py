@@ -22,7 +22,7 @@ TASK = "skqd.sim.aer_split"
 REQUEST_VENDORS = ("ibm",)                       # vendors with a stored calibration record to simulate
 MAX_SHOTS = 600                                  # the task's parameter bound; 2 x shots drawn, about 84 s of CPU
 MAX_SEED = 2147483000
-DEFAULT_SHOTS = 200                              # the pipeline's sample size (the acceptance bound is stated at 200)
+PIPELINE_SHOTS = 20                              # the pipeline's default call size N (plan 003 section 3.3, amendment A2)
 OUTPUT_FILE = "aer_split.json"
 SAMPLE_DIR = os.path.join("data", "hardware", "H0_model")
 SAMPLE_GLOB = "aer_*_chunk*_seed*_*shots.json"
@@ -220,8 +220,9 @@ def handler_stage10(context):
     if status != "DONE":                       # STOPPED (no task listed), WAIT (machine busy) or FAILED
         return {"status": status, "why": why, "result": None}
     runs_dir = os.path.join(context["run_dir"], "stage10")
+    shots = (context.get("checks") or {}).get("sim_shots", PIPELINE_SHOTS)
     sample = sample_check(
-        shots=DEFAULT_SHOTS, project_root=context["project_root"], environments=environments, runs_dir=runs_dir,
+        shots=shots, project_root=context["project_root"], environments=environments, runs_dir=runs_dir,
         ledger_path=context["ledger_path"], resources=context["resources"], wait_seconds=context["wait_seconds"],
         harness=context["harness"], model=context["model"], request_sha256=context["request_sha256"],
         clones=context.get("clones"))

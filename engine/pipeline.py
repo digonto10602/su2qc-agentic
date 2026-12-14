@@ -33,7 +33,9 @@ OPTIONAL_STAGE = 4                       # the model search: optional (kickoff E
 HANDLERS = {}                            # stage number -> handler; filled by the steps 2.2 .. 2.6
 LAST_STAGE = 13
 FIRST_VENDOR_STAGE = 8                   # stages 8..13 are about one vendor's device and need the request field vendor
+NOT_STATED = "not stated"                # the start of an encoding name that a source does not give
 NOT_BUILT = "not built for this case"    # the start of the reason of a STOPPED stage that has no code for the case
+REBUILD_RULES = ("first_last", "all")    # which step circuits stage 8 compiles again (plan 003 section 3.0, amendment A2)
 CONTINUING = ("DONE", "PREPARED")        # statuses after which the next stage runs
 STAGE_NAMES = {0: "survey", 1: "encoding", 2: "families", 3: "circuits", 4: "model search", 5: "counts",
                6: "local tests and job files", 7: "small physics gates", 8: "vendor circuits", 9: "noise file",
@@ -84,6 +86,21 @@ def _first_stage(argument, limit):
     return argument
 
 
+def _checks(rebuild, sim_shots):
+    """The two sizes of the costly checks, validated as a whole before anything is written: ``{"rebuild": rule,
+    "sim_shots": N}``.  ``rebuild`` is one of ``REBUILD_RULES`` (a text, nothing else); ``sim_shots`` is ``None`` (the
+    default, ``simulate.PIPELINE_SHOTS``) or an even whole number from 2 to ``simulate.MAX_SHOTS``."""
+    if not isinstance(rebuild, str) or rebuild not in REBUILD_RULES:
+        raise request_module.RequestError(f"rebuild must be one of {list(REBUILD_RULES)}, got {rebuild!r}")
+    if sim_shots is None:
+        sim_shots = _simulate.PIPELINE_SHOTS
+    top = _simulate.MAX_SHOTS
+    if not (isinstance(sim_shots, int) and not isinstance(sim_shots, bool) and 2 <= sim_shots <= top
+            and sim_shots % 2 == 0):
+        raise request_module.RequestError(f"sim_shots must be an even whole number from 2 to {top}, got {sim_shots!r}")
+    return {"rebuild": rebuild, "sim_shots": sim_shots}
+
+
 def _encodings(results):
     """What the report says about the encoding (audit 003 N1): the one stage 1 recommended, the one of the circuits
     stage 3 fetched and the one stage 5 counted (``None`` for a stage that did not run), whether all three are one
@@ -96,15 +113,28 @@ def _encodings(results):
     recommended, fetched, counted = pick(1, "recommended"), pick(3, "encoding"), pick(5, "encoding")
     known = None not in (recommended, fetched, counted)
     same = known and recommended == fetched == counted
+    unstated = [what for what, value in (("the circuits fetched at stage 3", fetched),
+                                         ("the gates counted at stage 5", counted))
+                if value is not None and value.startswith(NOT_STATED)]
     if same:
+        kind = "same"
         note = f"the recommended, the fetched and the counted encoding are all {recommended}"
+    elif known and unstated:
+        # a source that does not name its encoding is not a different encoding: say "not stated" and what is unknown
+        kind = "unstated"
+        note = (f"encoding recommended at stage 1: {recommended}; of the circuits fetched at stage 3: {fetched}; of the "
+                f"gates counted at stage 5: {counted}. The encoding is not stated for {' and for '.join(unstated)}, so "
+                f"it is not known whether the circuits and counts of this report are in the recommended encoding")
     elif known:
+        kind = "differ"
         note = (f"the encoding recommended at stage 1 is {recommended} (fewest gates in the five-encodings study), but "
                 f"the circuits fetched at stage 3 are in {fetched} and the gates counted at stage 5 are those of "
                 f"{counted}: the recommendation is not what the circuits and counts of this report are")
     else:
+        kind = "incomplete"
         note = "the encodings of stages 1, 3 and 5 are not all known (a stage did not run)"
-    return {"recommended": recommended, "fetched": fetched, "counted": counted, "same": same, "note": note}
+    return {"recommended": recommended, "fetched": fetched, "counted": counted, "same": same, "kind": kind,
+            "note": note}
 
 
 def _write_report(report, path):
@@ -128,18 +158,26 @@ def _skipped_stage_text():
 
 def run(request, *, project_root, runs_dir, ledger_path, stop_after=None, first_stage=0, harness="none",
         model="none", environments=None, resources=None, wait_seconds=0, clones=None, approvals_dir=None,
-        allowed_signers=None, cache_dir=None):
+        allowed_signers=None, cache_dir=None, rebuild="first_last", sim_shots=None):
     """Run a request as far as allowed; returns the report dictionary (keys: ``request``, ``request_sha256``,
     ``answer``, ``covered``, ``coverage``, ``coverage_cache`` (``key``, ``hit``), ``stages``,
     ``furthest_stage_done``, ``stopped_because``, ``missing``, ``partial``, ``first_stage``, ``stages_not_run``,
-    ``prepared_not_run``, ``run_dir``, ``report_path``, ``ledger_seq``).  Raises ``RequestError`` for a malformed
-    request, for a ``first_stage`` that is not a stage with code or is above the last stage asked for.
+    ``prepared_not_run``, ``checks``, ``run_dir``, ``report_path``, ``ledger_seq``).  Raises ``RequestError`` for a
+    malformed request, for a ``first_stage`` that is not a stage with code or is above the last stage asked for, and
+    for a ``rebuild`` or ``sim_shots`` outside the table below (checked first, before the coverage cache, the run
+    folder or the ledger is touched).
+
+    ``rebuild`` (``REBUILD_RULES``) says which step circuits stage 8 compiles again: ``"first_last"`` (the default:
+    the first and the last of the index order) or ``"all"``.  ``sim_shots`` is the call size of the three seeded
+    calls of stage 10 (default ``simulate.PIPELINE_SHOTS``).  They are options of the run, not fields of the request
+    (the request hash does not change); the report's ``checks`` and the ``parameters`` of the ledger record state them.
 
     ``cache_dir`` is where the coverage table is kept between runs (default ``<runs_dir>/_cache``);
     ``approvals_dir`` and ``allowed_signers`` are the owner's signatures that a guarded stage checks (default: the
     project's own ``owner/`` folder)."""
     validated = request_module.validate(request)
     request_sha = request_module.sha256(validated)
+    checks = _checks(rebuild, sim_shots)
     limit = _stage_limit(validated, stop_after)
     first = _first_stage(first_stage, limit)
     project_root = os.path.abspath(str(project_root))
@@ -159,7 +197,7 @@ def run(request, *, project_root, runs_dir, ledger_path, stop_after=None, first_
                "project_root": project_root, "run_dir": run_dir, "runs_dir": runs_dir,
                "ledger_path": os.path.abspath(str(ledger_path)), "environments": environments,
                "resources": resources, "wait_seconds": wait_seconds, "clones": clones, "harness": harness,
-               "model": model, "results": {}, "stop_limit": limit, "first_stage": first,
+               "model": model, "results": {}, "stop_limit": limit, "first_stage": first, "checks": dict(checks),
                "approvals_dir": approvals_dir, "allowed_signers": allowed_signers}
     stages = []
     missing = [dict(item) for item in answer["missing"]]
@@ -222,12 +260,12 @@ def run(request, *, project_root, runs_dir, ledger_path, stop_after=None, first_
         text_answer += (f"; stage(s) {prepared} prepared, not run: the later stages use the stored results "
                         f"(stored counts), not a new device run")
     encodings = _encodings(context["results"])
-    if encodings["recommended"] and encodings["fetched"] and encodings["counted"] and not encodings["same"]:
+    if encodings["kind"] in ("differ", "unstated"):
         text_answer += f"; {encodings['note']}"
     report = {"request": validated, "request_sha256": request_sha, "answer": text_answer,
               "covered": answer["covered"], "coverage": answer, "coverage_cache": {"key": cached["key"], "hit": cached["hit"]},
               "stages": stages, "furthest_stage_done": max(done) if done else None, "stopped_because": stopped,
-              "encodings": encodings,
+              "encodings": encodings, "checks": dict(checks),
               "missing": missing, "partial": first > 0, "first_stage": first, "stages_not_run": list(range(first)),
               "prepared_not_run": prepared, "run_dir": run_dir, "report_path": report_path}
     _write_report(report, report_path)
@@ -255,7 +293,8 @@ def run(request, *, project_root, runs_dir, ledger_path, stop_after=None, first_
               "inputs": {"request": request_sha}, "outputs": outputs,
               "harness": harness, "model": model, "request_sha256": request_sha, "answer": text_answer,
               "furthest_stage_done": report["furthest_stage_done"], "stopped_because": report["stopped_because"],
-              "first_stage": first, "prepared_not_run": prepared, "mass_used": answer.get("mass")}
+              "first_stage": first, "prepared_not_run": prepared, "mass_used": answer.get("mass"),
+              "parameters": dict(checks)}
     entry = ledger.Ledger(context["ledger_path"]).append(record)
     report["ledger_seq"] = entry["seq"]
     return report

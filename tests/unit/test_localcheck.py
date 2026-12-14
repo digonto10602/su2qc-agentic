@@ -187,12 +187,17 @@ class TestMalformedScriptResultEndsFailed(unittest.TestCase):
         lines = (root / ledger_name).read_text().splitlines()
         return out, [json.loads(line) for line in lines], run_dir
 
+    @staticmethod
+    def script_g2():
+        task = {"name": "t", "project_inputs": ["projects/su2qc-skqd/scripts/local_term_check.py"]}
+        return LC.script_constant(str(ROOT), task, "G2")
+
     def result(self, change):
         mapping = ladder.term_map(3)
         terms = {name: {"support": [0], "n_local_states": 2, "relation": "identical", "max_abs_diff": 0.0,
                         "source": {"lattice": t["source_lattice"], "term": t["source_term"], "sign": t["sign"],
                                    "source_support": [0]}} for name, t in mapping["terms"].items()}
-        produced = {"Lx": 3, "n_qubits": ladder.geometry(3)["n_qubits"], "terms": terms}
+        produced = {"Lx": 3, "n_qubits": ladder.geometry(3)["n_qubits"], "g2": self.script_g2(), "terms": terms}
         change(produced)
         return json.dumps(produced)
 
@@ -200,6 +205,28 @@ class TestMalformedScriptResultEndsFailed(unittest.TestCase):
         out, records, _ = self.local_check(self.result(lambda p: None))
         self.assertEqual((out["status"], out["n_pass"], len(records)), ("PASS", 9, 1))
         self.assertEqual(records[0]["record"]["status"], "PASS")
+
+    def test_the_ledger_coupling_must_be_the_one_the_script_wrote(self):
+        """Plan 003 ruling A2-a: ``script_constants["G2"]`` is read from the script text; the result file's own ``g2``
+        must be that number, or the check ends FAILED (with its ledger record and run folder)."""
+        g2 = self.script_g2()
+        out, records, _ = self.local_check(self.result(lambda p: None))
+        self.assertEqual((out["status"], records[0]["record"]["script_constants"]), ("PASS", {"G2": g2}))
+        for label, change in (("another value", lambda p: p.update(g2=g2 + 1.0)),
+                              ("tiny difference", lambda p: p.update(g2=g2 * (1 + 1e-12))),
+                              ("text", lambda p: p.update(g2=str(g2))), ("boolean", lambda p: p.update(g2=True)),
+                              ("null", lambda p: p.update(g2=None)), ("missing", lambda p: p.pop("g2"))):
+            out, records, run_dir = self.local_check(self.result(change))
+            self.assertEqual((out["status"], out["n_pass"], out["terms"]), ("FAILED", 0, {}), label)
+            self.assertIn("coupling", out["reason"], label)
+            self.assertEqual([r["record"]["status"] for r in records], ["FAILED"], label)
+            self.assertTrue(run_dir.is_dir(), label)
+
+    def test_coupling_problem_is_empty_only_for_the_same_number(self):
+        self.assertEqual(LC.coupling_problem(4.0, {"g2": 4.0}), "")
+        self.assertEqual(LC.coupling_problem(4.0, {"g2": 4}), "")            # a whole number written as 4 is 4.0
+        for produced in ({"g2": 4.5}, {"g2": "4.0"}, {"g2": None}, {"g2": True}, {}, [], None):
+            self.assertTrue(LC.coupling_problem(4.0, produced), produced)
 
     def test_malformed_results_end_failed_with_a_ledger_record_and_keep_the_folder(self):
         def negative(p):

@@ -133,6 +133,19 @@ def _verdict(Lx, mapping, produced):
     return terms, n_pass, ""
 
 
+def coupling_problem(declared, produced):
+    """``""`` if the coupling the ledger record names (``declared``, read from the script text by
+    ``script_constant``) is the one the script wrote into its own result (``g2``; the Equal rule: the same number),
+    else the text that says what differs (plan 003 ruling A2-a).  A result with no number ``g2`` is a difference."""
+    wrote = produced.get("g2") if isinstance(produced, dict) else None
+    if isinstance(wrote, bool) or not isinstance(wrote, (int, float)):
+        return f"the result file states no coupling g2 (the ledger names G2 = {declared!r} from the script text)"
+    if wrote != declared:
+        return (f"the coupling the script ran with (g2 = {wrote!r} in {OUTPUT}) is not the G2 = {declared!r} the "
+                f"ledger record names from the script text")
+    return ""
+
+
 def script_constant(project_root, task, name):
     """The number the project script of ``task`` assigns to the module constant ``name`` (a line ``NAME = 4.0``), read
     from the script text, so that a constant that is not an argument is still written into the ledger record
@@ -237,7 +250,9 @@ def local_term_check(Lx, *, project_root, environments, runs_dir, ledger_path, t
             produced = json.load(handle)
     except (OSError, ValueError, RecursionError) as exc:
         return finish("FAILED", run=run, run_dir=run_dir, reason=f"no usable {OUTPUT}: {exc}")
-    terms, n_pass, problem = _verdict(Lx, mapping, produced)
+    problem = coupling_problem(record["script_constants"]["G2"], produced)
+    if not problem:
+        terms, n_pass, problem = _verdict(Lx, mapping, produced)
     if problem:
         return finish("FAILED", run=run, run_dir=run_dir, reason=problem)
     status = "PASS" if n_pass == len(terms) else "FAIL"
