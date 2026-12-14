@@ -10,6 +10,8 @@ __pycache__/
 *.key
 # throwaway agent workspaces
 scratch/
+# confidential collaborator material (unpublished research; this repo is PUBLIC) — never commit or push
+private/
 # conductor run folders and ledger locks (plan 001 step 1.0)
 runs/
 ledger/*.lock
