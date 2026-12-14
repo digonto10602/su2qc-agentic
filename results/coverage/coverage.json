@@ -11,13 +11,31 @@
    "path": "work/su2qc-skqd",
    "commit": "33fed93dc8543448e7dc5d28ce0146eb65421cb0",
    "rules": "projects/su2qc-skqd/coverage_rules.json",
-   "rules_sha256": "0fd6b33dbcf528899446ef3667a798ea063f33877eb1ba10b0f7ac1919030fa5"
+   "rules_sha256": "c117129761a76260a1cb106cc5da87a9bab0ceda394f1ff36be9f5cf7397be83"
   }
  },
  "generator": {
   "path": "engine/coverage.py",
-  "sha256": "202f6cfa4220fc3521c4968998deeebf53d2275cd85eca70ff2437894aa56c49"
+  "sha256": "33616d4c4edfed48959f472c4fbc883689fc46a9adbb4400f50b6b0ad6c6efca"
  },
+ "generator_sources": [
+  {
+   "path": "engine/coverage.py",
+   "sha256": "33616d4c4edfed48959f472c4fbc883689fc46a9adbb4400f50b6b0ad6c6efca"
+  },
+  {
+   "path": "engine/compare.py",
+   "sha256": "1bea8632fdd1a6cce836511fb5b61951072d2f47b75f120e6e4d7a8564dcd804"
+  },
+  {
+   "path": "engine/stages/encoding.py",
+   "sha256": "cbb7a5a11fc5a59c7a41b7ccd84b7bdfab38ac8499c2ad9f5a4529fed79468bf"
+  },
+  {
+   "path": "engine/stages/jobs.py",
+   "sha256": "aa99c130c6919b25a91692349af6c3b54c82d4e5bab4a4dd758ee656fe0c1532"
+  }
+ ],
  "cases": [
   {
    "id": "ladder-2x2",
@@ -241,6 +259,19 @@
        },
        "rule": "family-header-verifications",
        "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
+       "tracked": true
+      },
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/data/c2x2/eval_arch_L2_it1_input_pp2_k5_pruned.json",
+       "sha256": "fc9688bf96b76ea3c8bb379bc844ce2db68b51e22e0d895573458faeeeff3338",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "family-header-verifications",
+       "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -252,6 +283,19 @@
        },
        "rule": "family-header-verifications",
        "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
+       "tracked": true
+      },
+      {
+       "path": "work/su2qc-skqd/2x2_compression_using_ai_v1/data/c2x2/eval_arch_L2_it1_operator_pp2_k5_pruned.json",
+       "sha256": "760e3637ebf0cfe9fa162bad5d14dffb6fd1d6eaf24081de98d3097521ec0dec",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "family-header-verifications",
+       "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -259,6 +303,7 @@
        "sha256": "29cb34b7e1dacc0311f7eb0df826d988a17ce588aef1af3a969f7ae22c11aba1",
        "rule": "circuit-verifications",
        "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -266,6 +311,7 @@
        "sha256": "33165e77209b70b2d802b42fd9b74c2152c7115278c0a39d1befc5330dd025cc",
        "rule": "circuit-verifications",
        "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -273,11 +319,12 @@
        "sha256": "23f6c59850a991d69a8c92e1b8bc11f88df6b648345bc55943e0523017ce4d07",
        "rule": "circuit-verifications",
        "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read",
+       "verdict": "PASS",
        "tracked": true
       }
      ],
      "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read verification files named in the headers of the frozen families (the circuits themselves are checked)",
-     "n_files": 5
+     "n_files": 7
     },
     "7": {
      "coupling": true,
@@ -319,366 +366,427 @@
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k1.json",
        "sha256": "5a6581ba3e9335911f9174e7bfeea77b9b8aae5735de1591e9bdcf66db2cc58a",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k1.qpy.gz",
        "sha256": "88b5526a1f65ab2038f6b2d9e10793fc8114702d795cd1394e1f9b6070ae3e7e",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k2.json",
        "sha256": "4cd90e3580c0aeda55c4a3dd021797d237ab7c856f6647e0d72a90c3977fc9ac",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k2.qpy.gz",
        "sha256": "ee40817360032f99719d9313e980c7ba2847f7ad8b2e1af637d97bf078049db5",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k3.json",
        "sha256": "9967562b42d8b99de02386b5f4d5141801f7df78ef3b55ebdebe9807d168fdb2",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k3.qpy.gz",
        "sha256": "b54334731303ff6023d909324d47509d711af0780a939cda60ae1f64088edb0c",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k4.json",
        "sha256": "ea5a4e09740a512be5591523770e818bb4e42198c675ffab7a13b3f0bf854434",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref06_k4.qpy.gz",
        "sha256": "8e801deae187409e98e357b04b9800e83ebb54920d6ab0fbea1b19290b63324a",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k1.json",
        "sha256": "cc523587cabc70bb228fe5f33bf23ddc4f81677f4b841ef64ade09b22860611c",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k1.qpy.gz",
        "sha256": "309b6c6fe79eb1fadc22b1d99d93e56d08a8205290405aeefb7a524b31a5eb4c",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k2.json",
        "sha256": "6a38bf02029c04c67bfb9132052702a8072685cc34ccaaf324091203685f3dd6",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k2.qpy.gz",
        "sha256": "7ca93231b3e2a8539ae2ddd39b18e8e8fc30514e6e7a6d3a1ffdaa9824ef623f",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k3.json",
        "sha256": "b92a0346c13f3acc30ef71730cdc6fdf4825a061206181ce642928eb13891d70",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k3.qpy.gz",
        "sha256": "7b923101d59968f75eab1517214b4f188cc17547dcd1915a109a2d5f04b301b1",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k4.json",
        "sha256": "aa2b688ef21a20d83a5f003bd5899c77211c7966d6fd7373df76e60f0bd8786f",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref17_k4.qpy.gz",
        "sha256": "4333402995e2f63588ca9d1077ec5853cd139468476b89110e6fbfa55e49ecf1",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k1.json",
        "sha256": "e75162e13a149a17b8a0bec66b83ab43ff7b2af41219f7cb8ca45115d0c62822",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k1.qpy.gz",
        "sha256": "7ec089df6433beae24284b6b3d8aada28e55e9ab68134030bc749624b65e65df",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k2.json",
        "sha256": "50c013e7542dc11b6376ac14d8dfaf5a4763b3a127d177f99f91069b6a4872f4",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k2.qpy.gz",
        "sha256": "3da4c61c0e0995c7889668bad8bad35a919929e20204ba0d72944ad96007a0c3",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k3.json",
        "sha256": "650bf8f015eeb045bc2e631bd69a97ec9fef3270701fddbe608444de5efea47e",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k3.qpy.gz",
        "sha256": "ac9c72ab8bf039db38d0e2f6b4a005a8a9d60e80a354246c844e9a7ba83bcde7",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k4.json",
        "sha256": "e91279b2db6ad92b6e8edb1570248581d02af7acda55b41f506c7e5df0c8dda9",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref21_k4.qpy.gz",
        "sha256": "f6e247168ca217757816c946b7738a9ca67614b2fdc21c995709d8613e458fbc",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k1.json",
        "sha256": "9937af157f19a0fcfd2cf6fb8a0985e9beb1520e5f853abf91005d3c57919bef",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k1.qpy.gz",
        "sha256": "ebf4c6ec26409046653ddcc972eb335ec628e48829ab4632635a5bfe2e53ffe5",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k2.json",
        "sha256": "8f407824f04bd70c8753d861ea5a5e0200e013dcb003d0a2142f21e512c0e033",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k2.qpy.gz",
        "sha256": "9e1a81aef598e29956dd851735e82852b6113d7df49497980ad6ee46bcebefd6",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k3.json",
        "sha256": "5f1bfe2f48754f3eba9a3b4b33d326a59f16297b1b662af950ef48925e7f6657",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k3.qpy.gz",
        "sha256": "5ef7401fbec2f4519baf5b83823245018420c96737fd019760cb10cb5cbc8698",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k4.json",
        "sha256": "65e0978c356ab301067898c3e7c764b20055245e1e127001f8416231aad54268",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref30_k4.qpy.gz",
        "sha256": "53be6e02033ca0fd6b9e166ca523bf5e7176d1e2be116cc04fa805f5332c04b7",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k1.json",
        "sha256": "fd5a7f4ae15da4c03e7eed20deae25c668cfd8053c7d5ded2a01650e09ed6945",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k1.qpy.gz",
        "sha256": "82f950874dda0deb20955d54b8cf799ad47171e26d3e359d0a9665bed731f994",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k2.json",
        "sha256": "4d92a1344c9916814a785114816808d941122fe5970f2abc95cd1a6c36154add",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k2.qpy.gz",
        "sha256": "ed30b435765d680b3696da0bc562e710cebf015d46a0d57833655bb6b5e5a240",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k3.json",
        "sha256": "a2055a32d6145bf4a4a97e6bf4641566ed625dac6acd8d7e93a05d3d5d518606",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k3.qpy.gz",
        "sha256": "36f96fbe025b6a1068b622740722d373ef4a2ca5f6f717c47b78b0c7cb18fa9a",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k4.json",
        "sha256": "9930eb069718c4946a93e30fb7010753e8b18535bc9fe5be8a07ca1d2da30641",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B0_ref43_k4.qpy.gz",
        "sha256": "0c649a7e50ebd302e79586214a220d3290a96c67481d96489724d5cd689a0825",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k1.json",
        "sha256": "2e1cf915d5543653da437f9ff562edd4d9782ebd8eb895a2c12a81b9ecc86285",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k1.qpy.gz",
        "sha256": "599921678e46e509424c4a1dd0fdc521b29560e398c03d23b0dc4005d51187cd",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k2.json",
        "sha256": "394946e3a5c2f70e54fd35eeb30b887dbbfcd3a8423f8d218ee38e5886946233",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k2.qpy.gz",
        "sha256": "129bec6f521f7e8c9d1281db9506b400d1f17824c912eb8db483cbf7990ea467",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k3.json",
        "sha256": "b0b4ce84ebcd7c6f35f022141db0b2729a7a31cf36ffda030842b4f49d8c1e46",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k3.qpy.gz",
        "sha256": "cba34c477defc84886d9861b961d5ec2d2cbc50b1b8a95e6b61d4b0209266855",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k4.json",
        "sha256": "5d464b2bbb90250f479e1d88a4715b24e7cb4f4073aec5b2c878dd2945b28c9f",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref07_k4.qpy.gz",
        "sha256": "376da471f0cc68e0267858ac181a8e9c22db430891d9eff4a47168b6e8a3cd31",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k1.json",
        "sha256": "f21b9de09a58f2d5016400b10091354cc638ef9af1cfca542fe6c08cda6d5f76",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k1.qpy.gz",
        "sha256": "67e6e0c78d268e647ce729828f4178c53624d65c069338c1b1a58a3bf297e390",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k2.json",
        "sha256": "7168b7ee8e8d8454d13fcfe8052d22cd6adf8d1e0747e46410778a46bbdfec5b",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k2.qpy.gz",
        "sha256": "b96bade1b911811c05509bc1aab8b6fdff32ba0d0a5aede03d01d8e5d321d5e4",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k3.json",
        "sha256": "6953fcc6bba135c3dad3de716c0b23b2f64cb6d5f781aa2a39df226cbc0e32c2",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k3.qpy.gz",
        "sha256": "f0bfc293ba2c4ea44ed4386153dfa3ca7c89de77f5804105506cc171dc6e9d8b",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k4.json",
        "sha256": "13f608b846cf9a14720c824558df832e79830f2e035d1d4442f3cc79b8e3cdea",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/B1_ref14_k4.qpy.gz",
        "sha256": "2edbbaa950789aedcdbd41f51cbf6a4a15ec5a1b821697c9b6cb540c2aef6d7e",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/cal_patch_all0.json",
        "sha256": "ffd1839e037bbd724b9b8e5ae101804d9ee7fcad91e1cec07f2145637133e72f",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/cal_patch_all0.qpy.gz",
        "sha256": "efba08612468c16801c36056cb8d996c35965debd74de34fd5ada0d9db5e4c5e",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/cal_patch_all1.json",
        "sha256": "67145f23d9c997aeb59b08dffddb02641b91b35fd7fd705551ef04cef000a025",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_prep/circuits/cal_patch_all1.qpy.gz",
        "sha256": "f101daac31119ee2800ff1828a0b1f124eb50327b10ba1f5ba7bee8f2ec9372a",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/quantinuum/circuits_2x2/index.json",
        "sha256": "4aa46e823fef92bbb8ef69cd46ba311022c485b92e683b1c8d7de8a37653cadd",
        "rule": "quantinuum-circuit-index",
+       "vendor": "quantinuum",
        "tracked": true
       }
      ],
@@ -747,14 +855,23 @@
        "tracked": true
       },
       {
+       "path": "work/su2qc-skqd/validation/H0_model.json",
+       "sha256": "31f1cee0020cdbd1584b7466ec6ec925245ac69624f0cd873bdc12e852d80083",
+       "rule": "noise-gate-h0-model",
+       "note": "the IBM noise-model gate of the 2x2 canary circuit; the file has no lattice field, so this rule states the case 2x2; it simulates the circuit set data/hardware/H0_prep/ (12 logical qubits)",
+       "vendor": "ibm",
+       "tracked": true
+      },
+      {
        "path": "work/su2qc-skqd/validation/QN_2x2.json",
        "sha256": "db3341c9f33737f1b954eaac4a4bc781485a811be90e213aefd8237298ee512c",
        "rule": "noise-gate-qn",
+       "vendor": "quantinuum",
        "tracked": true
       }
      ],
-     "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4",
-     "n_files": 7
+     "note": "criterion: an item counts when its result file exists, parses as JSON and is a non-empty object (n_rows = 0 is not a criterion: the headline noisy_skqd files have no row table by design); the index lists items of every size, e.g. the 2x4 folder's index lists 2x2, 2x3 and 2x4 the IBM noise-model gate of the 2x2 canary circuit; the file has no lattice field, so this rule states the case 2x2; it simulates the circuit set data/hardware/H0_prep/ (12 logical qubits)",
+     "n_files": 8
     },
     "11": {
      "coupling": true,
@@ -766,186 +883,217 @@
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref06_k1.json",
        "sha256": "00cba15988e32f0b1abb181d19e065e8df4be3404590d503f11c3c1af0ce1c5b",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref06_k2.json",
        "sha256": "3416a8b2ad625ef37546f6030d00519a2393877c91eb50b461695e80e7294b0e",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref06_k3.json",
        "sha256": "a9633e1233cfc1d265ccfbd629ebeb15054658398a85c6c8960d839341d3703d",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref06_k4.json",
        "sha256": "c6bfeed4228eb72e45875c4a7ce2aa39d6ab9d2751d5e1257d804663659c2e42",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref17_k1.json",
        "sha256": "5021b89f59eba3d58a06263fee441282cfaeb7545745c227b2bac7563b6acc80",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref17_k2.json",
        "sha256": "51e321133f7096f409e2cba40c0872416ba3bb59b64f31a479dbedc173a26f12",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref17_k3.json",
        "sha256": "6838f550a8df078573ebd47b08b9daee3cf22127a09464a47321cf5a4de38723",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref17_k4.json",
        "sha256": "31fc20bda8d150b588baaf04d714db9027a11924394eb865b4708c06ff3ae7c9",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref21_k1.json",
        "sha256": "c98777418a8d1d094324d166011fdb6e3c86038974573af946fd86f6150a0f55",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref21_k2.json",
        "sha256": "d1cb23750451a7d8bb1010bd3ef7e455e6eafd56e6a958e644252c8898ac1883",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref21_k3.json",
        "sha256": "5108a04da239bda5f116fb93ad36b0e7234a31114d6eac755ebbfe1719ab4852",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref21_k4.json",
        "sha256": "30df2da91709407782c80608667ba70cc58a8e7f6ab9a295910802c8db207ad2",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref30_k1.json",
        "sha256": "e9346c8fa400f5f29aa825cea6f057b8cd07863fd77b21ba8a4712a6f92f7168",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref30_k2.json",
        "sha256": "e51244e3986296737fc4e271709bb545a0304234406a3e56b4fb0f6db9914bb8",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref30_k3.json",
        "sha256": "674b26123c7b8ec8c21c092b7e35f4d1b4a0450f8bcd31242bf0ae1312f5d4c7",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref30_k4.json",
        "sha256": "4a68c44a881b0a1f722a6ab66b7c331fe897d232538f67af7ad9fbda1a978625",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref43_k1.json",
        "sha256": "cde6ff32575d0cebd9c5bd72cbbda43bee24ecccb70b5639fefa31d339dd931a",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref43_k2.json",
        "sha256": "a4e03eb70c67c0e7b0bb5b6c21282070215ba488b57c332a3a6ec1773deac784",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref43_k3.json",
        "sha256": "f6f373e54053d2df96fde975daa74d631cacdc05479b9fa9ec32ff51495709a3",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B0_ref43_k4.json",
        "sha256": "2b49711786233b34297bb17b3cc60273727d7b72eec05dac379f75a85624fd1b",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref07_k1.json",
        "sha256": "d149a062dac5d08e6ffd0d67ba87da8babb3aa8ee3a027f102832d2454f71739",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref07_k2.json",
        "sha256": "456aa5a173c3b468eae89281d0c22f974efedb96cdae7863fd473daf9cf603c1",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref07_k3.json",
        "sha256": "3871c67acec9bc0eb7ad2c205f1a18cbb8435fdcac0a58c62129ec6074a2ee7c",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref07_k4.json",
        "sha256": "2aa685486b270736f702cdc5300a63f29d6c9a63993f9c5b45577e4afdf991d6",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref14_k1.json",
        "sha256": "8a20f72598b74c32972fde993a1b840888383b9537bc1b67c240560c6291ad24",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref14_k2.json",
        "sha256": "f2f06d3c688b86bd17fe896fa496d2779b5103ad938e626973cea1029442ce87",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref14_k3.json",
        "sha256": "9e41a1da9c31099e01cc6fa6047366883b82a20a4db0952ac4e75bbff11e175f",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/B1_ref14_k4.json",
        "sha256": "2ede89196cdc559e04c4ed1c3de09cef2bdf5e6558163079aba436e348272196",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/cal_patch_all0.json",
        "sha256": "ffea087eb2eea0aaf0144a552f15395e388b232e83bfbf3f48e36848d5ebe31c",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/counts/cal_patch_all1.json",
        "sha256": "e5af4689b06627f9f75be7aea1fa0101272972304b5c8659614efc94caf82c7c",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/H0_2x2_ibm_kingston/session.json",
        "sha256": "07a0ea4f5bced4ca32510c24e233dd2f1f6fdde385282e4f0c38c5409567330c",
        "rule": "hardware-session",
+       "vendor": "ibm",
        "tracked": true
       }
      ],
@@ -961,12 +1109,14 @@
        "path": "work/su2qc-skqd/validation/CV_2x2_info.json",
        "sha256": "54390bdc600096ab8e6f985f6bd4b93b3abff8dd100e6b9404a8030b32b5ccd4",
        "rule": "gate-cv-info",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/validation/H0_2x2.json",
        "sha256": "ebdb8ae98492bfd2a96ee4718b95f397df73c13fb273571321fbb3cf11cbe14b",
        "rule": "gate-h0",
+       "vendor": "ibm",
        "tracked": true
       }
      ],
@@ -976,14 +1126,14 @@
      "coupling": true,
      "case_specific": true,
      "inherit_coupling_from": "3",
-     "state": "missing",
+     "state": "runnable",
      "evidence": [],
-     "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+     "why": "no stored explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone); the page is generated at request time from the report and the result files of the run (plan 003 section 3.5)",
      "n_files": 0
     }
    },
-   "furthest_stage": 12,
-   "stopped_because": "stage 13: missing - no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+   "furthest_stage": 13,
+   "stopped_because": "every stage 0..13 has a stored result, a registered task or is optional",
    "highest_stored_stage": 12,
    "stored_beyond_gap": [],
    "highest_case_specific_stored_stage": 12,
@@ -1216,6 +1366,19 @@
        },
        "rule": "family-header-verifications",
        "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
+       "tracked": true
+      },
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/data/c2x3/eval_arch_L3_it1_input_pp2_k5_pruned.json",
+       "sha256": "bfa4bccd7bd2bcc458aee5d109f38eb19b6574468c39b7d8461f8843825f18ea",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "family-header-verifications",
+       "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -1227,6 +1390,19 @@
        },
        "rule": "family-header-verifications",
        "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
+       "tracked": true
+      },
+      {
+       "path": "work/su2qc-skqd/2x3_compression_using_ai_v1/data/c2x3/eval_arch_L3_it1_operator_pp2_k5_pruned.json",
+       "sha256": "e5d1abb1ec4f2f3ee6c0143f2bd8fd759f0dd46754a3219fafc4e80a43064064",
+       "params": {
+        "g2": 4.0,
+        "m": 0.75
+       },
+       "rule": "family-header-verifications",
+       "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -1234,6 +1410,7 @@
        "sha256": "c8c4266f42660ba37fb2d8a06652fdbca9f7111fac7b86ef6b79261c8bc4ced1",
        "rule": "circuit-verifications",
        "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -1241,6 +1418,7 @@
        "sha256": "2663295fb9c19de425960adaffc439b550f10d99ebf07a103fe211fde2d91bb2",
        "rule": "circuit-verifications",
        "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -1248,11 +1426,12 @@
        "sha256": "a0902bbaf7e47e58c82bb017225897c4643cea6799069d48557893d12d2f588e",
        "rule": "circuit-verifications",
        "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read",
+       "verdict": "PASS",
        "tracked": true
       }
      ],
      "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read verification files named in the headers of the frozen families (the circuits themselves are checked)",
-     "n_files": 5
+     "n_files": 7
     },
     "7": {
      "coupling": true,
@@ -1338,54 +1517,63 @@
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/B0_ref117_k1.json",
        "sha256": "42fdb5bd4a322237e18d37b3389e216138e6e187b252fc6c711baaa38e7dda19",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/B0_ref117_k1.qpy.gz",
        "sha256": "eb3973a4cee8d3ed55de0d85422de27b494391e415845afad3bade84bba70e94",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/B1_ref29_k1.json",
        "sha256": "34d7a8dcb2f2b6bc986e15e35cc3f5a8a8ebc641b2f645442b556211e9d164e3",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/B1_ref29_k1.qpy.gz",
        "sha256": "bd1049d8daba5e42003eb574948d0c290aefdbad2a437af206c680a18ffad6d1",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/cal_patch_all0.json",
        "sha256": "daff4d4052f40bad53c8cd4b485e802eaaef75e751ec1cced93b252ca04c7b4e",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/cal_patch_all0.qpy.gz",
        "sha256": "ee5cf3ad1e413bf5b9a856e4f18c1df157435fc71367789ed434dbef06f6efcc",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/cal_patch_all1.json",
        "sha256": "b33f37546b32b58233668728f61411c87942b9968f05b37979069c0ccb934337",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_prep/circuits/cal_patch_all1.qpy.gz",
        "sha256": "6027a09c8eb092be6cc41b38aa28f96cdb9a9fc9b1d9dbd03f95d5d03afa84b0",
        "rule": "hardware-prep-circuits",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/quantinuum/circuits_2x3/index.json",
        "sha256": "9713328b6efc0b7b23bc4f2f729bf930d476a35caec6559840815b22ef032953",
        "rule": "quantinuum-circuit-index",
+       "vendor": "quantinuum",
        "tracked": true
       }
      ],
@@ -1999,30 +2187,35 @@
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_ibm_kingston/counts/B0_ref117_k1.json",
        "sha256": "718b86302106c8c279607c7d86c1c61013025ac0bf87f8d1720dbf72d856988a",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_ibm_kingston/counts/B1_ref29_k1.json",
        "sha256": "325118675495e52670e3e96ea6b211c2979f1cc512e3ef30563f8b95ba6ed7cc",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_ibm_kingston/counts/cal_patch_all0.json",
        "sha256": "39934e0590c2dc967b7a6efa6eb275862fc922fc6d6f32b6077d6749cfa563ed",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_ibm_kingston/counts/cal_patch_all1.json",
        "sha256": "e40c2511df9f396b9de852cbf418bf941363ab6dbb2596d40ed050d170d12efc",
        "rule": "hardware-counts",
+       "vendor": "ibm",
        "tracked": true
       },
       {
        "path": "work/su2qc-skqd/data/hardware/K1_2x3_ibm_kingston/session.json",
        "sha256": "65cdcf407a6cfae83eacdaed25328e14e2ab2600186a2954d33fd72232457732",
        "rule": "hardware-session",
+       "vendor": "ibm",
        "tracked": true
       }
      ],
@@ -2038,6 +2231,7 @@
        "path": "work/su2qc-skqd/validation/K1_2x3_fpilot.json",
        "sha256": "fb2cf955e16ecd8fbc7bfb26112010182f008d45ba72c1b8cef335a0e32faf7c",
        "rule": "gate-k1-pilot",
+       "vendor": "ibm",
        "tracked": true
       }
      ],
@@ -2562,6 +2756,7 @@
        },
        "rule": "family-header-verifications",
        "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -2573,6 +2768,7 @@
        },
        "rule": "family-header-verifications",
        "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -2584,6 +2780,7 @@
        },
        "rule": "family-header-verifications",
        "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -2595,6 +2792,7 @@
        },
        "rule": "family-header-verifications",
        "note": "verification files named in the headers of the frozen families (the circuits themselves are checked)",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -2602,6 +2800,7 @@
        "sha256": "61c535818fcec5c6b845f0efac3bf6e02d92846cc05a7a6670a70166006c0e6c",
        "rule": "circuit-verifications",
        "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -2609,6 +2808,7 @@
        "sha256": "5b4d4ed68c78e66a2ae7f5a240516febfc442fd9756ff4fd7e450ca7c6948c7d",
        "rule": "circuit-verifications",
        "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read",
+       "verdict": "PASS",
        "tracked": true
       },
       {
@@ -2616,6 +2816,7 @@
        "sha256": "f998113903b327ebe1eb5f17579870dcd733382206a953acdc2784786984e302",
        "rule": "circuit-verifications",
        "note": "stored verification of the compiled step circuits of the three encodings against the exact evolution (max error below the file's tolerance 1e-10); the files record their couplings as a list of points, which this rule does not read",
+       "verdict": "PASS",
        "tracked": true
       }
      ],
@@ -2662,6 +2863,7 @@
        "path": "work/su2qc-skqd/data/quantinuum/circuits_2x4/index.json",
        "sha256": "0666b72db08b65d9c18e70f5a9d5cb3a043f9f5a86e057a72dec81f2ec7b1101",
        "rule": "quantinuum-circuit-index",
+       "vendor": "quantinuum",
        "tracked": true
       }
      ],
@@ -3503,6 +3705,7 @@
        "path": "work/su2qc-skqd/validation/QN_2x4.json",
        "sha256": "0d81a8ccf04a372e3d612860941d1333d0fdc512458b34bea349431200c02b47",
        "rule": "noise-gate-qn",
+       "vendor": "quantinuum",
        "tracked": true
       }
      ],
@@ -3531,9 +3734,9 @@
      "coupling": true,
      "case_specific": true,
      "inherit_coupling_from": "3",
-     "state": "missing",
+     "state": "runnable",
      "evidence": [],
-     "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+     "why": "no stored explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone); the page is generated at request time from the report and the result files of the run (plan 003 section 3.5)",
      "n_files": 0
     }
    },
@@ -3758,9 +3961,9 @@
      "coupling": true,
      "case_specific": true,
      "inherit_coupling_from": "3",
-     "state": "missing",
+     "state": "runnable",
      "evidence": [],
-     "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+     "why": "no stored explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone); the page is generated at request time from the report and the result files of the run (plan 003 section 3.5)",
      "n_files": 0
     }
    },
@@ -3987,9 +4190,9 @@
      "coupling": true,
      "case_specific": true,
      "inherit_coupling_from": "3",
-     "state": "missing",
+     "state": "runnable",
      "evidence": [],
-     "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+     "why": "no stored explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone); the page is generated at request time from the report and the result files of the run (plan 003 section 3.5)",
      "n_files": 0
     }
    },
@@ -6668,7 +6871,11 @@
    "skqd.gate.H0_dryrun",
    "skqd.gate.H0_model",
    "skqd.gate.L2",
-   "skqd.gate.L3"
+   "skqd.gate.L3",
+   "skqd.hardware.dry_run",
+   "skqd.sim.aer_split",
+   "skqd.vendor.ibm_rebuild",
+   "skqd.vendor.quantinuum_rebuild"
   ],
   "capabilities": [
    "encoding-extrapolation"
@@ -6894,14 +7101,14 @@
      "coupling": true,
      "case_specific": true,
      "inherit_coupling_from": "3",
-     "state": "missing",
+     "state": "runnable",
      "evidence": [],
-     "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)",
+     "why": "no stored explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone); the page is generated at request time from the report and the result files of the run (plan 003 section 3.5)",
      "n_files": 0,
      "fallbacks": [
       {
-       "state": "missing",
-       "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)"
+       "state": "runnable",
+       "why": "no stored explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone); the page is generated at request time from the report and the result files of the run (plan 003 section 3.5)"
       }
      ]
     }
