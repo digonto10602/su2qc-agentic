@@ -35,7 +35,9 @@ A stage is ``{"title", "coupling"?, "fixed"?, "evidence"?, "fallbacks"?}``:
   document or ``{"file", "pointer"}`` (file relative to the clone, ``{Lx}`` substituted); the first source that
   gives a number is used.  ``discovers``: the Lx (and static flag) found by this rule create a case.
   ``for_each: "encoding"``: (plaquette) the glob is run once per encoding of the case.  ``note``/``static_note``:
-  text copied to the stage entry.
+  text copied to the stage entry.  ``vendor`` (milestone 3): the vendor the evidence is about; ``lookup`` keeps it only
+  for a request that names that vendor (or none).  ``case: {"from": "fixed", "Lx": n}``: a file with no lattice field;
+  the rule states its case.
 * ``fallbacks``: list of ``{"when"?, "state", "why"}``; ``when`` may hold ``min_Lx``, ``max_Lx``,
   ``task_registered`` (a task name found in ``projects/*/registry/*.json``).  The first applicable one is used.
 * ``coupling``: the stage's stored results depend on the coupling ``(g2, m)``; ``lookup`` then keeps only evidence
@@ -62,6 +64,7 @@ import math
 import os
 import re
 import subprocess
+import sys
 
 from . import compare
 from .stages import encoding
@@ -71,7 +74,8 @@ STAGES = [str(i) for i in range(14)]
 STATES = ("stored", "runnable", "needs-owner", "missing", "optional", "not-applicable")
 PASSING = ("stored", "runnable", "optional", "not-applicable")
 REQUEST_FIELDS = ("lattice", "jmax", "Lx", "g2", "m", "static_sites", "boundary", "Ly", "quarks", "theory",
-                  "observable", "stop_after")
+                  "observable", "stop_after", "vendor")
+VENDOR_PATTERN = re.compile(r"[a-z][a-z0-9_-]*")      # a well-formed vendor name (the table decides whether it is covered)
 DEFAULT_THEORY = "kogut-susskind"        # the only theory with stored circuits and gates in milestone 2
 DEFAULT_OBSERVABLE = "ground_state_energy"
 MAX_STAGE_NUMBER = 13
@@ -166,6 +170,7 @@ class _Reader:
         self.root, self.clones, self.never = root, clones, never
         self.docs, self.hashes = {}, {}
         self._tracked = None
+        self.unresolved = []             # (Lx, {rule, header, name}) of names a header lists that name no file
 
     def is_tracked(self, path):
         """Is ``path`` part of the commit of the clone?  (False where the clone is not a git repository of its own:
@@ -227,6 +232,18 @@ class _Reader:
         return found
 
 
+def _verdict(reader, path, rule, gzipped=False):
+    """The verdict of a stored verification file (``jobs.verification_verdict``) if the rule asks for it (``verdict:
+    true``), else ``None``; an unreadable file has verdict ``UNKNOWN``."""
+    if not rule.get("verdict"):
+        return None
+    from .stages import jobs                # imported here: the stage modules import this one
+    try:
+        return jobs.verification_verdict(reader.doc(path, gzipped, keep=False))
+    except ValueError:
+        return "UNKNOWN"
+
+
 def _nonempty(value):
     return isinstance(value, (dict, list, str)) and len(value) > 0
 
@@ -245,6 +262,8 @@ def _collect(reader, clone, rule, subst):
                     continue
             if case == "any":
                 Lx, static, doc = None, None, None
+            elif case["from"] == "fixed":             # a file with no lattice field: the rule states the case
+                Lx, static, doc = case["Lx"], bool(rule.get("static", False)), None
             else:
                 text = rel
                 doc = None
@@ -260,7 +279,9 @@ def _collect(reader, clone, rule, subst):
             if rule.get("params") and doc is None:
                 doc = reader.doc(path, rule.get("gzip", False))
             params = reader.params(clone, doc, rule.get("params"), Lx) if rule.get("params") else {}
-            hits.append((Lx, static, reader.evidence(path, params=params, rule=rule["id"], note=rule.get("note"))))
+            hits.append((Lx, static, reader.evidence(path, params=params, rule=rule["id"], note=rule.get("note"),
+                                                     vendor=rule.get("vendor"),
+                                                     verdict=_verdict(reader, path, rule, rule.get("gzip", False)))))
     elif rule["kind"] == "header-listed-files":
         # files named in the header of each matching file (``list_pointer``, paths relative to the folder
         # ``relative_to`` of the matching file); the named files that exist are the evidence, and the coupling is
@@ -276,11 +297,18 @@ def _collect(reader, clone, rule, subst):
             base = os.path.normpath(os.path.join(os.path.dirname(path), rule["relative_to"]))
             params = reader.params(clone, doc, rule.get("params"), Lx) if rule.get("params") else {}
             for name in names:
-                target = os.path.normpath(os.path.join(base, name)) if isinstance(name, str) else None
-                if target and os.path.isfile(target) and os.path.commonpath([clone, target]) == clone \
-                        and not any(fnmatch.fnmatch(os.path.relpath(target, clone), b) for b in reader.never):
+                # a name is tried relative to the folder the rule names, then relative to the clone (the headers of
+                # the k5 families name their files from the clone root; audit 003 N5)
+                targets = [os.path.normpath(os.path.join(b, name)) for b in (base, clone)] if isinstance(name, str) else []
+                target = next((t for t in targets if os.path.isfile(t) and os.path.commonpath([clone, t]) == clone
+                               and not any(fnmatch.fnmatch(os.path.relpath(t, clone), b) for b in reader.never)), None)
+                if target is not None:
                     hits.append((Lx, False, reader.evidence(target, params=params, rule=rule["id"],
-                                                            note=rule.get("note"))))
+                                                            note=rule.get("note"), vendor=rule.get("vendor"),
+                                                            verdict=_verdict(reader, target, rule))))
+                else:
+                    reader.unresolved.append((Lx, {"rule": rule["id"], "header": os.path.relpath(path, clone),
+                                                   "name": name if isinstance(name, str) else repr(name)}))
     elif rule["kind"] == "json-keys":
         for path in reader.files(clone, pattern):
             table = _pointer(reader.doc(path, False), rule["object"])
@@ -294,7 +322,8 @@ def _collect(reader, clone, rule, subst):
                 Lx = int(match.group("Lx"))
                 params = reader.params(clone, record, rule.get("params"), Lx)
                 note = rule.get("static_note") if static else None
-                hits.append((Lx, static, reader.evidence(path, key=key, params=params, rule=rule["id"], note=note)))
+                hits.append((Lx, static, reader.evidence(path, key=key, params=params, rule=rule["id"], note=note,
+                                                         vendor=rule.get("vendor"))))
     elif rule["kind"] == "json-items":
         seen = set()
         for path in reader.files(clone, pattern):
@@ -318,7 +347,8 @@ def _collect(reader, clone, rule, subst):
                     if not all(_nonempty(_pointer(content, q)) for q in rule["result_nonempty"]):
                         continue
                 seen.add(result)
-                hits.append((int(match.group("Lx")), False, reader.evidence(result, rule=rule["id"], note=rule.get("note"))))
+                hits.append((int(match.group("Lx")), False, reader.evidence(result, rule=rule["id"], note=rule.get("note"),
+                                                                            vendor=rule.get("vendor"))))
     else:
         raise RulesError(f"rule {rule.get('id')!r}: unknown kind {rule['kind']!r}")
     return hits
@@ -390,6 +420,7 @@ def _ladder_cases(reader, clone, section, registered, capabilities=()):
     stage_rules = section["stages"]
     static_rule = section["static"]
     all_hits = {n: [] for n in STAGES}
+    all_unresolved = {n: [] for n in STAGES}
     discovered = set()
     for number in STAGES:
         for rule in stage_rules[number].get("evidence", []):
@@ -397,6 +428,8 @@ def _ladder_cases(reader, clone, section, registered, capabilities=()):
                 all_hits[number].append((Lx, static, ev))
                 if rule.get("discovers") and Lx is not None:
                     discovered.add((Lx, bool(static)))
+            all_unresolved[number] += reader.unresolved
+            reader.unresolved = []
 
     def stages_for(Lx, static, generic=False):
         stages = {}
@@ -410,6 +443,10 @@ def _ladder_cases(reader, clone, section, registered, capabilities=()):
                            "why": static_rule["why"].get(number, static_rule["default"]["why"])}
             stages[number] = _stage_entry(spec, mine, Lx, registered, blocked, keep_fallbacks=generic,
                                           capabilities=capabilities)
+            lost = sorted((item for (hLx, item) in all_unresolved[number] if hLx == Lx and not static),
+                          key=lambda item: (item["header"], item["name"]))
+            if lost:
+                stages[number]["unresolved"] = lost      # names in family headers that are no file in the clone
         return stages
 
     base = {"jmax": section["jmax"][0]}
@@ -566,8 +603,176 @@ def generate(project_root, clones=None):
             generic["scope"].update(rules["not_covered_other"])
     ladder_cases.sort(key=lambda c: (c["Lx"], c["static"]))
     plaquette_cases.sort(key=lambda c: c["jmax"])
+    engine_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     return {"schema": 1, "sources": sources, "generator": {"path": GENERATOR_PATH, "sha256": _sha256(__file__)},
+            "generator_sources": [{"path": relative, "sha256": _sha256(os.path.join(engine_root, *relative.split("/")))}
+                                  for relative in _GENERATOR_SOURCES],
             "cases": ladder_cases + plaquette_cases, "generic": generic}
+
+
+# ------------------------------------------------------------------------------------------------- the cache
+CACHE_PREFIX = "coverage-"
+_GENERATOR_SOURCES = ("engine/coverage.py", "engine/stages/encoding.py")      # the code the table is computed with
+_WHOLE_FOLDER_KINDS = ("header-listed-files", "json-items")      # these rules read files named inside other files
+_PLACEHOLDER = re.compile(r"\{[A-Za-z_]+\}")
+
+
+def _rule_documents(root):
+    """``[(rule file, rules document)]`` of every project, in a fixed order."""
+    found = []
+    for rule_file in sorted(glob.glob(os.path.join(root, "projects", "*", "coverage_rules.json"))):
+        with open(rule_file, encoding="utf-8") as fh:
+            found.append((rule_file, json.load(fh)))
+    return found
+
+
+def _rule_patterns(node, out=None, whole=None):
+    """Every path pattern a rules document names (``glob``, ``file``, ``gate_table``; a ``{name}`` becomes ``*``), and
+    the patterns of the rules that read files *named inside* other files."""
+    out = set() if out is None else out
+    whole = set() if whole is None else whole
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in ("glob", "file", "gate_table") and isinstance(value, str):
+                pattern = _PLACEHOLDER.sub("*", value)
+                out.add(pattern)
+                if node.get("kind") in _WHOLE_FOLDER_KINDS and key == "glob":
+                    whole.add(pattern)
+            _rule_patterns(value, out, whole)
+    elif isinstance(node, list):
+        for value in node:
+            _rule_patterns(value, out, whole)
+    return out, whole
+
+
+def _walk_files(folder):
+    for here, dirs, names in os.walk(folder):
+        dirs[:] = sorted(d for d in dirs if d != ".git")
+        for name in sorted(names):
+            path = os.path.join(here, name)
+            if os.path.isfile(path):
+                yield path
+
+
+def _clone_listing_digest(clone):
+    """SHA-256 of ``git ls-files`` of the clone (which files belong to the commit changes ``tracked`` in the table)."""
+    if _clone_commit(clone) is None:
+        return "not-a-git-clone"
+    listing = subprocess.run(["git", "-C", clone, "ls-files", "-z"], capture_output=True,
+                             env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
+    return hashlib.sha256(listing.stdout).hexdigest() if listing.returncode == 0 else "no-listing"
+
+
+def cache_key(project_root, clones=None):
+    """The key of the cached table: SHA-256 over the rule files, the generator sources, the registered-task files,
+    the commit and the file listing of every clone and the SHA-256 of every file the rules can read (every file that
+    matches a path pattern of the rules; for the rules that read files named inside other files, every file below
+    the top-level folders the pattern matches).  64 hexadecimal digits.  Does not build the table."""
+    root = os.path.abspath(str(project_root))
+    digest = hashlib.sha256()
+
+    def feed(*parts):
+        digest.update("\0".join(parts).encode("utf-8") + b"\n")
+
+    documents = _rule_documents(root)
+    if not documents:
+        raise RulesError(f"no projects/*/coverage_rules.json under {root}")
+    for rule_file, _ in documents:
+        feed("rules", os.path.relpath(rule_file, root), _sha256(rule_file))
+    for relative in _GENERATOR_SOURCES:
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *relative.split("/"))
+        feed("generator", relative, _sha256(path))
+    for path in sorted(glob.glob(os.path.join(root, "projects", "*", "registry", "*.json"))):
+        feed("registry", os.path.relpath(path, root), _sha256(path))
+    for _, rules in documents:
+        repo = rules["repo"]
+        clone = os.path.abspath(str((clones or {}).get(repo, os.path.join(root, "work", repo))))
+        feed("clone", repo, str(_clone_commit(clone)), _clone_listing_digest(clone))
+        patterns, whole = _rule_patterns(rules)
+        paths = set()
+        for pattern in patterns:
+            paths.update(p for p in glob.glob(os.path.join(clone, pattern)) if os.path.isfile(p))
+        for pattern in whole:
+            for top in glob.glob(os.path.join(clone, pattern.split("/")[0])):
+                if os.path.isdir(top):
+                    paths.update(_walk_files(top))
+        for path in sorted(paths):
+            feed("file", repo, os.path.relpath(path, clone), _sha256(path))
+    return digest.hexdigest()
+
+
+def _table_digest(table):
+    text = json.dumps(table, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _read_cache_file(path, key):
+    """The stored ``{key, table_sha256, table}`` if the file is intact and belongs to ``key``, else ``None``."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            document = json.load(fh)
+    except (OSError, ValueError):
+        return None                       # absent, unreadable or damaged: a miss (the table is built again)
+    if (not isinstance(document, dict) or document.get("key") != key or "table" not in document
+            or not isinstance(document["table"], dict)):
+        return None
+    try:
+        if document.get("table_sha256") != _table_digest(document["table"]):
+            return None
+    except (TypeError, ValueError):
+        return None
+    return document
+
+
+_BUILD_IN_CHILD = r"""
+import json, os, sys
+sys.path.insert(0, sys.argv[1])
+from engine import coverage
+root, clones_json, key, target = sys.argv[2:6]
+try:
+    table = coverage.generate(root, clones=json.loads(clones_json) or None)
+    document = {"key": key, "table_sha256": coverage._table_digest(table), "table": table}
+    temporary = f"{target}.tmp-{os.getpid()}"
+    with open(temporary, "w", encoding="utf-8") as handle:
+        json.dump(document, handle, indent=1, sort_keys=True, allow_nan=False)
+        handle.write("\n")
+    os.replace(temporary, target)
+except BaseException as exc:
+    sys.stderr.write(json.dumps({"type": type(exc).__name__, "message": str(exc)}))
+    sys.exit(3)
+"""
+
+
+def cached(project_root, *, cache_dir, clones=None):
+    """The coverage table through the cache: ``{"table", "key", "table_sha256", "hit", "path"}``.
+
+    A file ``<cache_dir>/coverage-<key>.json`` that holds the right key and a table whose SHA-256 equals
+    ``table_sha256`` is a hit; anything else is a miss.  On a miss the table is built by ``generate`` in a child
+    process (its peak memory stays out of the caller), written to a temporary name and renamed, and read back."""
+    root = os.path.abspath(str(project_root))
+    cache_dir = os.path.abspath(str(cache_dir))
+    key = cache_key(root, clones=clones)
+    path = os.path.join(cache_dir, f"{CACHE_PREFIX}{key}.json")
+    document = _read_cache_file(path, key)
+    hit = document is not None
+    if not hit:
+        os.makedirs(cache_dir, exist_ok=True)
+        engine_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        done = subprocess.run([sys.executable, "-I", "-B", "-c", _BUILD_IN_CHILD, engine_root, root,
+                               json.dumps(clones or {}, sort_keys=True), key, path], capture_output=True, text=True)
+        if done.returncode != 0:
+            try:
+                failure = json.loads(done.stderr.strip().splitlines()[-1])
+            except (ValueError, IndexError):
+                failure = {"type": "child process", "message": done.stderr[-400:]}
+            text = f"coverage table build failed in the child process ({failure['type']}): {failure['message']}"
+            raise {"RulesError": RulesError, "ValueError": ValueError}.get(failure["type"], RuntimeError)(text)
+        document = _read_cache_file(path, key)
+        if document is None:
+            raise RuntimeError(f"coverage cache: the child process wrote {path}, but it does not hold the table of "
+                               f"key {key}")
+    return {"table": document["table"], "key": key, "table_sha256": document["table_sha256"], "hit": hit,
+            "path": path}
 
 
 # ------------------------------------------------------------------------------------------------- lookup
@@ -586,13 +791,24 @@ def _validate(request):
             raise RequestError(f"field {name!r} must be an integer, got {request[name]!r}")
         if name in request and request[name] > MAX_SIZE:
             raise RequestError(f"field {name!r} = {request[name]} is absurd (more than {MAX_SIZE})")
+    if "Lx" in request and request["Lx"] <= 0:
+        raise RequestError(f"field 'Lx' must be a positive integer, got {request['Lx']!r}")
     for name in ("g2", "m", "jmax"):
         if name in request and not _is_number(request[name]):
             raise RequestError(f"field {name!r} must be a number, got {request[name]!r}")
-        if name in request and not math.isfinite(request[name]):
+        try:
+            finite = math.isfinite(request[name]) if name in request else True
+        except OverflowError:                 # a whole number too large for a decimal number
+            finite = False
+        if not finite:
             raise RequestError(f"field {name!r} must be a finite number, got {request[name]!r}")
     if "g2" in request and request["g2"] <= 0:
         raise RequestError(f"field 'g2' must be positive, got {request['g2']!r}")
+    if request["jmax"] <= 0 or (2 * request["jmax"]) % 1 != 0:
+        raise RequestError(f"field 'jmax' must be a positive multiple of 1/2, got {request['jmax']!r}")
+    if "vendor" in request and not (isinstance(request["vendor"], str) and VENDOR_PATTERN.fullmatch(request["vendor"])):
+        raise RequestError(f"field 'vendor' must be lower-case text matching {VENDOR_PATTERN.pattern!r} "
+                           f"(letters, digits, '_' and '-', starting with a letter), got {request['vendor']!r}")
     if "boundary" in request and not isinstance(request["boundary"], str):
         raise RequestError("field 'boundary' must be text")
     if "quarks" in request and not isinstance(request["quarks"], bool):
@@ -640,7 +856,7 @@ def _filter_coupling(stages, request):
         out[number] = entry
         if not entry.get("coupling"):
             continue
-        tagged = [e for e in entry["evidence"] if "g2" in e.get("params", {})]
+        tagged = [e for e in entry.get("evidence", []) if "g2" in e.get("params", {})]
         source = entry.get("inherit_coupling_from")
         if entry["state"] == "stored" and tagged:
             keep = [e for e in tagged if _matches(e["params"], request)]
@@ -654,7 +870,7 @@ def _filter_coupling(stages, request):
                 entry["evidence"] = keep + [e for e in entry["evidence"] if e not in tagged]
                 entry["n_files"] = len(entry["evidence"])
         elif entry["state"] in ("stored", "runnable") and source:
-            carriers = [e["params"] for e in stages[source]["evidence"] if "g2" in e.get("params", {})]
+            carriers = [e["params"] for e in stages[source].get("evidence", []) if "g2" in e.get("params", {})]
             known = sorted({c["g2"] for c in carriers})
             if carriers and not any(_matches(c, request) for c in carriers):
                 entry.update(state="missing", evidence=[], n_files=0,
@@ -669,6 +885,57 @@ def _filter_coupling(stages, request):
         elif entry["state"] == "stored":
             entry["coupling_note"] = "these files do not record (g2, m); that they match the requested coupling is not checked"
     return out
+
+
+def _filter_extrapolation(stages, table, request):
+    """The extrapolated stage 1 (the best encoding of the measured sizes, applied to a size without a table) needs
+    measured sizes at the requested coupling (audit 003 N4): where no count table of the case rows was made at the
+    requested ``g2`` (and ``m``), the stage is ``missing``."""
+    entry = stages["1"]
+    if entry.get("basis") != "extrapolated" or entry["state"] != "runnable":
+        return
+    carriers = [e["params"] for c in table["cases"] if c["lattice"] == "ladder" and not c["static"]
+                for e in c["stages"]["1"].get("evidence", []) if "g2" in e.get("params", {})]
+    if carriers and not any(_matches(p, request) for p in carriers):
+        known = sorted({(p["g2"], p.get("m")) for p in carriers}, key=lambda q: (q[0], q[1] is None, q[1] or 0))
+        entry.update(state="missing", evidence=[], n_files=0,
+                     why=f"the gate-count tables of the measured sizes exist only at (g2, m) = {known}; the "
+                         f"recommendation for a size without a table is extrapolated from measured sizes at the "
+                         f"requested coupling, and there are none")
+        entry.pop("basis", None)
+        entry.pop("note", None)
+
+
+def _filter_vendor(stages, vendor):
+    """Keep only the evidence of ``vendor`` and the evidence no vendor is named for (METHODS section 7).  A stage whose
+    stored results are all of other vendors is ``missing``: "not covered yet" for this vendor."""
+    for entry in stages.values():
+        evidence = entry.get("evidence", [])
+        named = sorted({e["vendor"] for e in evidence if e.get("vendor")})
+        if not named or entry["state"] != "stored":
+            continue
+        keep = [e for e in evidence if not e.get("vendor") or e["vendor"] == vendor]
+        if len(keep) == len(evidence):
+            continue
+        if keep:
+            entry["evidence"], entry["n_files"] = keep, len(keep)
+        else:
+            entry.update(state="missing", evidence=[], n_files=0,
+                         why=f"not covered yet for vendor {vendor!r}: the stored results of this stage are for {named}")
+            entry.pop("note", None)
+
+
+def _stored_masses(stages, request, construction=None):
+    """The distinct masses of the evidence made at the requested ``g2`` (and of the construction rule's pieces)."""
+    g2 = float(request["g2"])
+    found = [e["params"]["m"] for entry in stages.values() for e in entry.get("evidence", [])
+             if "m" in e.get("params", {}) and "g2" in e["params"] and _same(e["params"]["g2"], g2)]
+    found += [c["m"] for c in (construction or {}).get("couplings", []) if "m" in c and _same(c["g2"], g2)]
+    distinct = []
+    for value in sorted(found):
+        if not any(_same(value, other) for other in distinct):
+            distinct.append(value)
+    return distinct
 
 
 def _describe_placements(placements):
@@ -693,6 +960,13 @@ def _filter_placement(stages, sites, case, row):
         entry.pop("note", None)
     else:
         entry["why"] = f"{entry.get('why', '')} ({shown})"
+
+
+def _with_evidence_lists(stages):
+    """``stages`` with an (empty) ``evidence`` list in every entry that has none (a table written without them)."""
+    for entry in stages.values():
+        entry.setdefault("evidence", [])
+    return stages
 
 
 def _generic_stages(row, Lx, registered, capabilities=()):
@@ -723,7 +997,20 @@ def lookup(table, request):
     """Answer one request: furthest stage reached and why it stopped, or ``not covered yet`` and what is missing.
 
     ``answer = {"covered", "answer", "furthest_stage", "stopped_because", "missing": [{"stage", "what"}],
-    "stages", "evidence", "encodings"?}``.  Raises ``RequestError`` for a malformed request."""
+    "stages", "evidence", "vendor", "mass", "encodings"?}``.  ``vendor`` is the vendor the request names (or ``None``);
+    with a vendor only the evidence of that vendor and untagged evidence is kept.  ``mass`` is ``{"value", "source"}``
+    for a ladder: the mass ``m`` of the request (source ``"request"``) or the one mass of the stored evidence at the
+    requested ``g2`` (source ``"stored"``); several stored masses and no ``m`` in the request is "not covered yet";
+    ``{"value": None, "source": "none"}`` when no stored file is at the requested ``g2``; ``None`` for a plaquette.
+    A stage entry without an ``evidence`` list is read as having none.  Raises ``RequestError`` for a malformed
+    request."""
+    answer = _lookup(table, request)
+    answer.setdefault("vendor", request.get("vendor"))
+    answer.setdefault("mass", None)
+    return answer
+
+
+def _lookup(table, request):
     _validate(request)
     generic = table["generic"]
     lattice, jmax = request["lattice"], float(request["jmax"])
@@ -755,7 +1042,9 @@ def lookup(table, request):
                      and c["static"] == static), None)
         row = generic["ladder-static" if static else "ladder"]
         stages = case["stages"] if case is not None else _generic_stages(row, Lx, generic["registered_tasks"], generic.get("capabilities", ()))
-        stages = _filter_coupling(stages, request)
+        stages = _with_evidence_lists(_filter_coupling(stages, request))
+        if case is None and not static:
+            _filter_extrapolation(stages, table, request)
         if static:
             _filter_placement(stages, sites, case, row)
         extra = {"ignored_fields": []}
@@ -772,6 +1061,14 @@ def lookup(table, request):
             extra["constructed"] = {"rule": built["rule"], "verified": built["verified"],
                                     "local_check": built["local_check"]}
             prefix = ""
+        mass = {"value": float(request["m"]), "source": "request"} if "m" in request else None
+        if mass is None:
+            masses = _stored_masses(stages, request, generic.get("construction") if built is not None else None)
+            if len(masses) > 1:
+                return _not_covered(f"several masses are stored at g2 = {request['g2']}: {masses}; name the mass with "
+                                    f"the field 'm'")
+            mass = {"value": masses[0] if masses else None, "source": "stored" if masses else "none"}
+        extra["mass"] = mass
     elif lattice == "plaquette":
         scope = generic["plaquette"]["scope"]["not_covered"]
         if request.get("quarks") or request.get("static_sites"):
@@ -780,13 +1077,15 @@ def lookup(table, request):
         if case is None:
             have = sorted(c["jmax"] for c in table["cases"] if c["lattice"] == "plaquette")
             return _not_covered(f"{scope['jmax']} (j_max = {jmax} requested; stored: {have})")
-        stages = json.loads(json.dumps(case["stages"]))
+        stages = _with_evidence_lists(json.loads(json.dumps(case["stages"])))
         extra = {"encodings": case["encodings"], "other_rows": case["other_rows"],
                  "ignored_fields": ["g2"] if "g2" in request else []}
     else:
         return _not_covered(f"lattice {lattice!r}: {generic['scope']['lattice']}")
     if lattice == "plaquette":
         prefix = ""
+    if request.get("vendor") is not None:
+        _filter_vendor(stages, request["vendor"])
     far, why = _furthest(stages)
     highest, beyond, beyond_text = _gap_info(stages, far)
     missing = [{"stage": int(n), "what": stages[n]["why"]} for n in STAGES if stages[n]["state"] in ("missing", "needs-owner")]

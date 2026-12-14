@@ -9,6 +9,7 @@
   is what a signed long-run approval binds to.  No account, queue, partition, constraint or mail address is written; the
   owner's cluster account is not this project's to guess.
 """
+import json
 import math
 import os
 import re
@@ -20,6 +21,41 @@ from . import survey
 SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 NEEDS = "long-run approval"
 NOT_RUN = "NOT_RUN"
+
+
+# ------------------------------------------------------------------------------------------------- verdicts
+def _is_count(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def verification_verdict(document):
+    """``"PASS"``, ``"FAIL"`` or ``"UNKNOWN"`` for a stored verification file (audit 003 N5).
+
+    Read from ``summary``: ``status`` (``PASS`` or ``FAIL``) and the counts ``n_pass`` and ``n_circuits`` (all circuits
+    pass iff ``n_pass == n_circuits``, and ``n_circuits`` is above 0).  Every indicator that is present must pass;
+    one failing indicator makes ``FAIL``; no indicator (or a document that is not an object with a summary) is
+    ``UNKNOWN``, never a pass."""
+    summary = document.get("summary") if isinstance(document, dict) else None
+    if not isinstance(summary, dict):
+        return "UNKNOWN"
+    indicators = []
+    status = summary.get("status")
+    if isinstance(status, str) and status in ("PASS", "FAIL"):
+        indicators.append(status == "PASS")
+    passed, total = summary.get("n_pass"), summary.get("n_circuits")
+    if _is_count(passed) and _is_count(total) and total > 0:
+        indicators.append(passed == total)
+    if not indicators:
+        return "UNKNOWN"
+    return "PASS" if all(indicators) else "FAIL"
+
+
+def _verdict_of_file(path):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return verification_verdict(json.load(handle))
+    except (OSError, ValueError):
+        return "UNKNOWN"                 # unreadable or not JSON: no verdict (the report says so; it is never a pass)
 
 
 # ------------------------------------------------------------------------------------------------- job files
@@ -135,7 +171,8 @@ def _run_tasks(context, stage):
     names = survey.tasks_at(context["project_root"], context["request"], stage)
     case = survey.case_id(context["request"])
     if not names:
-        return "FAILED", f"no registered task is listed for {case} at stage {stage} in stage_tasks.json", []
+        return "STOPPED", (f"not built for this case: no registered task is listed for {case} at stage {stage} in "
+                           f"stage_tasks.json"), []
     registered = registry.load_project_registries(context["project_root"], environments)
     unknown = [name for name in names if name not in registered]
     if unknown:
@@ -181,13 +218,27 @@ def _long_tasks(context):
 def handler_stage6(context):
     """Stage 6: the small gates of the case, the stored verifications of its circuits, the job files of its long tasks."""
     status, why, tasks = _run_tasks(context, 6)
-    evidence = context["coverage"]["stages"]["6"].get("evidence", [])
+    if status == "STOPPED":
+        return {"status": status, "why": why, "result": None}
+    entry = context["coverage"]["stages"]["6"]
+    evidence = entry.get("evidence", [])
+    for item in evidence:                # the table states the verdict of the files it was told to read; any other is read here
+        if "verdict" not in item:
+            item["verdict"] = _verdict_of_file(os.path.join(context["project_root"], item["path"]))
+    unresolved = list(entry.get("unresolved", []))
+    if status == "DONE":
+        bad = [item for item in evidence if item["verdict"] != "PASS"]
+        if bad:
+            status = "FAILED"
+            why = "stored verification of the circuits is not a pass: " + "; ".join(
+                f"{item['path']} is {item['verdict']}" for item in bad)
     jobs = prepare(_long_tasks(context), os.path.join(context["run_dir"], "jobs"))
     return {"status": status, "why": why,
-            "result": {"tasks": tasks, "verification_evidence": evidence, "jobs": jobs}}
+            "result": {"tasks": tasks, "verification_evidence": evidence, "unresolved_verifications": unresolved,
+                       "jobs": jobs}}
 
 
 def handler_stage7(context):
     """Stage 7: the registered small gates of the case at stage 7, replayed one after another."""
     status, why, tasks = _run_tasks(context, 7)
-    return {"status": status, "why": why, "result": {"tasks": tasks}}
+    return {"status": status, "why": why, "result": None if status == "STOPPED" else {"tasks": tasks}}

@@ -93,6 +93,16 @@ def checked_cz_median(step, path, index):
     return stored
 
 
+def median_problem(step, shown_path, index):
+    """``None`` when the stored ``cz.median`` of a step equals the median recomputed from ``cz.per_seed``;
+    otherwise the text of the ``ValueError`` that ``checked_cz_median`` raises (reported, never dropped)."""
+    try:
+        checked_cz_median(step, shown_path, index)
+    except ValueError as exc:
+        return str(exc)
+    return None
+
+
 def ladder_rows(clone, pattern, size_regex, project_root, check_median=False):
     """``{Lx: [row]}`` of the count files found under ``clone``.  Row: ``encoding, variant, step, n_2q, cx, qubits,
     file, pointer`` (``file`` absolute; the path shown to the reader is made relative to ``project_root``).  With ``check_median`` the
@@ -109,7 +119,9 @@ def ladder_rows(clone, pattern, size_regex, project_root, check_median=False):
                 "n_2q": checked_cz_median(step, path, i) if check_median else step["cz"]["median"],
                 "qubits": step["wires"],
                 "cx": step.get("logical_whole_step", {}).get("cx"),
-                "file": path, "pointer": f"/steps/{i}/cz/median"})
+                "file": path, "pointer": f"/steps/{i}/cz/median",
+                "median_problem": None if check_median else median_problem(
+                    step, os.path.relpath(path, project_root), i)})
     return by_size
 
 
@@ -150,9 +162,79 @@ def _candidate(row, project_root):
             "cx": row["cx"], "qubits": row["qubits"], "source": _source(row, project_root)}
 
 
+def median_check(by_size, project_root):
+    """``{"n_checked", "n_consistent", "inconsistent"}`` over every step of ``by_size`` (rows of ``ladder_rows``):
+    the stored ``cz.median`` against the median recomputed from ``cz.per_seed``.  ``inconsistent`` lists
+    ``{"path", "pointer", "why"}`` (path relative to ``project_root``).  It only reports; ``stage1`` decides."""
+    n_checked, bad = 0, []
+    for Lx in sorted(by_size):
+        for row in by_size[Lx]:
+            n_checked += 1
+            if row["median_problem"] is not None:
+                bad.append({"path": os.path.relpath(row["file"], project_root), "pointer": row["pointer"],
+                            "why": row["median_problem"]})
+    return {"n_checked": n_checked, "n_consistent": n_checked - len(bad), "inconsistent": bad}
+
+
+def check_medians(project_root, clones=None):
+    """The ``median_check`` of every ladder count file of every project (what ``recommend`` reports)."""
+    project_root = os.path.abspath(str(project_root))
+    by_size = {}
+    for _, rules in _rules(project_root):
+        if "ladder" in rules:
+            pattern, regex = ladder_rule(rules["ladder"])
+            for Lx, rows in ladder_rows(_clone(project_root, clones, rules["repo"]), pattern, regex,
+                                        project_root).items():
+                by_size.setdefault(Lx, []).extend(rows)
+    return median_check(by_size, project_root)
+
+
+def margins_and_slopes(by_size):
+    """What an extrapolation rests on (audit 003 N6), from the best step of each encoding at each measured size:
+    ``margins`` = ``{Lx: {"winner", "runner_up", "margin"}}`` (margin = CZ gates of the runner-up minus the winner's)
+    and ``slopes`` = ``{encoding: [{"from", "to", "per_column"}]}`` with ``per_column`` the growth of the CZ count per
+    added column between neighbouring measured sizes, ``(N(to) - N(from)) / (to - from)`` (a whole number when ``to -
+    from`` is 1).  Together they show whether the lead of the winner is growing or shrinking."""
+    best = {Lx: _best_per_encoding(rows) for Lx, rows in sorted(by_size.items())}
+    margins, slopes = {}, {}
+    for Lx, per_encoding in best.items():
+        ranking = _ranking(per_encoding)
+        if len(ranking) >= 2:
+            margins[str(Lx)] = {"winner": ranking[0], "runner_up": ranking[1],
+                                "margin": per_encoding[ranking[1]]["n_2q"] - per_encoding[ranking[0]]["n_2q"]}
+    sizes = sorted(best)
+    for name in sorted({e for per_encoding in best.values() for e in per_encoding}):
+        steps = []
+        for lo, hi in zip(sizes, sizes[1:]):
+            if name in best[lo] and name in best[hi]:
+                growth = best[hi][name]["n_2q"] - best[lo][name]["n_2q"]
+                steps.append({"from": lo, "to": hi, "per_column": growth // (hi - lo) if growth % (hi - lo) == 0
+                              else growth / (hi - lo)})
+        slopes[name] = steps
+    return {"margins": margins, "slopes": slopes}
+
+
+def _extrapolation_text(facts):
+    """One sentence with the margins and the growth per column of the winner and the runner-up."""
+    margins = facts["margins"]
+    if not margins:
+        return ""
+    sizes = sorted(margins, key=int)
+    winner = margins[sizes[0]]["winner"]
+    runner = margins[sizes[0]]["runner_up"]
+    lead = ", ".join(f"2x{k}: {margins[k]['margin']}" for k in sizes)
+    text = f" Lead of {winner} over the runner-up in CZ gates at the measured sizes ({lead})."
+    slope = {name: [s["per_column"] for s in facts["slopes"].get(name, [])] for name in (winner, runner)}
+    if all(slope.values()):
+        text += (f" Growth per added column: {winner} {slope[winner]}, {runner} {slope[runner]}; "
+                 f"the extrapolation assumes the lead does not change sign.")
+    return text
+
+
 def _answer(basis, metric, recommended, why, **more):
     out = {"recommended": recommended, "basis": basis, "metric": metric, "candidates": [], "ranking": [],
-           "per_encoding": {}, "measured_sizes": [], "other_models": [], "why": why}
+           "per_encoding": {}, "measured_sizes": [], "other_models": [], "why": why,
+           "median_check": {"n_checked": 0, "n_consistent": 0, "inconsistent": []}}
     out.update(more)
     return out
 
@@ -168,6 +250,7 @@ def _recommend_ladder(request, project_root, clones):
             by_size = ladder_rows(_clone(project_root, clones, repo), pattern, regex, project_root)
             break
     sizes = sorted(by_size)
+    checked = median_check(by_size, project_root)
     if not sizes:
         return _answer("none", metric, None, "no gate-count table of the five-encodings study was found: nothing "
                        "to recommend from", measured_sizes=[])
@@ -184,16 +267,19 @@ def _recommend_ladder(request, project_root, clones):
                            by_size[Lx], key=lambda r: (r["encoding"], r["variant"], r["step"]))],
                        per_encoding={e: {"n_2q": r["n_2q"], "qubits": r["qubits"], "variant": r["variant"],
                                          "step": r["step"]} for e, r in best.items()},
-                       per_size={str(k): v for k, v in per_size.items()})
+                       per_size={str(k): v for k, v in per_size.items()}, median_check=checked)
     if winner is None:
         shown = {f"2x{k}": v[0] for k, v in per_size.items() if v}
         return _answer("none", metric, None,
                        f"2x{Lx} is not measured and the measured sizes disagree on the best encoding ({shown}): "
-                       f"no recommendation", measured_sizes=sizes, per_size={str(k): v for k, v in per_size.items()})
+                       f"no recommendation", measured_sizes=sizes, per_size={str(k): v for k, v in per_size.items()},
+                       median_check=checked)
     why = (f"2x{Lx} is not measured (count tables exist for 2x{', 2x'.join(map(str, sizes))}); {winner} has the "
            f"fewest CZ gates at every measured size, so it is recommended by extrapolation, not by measurement")
-    return _answer("extrapolated", metric, winner, why, ranking=[winner], measured_sizes=sizes,
-                   per_size={str(k): v for k, v in per_size.items()})
+    facts = margins_and_slopes(by_size)
+    return _answer("extrapolated", metric, winner, why + _extrapolation_text(facts), ranking=[winner],
+                   measured_sizes=sizes, per_size={str(k): v for k, v in per_size.items()}, median_check=checked,
+                   **facts)
 
 
 # ------------------------------------------------------------------------------------------------- plaquette
@@ -258,8 +344,10 @@ def recommend(request, *, project_root, clones=None):
     """The encoding with the fewest stored two-qubit gates for the request's theory and size.
 
     Returns ``{"recommended", "basis" ("measured" | "extrapolated" | "none"), "metric" ("cz_median" |
-    "headline_cx"), "candidates", "ranking", "per_encoding", "measured_sizes", "other_models", "why"}``; the ladder
-    answers also carry ``per_size`` (the ranking at every measured size)."""
+    "headline_cx"), "candidates", "ranking", "per_encoding", "measured_sizes", "other_models", "why",
+    "median_check"}``; the ladder answers also carry ``per_size`` (the ranking at every measured size).
+    ``median_check = {"n_checked", "n_consistent", "inconsistent"}`` reports the stored ``cz.median`` of every step
+    read against the median recomputed from ``cz.per_seed``; it never changes the ranking."""
     project_root = os.path.abspath(str(project_root))
     lattice = request.get("lattice")
     if lattice == "ladder":
@@ -276,6 +364,13 @@ def recommend(request, *, project_root, clones=None):
 def stage1(context):
     """Pipeline handler of stage 1: the recommendation for the request of the run."""
     result = recommend(context["request"], project_root=context["project_root"], clones=context["clones"])
+    bad = result["median_check"]["inconsistent"]
+    if bad:                                  # plan 003 P1: a real count file whose stored median is not its own
+        first = bad[0]
+        return {"status": "FAILED", "result": result,
+                "why": f"{len(bad)} of {result['median_check']['n_checked']} count steps disagree with their own "
+                       f"per-seed values (first: {first['path']} {first['pointer']}: {first['why']}); "
+                       f"no recommendation is made from a table that does not hold together"}
     if result["recommended"] is None:
         return {"status": "FAILED", "why": result["why"], "result": result}
     return {"status": "DONE", "why": result["why"], "result": result}

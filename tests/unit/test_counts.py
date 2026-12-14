@@ -123,14 +123,17 @@ class TestCounts(unittest.TestCase):
 
     def test_stage5_handler(self):
         ctx = {"request": {"lattice": "ladder", "Lx": 2}, "project_root": str(ROOT), "clones": self.clones,
-               "results": {3: {"family": "2x2_classA_v2", "n_2q": {"min": 9, "max": 20}}}}
+               "results": {3: {"family": "2x2_classA_v2", "n_2q": {"min": 9, "max": 20},
+                               "encoding": "made-up-codec"}}}
         out = K.stage5(ctx)
         self.assertEqual(out["status"], "DONE")
+        self.assertEqual(out["result"]["encoding"], "made-up-codec")        # the encoding of the family that was counted
         self.assertFalse(out["result"]["is_best_of_its_kind"])
         ctx["results"] = {}
         self.assertEqual(K.stage5(ctx)["status"], "FAILED")
         plaq = K.stage5({**ctx, "request": {"lattice": "plaquette", "jmax": 0.5}})
         self.assertEqual(plaq["result"]["best"]["name"], "spinnet")
+        self.assertEqual(plaq["result"]["encoding"], "spinnet")
         self.assertEqual(len(plaq["result"]["rows"]), 6)
 
 

@@ -23,11 +23,13 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import zlib
 
 from .. import coverage
+from . import encoding as _encoding_stage
 
 SKQD = "su2qc-skqd"
 ENCODING = "su2qc-encoding"
@@ -38,6 +40,7 @@ RULE_DOCUMENTS = (os.path.join("2x4_compression_using_ai_v1", "MANUAL_lgt_circui
 ARCHIVE_PATTERN = os.path.join("compress", "archive", "*", "entries", "*.json")
 OPTIONAL_HEADER_KEYS = ("g2", "m", "n_qubits", "kmin", "addon_of")
 GIT_TIMEOUT_SECONDS = 120
+CONSTRUCTED_ENCODING = "not stated (a constructed ladder has no circuit file; its terms come from stored families)"
 
 
 class FamilyError(Exception):
@@ -59,8 +62,30 @@ def gates_sha256(gates):
 
 
 def n_two_qubit(gates):
-    """Number of gates of an IR gate list that act on two qubits."""
+    """Number of gates of an IR gate list that act on two qubits.  A gate on three or more qubits would be counted as
+    zero two-qubit gates, so it is an error (audit 003 N7): nothing is decomposed silently."""
+    for gate in gates:
+        if len(gate[1]) > 2:
+            raise FamilyError(f"a gate on {len(gate[1])} qubits ({gate[0]!r}): the two-qubit count is defined for "
+                              f"gates on at most two qubits")
     return sum(1 for gate in gates if len(gate[1]) == 2)
+
+
+def header_encoding(document, project_root):
+    """The encoding a family says its circuits are in, read from its header by the rule ``families.encoding_header`` of
+    ``coverage_rules.json`` (``pointer`` into the header, ``regex`` with the group ``encoding``, ``unstated`` = the
+    text for a header that names none).  ``FamilyError`` if no rules file has that rule."""
+    rule = None
+    for _, rules in _encoding_stage._rules(project_root):
+        rule = rules.get("families", {}).get("encoding_header", rule)
+    if rule is None:
+        raise FamilyError("no coverage rules file has the rule families.encoding_header: the encoding of a family "
+                          "cannot be read from its header")
+    node = document
+    for part in rule["pointer"].lstrip("/").split("/"):
+        node = node.get(part) if isinstance(node, dict) else None
+    match = re.search(rule["regex"], node) if isinstance(node, str) else None
+    return match.group("encoding") if match else rule["unstated"]
 
 
 def _load(path):
@@ -246,8 +271,10 @@ def fetch(request, *, project_root, run_dir, family_class="A", clones=None, tabl
         copy = verify_family(destination)                     # verified again where it will be used
         if copy["sha256"] != recorded or copy["sha256"] != digest or not copy["ok"]:
             raise FamilyError(f"the copy of {chosen['name']} in the run folder fails verification: {copy['bad']}")
+        loaded = _load(destination)
         circuits = [{"circuit_id": c["metadata"]["circuit_id"], "n_2q": c["metadata"]["n_2q"],
-                     "content_sha256": c["metadata"]["content_sha256"]} for c in _load(destination)["circuits"]]
+                     "content_sha256": c["metadata"]["content_sha256"]} for c in loaded["circuits"]]
+        encoding_name = header_encoding(loaded, project_root)
     except BaseException:
         if os.path.exists(destination):
             os.unlink(destination)
@@ -256,7 +283,7 @@ def fetch(request, *, project_root, run_dir, family_class="A", clones=None, tabl
         raise
     return {"family": chosen["name"], "source_path": _rel(chosen["path"], project_root), "sha256": digest,
             "path": destination, "verified": True, "n_circuits": copy["n_circuits"], "n_2q": copy["n_2q"],
-            "circuits": circuits}
+            "encoding": encoding_name, "circuits": circuits}
 
 
 # ------------------------------------------------------------------------------------------------- pipeline handlers
@@ -277,7 +304,7 @@ def _constructed_stage3(context):
         Lx, project_root=context["project_root"], environments=pipeline.environments_of(context),
         runs_dir=context["runs_dir"], ledger_path=context["ledger_path"], resources=context["resources"],
         wait_seconds=context["wait_seconds"], harness=context["harness"], model=context["model"])
-    result = {"constructed": ladder.term_map(Lx), "local_check": check}
+    result = {"constructed": ladder.term_map(Lx), "local_check": check, "encoding": CONSTRUCTED_ENCODING}
     note = f"the term map of 2x{Lx} is constructed by the rule term-map-v1, {ladder.NOT_VERIFIED}"
     if check["status"] in ("PASS", "NOT_AVAILABLE"):
         detail = (f"local term check passed for all {check['n_terms']} terms" if check["status"] == "PASS"
@@ -295,6 +322,11 @@ def handler_stage3(context):
     constructed ladder the term map and its local check."""
     if context.get("coverage", {}).get("constructed"):
         return _constructed_stage3(context)
+    if context["request"].get("lattice") != "ladder":
+        return {"status": "STOPPED", "result": None,
+                "why": "not built for this case: stage 3 copies the compressed-circuit families of ladders; the "
+                       "circuits of a single plaquette are entries of the archive of the encoding repository, which "
+                       "this stage does not copy yet"}
     result = fetch(context["request"], project_root=context["project_root"],
                    run_dir=os.path.join(context["run_dir"], "family"), clones=context["clones"],
                    table=context["table"])

@@ -1,0 +1,38 @@
+{
+  "description": "Task of stage 10 (noisy simulation), registered in milestone 3 for su2qc-skqd, written against clone commit 33fed93d. A verifier: engine.stages.simulate decides the verdict (the call-size identity of docs/METHODS.md section 16) from the count tables the script writes, never the script.",
+  "tasks": [
+    {
+      "name": "skqd.sim.aer_split",
+      "stage": 10,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "projects/su2qc-skqd/scripts/aer_split.py", "--seed", "{seed}", "--shots", "{shots}"],
+      "environment": "coding",
+      "inputs": [
+        "src",
+        "scripts/gate_H0_model.py",
+        "scripts/gate_H0P.py",
+        "scripts/h0_backends.py",
+        "data/hardware/H0_ibm_fez/calibration_20260922T1400Z.json",
+        "data/hardware/H0_prep/index.json",
+        "data/hardware/H0_prep/circuits"
+      ],
+      "project_inputs": ["projects/su2qc-skqd/scripts/aer_split.py"],
+      "parameters": {
+        "seed": {"type": "integer", "min": 0, "max": 2147483000},
+        "shots": {"type": "integer", "min": 2, "max": 600}
+      },
+      "outputs": [
+        {"path": "aer_split.json", "compare": "json", "volatile": ["/cpu_seconds"], "reference": "aer_split.json"}
+      ],
+      "seeds": [
+        {"name": "seed_simulator (default of the source script)", "value": 11, "where": "scripts/gate_H0_model.py:381"},
+        {"name": "schedule_seed_transpiler", "value": 7, "where": "scripts/gate_H0P.py:471"}
+      ],
+      "cost": {"kind": "none", "cpu_seconds": 110, "mem_bytes": 1073741824, "cores": 1},
+      "check": {"type": "verifier"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"},
+      "description": "Stage 10: the sampling path of scripts/gate_H0_model.py (canary circuit B0_ref06_k1_rep1, scheduled ASAP, AerSimulator.from_backend of the stored calibration record, CPU, one thread) called three times: (seed, shots), (seed, shots/2), (seed + shots/2, shots/2). The script writes the three count tables to aer_split.json; the conductor checks that the first equals the sum of the other two.",
+      "notes": "A verifier: no stored reference (the reference field only repeats the path and is not read). Not replayed by engine.replay; run by engine.stages.simulate.sample_check. The seed and the call size are parameters, written to the ledger; the result depends on both (Aer gives shot j of a call the seed seed+j: observed, tested every run, not documented). Cost measured by the planner: 5.5 s + 0.065 s per shot of CPU (the three calls draw 2 x shots), 815 MiB peak for any shot number; the shot limit 600 keeps the task inside the 2-minute rule (about 84 s). Never replaced by scripts/laptop_L4_aer_noise.py (its shot number adapts to the timing)."
+    }
+  ]
+}

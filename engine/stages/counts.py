@@ -25,7 +25,7 @@ import json
 import os
 import subprocess
 
-from . import encoding
+from . import encoding, families
 
 DEFAULT_THEORY = encoding.DEFAULT_THEORY
 NOTE = ("Rows of different kinds count different things: a family row counts the two-qubit gates of a compressed "
@@ -50,7 +50,7 @@ def _family_facts(path):
     key = (path, stat.st_size, stat.st_mtime_ns)
     if key not in _FAMILY_CACHE:
         doc = _read_gz(path)
-        counts = [sum(1 for gate in circuit["gates"] if len(gate[1]) == 2) for circuit in doc["circuits"]]
+        counts = [families.n_two_qubit(circuit["gates"]) for circuit in doc["circuits"]]
         if not counts:
             raise ValueError(f"counts: the family file {path} has no circuit")
         stated = [circuit["metadata"].get("n_2q") for circuit in doc["circuits"]]
@@ -249,16 +249,20 @@ def stage5(context):
         result = {"case": case, "best": table["best"].get(case),
                   "best_other_models": table["best_other_models"].get(case, {}),
                   "rows": [r for r in table["rows"] if r["case"] == case], "note": NOTE}
+        best = table["best"].get(case)
+        result["encoding"] = best["name"] if isinstance(best, dict) and best.get("name") else "not stated"
         return {"status": "DONE", "why": f"best known counts of {case}", "result": result}
     fetched = context["results"].get(3)
     if isinstance(fetched, dict) and "constructed" in fetched:
         from .. import ladder
         result = ladder.class_a_counts(request["Lx"], root, clones)
+        result["encoding"] = fetched.get("encoding", "not stated")
         return {"status": "DONE", "why": f"class A counts of the constructed ladder 2x{request['Lx']} "
                                          f"({result.get('verified', '')})", "result": result}
     if not isinstance(fetched, dict) or "family" not in fetched:
         return {"status": "FAILED", "why": "stage 3 gave no family to count", "result": None}
     result = for_request(request, fetched, best_known(root, clones))
+    result["encoding"] = fetched["encoding"]             # the encoding of the family that was counted
     return {"status": "DONE", "why": f"{result['request']['family']}: {result['request']['n_2q']['max']} "
                                      f"two-qubit gates at most; best of its kind {result['best_same_kind']['n_2q']}",
             "result": result}

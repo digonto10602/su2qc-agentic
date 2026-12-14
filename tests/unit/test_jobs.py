@@ -177,7 +177,7 @@ class TestHandlers(unittest.TestCase):
         return {"request": request, "request_sha256": "ab" * 32, "project_root": str(ROOT), "run_dir": str(tmp / "run"),
                 "runs_dir": str(tmp), "ledger_path": str(tmp / "ledger.jsonl"), "environments": None, "resources": None,
                 "wait_seconds": 7, "harness": "h", "model": "m",
-                "coverage": {"stages": {"6": {"evidence": [{"id": "x"}]}}}}
+                "coverage": {"stages": {"6": {"evidence": [{"id": "x", "path": "v.json", "verdict": "PASS"}]}}}}
 
     def run_handler(self, handler, outcomes, request=REQUEST):
         tmp = tmpdir(self)
@@ -208,7 +208,7 @@ class TestHandlers(unittest.TestCase):
         out, calls, tmp = self.run_handler(jobs.handler_stage6, {})
         self.assertEqual([c[0] for c in calls], ["skqd.gate.L2"])
         result = out["result"]
-        self.assertEqual(result["verification_evidence"], [{"id": "x"}])
+        self.assertEqual(result["verification_evidence"], [{"id": "x", "path": "v.json", "verdict": "PASS"}])
         self.assertEqual([j["task"] for j in result["jobs"]], ["skqd.gate.E1"])
         job = result["jobs"][0]
         self.assertIs(job["submitted"], False)
@@ -230,10 +230,11 @@ class TestHandlers(unittest.TestCase):
             self.assertEqual((out["status"], len(calls)), (status, 1), refused_by)
             self.assertEqual(out["result"]["tasks"][0]["refused_by"], refused_by)
 
-    def test_a_case_without_listed_tasks_fails_without_running_anything(self):
+    def test_a_case_without_listed_tasks_stops_cleanly_without_running_anything(self):
         out, calls, _ = self.run_handler(jobs.handler_stage7, {}, request=dict(REQUEST, Lx=3))
-        self.assertEqual((out["status"], calls), ("FAILED", []))
-        self.assertEqual(out["result"], {"tasks": []})
+        self.assertEqual((out["status"], calls), ("STOPPED", []))
+        self.assertIsNone(out["result"])
+        self.assertTrue(out["why"].startswith("not built for this case"), out["why"])
         self.assertIn("ladder-2x3", out["why"])
 
     def test_a_listed_task_that_is_not_registered_is_an_error(self):

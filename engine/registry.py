@@ -378,6 +378,11 @@ def _check_check(check, bad):
         bad(f"check must be {{'type': one of {list(CHECK_TYPES)}}}, got {check!r}")
 
 
+CODE_PATH_ENV = ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE", "PYTHONEXECUTABLE",
+                 "PYTHONPLATLIBDIR", "PYTHONINSPECT", "PYTHONBREAKPOINT")     # where or what Python loads and runs
+CODE_PATH_ENV_PREFIXES = ("LD_", "DYLD_")                                    # the dynamic loader's search and preload
+
+
 def _check_env(env, bad):
     if not isinstance(env, dict):
         bad("env must map variable names to text")
@@ -388,6 +393,9 @@ def _check_env(env, bad):
             bad(f"env value of {name!r} must be text")
         if SECRET_NAME.search(name):
             bad(f"env name {name!r} looks like an access key; registries are committed and never hold secrets")
+        if name in CODE_PATH_ENV or name.startswith(CODE_PATH_ENV_PREFIXES):
+            bad(f"env name {name!r} changes where Python or the loader finds code; a task runs the code of its "
+                f"declared inputs only")
 
 
 # ============================================================================= hash and loading

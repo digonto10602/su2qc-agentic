@@ -44,6 +44,10 @@ TRACED_SEEDS = {
     "skqd.gate.H0_model": set(),
     "skqd.gate.E1": set(),      # a long run, never traced (needs the owner's approval): no random call found statically
     "skqd.check.local_terms": set(),   # a project script (projects/...): no random numbers, none found by the lint
+    "skqd.hardware.dry_run": set(),    # a standard-library check of stored files: no random numbers
+    "skqd.sim.aer_split": {(11, "scripts/gate_H0_model.py:381"), (7, "scripts/gate_H0P.py:471")},
+    "skqd.vendor.ibm_rebuild": {(7, "scripts/gate_S2D_levers.py:80")},        # SCHEDULE_SEED, written to every manifest
+    "skqd.vendor.quantinuum_rebuild": {(7, "scripts/quantinuum_build_circuits.py:50")},   # TRANSPILE of the source
 }
 # Unseeded random sources seen in the trace; the task's notes must say so (METHODS 2.1 point 5).
 TRACED_UNSEEDED = {"skqd.gate.E3": ("src/skqd/exact.py:74", "src/skqd/exact.py:77")}

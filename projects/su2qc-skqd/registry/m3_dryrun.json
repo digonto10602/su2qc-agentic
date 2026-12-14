@@ -1,0 +1,27 @@
+{
+  "description": "Task of stage 11 (hardware dry run), registered in milestone 3 for su2qc-skqd, written against clone commit 33fed93d. It stands for the paid device job of the 2x2 run: it needs the owner's signature for exactly this task (paid-task approval) before the guard lets it run, and what it runs is a standard-library check that submits nothing.",
+  "tasks": [
+    {
+      "name": "skqd.hardware.dry_run",
+      "stage": 11,
+      "repo": "su2qc-skqd",
+      "command": ["{python}", "projects/su2qc-skqd/scripts/hardware_dryrun.py"],
+      "environment": "system",
+      "inputs": [
+        "data/hardware/H0_2x2_prep/index.json",
+        "data/hardware/H0_2x2_prep/shot_plan.json",
+        "data/hardware/H0_2x2_prep/circuits"
+      ],
+      "project_inputs": ["projects/su2qc-skqd/scripts/hardware_dryrun.py"],
+      "outputs": [
+        {"path": "dry_run.json", "compare": "json", "volatile": [], "reference": "dry_run.json"}
+      ],
+      "seeds": [],
+      "cost": {"kind": "qpu-seconds", "cpu_seconds": 30, "mem_bytes": 268435456, "cores": 1, "max_spend": 46},
+      "check": {"type": "verifier"},
+      "env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"},
+      "description": "Stage 11, dry run of the 2x2 device job: check every stored circuit file of data/hardware/H0_2x2_prep against the hash of the index of the set and write dry_run.json with submitted false. Submits nothing; imports no network, vendor or subprocess module; reads no account file and not the remaining-time field of the shot plan.",
+      "notes": "max_spend is cap_s of data/hardware/H0_2x2_prep/shot_plan.json (46 s of device time, the cap of the run of 2026-10-02): owner decision D10 of plan 003 - please confirm or replace it before you ever sign this task (the signature binds to the task hash, so a changed cap voids it). The vendor submission scripts of the clone are never a command of any task. Seeds: none (no random numbers). Cost measured: well under 1 s of CPU. A verifier: no stored reference."
+    }
+  ]
+}

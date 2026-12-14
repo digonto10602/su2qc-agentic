@@ -33,6 +33,10 @@ def write_family(path, name, lattice, cls, counts, **header):
 class Project(unittest.TestCase):
     def setUp(self):
         self.root = tmpdir(self)
+        # the made-up project has no coverage rules; the real rule that reads the encoding is tested in test_m3_audit_fixes
+        patcher = mock.patch.object(F, "header_encoding", return_value="made-up-codec")
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.skqd = self.root / "work" / "su2qc-skqd"
         self.enc = self.root / "work" / "su2qc-encoding"
         fam = self.skqd / "2x2_compression_using_ai_v1" / "data" / "families"

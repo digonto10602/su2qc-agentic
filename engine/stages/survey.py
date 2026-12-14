@@ -25,6 +25,7 @@ from .. import limits, registry
 
 JOB_FIELDS = ("name", "mem_bytes", "cores", "cpu_seconds")
 STAGE_TASKS_FILE = os.path.join("projects", "su2qc-skqd", "stage_tasks.json")
+TASK_STAGES = (6, 7, 10, 12)     # the stages whose registered tasks the file lists (replayed by the stage handlers)
 POLL_SECONDS = 2.0                      # pause between two surveys while the handler waits for the machine
 
 
@@ -181,8 +182,8 @@ def read_stage_tasks(project_root):
     if not isinstance(document, dict) or not {"stages", "long"} <= set(document) or \
             set(document) - {"description", "stages", "long"}:
         bad("must be an object with the keys 'stages' and 'long' (and 'description')")
-    if not isinstance(document["stages"], dict) or set(document["stages"]) - {"6", "7"}:
-        bad("'stages' must be an object with the keys '6' and '7' only")
+    if not isinstance(document["stages"], dict) or set(document["stages"]) - {str(n) for n in TASK_STAGES}:
+        bad(f"'stages' must be an object whose keys are among {[str(n) for n in TASK_STAGES]}")
     for stage, entries in document["stages"].items():
         check_entries(entries, f"stages[{stage!r}]")
     check_entries(document["long"], "long")
@@ -190,7 +191,7 @@ def read_stage_tasks(project_root):
 
 
 def tasks_at(project_root, request, stage):
-    """Names of the registered tasks that stage ``stage`` (6 or 7) replays for the case of ``request``."""
+    """Names of the registered tasks that stage ``stage`` (one of ``TASK_STAGES``) replays for the case of ``request``."""
     document = read_stage_tasks(project_root)
     if document is None:
         return []
@@ -215,6 +216,14 @@ def stage_task_names(project_root, request, stop_limit):
     return names
 
 
+def local_check_names(coverage_answer, stop_limit):
+    """The registered task of the local term check of stage 3, if this request will run it: a constructed ladder whose
+    local check is available (``Lx`` up to the geometry limit), and a run that reaches stage 3 (audit 003 N8)."""
+    from .. import localcheck
+    constructed = coverage_answer.get("constructed") or {}
+    return [localcheck.TASK] if constructed.get("local_check") == "available" and stop_limit >= 3 else []
+
+
 def jobs_for(project_root, names, environments):
     """The jobs (``{name, mem_bytes, cores, cpu_seconds}``) of the registered tasks ``names``."""
     registered = registry.load_project_registries(project_root, environments)
@@ -229,6 +238,7 @@ def handler(context):
     """Stage 0 of the pipeline.  Waits up to ``context["wait_seconds"]`` for the machine if a job must run."""
     from .. import pipeline
     names = stage_task_names(context["project_root"], context["request"], context["stop_limit"])
+    names += [n for n in local_check_names(context.get("coverage") or {}, context["stop_limit"]) if n not in names]
     jobs = []
     if names:
         jobs = jobs_for(context["project_root"], names, pipeline.environments_of(context))

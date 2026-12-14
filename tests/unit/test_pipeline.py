@@ -32,7 +32,8 @@ class Base(unittest.TestCase):
 
     def setUp(self):
         self.tmp = tmpdir(self)
-        patcher = mock.patch.object(pipeline.coverage, "generate", return_value=self.table)
+        patcher = mock.patch.object(pipeline.coverage, "cached", return_value={
+            "table": self.table, "key": "0" * 64, "table_sha256": "0" * 64, "hit": True, "path": "none"})
         patcher.start()
         self.addCleanup(patcher.stop)
         handlers = mock.patch.dict(pipeline.HANDLERS, {n: done(n) for n in (0, 1, 2, 3, 5, 6, 7)}, clear=True)
@@ -57,7 +58,7 @@ class TestStopRules(Base):
         self.assertEqual(out["furthest_stage_done"], expected_last)
         self.assertEqual(expected_last, 7)
         self.assertIn("stage 8", out["stopped_because"])
-        self.assertIn("not built", out["stopped_because"])
+        self.assertIn("vendor", out["stopped_because"])             # stages 8..13 need the request field vendor
 
     def test_stop_after_is_the_smaller_of_argument_and_request(self):
         for request, argument, last in ((ladder(2, stop_after=1), None, 1), (ladder(2, stop_after=2), 0, 0),
@@ -191,7 +192,8 @@ class TestCommandExitCodes(Base):
         path = self.tmp / "request.json"
         path.write_text(json.dumps(request))
         args = SimpleNamespace(request=str(path), runs_dir=str(self.tmp / "runs"), ledger=str(self.tmp / "ledger.jsonl"),
-                               stop_after=more.get("stop_after"), harness="none", model="none", wait_seconds=0)
+                               stop_after=more.get("stop_after"), first_stage=more.get("first_stage", 0), harness="none",
+                               model="none", wait_seconds=0)
         buffer = io.StringIO()
         with redirect_stdout(buffer):
             code = conductor.command_run(args)
@@ -210,7 +212,7 @@ class TestCommandExitCodes(Base):
         path = self.tmp / "bad.json"
         path.write_text(json.dumps(dict(ladder(2), surprise=1)))
         args = SimpleNamespace(request=str(path), runs_dir=str(self.tmp / "runs"), ledger=str(self.tmp / "ledger.jsonl"),
-                               stop_after=None, harness="none", model="none", wait_seconds=0)
+                               stop_after=None, first_stage=0, harness="none", model="none", wait_seconds=0)
         buffer = io.StringIO()
         with redirect_stdout(buffer), self.assertRaises(R.RequestError):
             conductor.command_run(args)

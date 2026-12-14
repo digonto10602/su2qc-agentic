@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 import os
+import re
 
 from . import guards, ladder, ledger, limits, registry, replay
 
@@ -132,6 +133,21 @@ def _verdict(Lx, mapping, produced):
     return terms, n_pass, ""
 
 
+def script_constant(project_root, task, name):
+    """The number the project script of ``task`` assigns to the module constant ``name`` (a line ``NAME = 4.0``), read
+    from the script text, so that a constant that is not an argument is still written into the ledger record
+    (audit 003 N12).  ``ValueError`` if the task has no project script or the script has no such line."""
+    pattern = re.compile(rf"^{re.escape(name)}\s*=\s*([-+0-9.eE]+)\s*(?:#.*)?$", re.M)
+    for relative in task.get("project_inputs", []):
+        path = os.path.join(project_root, relative)
+        if relative.endswith(".py") and os.path.isfile(path):
+            with open(path, encoding="utf-8") as handle:
+                match = pattern.search(handle.read())
+            if match:
+                return float(match.group(1))
+    raise ValueError(f"task {task.get('name')!r}: no project script assigns the constant {name} (a line '{name} = <number>')")
+
+
 def local_term_check(Lx, *, project_root, environments, runs_dir, ledger_path, term_map=None, cores=None,
                      resources=None, wait_seconds=0, harness="none", model="none"):
     """Check every term of the ladder 2 x Lx against its source term by the projected sweep.
@@ -172,7 +188,10 @@ def local_term_check(Lx, *, project_root, environments, runs_dir, ledger_path, t
               "conductor": replay.conductor_provenance(), "machine": replay.machine_description(),
               "environment": {"name": task["environment"], "python": environment["python"]},
               "inputs": {}, "untracked_inputs": [], "project_inputs": {}, "outputs": {}, "seeds": task["seeds"],
-              "harness": harness, "model": model, "parameters": {"Lx": Lx},
+              "harness": harness, "model": model,
+              "parameters": {"Lx": Lx},
+              # a constant of the script that is not an argument (locked m2 test: `parameters` is exactly {Lx})
+              "script_constants": {"G2": script_constant(project_root, task, "G2")},
               "limits": {key: cost[key] for key in ("cpu_seconds", "mem_bytes", "cores")},
               "threads": {name: full_env[name] for name in limits.THREAD_ENV},
               "term_map_sha256": map_sha, "term_map_source": map_source, "check": task["check"]["type"]}

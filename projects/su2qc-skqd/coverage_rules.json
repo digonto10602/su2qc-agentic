@@ -6,6 +6,12 @@
   "*account_check*"
  ],
  "families": {
+  "encoding_header": {
+   "pointer": "/conventions",
+   "regex": "codec layout of (?P<encoding>[A-Za-z0-9_.]+)",
+   "unstated": "not stated in the family header",
+   "note": "the header text of the compressed families names the qubit layout they are written in (codec layout of skqd.codec: the package's own encoding); the report quotes it next to the recommended encoding (audit 003 N1)"
+  },
   "description": "Where the frozen compressed-circuit families live: the single source of the family files for the count table (engine/stages/counts.py, stage 5). The file patterns are those of the named evidence rules of ladder stage 3, so that the two never differ; 'also' adds files the count table lists but stage 3 does not offer as circuits to apply.",
   "stage3_evidence": [
    "frozen-families-study-folders",
@@ -302,6 +308,7 @@
      },
      {
       "id": "circuit-verifications",
+      "verdict": true,
       "kind": "files",
       "glob": "five_encodings_skqd_v1/results/verify/compressed_*_2x*.json",
       "case": {
@@ -316,6 +323,7 @@
      },
      {
       "id": "family-header-verifications",
+      "verdict": true,
       "kind": "header-listed-files",
       "glob": "*_compression_using_ai_v1/data/families/*.json.gz",
       "gzip": true,
@@ -412,6 +420,7 @@
     "evidence": [
      {
       "id": "quantinuum-circuit-index",
+      "vendor": "quantinuum",
       "kind": "files",
       "glob": "data/quantinuum/circuits_2x*/index.json",
       "case": {
@@ -421,6 +430,7 @@
      },
      {
       "id": "hardware-prep-circuits",
+      "vendor": "ibm",
       "kind": "files",
       "glob": "data/hardware/*_2x*_prep/circuits/*",
       "case": {
@@ -460,12 +470,24 @@
     "evidence": [
      {
       "id": "noise-gate-qn",
+      "vendor": "quantinuum",
       "kind": "files",
       "glob": "validation/QN_2x*.json",
       "case": {
        "from": "path",
        "regex": "QN_2x(?P<Lx>\\d+)\\.json$"
       }
+     },
+     {
+      "id": "noise-gate-h0-model",
+      "vendor": "ibm",
+      "kind": "files",
+      "glob": "validation/H0_model.json",
+      "case": {
+       "from": "fixed",
+       "Lx": 2
+      },
+      "note": "the IBM noise-model gate of the 2x2 canary circuit; the file has no lattice field, so this rule states the case 2x2; it simulates the circuit set data/hardware/H0_prep/ (12 logical qubits)"
      },
      {
       "id": "noise-campaign-items",
@@ -497,6 +519,7 @@
     "evidence": [
      {
       "id": "hardware-counts",
+      "vendor": "ibm",
       "kind": "files",
       "glob": "data/hardware/*_2x*_ibm_*/counts/*.json",
       "case": {
@@ -506,6 +529,7 @@
      },
      {
       "id": "hardware-session",
+      "vendor": "ibm",
       "kind": "files",
       "glob": "data/hardware/*_2x*_ibm_*/session.json",
       "case": {
@@ -528,6 +552,7 @@
     "evidence": [
      {
       "id": "gate-h0",
+      "vendor": "ibm",
       "kind": "files",
       "glob": "validation/H0_2x*.json",
       "case": {
@@ -537,6 +562,7 @@
      },
      {
       "id": "gate-cv-info",
+      "vendor": "ibm",
       "kind": "files",
       "glob": "validation/CV_2x*_info.json",
       "case": {
@@ -546,6 +572,7 @@
      },
      {
       "id": "gate-k1-pilot",
+      "vendor": "ibm",
       "kind": "files",
       "glob": "validation/K1_2x*_fpilot.json",
       "case": {
@@ -578,8 +605,8 @@
     ],
     "fallbacks": [
      {
-      "state": "missing",
-      "why": "no tracked explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone)"
+      "state": "runnable",
+      "why": "no stored explanation page for this ladder size (the newer pages are untracked in the source repository and absent from the clone); the page is generated at request time from the report and the result files of the run (plan 003 section 3.5)"
      }
     ],
     "inherit_coupling_from": "3"

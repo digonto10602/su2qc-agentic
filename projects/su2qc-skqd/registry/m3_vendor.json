@@ -1,0 +1,134 @@
+{
+  "description": "Tasks of stage 8 (vendor circuits), registered in milestone 3 for su2qc-skqd, written against clone commit 33fed93d. Both are verifiers: engine.stages.vendor decides the verdict from the numbers the script writes, never the script.",
+  "tasks": [
+    {
+      "name": "skqd.vendor.ibm_rebuild",
+      "stage": 8,
+      "repo": "su2qc-skqd",
+      "command": [
+        "{python}",
+        "projects/su2qc-skqd/scripts/vendor_rebuild.py",
+        "ibm"
+      ],
+      "environment": "coding",
+      "inputs": [
+        "src",
+        "scripts/gate_H0P.py",
+        "scripts/gate_S2D.py",
+        "scripts/gate_S2D_levers.py",
+        "scripts/h0_2x2_circuits.py",
+        "scripts/h0_backends.py",
+        "scripts/h0_build_circuits.py",
+        "scripts/h0_compare_prep.py",
+        "scripts/h0_ddtest_circuits.py",
+        "scripts/h0_idle_model.py",
+        "scripts/h0_kpilot_circuits.py",
+        "scripts/h0_patch_select.py",
+        "scripts/h0_qpu_time.py",
+        "scripts/h0_support_plan.py",
+        "data/S2D_levers/family.json",
+        "data/S2D_levers/family/diag-hop0-hop1-hop2-hop3-plaq0_s2",
+        "data/hardware/H0_2x2_prep/live.json",
+        "data/hardware/H0_2x2_prep/select.json",
+        "data/hardware/H0_2x2_prep/ibm_kingston_full_20261002T1949Z.json",
+        "data/hardware/H0_prep/index.json",
+        "data/hardware/H0_prep/circuits/*.json",
+        "validation/H0_ddtest.json"
+      ],
+      "project_inputs": [
+        "projects/su2qc-skqd/scripts/vendor_rebuild.py"
+      ],
+      "outputs": [
+        {
+          "path": "vendor_rebuild.json",
+          "compare": "json",
+          "volatile": [
+            "/cpu_seconds"
+          ],
+          "reference": "vendor_rebuild.json"
+        }
+      ],
+      "seeds": [
+        {
+          "name": "seed_transpiler (schedule)",
+          "value": 7,
+          "where": "scripts/gate_S2D_levers.py:80"
+        }
+      ],
+      "cost": {
+        "kind": "none",
+        "cpu_seconds": 110,
+        "mem_bytes": 1073741824,
+        "cores": 1
+      },
+      "check": {
+        "type": "verifier"
+      },
+      "env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "RAYON_NUM_THREADS": "1"
+      },
+      "description": "Stage 8, IBM route: rebuild the step circuits of the stored 2x2 hardware set data/hardware/H0_2x2_prep with the route of scripts/h0_2x2_circuits.py (h0_ddtest_circuits.prepare_build and build_coarse, the adopted DD cell read from validation/H0_ddtest.json) in a scratch copy and write the fields to compare to vendor_rebuild.json. The request (circuit ids, seeds, threads) is vendor_rebuild_request.json, written into the run folder by the conductor. The verdict is decided by engine.stages.vendor from the numbers in the output.",
+      "notes": "A verifier: the output has no stored reference (the reference field only repeats the path and is not read). Not replayed by engine.replay; run by engine.stages.vendor.rebuild_check, which also sets RAYON_NUM_THREADS for the run and records it. Measured by the planner (research report 004): 64 s CPU for all 28 circuits at 1 thread, 228 MiB, equal at 1 and 2 threads. The inputs are single files of data/hardware/H0_2x2_prep on purpose: the folder also holds account_check* files, which must never be an input. The compiled family that the route starts from (data/S2D_levers/family/diag-hop0-hop1-hop2-hop3-plaq0_s2) was transpiled at seed 2 before this task and is a stored input, not a seed of the task; the manifest field seed (2) and schedule_info.seed_transpiler (7) of every circuit are compared with the rebuilt ones after the run."
+    },
+    {
+      "name": "skqd.vendor.quantinuum_rebuild",
+      "stage": 8,
+      "repo": "su2qc-skqd",
+      "command": [
+        "{python}",
+        "projects/su2qc-skqd/scripts/vendor_rebuild.py",
+        "quantinuum"
+      ],
+      "environment": "coding",
+      "inputs": [
+        "src",
+        "scripts/gate_H0P.py",
+        "scripts/gate_S2D.py",
+        "scripts/h0_backends.py",
+        "scripts/h0_qpu_time.py"
+      ],
+      "project_inputs": [
+        "projects/su2qc-skqd/scripts/vendor_rebuild.py"
+      ],
+      "outputs": [
+        {
+          "path": "vendor_rebuild.json",
+          "compare": "json",
+          "volatile": [
+            "/cpu_seconds"
+          ],
+          "reference": "vendor_rebuild.json"
+        }
+      ],
+      "seeds": [
+        {
+          "name": "seed_transpiler",
+          "value": 7,
+          "where": "scripts/quantinuum_build_circuits.py:50"
+        }
+      ],
+      "cost": {
+        "kind": "none",
+        "cpu_seconds": 60,
+        "mem_bytes": 1073741824,
+        "cores": 1
+      },
+      "check": {
+        "type": "verifier"
+      },
+      "env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "RAYON_NUM_THREADS": "1"
+      },
+      "description": "Stage 8, Quantinuum route, Qiskit compile step only: transpile the exact structured circuits of gate_S2D.circuit_set(2) with basis_gates [rz, rx, ry, rzz], coupling_map None and the optimisation level and seed of the request, and write the gate-count tables to vendor_rebuild.json. The pytket step that follows in scripts/quantinuum_build_circuits.py is not run (pytket is not installed). The verdict is decided by engine.stages.vendor.",
+      "notes": "A verifier: no stored reference. Not replayed by engine.replay; run by engine.stages.vendor.rebuild_check, which also sets RAYON_NUM_THREADS for the run and records it. Measured by the planner (research report 004): 1.7 to 2.0 s CPU for all 28 circuits, 199 MiB; equal at 1, 2 and 3 threads and at seeds 8 and 123; different at optimisation levels 1 and 2. The seed is given to the script in vendor_rebuild_request.json; the value is the stored one (index.json, transpile.seed_transpiler)."
+    }
+  ]
+}

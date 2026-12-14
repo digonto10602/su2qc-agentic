@@ -3,6 +3,7 @@
 Checks beyond the locked acceptance test: the interpreters exist, every input and reference exists in the clone,
 the thread counts are pinned in each task, the open owner decisions are marked, and L5 is not registered.
 """
+import glob
 import os
 import unittest
 
@@ -29,14 +30,16 @@ class TestShippedRegistry(unittest.TestCase):
     def test_tasks_present_and_stable_hashes(self):
         self.assertEqual(sorted(self.reg), ["skqd.check.local_terms", "skqd.gate.CS", "skqd.gate.CV_2x2_info", "skqd.gate.E1", "skqd.gate.E2",
                                             "skqd.gate.E3",
-                                            "skqd.gate.H0_dryrun", "skqd.gate.H0_model", "skqd.gate.L2", "skqd.gate.L3"])
+                                            "skqd.gate.H0_dryrun", "skqd.gate.H0_model", "skqd.gate.L2", "skqd.gate.L3",
+                                            "skqd.hardware.dry_run", "skqd.sim.aer_split", "skqd.vendor.ibm_rebuild", "skqd.vendor.quantinuum_rebuild"])
         for task in self.reg.values():
             self.assertEqual(R.task_sha256(task), R.task_sha256(dict(reversed(list(task.items())))))
 
     def test_inputs_and_references_exist_in_the_clone(self):
         for task in self.reg.values():
             for rel in (*task["inputs"], *task.get("untracked_inputs", ())):
-                self.assertTrue((CLONE / rel).exists(), f"{task['name']}: input {rel}")
+                found = glob.glob(str(CLONE / rel)) if "*" in rel else ([str(CLONE / rel)] if (CLONE / rel).exists() else [])
+                self.assertTrue(found, f"{task['name']}: input {rel}")
             for rel in task.get("project_inputs", ()):
                 self.assertTrue((ROOT / rel).is_file(), f"{task['name']}: project input {rel}")
             if task["check"]["type"] != "verifier":                  # a verifier has no stored reference

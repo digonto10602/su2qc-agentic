@@ -119,12 +119,11 @@ def class_a_counts(Lx, project_root, clones=None):
     clone = os.path.abspath(str((clones or {}).get(SOURCE_REPO, os.path.join(root, "work", SOURCE_REPO))))
     path, costs = _stored_costs(clone)
     per_term, total = _sum_over_terms(Lx, costs)
-    cost = costs["2x4"]
     families = _full_class_a_families(clone, root)
     savings = {str(size): _sum_over_terms(size, costs)[1] - n for size, n in sorted(families.items())
                if size >= MIN_LX_RULE}
     out = {"Lx": Lx, "per_term": per_term, "sum_over_terms": total,
-           "per_column_increment": cost["hop3"] + cost["hop4"] + cost["hop5"] + cost["plaq1"],
+           "per_column_increment": _sum_over_terms(Lx + 1, costs)[1] - total,      # N(Lx+1) - N(Lx), audit 003 N9
            "sources": [{"path": os.path.relpath(path, root), "sha256": _encoding._sha256(path)}],
            "what_is_counted": WHAT_IS_COUNTED, "cleanup_savings_observed": savings}
     if Lx in families:

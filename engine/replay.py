@@ -45,12 +45,16 @@ class ReplayError(Exception):
 
 
 # ----------------------------------------------------------------------------------------------- helpers
-def _sha256_file(path):
+def sha256_file(path):
+    """SHA-256 (64 hex digits) of the bytes of the file ``path``.  The public helper of the engine."""
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
         for block in iter(lambda: handle.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+_sha256_file = sha256_file                      # the name used inside this module before the helper became public
 
 
 def _sha256_or_none(path):

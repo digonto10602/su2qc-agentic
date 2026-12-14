@@ -4,6 +4,7 @@ The acceptance tests compare with the real files of the clones; here every case 
 each rule (ranking, ties, extrapolation, other theories, the coverage capability) is shown on its own.
 """
 import json
+import shutil
 import unittest
 from pathlib import Path
 
@@ -22,7 +23,8 @@ def write_counts(clone, tables, variants=("compressed",)):
     for Lx, table in tables.items():
         for enc, (cz, wires) in table.items():
             for variant in variants:
-                step = {"label": "step", "wires": wires, "cz": {"median": cz}, "logical_whole_step": {"cx": cz + 1}}
+                step = {"label": "step", "wires": wires, "cz": {"median": cz, "per_seed": {"7": {"cz": cz}}},
+                "logical_whole_step": {"cx": cz + 1}}
                 doc = {"encoding": enc, "variant": variant, "Lx": Lx, "steps": [step],
                        "provenance": {"parameters": {"g2": 4.0, "m": 0.75}}}
                 (folder / f"{variant}_{enc}_2x{Lx}.json").write_text(json.dumps(doc))
@@ -98,6 +100,68 @@ class TestLadder(unittest.TestCase):
         empty.mkdir()
         ctx["clones"] = {**self.clones, "su2qc-skqd": str(empty)}
         self.assertEqual(E.stage1(ctx)["status"], "FAILED")
+
+
+class TestMedianCheck(unittest.TestCase):
+    """Plan 003 P1: ``recommend`` reports the median check, ``stage1`` fails on an inconsistent file."""
+    REAL_COUNTS = CLONE_SKQD / "five_encodings_skqd_v1" / "results" / "counts"
+
+    def scratch_clone(self):
+        tmp = tmpdir(self)
+        skqd = tmp / "skqd"
+        folder = skqd / "five_encodings_skqd_v1" / "results" / "counts"
+        folder.mkdir(parents=True)
+        for path in sorted(self.REAL_COUNTS.glob("*.json")):
+            shutil.copy(path, folder / path.name)
+        return {"su2qc-skqd": str(skqd), "su2qc-encoding": str(CLONE_ENC)}, folder
+
+    def test_real_files_are_all_consistent(self):
+        out = E.recommend(request(2), project_root=str(ROOT))
+        check = out["median_check"]
+        docs = [json.loads(p.read_text()) for p in self.REAL_COUNTS.glob("*.json")]
+        n_steps = sum(len(d["steps"]) for d in docs if "steps" in d and "encoding" in d)
+        self.assertEqual((check["n_checked"], check["n_consistent"], check["inconsistent"]),
+                         (n_steps, n_steps, []))
+        self.assertGreater(n_steps, 0)
+        self.assertEqual(E.check_medians(str(ROOT)), check)
+
+    def test_a_changed_per_seed_value_is_listed(self):
+        clones, folder = self.scratch_clone()
+        target = sorted(folder.glob("compressed_*_2x2.json"))[0]
+        doc = json.loads(target.read_text())
+        values = doc["steps"][0]["cz"]["per_seed"]
+        for seed in values.values():                # every seed changed, so that the median must change
+            seed["cz"] += 1000
+        target.write_text(json.dumps(doc))
+        out = E.recommend(request(2), project_root=str(ROOT), clones=clones)
+        check = out["median_check"]
+        self.assertEqual(len(check["inconsistent"]), 1)
+        self.assertEqual(check["n_consistent"], check["n_checked"] - 1)
+        bad = check["inconsistent"][0]
+        self.assertTrue(bad["path"].endswith(target.name), bad)
+        self.assertEqual(bad["pointer"], "/steps/0/cz/median")
+        self.assertIn("disagrees", bad["why"])
+        self.assertNotIn("/home/", json.dumps(check))
+        result = E.stage1({"request": request(2), "project_root": str(ROOT), "clones": clones})
+        self.assertEqual(result["status"], "FAILED")
+        self.assertIn(target.name, result["why"])
+
+    def test_clean_scratch_copy_is_done_and_missing_per_seed_is_listed(self):
+        clones, folder = self.scratch_clone()
+        context = {"request": request(2), "project_root": str(ROOT), "clones": clones}
+        self.assertEqual(E.stage1(context)["status"], "DONE")
+        target = sorted(folder.glob("compressed_*_2x2.json"))[0]
+        doc = json.loads(target.read_text())
+        del doc["steps"][0]["cz"]["per_seed"]
+        target.write_text(json.dumps(doc))
+        check = E.recommend(request(2), project_root=str(ROOT), clones=clones)["median_check"]
+        self.assertEqual(len(check["inconsistent"]), 1)
+        self.assertIn("per_seed", check["inconsistent"][0]["why"])
+
+    def test_answers_without_a_ladder_table_report_nothing_checked(self):
+        empty = {"n_checked": 0, "n_consistent": 0, "inconsistent": []}
+        self.assertEqual(E.recommend({"lattice": "plaquette", "jmax": 0.5}, project_root=str(ROOT))["median_check"],
+                         empty)
 
 
 class TestPlaquette(unittest.TestCase):
