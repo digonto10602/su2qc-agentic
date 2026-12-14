@@ -15,8 +15,18 @@ Rules tested (docs/METHODS.md section 16):
  * ACROSS MACHINES the counts are NOT bit-identical (measured: about 4 % of the shots differ between this desktop
    and the stored laptop sample), so the comparison with the stored sample is a statistical one, stated below.
 
-Cost measured by the planner (cores of this project, nice 10): 5.5 s + 0.065 s per shot of CPU, 815 MiB peak in
-the child for any shot number.
+Cost (corrected 2026-12-14, amendment A2 of prompts/003-m3-plan.md; the first version of this file said
+"5.5 s + 0.065 s per shot", which left out the cost of setting up each of the three calls): one task costs about
+23 s + 0.05 s per shot drawn of CPU, and 2 N shots are drawn (N for the whole call, N/2 for each half).  Each call
+builds the simulator from the calibration record (2.8 s) and prepares the noisy circuit (4.8 s) before its first
+shot.  Planner probe scratch/planner/m3a2/aer_cost_probe.py on a core whose twin was busy; on the shared machine
+Builder A's runs were up to 1.5 times slower.  Peak memory of the child 825 MiB at N = 20, 880 to 920 MiB at
+N = 200.
+
+Amendment A2 changes two things here and loosens nothing: (1) TestStage10.test_ibm_request passes sim_shots =
+N_SMALL to the pipeline (whose default became 20, tested in test_m3_pipeline) and checks that this call size
+reached the task and the ledger; (2) the 200-shot test now also asserts the call-size identity at 200 shots,
+so that the identity stays locked at the larger size when the pipeline's default sample is small.
 """
 import unittest
 from collections import Counter
@@ -24,7 +34,7 @@ from collections import Counter
 import _m3util as u
 from _m3util import CLONE_SKQD, api, load, m2, sha256_file, tmpdir, vendor_request
 
-N_SMALL = 60          # exactness and identity: any N tests the logic; 60 keeps a call at 13 s of CPU
+N_SMALL = 60          # exactness and identity: any N tests the logic; one task at 60 costs about 30 s of CPU
 N_STAT = 200          # comparison with the stored sample: see TestStoredSample
 
 
@@ -107,8 +117,11 @@ class TestStoredSample(unittest.TestCase):
         about 7), so 0.8 N = 160 lies 4 standard deviations above the largest of them.  The bound separates
         "same simulation" from "another simulation" from both sides; it is not tuned to pass."""
         stored = u.stored_aer_sample()
-        _, doc, _ = sample(self, N_STAT)
-        mine = counts(doc["calls"][0])
+        out, doc, _ = sample(self, N_STAT)
+        whole, first, second = doc["calls"]
+        self.assertEqual(counts(first) + counts(second), counts(whole))          # A2: the identity at 200 shots too
+        self.assertEqual((out["status"], out["shots"], out["identity"]), ("EQUAL", N_STAT, {"holds": True, "distance": 0}))
+        mine = counts(whole)
         shared = u.counter_overlap(mine, Counter(stored["counts"]))
         self.assertGreaterEqual(shared, 0.8 * N_STAT, shared)
         others = [u.counter_overlap(mine, Counter(u.stored_aer_sample(chunk)["counts"])) for chunk in (1, 2, 3)]
@@ -117,7 +130,7 @@ class TestStoredSample(unittest.TestCase):
 
 class TestStage10(unittest.TestCase):
     def test_ibm_request(self):
-        out, tmp = u.run_pipeline(self, vendor_request("ibm"), first_stage=9, stop_after=10)
+        out, tmp = u.run_pipeline(self, vendor_request("ibm"), first_stage=9, stop_after=10, sim_shots=N_SMALL)
         nine, ten = out["stages"]
         self.assertEqual([(s["stage"], s["status"]) for s in out["stages"]], [(9, "DONE"), (10, "DONE")], ten["why"])
         result = ten["result"]
@@ -130,6 +143,11 @@ class TestStage10(unittest.TestCase):
         for frozen in noise["simulation_records"]:   # the simulation read the record the noise file froze
             self.assertEqual(record["inputs"][frozen["path"]], frozen["sha256"])
         self.assertEqual(record["request_sha256"], out["request_sha256"])
+        # A2: the call size asked of the pipeline is the one the task ran with, and it is written down
+        self.assertEqual(out["checks"]["sim_shots"], N_SMALL)
+        self.assertEqual(result["sample"]["shots"], N_SMALL)
+        self.assertEqual(record["parameters"], {"seed": u.stored_aer_sample()["seed_base"], "shots": N_SMALL})
+        self.assertEqual(u.ledger_records(tmp / "ledger.jsonl")[out["ledger_seq"]]["parameters"]["sim_shots"], N_SMALL)
 
     def test_quantinuum_request_stops_cleanly(self):
         out, _ = u.run_pipeline(self, vendor_request("quantinuum"), first_stage=9, stop_after=10)
